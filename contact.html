@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubungi Kami | CLEOPATRA Digital Studio</title>
+  <meta name="description" content="Konsultasikan kebutuhan website dan produk digital bisnis Anda bersama tim CLEOPATRA Digital Studio.">
+  <meta name="theme-color" content="#142C4C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hubungi Kami | CLEOPATRA Digital Studio">
+  <meta property="og:description" content="Mulai diskusi proyek website bisnis atau UMKM melalui WhatsApp atau formulir inquiry CLEOPATRA Digital Studio.">
+  <meta property="og:image" content="assets/images/hero-studio.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="contact">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="meta-label" data-i18n="contactPage.kicker">Hubungi Kami</span>
+        <h1 data-i18n="contactPage.title">Mulai percakapan tentang proyek digital Anda.</h1>
+        <p class="lead-text" data-i18n="contactPage.lead"></p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap contact-grid">
+        <div class="contact-info-stack">
+          <div class="contact-card contact-card-dark">
+            <span class="meta-label">WhatsApp Direct</span>
+            <h2 style="font-size:var(--text-2xl);margin-bottom:0.65rem;" data-i18n="contactPage.waCardTitle"></h2>
+            <p style="font-size:var(--text-sm);margin-bottom:1.4rem;" data-i18n="contactPage.waCardDesc"></p>
+            <a class="btn btn-gold" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="contactPage.waCardBtn"></a>
+          </div>
+
+          <div class="contact-card">
+            <h2 style="font-size:var(--text-xl);margin-bottom:1.15rem;" data-i18n="contactPage.infoTitle"></h2>
+            <dl style="display:grid;gap:1rem;">
+              <div>
+                <dt class="hero-fact-label" data-i18n="contactPage.infoEmail"></dt>
+                <dd style="margin:0;font-weight:600;color:var(--navy);"><a id="contact-email-display" href="mailto:hello@cleopatra-studio.example">hello@cleopatra-studio.example</a></dd>
+              </div>
+              <div>
+                <dt class="hero-fact-label" data-i18n="contactPage.infoLocation"></dt>
+                <dd style="margin:0;font-weight:600;color:var(--navy);" id="contact-location-display">Yogyakarta & Jakarta, Indonesia</dd>
+              </div>
+              <div>
+                <dt class="hero-fact-label" data-i18n="contactPage.infoHours"></dt>
+                <dd style="margin:0;font-weight:500;color:var(--charcoal);" data-i18n="contactPage.infoHoursVal"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h2 style="font-size:var(--text-2xl);margin-bottom:0.5rem;" data-i18n="contactPage.formTitle"></h2>
+          <p class="muted-text" style="font-size:var(--text-sm);margin-bottom:1.75rem;" data-i18n="contactPage.formIntro"></p>
+
+          <form id="cleopatra-contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="field-fullname" data-i18n="contactPage.labels.fullName"></label>
+                <input type="text" id="field-fullname" name="fullName" autocomplete="name" required data-i18n-placeholder="contactPage.placeholders.fullName">
+                <span class="field-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="field-business" data-i18n="contactPage.labels.businessName"></label>
+                <input type="text" id="field-business" name="businessName" autocomplete="organization" required data-i18n-placeholder="contactPage.placeholders.businessName">
+                <span class="field-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="field-email" data-i18n="contactPage.labels.email"></label>
+                <input type="email" id="field-email" name="email" autocomplete="email" required data-i18n-placeholder="contactPage.placeholders.email">
+                <span class="field-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="field-service" data-i18n="contactPage.labels.service"></label>
+                <select id="field-service" name="service" required></select>
+                <span class="field-error" role="alert"></span>
+              </div>
+
+              <div class="field field-full">
+                <label for="field-budget">
+                  <span data-i18n="contactPage.labels.budget"></span>
+                  <span class="field-optional" data-i18n="contactPage.labels.optional"></span>
+                </label>
+                <select id="field-budget" name="budget"></select>
+              </div>
+
+              <div class="field field-full">
+                <label for="field-description" data-i18n="contactPage.labels.description"></label>
+                <textarea id="field-description" name="description" required data-i18n-placeholder="contactPage.placeholders.description"></textarea>
+                <span class="field-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <p class="form-note" data-i18n="contactPage.formNote"></p>
+              <button type="submit" class="btn btn-primary" id="contact-submit-btn" data-i18n="contactPage.labels.submit"></button>
+            </div>
+
+            <div class="form-alert form-alert-success" id="form-success" role="status" aria-live="polite" hidden>
+              <strong style="display:block;margin-bottom:0.35rem;" data-i18n="contactPage.successTitle"></strong>
+              <p style="margin-bottom:0.9rem;" data-i18n="contactPage.successBody"></p>
+              <a class="btn btn-primary" id="form-success-wa" href="#" target="_blank" rel="noopener noreferrer" data-i18n="contactPage.successWaBtn"></a>
+            </div>
+
+            <div class="form-alert form-alert-error" id="form-error" role="alert" hidden>
+              <span data-i18n="contactPage.errorBanner"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
