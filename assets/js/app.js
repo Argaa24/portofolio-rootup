@@ -1,8 +1,9 @@
 /**
- * CLEOPATRA Digital Studio - Interactive Controller (PRD v1.0)
- * Handles: Bilingual ID/EN switching, Sticky Nav + Accessible Mobile Drawer,
- * Dynamic Section Rendering, Project Filtering, Case Study Detail,
- * WhatsApp Pre-filled Links, and Validated Inquiry Form.
+ * CLEOPATRA Digital Studio - Interactive & Motion Controller (Bilingual ID / EN)
+ * Eloqwnt-inspired editorial choreography: scroll progress bar, masked split-word
+ * reveals, kinetic rolling-text magnetic buttons, sliding hero tab indicator,
+ * pauseable marquee ticker, interactive editorial solutions list, pointer-tracked
+ * showcase hover pills, smooth parallax frames, and grid-animated FAQ accordion.
  */
 
 (function () {
@@ -12,8 +13,16 @@
   if (!DATA) return;
 
   const STORAGE_KEY = "cleopatra_lang";
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   let currentLang = getInitialLang();
   let currentFilter = "all";
+  let activeHeroTab = "pos";
+  let activeSolutionIdx = 0;
+  let marqueePaused = prefersReducedMotion;
+  let heroAutoTimer = null;
+  let heroUserInteracted = false;
 
   function getInitialLang() {
     const params = new URLSearchParams(window.location.search);
@@ -37,6 +46,7 @@
     renderDynamicPageSections();
     updateLangButtons();
     updateWhatsAppLinks();
+    enhanceMotionPrimitives();
   }
 
   function t(path) {
@@ -92,6 +102,9 @@
       const key = el.getAttribute("data-i18n");
       const val = t(key);
       if (typeof val === "string" && val.length > 0) {
+        // Store raw label before kinetic/split enhancements touch innerHTML
+        el.removeAttribute("data-split-done");
+        el.removeAttribute("data-roll-done");
         el.textContent = val;
       }
     });
@@ -111,10 +124,15 @@
         el.setAttribute("aria-label", val);
       }
     });
+
+    const footerTagline = document.getElementById("footer-tagline-text");
+    if (footerTagline) {
+      footerTagline.textContent = DATA.config.tagline[currentLang];
+    }
   }
 
   /* ========================================================================
-     Shared Header & Footer Injection (guarantees zero broken nav links)
+     Shared Header, Scroll Progress Bar, Footer & Floating WhatsApp CTA
      ======================================================================== */
   function renderChrome() {
     const pageKey = document.body.getAttribute("data-page") || "home";
@@ -123,18 +141,23 @@
 
     const navItems = [
       { key: "home", href: "index.html" },
-      { key: "about", href: "about.html" },
       { key: "services", href: "services.html" },
       { key: "projects", href: "projects.html" },
+      { key: "about", href: "about.html" },
       { key: "contact", href: "contact.html" }
     ];
 
     const monogramSvg =
       '<svg class="brand-monogram" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
-      '<rect width="64" height="64" rx="10" fill="#142C4C"/>' +
-      '<path d="M44 21.5L36.5 14H24L16 22V42L24 50H36.5L44 42.5" stroke="#F7F5EF" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>' +
-      '<path d="M46 32H34" stroke="#D4B477" stroke-width="3.5" stroke-linecap="square"/>' +
-      '<rect x="46" y="30" width="4" height="4" fill="#D4B477"/>' +
+      '<rect width="64" height="64" rx="10" fill="#1C1B19"/>' +
+      '<path d="M44 21.5L36.5 14H24L16 22V42L24 50H36.5L44 42.5" stroke="#F8F7F4" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>' +
+      '<path d="M46 32H34" stroke="#8EB8A4" stroke-width="3.5" stroke-linecap="square"/>' +
+      '<rect x="46" y="30" width="4" height="4" fill="#8EB8A4"/>' +
+      "</svg>";
+
+    const waIconSvg =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
       "</svg>";
 
     if (headerMount) {
@@ -155,7 +178,7 @@
         .join("");
 
       const mobileLinks = navItems
-        .map(function (item) {
+        .map(function (item, idx) {
           const isCurrent =
             pageKey === item.key || (pageKey === "detail" && item.key === "projects");
           return (
@@ -166,13 +189,14 @@
             '><span data-i18n="nav.' +
             item.key +
             '"></span><span aria-hidden="true">0' +
-            (navItems.indexOf(item) + 1) +
+            (idx + 1) +
             "</span></a></li>"
           );
         })
         .join("");
 
       headerMount.innerHTML =
+        '<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>' +
         '<a class="skip-link" href="#main-content" data-i18n="nav.skip"></a>' +
         '<header class="site-header" id="site-header">' +
         '  <div class="wrap nav-inner">' +
@@ -197,7 +221,7 @@
         '        <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="true">ID</button>' +
         '        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>' +
         "      </div>" +
-        '      <a class="btn btn-primary nav-cta" href="contact.html" data-i18n="nav.cta"></a>' +
+        '      <a class="btn btn-primary nav-cta" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="nav.cta"></a>' +
         '      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menuOpen">' +
         '        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
         '          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>' +
@@ -213,8 +237,8 @@
         "    </ul>" +
         "  </nav>" +
         '  <div class="mobile-drawer-footer">' +
-        '    <a class="btn btn-primary" href="contact.html" data-i18n="nav.cta"></a>' +
-        '    <a class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn"></a>' +
+        '    <a class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn"></a>' +
+        '    <a class="btn btn-secondary" href="contact.html" data-i18n="ctaBand.contactBtn"></a>' +
         "  </div>" +
         "</div>";
     }
@@ -234,13 +258,16 @@
 
       const socialLinks = DATA.config.socials
         .map(function (s) {
-          return (
-            '<li><a href="' +
-            escapeHtml(s.href) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(s.label) +
-            "</a></li>"
-          );
+          if (s.href) {
+            return (
+              '<li><a href="' +
+              escapeHtml(s.href) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(s.label) +
+              "</a></li>"
+            );
+          }
+          return '<li style="font-size:var(--text-sm);color:var(--ink-on-dark-muted);">' + escapeHtml(s.label) + "</li>";
         })
         .join("");
 
@@ -254,8 +281,8 @@
         " " +
         escapeHtml(DATA.config.descriptor) +
         "</div>" +
-        '        <p class="footer-tagline">' +
-        escapeHtml(DATA.config.tagline) +
+        '        <p class="footer-tagline" id="footer-tagline-text">' +
+        escapeHtml(DATA.config.tagline[currentLang]) +
         "</p>" +
         '        <p class="footer-tagline">' +
         escapeHtml(DATA.config.location) +
@@ -270,12 +297,14 @@
         "      <div>" +
         '        <h2 class="footer-heading" data-i18n="footer.contactHeading"></h2>' +
         '        <ul class="footer-links">' +
+        '          <li><a href="#" target="_blank" rel="noopener noreferrer" data-wa-link style="display:inline-flex;align-items:center;gap:0.45rem;">' +
+        waIconSvg +
+        "<span>WhatsApp</span></a></li>" +
         '          <li><a href="mailto:' +
         escapeHtml(DATA.config.email) +
         '">' +
         escapeHtml(DATA.config.email) +
         "</a></li>" +
-        '          <li><a href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn"></a></li>' +
         socialLinks +
         "        </ul>" +
         "      </div>" +
@@ -291,7 +320,11 @@
         '      <span data-i18n="footer.builtNote"></span>' +
         "    </div>" +
         "  </div>" +
-        "</footer>";
+        "</footer>" +
+        '<a class="wa-float" href="#" target="_blank" rel="noopener noreferrer" data-wa-link aria-label="Chat via WhatsApp">' +
+        waIconSvg +
+        '<span data-i18n="footer.floatWa"></span>' +
+        "</a>";
     }
 
     bindChromeEvents();
@@ -305,13 +338,53 @@
     });
 
     const header = document.getElementById("site-header");
-    if (header) {
-      const onScroll = function () {
-        header.classList.toggle("is-scrolled", window.scrollY > 12);
-      };
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-    }
+    const progressBar = document.getElementById("scroll-progress-bar");
+    let ticking = false;
+
+    const updateScrollEffects = function () {
+      const scrollY = window.scrollY || window.pageYOffset;
+      if (header) {
+        header.classList.toggle("is-scrolled", scrollY > 18);
+      }
+      if (progressBar) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(1, Math.max(0, scrollY / docH)) : 0;
+        progressBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+      }
+      if (!prefersReducedMotion) {
+        const vh = window.innerHeight;
+        document.querySelectorAll(".project-media-inner").forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < vh) {
+            const centerRatio = (rect.top + rect.height / 2 - vh / 2) / vh;
+            const shift = Math.max(-12, Math.min(12, centerRatio * -18));
+            el.style.setProperty("--parallax-y", shift.toFixed(1) + "px");
+          }
+        });
+        const wm = document.getElementById("kinetic-watermark");
+        if (wm) {
+          const sec = wm.parentElement;
+          const rect = sec.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < vh) {
+            const progress = (vh - rect.top) / (vh + rect.height);
+            const xShift = -220 * progress;
+            wm.style.setProperty("--wm-x", xShift.toFixed(1) + "px");
+          }
+        }
+      }
+      ticking = false;
+    };
+
+    const onScroll = function () {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollEffects);
+        ticking = true;
+      }
+    };
+
+    updateScrollEffects();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
 
     const toggleBtn = document.getElementById("nav-toggle");
     const drawer = document.getElementById("mobile-drawer");
@@ -345,6 +418,331 @@
   }
 
   /* ========================================================================
+     Eloqwnt Motion Primitives: Split-Word Reveal, Kinetic Rolling Buttons,
+     Magnetic Pull, and Showcase Pointer Pill
+     ======================================================================== */
+  function enhanceSplitHeadings() {
+    document.querySelectorAll("[data-split-reveal]").forEach(function (el) {
+      if (el.getAttribute("data-split-done") === "true") return;
+      const text = el.textContent.trim();
+      if (!text) return;
+
+      if (prefersReducedMotion) {
+        el.setAttribute("data-split-done", "true");
+        return;
+      }
+
+      const words = text.split(/\s+/);
+      el.innerHTML = words
+        .map(function (word, idx) {
+          return (
+            '<span class="split-word-mask"><span class="split-word-inner" style="--word-i:' +
+            idx +
+            '">' +
+            escapeHtml(word) +
+            "</span></span>"
+          );
+        })
+        .join(" ");
+      el.setAttribute("data-split-done", "true");
+    });
+
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      const headingObs = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-inview");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll("[data-split-reveal]:not(.is-inview)").forEach(function (el) {
+        headingObs.observe(el);
+      });
+    } else {
+      document.querySelectorAll("[data-split-reveal]").forEach(function (el) {
+        el.classList.add("is-inview");
+      });
+    }
+  }
+
+  function enhanceKineticButtons() {
+    document.querySelectorAll(".btn").forEach(function (btn) {
+      if (btn.getAttribute("data-roll-done") === "true") return;
+      if (btn.querySelector("svg")) return; // keep icon buttons clean
+      const label = btn.textContent.trim();
+      if (!label) return;
+
+      btn.innerHTML =
+        '<span class="btn-roll-wrap">' +
+        '  <span class="btn-roll-primary">' + escapeHtml(label) + "</span>" +
+        '  <span class="btn-roll-clone" aria-hidden="true">' + escapeHtml(label) + "</span>" +
+        "</span>";
+      btn.setAttribute("data-roll-done", "true");
+
+      if (isFinePointer && !prefersReducedMotion && !btn.hasAttribute("data-mag-bound")) {
+        btn.setAttribute("data-mag-bound", "true");
+        btn.addEventListener("pointermove", function (e) {
+          const rect = btn.getBoundingClientRect();
+          const relX = (e.clientX - rect.left - rect.width / 2) / rect.width;
+          const relY = (e.clientY - rect.top - rect.height / 2) / rect.height;
+          btn.style.setProperty("--mx", (relX * 7).toFixed(1) + "px");
+          btn.style.setProperty("--my", (relY * 5).toFixed(1) + "px");
+        });
+        btn.addEventListener("pointerleave", function () {
+          btn.style.setProperty("--mx", "0px");
+          btn.style.setProperty("--my", "0px");
+        });
+      }
+    });
+  }
+
+  function bindShowcaseCursorPills() {
+    if (!isFinePointer || prefersReducedMotion) return;
+    document.querySelectorAll(".project-media").forEach(function (media) {
+      if (media.hasAttribute("data-pill-bound")) return;
+      media.setAttribute("data-pill-bound", "true");
+      media.addEventListener("pointermove", function (e) {
+        const rect = media.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        media.style.setProperty("--cx", x.toFixed(0) + "px");
+        media.style.setProperty("--cy", y.toFixed(0) + "px");
+        media.classList.add("is-hovering");
+      });
+      media.addEventListener("pointerleave", function () {
+        media.classList.remove("is-hovering");
+      });
+    });
+  }
+
+  function initShowcaseVideos() {
+    const wraps = document.querySelectorAll(".project-media-wrap");
+    if (!wraps.length) return;
+
+    const pauseTxt = currentLang === "id" ? "Jeda" : "Pause";
+    const playTxt = currentLang === "id" ? "Putar" : "Play";
+
+    wraps.forEach(function (wrap) {
+      const video = wrap.querySelector("video.project-video");
+      const btn = wrap.querySelector("[data-video-toggle]");
+      if (!video || !btn) return;
+
+      const syncBtn = function () {
+        const isPaused = video.paused;
+        btn.setAttribute("aria-pressed", isPaused ? "true" : "false");
+        btn.textContent = isPaused ? playTxt : pauseTxt;
+      };
+
+      if (prefersReducedMotion) {
+        video.pause();
+        video.setAttribute("data-user-paused", "true");
+      }
+      syncBtn();
+
+      if (!btn.hasAttribute("data-vid-bound")) {
+        btn.setAttribute("data-vid-bound", "true");
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (video.paused) {
+            video.removeAttribute("data-user-paused");
+            video.play().catch(function () {});
+          } else {
+            video.setAttribute("data-user-paused", "true");
+            video.pause();
+          }
+          syncBtn();
+        });
+        video.addEventListener("play", syncBtn);
+        video.addEventListener("pause", syncBtn);
+      }
+    });
+
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      const vidObs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              if (vid.getAttribute("data-user-paused") !== "true") {
+                vid.play().catch(function () {});
+              }
+            } else if (!vid.paused) {
+              vid.pause();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      document.querySelectorAll("video.project-video").forEach(function (v) {
+        vidObs.observe(v);
+      });
+    }
+  }
+
+  function enhanceMotionPrimitives() {
+    enhanceSplitHeadings();
+    enhanceKineticButtons();
+    bindShowcaseCursorPills();
+    initShowcaseVideos();
+    initRevealObserver();
+  }
+
+  /* ========================================================================
+     Crisp Live-Rendered UI Preview Frames
+     ======================================================================== */
+  function renderPreviewUi(type) {
+    const isId = currentLang === "id";
+
+    if (type === "pos") {
+      return (
+        '<div class="ui-frame ui-theme-pos" aria-label="Kopi Sanna POS interface preview">' +
+        '  <div class="ui-bar">' +
+        '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+        '    <span class="ui-url">kasir.kopisanna.id</span>' +
+        '    <span class="ui-pill">POS · QRIS</span>' +
+        "  </div>" +
+        '  <div class="ui-canvas">' +
+        '    <div class="pos-stats">' +
+        '      <div class="pos-stat"><span>' + (isId ? "Omzet Hari Ini" : "Today's Sales") + '</span><strong class="tabular">Rp 4.850.000</strong></div>' +
+        '      <div class="pos-stat"><span>' + (isId ? "Transaksi" : "Orders") + '</span><strong class="tabular">68 ' + (isId ? "Nota" : "Bills") + "</strong></div>" +
+        '      <div class="pos-stat is-alert"><span>' + (isId ? "Stok Menipis" : "Low Stock") + '</span><strong>2 ' + (isId ? "Item" : "Items") + "</strong></div>" +
+        "    </div>" +
+        '    <div class="pos-split">' +
+        '      <div class="pos-items">' +
+        '        <div class="pos-item is-active"><div class="pos-mini-img"><img src="demos/kopi-sanna-pos/images/kopi-aren.jpg" alt="Ilustrasi Es Kopi Susu" width="320" height="180" loading="lazy"></div><span class="pos-item-name">Es Kopi Susu</span><span class="pos-item-price tabular">Rp 24.000</span></div>' +
+        '        <div class="pos-item is-active"><div class="pos-mini-img"><img src="demos/kopi-sanna-pos/images/pastry-bakery.jpg" alt="Ilustrasi Butter Croissant" width="320" height="180" loading="lazy"></div><span class="pos-item-name">Butter Croissant</span><span class="pos-item-price tabular">Rp 28.000</span></div>' +
+        '        <div class="pos-item"><div class="pos-mini-img"><img src="demos/kopi-sanna-pos/images/matcha-latte.jpg" alt="Ilustrasi Matcha Oat Latte" width="320" height="180" loading="lazy"></div><span class="pos-item-name">Matcha Oat Latte</span><span class="pos-item-price tabular">Rp 32.000</span></div>' +
+        '        <div class="pos-item"><div class="pos-mini-img"><img src="demos/kopi-sanna-pos/images/coffee-beans.jpg" alt="Ilustrasi Biji Kopi" width="320" height="180" loading="lazy"></div><span class="pos-item-name">Biji Kopi 250g</span><span class="pos-item-price tabular">Rp 95.000</span></div>' +
+        "      </div>" +
+        '      <div class="pos-receipt">' +
+        "        <div>" +
+        '          <div class="pos-receipt-title">' + (isId ? "Nota #069 · Kasir 1" : "Bill #069 · Desk 1") + "</div>" +
+        '          <div class="pos-receipt-rows" style="margin-top:0.45rem;">' +
+        '            <div class="pos-receipt-row"><span>2x Es Kopi Susu</span><span class="tabular">48.000</span></div>' +
+        '            <div class="pos-receipt-row"><span>1x Croissant</span><span class="tabular">28.000</span></div>' +
+        "          </div>" +
+        "        </div>" +
+        "        <div>" +
+        '          <div class="pos-receipt-total"><span>Total</span><span class="tabular">Rp 76.000</span></div>' +
+        '          <div class="pos-pay-pill" style="margin-top:0.45rem;">' + (isId ? "Bayar Tunai / QRIS · Cetak Struk" : "Cash / QRIS · Print Receipt") + "</div>" +
+        "        </div>" +
+        "      </div>" +
+        "    </div>" +
+        "  </div>" +
+        "</div>"
+      );
+    }
+
+    if (type === "company-profile") {
+      return (
+        '<div class="ui-frame ui-theme-interior" aria-label="Ruang Karya Interior interface preview">' +
+        '  <div class="ui-bar">' +
+        '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+        '    <span class="ui-url">ruangkarya.id</span>' +
+        '    <span class="ui-pill">' + (isId ? "Profil & Booking" : "Profile & Booking") + "</span>" +
+        "  </div>" +
+        '  <div class="ui-canvas">' +
+        '    <div class="cp-banner">' +
+        "      <div>" +
+        '        <div class="cp-banner-kicker">Ruang Karya Interior · Custom Furniture</div>' +
+        '        <div class="cp-banner-title">' + (isId ? "Desain Interior & Kitchen Set Rapi, Transparan dari Survei hingga Pasang." : "Custom Interior & Cabinetry with Transparent Milestones.") + "</div>" +
+        "      </div>" +
+        '      <span class="cp-cta-mini">' + (isId ? "Jadwalkan Survei" : "Book Survey") + "</span>" +
+        "    </div>" +
+        '    <div class="cp-cards">' +
+        '      <div class="cp-card"><div class="cp-mini-img"><img src="demos/ruang-karya-interior/images/kitchen-lshape.jpg" alt="Ilustrasi Kitchen Set" width="320" height="180" loading="lazy"></div><strong>Kitchen Set</strong><span>' + (isId ? "HPL · 14 hari" : "HPL · 14 days") + "</span></div>" +
+        '      <div class="cp-card"><div class="cp-mini-img"><img src="demos/ruang-karya-interior/images/cafe-bar.jpg" alt="Ilustrasi Interior Kafe" width="320" height="180" loading="lazy"></div><strong>Interior Kafe</strong><span>' + (isId ? "Desain 3D + bar" : "3D layout + bar") + "</span></div>" +
+        '      <div class="cp-card"><div class="cp-mini-img"><img src="demos/ruang-karya-interior/images/living-backdrop.jpg" alt="Ilustrasi Ruang Keluarga" width="320" height="180" loading="lazy"></div><strong>Backdrop TV</strong><span>' + (isId ? "Fluted oak panel" : "Fluted oak panel") + "</span></div>" +
+        "    </div>" +
+        '    <div class="cp-booking-bar">' +
+        "      <span>" + (isId ? "Booking jadwal survei otomatis masuk ke WhatsApp admin" : "Structured site-visit booking routed to WhatsApp") + "</span>" +
+        "      <span>Google Maps · 4.9</span>" +
+        "    </div>" +
+        "  </div>" +
+        "</div>"
+      );
+    }
+
+    if (type === "custom-system") {
+      return (
+        '<div class="ui-frame ui-theme-custom" aria-label="Selaras Booking & Queue custom system preview">' +
+        '  <div class="ui-bar">' +
+        '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+        '    <span class="ui-url">booking.selaras.id</span>' +
+        '    <span class="ui-pill">' + (isId ? "Sistem Custom" : "Custom System") + "</span>" +
+        "  </div>" +
+        '  <div class="ui-canvas">' +
+        '    <div class="cs-head">' +
+        '      <span class="cs-title">Selaras Booking &amp; Antrean</span>' +
+        '      <span class="cs-live">' + (isId ? "Aktif: #SLR-012" : "Serving: #SLR-012") + "</span>" +
+        "    </div>" +
+        '    <div class="cs-slots">' +
+        '      <div class="cs-slot is-full">09:00 · ' + (isId ? "Penuh" : "Full") + "</div>" +
+        '      <div class="cs-slot is-full">10:00 · ' + (isId ? "Penuh" : "Full") + "</div>" +
+        '      <div class="cs-slot is-picked">11:00 · ' + (isId ? "Dipilih" : "Picked") + "</div>" +
+        '      <div class="cs-slot">13:00 · ' + (isId ? "Kosong" : "Open") + "</div>" +
+        "    </div>" +
+        '    <div class="cs-queue-list">' +
+        '      <div class="cs-qrow"><span><span class="cs-qcode">#SLR-012</span> · Rizky F. (Scaling)</span><span class="cs-qst">' + (isId ? "Dilayani" : "Serving") + "</span></div>" +
+        '      <div class="cs-qrow"><span><span class="cs-qcode">#SLR-013</span> · Dewi L. (Konsultasi)</span><span class="cs-qst is-wait">' + (isId ? "Menunggu" : "Waiting") + "</span></div>" +
+        "    </div>" +
+        '    <div class="cs-foot">' +
+        "      <span>" + (isId ? "Slot anti-bentrok + pengingat WA otomatis" : "Conflict-free slots + automated WA reminders") + "</span>" +
+        '      <span class="cs-foot-btn">' + (isId ? "Panel Live" : "Live Panel") + "</span>" +
+        "    </div>" +
+        "  </div>" +
+        "</div>"
+      );
+    }
+
+    return (
+      '<div class="ui-frame ui-theme-ecom" aria-label="Karsa Goods online store interface preview">' +
+      '  <div class="ui-bar">' +
+      '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+      '    <span class="ui-url">shop.karsagoods.id</span>' +
+      '    <span class="ui-pill">E-Commerce</span>' +
+      "  </div>" +
+      '  <div class="ui-canvas">' +
+      '    <div class="ec-head">' +
+      '      <span class="ec-brand">KARSA GOODS</span>' +
+      '      <div class="ec-chips">' +
+      '        <span class="ec-chip is-on">' + (isId ? "Semua" : "All") + "</span>" +
+      '        <span class="ec-chip">Hampers</span>' +
+      '        <span class="ec-chip">Apparel</span>' +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="ec-products">' +
+      '      <div class="ec-prod">' +
+      '        <div class="ec-swatch"><img src="demos/karsa-goods/images/linen-sage.jpg" alt="Ilustrasi Kemeja Linen Sage" width="320" height="240" loading="lazy"><span class="ec-swatch-tag">Stok: 14</span></div>' +
+      '        <span class="ec-prod-title">Kemeja Linen Sage</span>' +
+      '        <span class="ec-prod-price tabular">Rp 249.000</span>' +
+      "      </div>" +
+      '      <div class="ec-prod">' +
+      '        <div class="ec-swatch"><img src="demos/karsa-goods/images/hampers-kopi.jpg" alt="Ilustrasi Hampers Kopi" width="320" height="240" loading="lazy"><span class="ec-swatch-tag">Stok: 8</span></div>' +
+      '        <span class="ec-prod-title">Hampers Kopi & Kue</span>' +
+      '        <span class="ec-prod-price tabular">Rp 185.000</span>' +
+      "      </div>" +
+      '      <div class="ec-prod">' +
+      '        <div class="ec-swatch"><img src="demos/karsa-goods/images/tote-kanvas.jpg" alt="Ilustrasi Tote Bag Kanvas" width="320" height="240" loading="lazy"><span class="ec-swatch-tag">Stok: 22</span></div>' +
+      '        <span class="ec-prod-title">Tote Bag Kanvas</span>' +
+      '        <span class="ec-prod-price tabular">Rp 129.000</span>' +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="ec-cart-bar">' +
+      '      <span class="tabular">' + (isId ? "Keranjang (2 item) · Rp 434.000 · Voucher HEMAT10" : "Cart (2 items) · Rp 434.000 · Promo HEMAT10") + "</span>" +
+      '      <span class="ec-cart-btn">Checkout / WA</span>' +
+      "    </div>" +
+      "  </div>" +
+      "</div>"
+    );
+  }
+
+  /* ========================================================================
      Card & Section Builders
      ======================================================================== */
   function getCategoryLabel(catId) {
@@ -354,8 +752,43 @@
     return found ? found.label[currentLang] : catId;
   }
 
-  function renderProjectCard(project, allowFeatured) {
-    const statusInfo = DATA.statusTypes[project.status] || DATA.statusTypes.concept;
+  function renderProjectVideoMarkup(project, isLinkWrapped, mediaHref, pillLabel) {
+    const thumbEl = project.poster
+      ? '<img class="project-video" src="' +
+        escapeHtml(project.poster) +
+        '" alt="Pratinjau ' +
+        escapeHtml(project.name) +
+        '" width="1040" height="650" loading="lazy">'
+      : renderPreviewUi(project.previewType);
+
+    if (!isLinkWrapped) {
+      return (
+        '<div class="project-media-wrap" style="border-bottom:none;">' +
+        thumbEl +
+        "</div>"
+      );
+    }
+
+    return (
+      '<div class="project-media-wrap">' +
+      '  <a class="project-media" href="' +
+      escapeHtml(mediaHref) +
+      '" aria-label="' +
+      escapeHtml(project.name) +
+      '">' +
+      '    <span class="project-cursor-pill" aria-hidden="true">' +
+      escapeHtml(pillLabel) +
+      "</span>" +
+      '    <div class="project-media-inner">' +
+      thumbEl +
+      "    </div>" +
+      "  </a>" +
+      "</div>"
+    );
+  }
+
+  function renderProjectCard(project, allowFeatured, idx) {
+    const statusInfo = DATA.statusTypes[project.status] || DATA.statusTypes.demo;
     const isFeatured = allowFeatured && project.featured;
     const techHtml = project.techStack
       .slice(0, 4)
@@ -364,19 +797,31 @@
       })
       .join("");
 
-    return (
-      '<article class="project-card' +
-      (isFeatured ? " is-featured" : "") +
-      '">' +
-      '  <a class="project-media" href="project-detail.html?slug=' +
+    const mediaHref = project.liveUrl ? project.liveUrl : "project-detail.html?slug=" + encodeURIComponent(project.slug);
+    const pillLabel = project.liveUrl ? t("projectsSection.openDemo") : t("projectsSection.readCase");
+    const detailLink =
+      '<a class="text-link" href="project-detail.html?slug=' +
       encodeURIComponent(project.slug) +
       '">' +
-      '    <img src="' +
-      escapeHtml(project.image) +
-      '" alt="' +
-      escapeHtml(project.imageAlt[currentLang]) +
-      '" loading="lazy" width="960" height="600">' +
-      "  </a>" +
+      escapeHtml(t("projectsSection.readCase")) +
+      "</a>";
+    const actionHtml = project.liveUrl
+      ? '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.85rem;">' +
+        detailLink +
+        '<a class="btn btn-primary" style="min-height:44px;padding:0.5rem 1.05rem;font-size:0.82rem;" href="' +
+        escapeHtml(project.liveUrl) +
+        '">' +
+        escapeHtml(t("projectsSection.openDemo")) +
+        "</a></div>"
+      : detailLink;
+
+    return (
+      '<article class="project-card stagger-item' +
+      (isFeatured ? " is-featured" : "") +
+      '" style="--stagger:' +
+      (idx || 0) +
+      '">' +
+      renderProjectVideoMarkup(project, true, mediaHref, pillLabel) +
       '  <div class="project-body">' +
       "    <div>" +
       '      <div class="project-meta">' +
@@ -405,11 +850,7 @@
       '      <span class="project-role">' +
       escapeHtml(project.clientType[currentLang]) +
       "</span>" +
-      '      <a class="text-link" href="project-detail.html?slug=' +
-      encodeURIComponent(project.slug) +
-      '">' +
-      escapeHtml(t("projectsSection.readCase")) +
-      "</a>" +
+      actionHtml +
       "    </div>" +
       "  </div>" +
       "</article>"
@@ -418,38 +859,70 @@
 
   function renderTeamCards(container) {
     if (!container) return;
-    container.innerHTML = DATA.team
-      .map(function (member) {
+    const tp = DATA.teamPhoto;
+
+    const rolesHtml = DATA.team
+      .map(function (member, idx) {
         const skillsHtml = member.skills
           .map(function (s) {
             return '<span class="tech-tag">' + escapeHtml(s) + "</span>";
           })
           .join("");
+
         return (
-          '<article class="team-card">' +
-          '  <div class="team-head">' +
-          '    <div class="team-avatar" aria-hidden="true">' +
-          escapeHtml(member.initials) +
-          "</div>" +
-          "    <div>" +
+          '<article class="team-card stagger-item" style="--stagger:' +
+          (idx + 1) +
+          '">' +
+          '  <div class="team-card-body">' +
+          '    <div class="team-card-top">' +
           '      <h3 class="team-name">' +
-          escapeHtml(member.name) +
+          escapeHtml(member.name[currentLang]) +
           "</h3>" +
-          '      <p class="team-role">' +
+          '      <span class="team-role">' +
+          escapeHtml(member.num) +
+          " · " +
           escapeHtml(member.role[currentLang]) +
-          "</p>" +
+          "</span>" +
           "    </div>" +
-          "  </div>" +
-          '  <p class="team-bio">' +
+          '    <p class="team-bio">' +
           escapeHtml(member.bio[currentLang]) +
           "</p>" +
-          '  <div class="team-skills">' +
+          '    <div class="team-skills">' +
           skillsHtml +
-          "</div>" +
+          "    </div>" +
+          "  </div>" +
           "</article>"
         );
       })
       .join("");
+
+    container.className = "team-showcase";
+    container.innerHTML =
+      '<figure class="team-photo-card stagger-item" style="--stagger:0;margin:0;">' +
+      '  <div class="team-group-frame">' +
+      '    <img src="' +
+      escapeHtml(tp.src) +
+      '" alt="' +
+      escapeHtml(tp.alt[currentLang]) +
+      '" width="' +
+      tp.width +
+      '" height="' +
+      tp.height +
+      '" loading="lazy">' +
+      '    <span class="team-award-pill">' +
+      escapeHtml(tp.badge[currentLang]) +
+      "</span>" +
+      "  </div>" +
+      '  <figcaption class="team-photo-caption">' +
+      "    <strong>" +
+      escapeHtml(tp.captionTitle[currentLang]) +
+      "</strong><br>" +
+      escapeHtml(tp.captionBody[currentLang]) +
+      "  </figcaption>" +
+      "</figure>" +
+      '<div class="team-roles-grid">' +
+      rolesHtml +
+      "</div>";
   }
 
   /* ========================================================================
@@ -471,110 +944,284 @@
     } else if (pageKey === "contact") {
       renderContactOptions();
     }
+  }
 
-    initRevealObserver();
+  function renderHeroPreview(animateStage) {
+    const tabsEl = document.getElementById("hero-preview-tabs");
+    const stageEl = document.getElementById("hero-preview-stage");
+    if (!tabsEl || !stageEl) return;
+
+    const tabs = t("hero.tabs") || [];
+    const activeIdx = Math.max(
+      0,
+      tabs.findIndex(function (tb) {
+        return tb.id === activeHeroTab;
+      })
+    );
+
+    tabsEl.innerHTML =
+      '<span class="showcase-tab-indicator" aria-hidden="true" style="transform:translateX(calc(' +
+      activeIdx +
+      " * (100% + 0.3rem)));\"></span>" +
+      tabs
+        .map(function (tab) {
+          return (
+            '<button type="button" class="showcase-tab" role="tab" data-hero-tab="' +
+            escapeHtml(tab.id) +
+            '" aria-selected="' +
+            (activeHeroTab === tab.id ? "true" : "false") +
+            '">' +
+            escapeHtml(tab.label) +
+            "</button>"
+          );
+        })
+        .join("");
+
+    stageEl.innerHTML =
+      '<div class="' +
+      (animateStage ? "showcase-stage-enter" : "") +
+      '">' +
+      renderPreviewUi(activeHeroTab) +
+      "</div>";
+
+    const heroDemoLink = document.getElementById("hero-open-demo");
+    if (heroDemoLink) {
+      const matchedProject = DATA.projects.find(function (p) {
+        return p.previewType === activeHeroTab;
+      });
+      if (matchedProject && matchedProject.liveUrl) {
+        heroDemoLink.setAttribute("href", matchedProject.liveUrl);
+      }
+    }
+
+    tabsEl.querySelectorAll("[data-hero-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        heroUserInteracted = true;
+        if (heroAutoTimer) {
+          window.clearInterval(heroAutoTimer);
+          heroAutoTimer = null;
+        }
+        const nextTab = btn.getAttribute("data-hero-tab");
+        if (nextTab === activeHeroTab) return;
+        activeHeroTab = nextTab;
+        renderHeroPreview(true);
+      });
+    });
+
+    const showcaseBox = tabsEl.closest(".hero-showcase");
+    if (showcaseBox && !showcaseBox.hasAttribute("data-cycle-bound")) {
+      showcaseBox.setAttribute("data-cycle-bound", "true");
+      showcaseBox.addEventListener("pointerenter", function () {
+        heroUserInteracted = true;
+        if (heroAutoTimer) {
+          window.clearInterval(heroAutoTimer);
+          heroAutoTimer = null;
+        }
+      });
+      if (!prefersReducedMotion && !heroUserInteracted && !heroAutoTimer) {
+        heroAutoTimer = window.setInterval(function () {
+          if (heroUserInteracted) return;
+          const allTabs = t("hero.tabs") || [];
+          if (!allTabs.length) return;
+          const curIdx = allTabs.findIndex(function (tb) { return tb.id === activeHeroTab; });
+          activeHeroTab = allTabs[(curIdx + 1) % allTabs.length].id;
+          renderHeroPreview(true);
+        }, 5500);
+      }
+    }
+  }
+
+  function renderMarquee() {
+    const bandEl = document.getElementById("capabilities-marquee");
+    const trackEl = document.getElementById("marquee-track");
+    const toggleEl = document.getElementById("marquee-toggle");
+    if (!bandEl || !trackEl || !toggleEl) return;
+
+    const items = t("marquee.items") || [];
+    const groupHtml =
+      '<div class="marquee-group">' +
+      items
+        .map(function (item) {
+          return '<span class="marquee-item">' + escapeHtml(item) + "</span>";
+        })
+        .join("") +
+      "</div>";
+
+    trackEl.innerHTML = groupHtml + '<div class="marquee-group" aria-hidden="true">' +
+      items
+        .map(function (item) {
+          return '<span class="marquee-item">' + escapeHtml(item) + "</span>";
+        })
+        .join("") +
+      "</div>";
+
+    const syncToggle = function () {
+      bandEl.classList.toggle("is-paused", marqueePaused);
+      toggleEl.setAttribute("aria-pressed", marqueePaused ? "true" : "false");
+      toggleEl.textContent = marqueePaused ? t("marquee.playLabel") : t("marquee.pauseLabel");
+    };
+
+    syncToggle();
+
+    if (!toggleEl.hasAttribute("data-marquee-bound")) {
+      toggleEl.setAttribute("data-marquee-bound", "true");
+      toggleEl.addEventListener("click", function () {
+        marqueePaused = !marqueePaused;
+        syncToggle();
+      });
+    }
+  }
+
+  function renderEditorialSolutions() {
+    const solutionsEl = document.getElementById("home-solutions-list");
+    if (!solutionsEl) return;
+
+    const estimateLabel = t("solutionsSection.estimateLabel");
+    const consultCta = t("servicesPage.consultCta");
+
+    solutionsEl.innerHTML = DATA.services
+      .map(function (srv, idx) {
+        const isOpen = idx === activeSolutionIdx;
+        const panelId = "sol-panel-" + idx;
+        const pointsHtml = srv.highlights[currentLang]
+          .map(function (pt) {
+            return "<li>" + escapeHtml(pt) + "</li>";
+          })
+          .join("");
+
+        return (
+          '<article class="sol-row stagger-item' +
+          (isOpen ? " is-open" : "") +
+          '" style="--stagger:' +
+          idx +
+          '">' +
+          '  <button type="button" class="sol-trigger" data-sol-idx="' +
+          idx +
+          '" aria-expanded="' +
+          (isOpen ? "true" : "false") +
+          '" aria-controls="' +
+          panelId +
+          '">' +
+          '    <span class="sol-num">' +
+          escapeHtml(srv.num) +
+          "</span>" +
+          '    <span class="sol-title-wrap">' +
+          '      <span class="sol-title">' +
+          escapeHtml(srv.title[currentLang]) +
+          "</span>" +
+          '      <span class="sol-stage-inline">' +
+          escapeHtml(srv.stage[currentLang]) +
+          "</span>" +
+          "    </span>" +
+          '    <span class="sol-tag-col">' +
+          escapeHtml(srv.tag[currentLang]) +
+          "</span>" +
+          '    <span class="sol-plus" aria-hidden="true">+</span>' +
+          "  </button>" +
+          '  <div class="sol-body-wrap" id="' +
+          panelId +
+          '">' +
+          '    <div class="sol-body-clip">' +
+          '      <div class="sol-body-inner">' +
+          "        <div>" +
+          '          <p class="sol-desc">' +
+          escapeHtml(srv.desc[currentLang]) +
+          "</p>" +
+          '          <div class="sol-meta-foot">' +
+          "            <span>" +
+          escapeHtml(estimateLabel) +
+          " <strong>" +
+          escapeHtml(srv.estimate[currentLang]) +
+          "</strong></span>" +
+          '            <a class="text-link" href="contact.html?service=' +
+          encodeURIComponent(srv.id) +
+          '">' +
+          escapeHtml(consultCta) +
+          "</a>" +
+          "          </div>" +
+          "        </div>" +
+          '        <ul class="solution-points">' +
+          pointsHtml +
+          "        </ul>" +
+          "      </div>" +
+          "    </div>" +
+          "  </div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    solutionsEl.querySelectorAll("[data-sol-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const clicked = parseInt(btn.getAttribute("data-sol-idx"), 10);
+        const rows = solutionsEl.querySelectorAll(".sol-row");
+        if (activeSolutionIdx === clicked) {
+          activeSolutionIdx = -1;
+        } else {
+          activeSolutionIdx = clicked;
+        }
+        rows.forEach(function (row, i) {
+          const open = i === activeSolutionIdx;
+          row.classList.toggle("is-open", open);
+          const trigger = row.querySelector(".sol-trigger");
+          if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+    });
   }
 
   function renderHomeSections() {
-    // About Pillars
-    const pillarsEl = document.getElementById("home-about-pillars");
-    if (pillarsEl) {
-      const pillars = t("aboutPreview.pillars") || [];
-      pillarsEl.innerHTML = pillars
-        .map(function (p) {
-          return (
-            '<div class="pillar-item">' +
-            '  <span class="pillar-num">' +
-            escapeHtml(p.num) +
-            "</span>" +
-            "  <div>" +
-            "    <h3>" +
-            escapeHtml(p.title) +
-            "</h3>" +
-            "    <p>" +
-            escapeHtml(p.desc) +
-            "</p>" +
-            "  </div>" +
-            "</div>"
-          );
-        })
-        .join("");
-    }
+    renderHeroPreview(false);
+    renderMarquee();
+    renderEditorialSolutions();
 
-    // Services Rows
-    const servicesEl = document.getElementById("home-services-list");
-    if (servicesEl) {
-      const benefitLabel = t("servicesSection.benefitLabel");
-      servicesEl.innerHTML = DATA.services
-        .map(function (srv) {
-          return (
-            '<article class="service-row">' +
-            '  <div class="service-index">' +
-            escapeHtml(srv.num) +
-            "</div>" +
-            "  <div>" +
-            "    <h3>" +
-            escapeHtml(srv.title[currentLang]) +
-            "</h3>" +
-            '    <p class="service-tag">' +
-            escapeHtml(srv.tag[currentLang]) +
-            "</p>" +
-            "  </div>" +
-            '  <p class="service-desc">' +
-            escapeHtml(srv.desc[currentLang]) +
-            "</p>" +
-            '  <div class="service-benefit"><strong>' +
-            escapeHtml(benefitLabel) +
-            "</strong>" +
-            escapeHtml(srv.benefit[currentLang]) +
-            "</div>" +
-            "</article>"
-          );
-        })
-        .join("");
-    }
-
-    // Selected Projects
+    // Selected Projects / Showcases
     const projectsEl = document.getElementById("home-projects-grid");
     if (projectsEl) {
       projectsEl.innerHTML = DATA.projects
-        .map(function (p) {
-          return renderProjectCard(p, true);
+        .map(function (p, idx) {
+          return renderProjectCard(p, true, idx);
         })
         .join("");
     }
 
-    // Why Choose Us
-    const whyEl = document.getElementById("home-why-grid");
+    // Why Custom Pillars
+    const whyEl = document.getElementById("home-why-pillars");
     if (whyEl) {
       const items = t("whySection.items") || [];
       whyEl.innerHTML = items
-        .map(function (item) {
+        .map(function (item, idx) {
           return (
-            '<article class="why-card">' +
-            '  <div class="why-num">' +
+            '<article class="pillar-item stagger-item" style="--stagger:' +
+            idx +
+            '">' +
+            '  <span class="pillar-num">' +
             escapeHtml(item.num) +
-            "</div>" +
-            "  <h3>" +
+            "</span>" +
+            "  <div>" +
+            "    <h3>" +
             escapeHtml(item.title) +
             "</h3>" +
-            "  <p>" +
+            "    <p>" +
             escapeHtml(item.desc) +
             "</p>" +
+            "  </div>" +
             "</article>"
           );
         })
         .join("");
     }
 
-    // Workflow Steps
+    // Safe Workflow Steps
     const wfEl = document.getElementById("home-workflow-track");
     if (wfEl) {
       const steps = t("workflowSection.steps") || [];
       wfEl.innerHTML = steps
-        .map(function (st) {
+        .map(function (st, idx) {
           return (
-            '<article class="workflow-step">' +
+            '<article class="workflow-step stagger-item" style="--stagger:' +
+            idx +
+            '">' +
             '  <div class="workflow-num">' +
             escapeHtml(st.num) +
             "</div>" +
@@ -592,6 +1239,59 @@
 
     // Team
     renderTeamCards(document.getElementById("home-team-grid"));
+    const teamLocEl = document.getElementById("team-location-text");
+    if (teamLocEl) {
+      teamLocEl.textContent =
+        DATA.config.location + " · " + DATA.config.serviceArea[currentLang];
+    }
+
+    // Smooth Grid-Animated FAQ Accordion
+    const faqEl = document.getElementById("home-faq-list");
+    if (faqEl) {
+      const faqs = t("faqSection.items") || [];
+      faqEl.innerHTML = faqs
+        .map(function (item, idx) {
+          const panelId = "faq-panel-" + idx;
+          const isOpen = idx === 0;
+          return (
+            '<div class="faq-item stagger-item' +
+            (isOpen ? " is-open" : "") +
+            '" style="--stagger:' +
+            idx +
+            '">' +
+            '  <button type="button" class="faq-trigger" aria-expanded="' +
+            (isOpen ? "true" : "false") +
+            '" aria-controls="' +
+            panelId +
+            '">' +
+            "    <span>" +
+            escapeHtml(item.q) +
+            "</span>" +
+            '    <span class="faq-icon" aria-hidden="true">+</span>' +
+            "  </button>" +
+            '  <div class="faq-panel-wrap" id="' +
+            panelId +
+            '">' +
+            '    <div class="faq-panel-clip">' +
+            '      <div class="faq-panel">' +
+            escapeHtml(item.a) +
+            "      </div>" +
+            "    </div>" +
+            "  </div>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      faqEl.querySelectorAll(".faq-trigger").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          const itemEl = trigger.closest(".faq-item");
+          const expanded = trigger.getAttribute("aria-expanded") === "true";
+          trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+          if (itemEl) itemEl.classList.toggle("is-open", !expanded);
+        });
+      });
+    }
   }
 
   function renderAboutPage() {
@@ -599,9 +1299,11 @@
     if (valuesEl) {
       const values = t("aboutPage.values") || [];
       valuesEl.innerHTML = values
-        .map(function (v) {
+        .map(function (v, idx) {
           return (
-            '<article class="pillar-item">' +
+            '<article class="pillar-item stagger-item" style="--stagger:' +
+            idx +
+            '">' +
             '  <span class="pillar-num">' +
             escapeHtml(v.num) +
             "</span>" +
@@ -627,24 +1329,34 @@
 
     const delivLabel = t("servicesPage.deliverablesLabel");
     const targetLabel = t("servicesPage.targetLabel");
+    const estLabel = t("servicesPage.estimateLabel");
     const consultLabel = t("servicesPage.consultCta");
 
     grid.innerHTML = DATA.services
-      .map(function (srv) {
+      .map(function (srv, idx) {
         const listHtml = srv.deliverables[currentLang]
           .map(function (d) {
             return "<li>" + escapeHtml(d) + "</li>";
           })
           .join("");
         return (
-          '<article class="service-detail-card" id="' +
+          '<article class="service-detail-card stagger-item" style="--stagger:' +
+          idx +
+          '" id="' +
           escapeHtml(srv.id) +
           '">' +
-          '  <span class="meta-label">' +
+          '  <div class="solution-top">' +
+          '    <span class="meta-label" style="margin-bottom:0;">' +
           escapeHtml(srv.num) +
           " / " +
-          escapeHtml(srv.tag[currentLang]) +
+          escapeHtml(srv.stage[currentLang]) +
           "</span>" +
+          '    <span class="solution-stage">' +
+          escapeHtml(estLabel) +
+          ": " +
+          escapeHtml(srv.estimate[currentLang]) +
+          "</span>" +
+          "  </div>" +
           "  <h2>" +
           escapeHtml(srv.title[currentLang]) +
           "</h2>" +
@@ -652,7 +1364,7 @@
           escapeHtml(srv.desc[currentLang]) +
           "</p>" +
           '  <div class="service-benefit"><strong>' +
-          escapeHtml(t("servicesSection.benefitLabel")) +
+          escapeHtml(t("solutionsSection.benefitLabel")) +
           "</strong>" +
           escapeHtml(srv.benefit[currentLang]) +
           "</div>" +
@@ -715,14 +1427,15 @@
         btn.addEventListener("click", function () {
           currentFilter = btn.getAttribute("data-filter");
           renderProjectsPage();
+          enhanceMotionPrimitives();
         });
       });
     }
 
     if (legendEl) {
-      const keys = ["client", "concept", "self", "student"];
+      const keys = ["demo", "client"];
       legendEl.innerHTML =
-        '<strong>' +
+        "<strong>" +
         escapeHtml(t("projectsPage.legendTitle")) +
         "</strong>" +
         keys
@@ -734,6 +1447,9 @@
               escapeHtml(st.className) +
               '">' +
               escapeHtml(st.label[currentLang]) +
+              "</span>" +
+              "<span>" +
+              escapeHtml(st.desc[currentLang]) +
               "</span>" +
               "</span>"
             );
@@ -761,8 +1477,8 @@
           "</div>";
       } else {
         gridEl.innerHTML = filtered
-          .map(function (p) {
-            return renderProjectCard(p, currentFilter === "all");
+          .map(function (p, idx) {
+            return renderProjectCard(p, currentFilter === "all", idx);
           })
           .join("");
       }
@@ -777,7 +1493,7 @@
     });
     const project = projectIndex !== -1 ? DATA.projects[projectIndex] : DATA.projects[0];
     const nextProject = DATA.projects[(projectIndex !== -1 ? projectIndex + 1 : 1) % DATA.projects.length];
-    const statusInfo = DATA.statusTypes[project.status] || DATA.statusTypes.concept;
+    const statusInfo = DATA.statusTypes[project.status] || DATA.statusTypes.demo;
     const cs = project.caseStudy;
     const secLabels = t("detailPage.sections");
 
@@ -811,6 +1527,13 @@
         '<p class="lead-text">' +
         escapeHtml(project.summary[currentLang]) +
         "</p>" +
+        (project.liveUrl
+          ? '<div style="margin-top:1.35rem;"><a class="btn btn-primary" href="' +
+            escapeHtml(project.liveUrl) +
+            '">' +
+            escapeHtml(t("detailPage.liveBtn")) +
+            "</a></div>"
+          : "") +
         '<dl class="case-meta-strip">' +
         '  <div class="case-meta-item"><dt>' +
         escapeHtml(t("detailPage.metaCategory")) +
@@ -823,9 +1546,9 @@
         escapeHtml(statusInfo.label[currentLang]) +
         "</dd></div>" +
         '  <div class="case-meta-item"><dt>' +
-        escapeHtml(t("detailPage.metaRole")) +
+        escapeHtml(t("detailPage.metaTarget")) +
         "</dt><dd>" +
-        escapeHtml(project.teamRole[currentLang]) +
+        escapeHtml(project.clientType[currentLang]) +
         "</dd></div>" +
         '  <div class="case-meta-item"><dt>' +
         escapeHtml(t("detailPage.metaYear")) +
@@ -834,28 +1557,16 @@
         "</dd></div>" +
         "</dl>" +
         '<div class="case-hero-visual">' +
-        '  <img src="' +
-        escapeHtml(project.image) +
-        '" alt="' +
-        escapeHtml(project.imageAlt[currentLang]) +
-        '" width="1200" height="675">' +
-        "</div>";
+        renderProjectVideoMarkup(project, false) +
+        "</div>" +
+        '<p class="showcase-disclaimer">' +
+        escapeHtml(t("projectsSection.photoDisclaimer")) +
+        "</p>";
     }
 
     const tocMount = document.getElementById("case-toc-list");
     if (tocMount) {
-      const ids = [
-        "overview",
-        "background",
-        "challenges",
-        "objectives",
-        "solutions",
-        "design",
-        "development",
-        "features",
-        "result",
-        "demo"
-      ];
+      const ids = ["overview", "background", "challenges", "solutions", "features", "result", "demo"];
       tocMount.innerHTML = ids
         .map(function (id) {
           return (
@@ -915,21 +1626,9 @@
         "  <h2>" + escapeHtml(secLabels.challenges) + "</h2>" +
         renderBullets(cs.challenges[currentLang]) +
         "</section>" +
-        '<section class="case-block" id="sec-objectives">' +
-        "  <h2>" + escapeHtml(secLabels.objectives) + "</h2>" +
-        renderBullets(cs.objectives[currentLang]) +
-        "</section>" +
         '<section class="case-block" id="sec-solutions">' +
         "  <h2>" + escapeHtml(secLabels.solutions) + "</h2>" +
         "  <p>" + escapeHtml(cs.solutions[currentLang]) + "</p>" +
-        "</section>" +
-        '<section class="case-block" id="sec-design">' +
-        "  <h2>" + escapeHtml(secLabels.design) + "</h2>" +
-        "  <p>" + escapeHtml(cs.designProcess[currentLang]) + "</p>" +
-        "</section>" +
-        '<section class="case-block" id="sec-development">' +
-        "  <h2>" + escapeHtml(secLabels.development) + "</h2>" +
-        "  <p>" + escapeHtml(cs.developmentProcess[currentLang]) + "</p>" +
         "</section>" +
         '<section class="case-block" id="sec-features">' +
         "  <h2>" + escapeHtml(secLabels.features) + "</h2>" +
@@ -967,7 +1666,7 @@
   }
 
   /* ========================================================================
-     Contact Page Select Options & Validated Form Handler (PRD 5.3)
+     Contact Page Select Options & Validated Form Handler
      ======================================================================== */
   function renderContactOptions() {
     const serviceSelect = document.getElementById("field-service");
@@ -980,11 +1679,13 @@
       emailDisplay.setAttribute("href", "mailto:" + DATA.config.email);
     }
     if (locationDisplay) {
-      locationDisplay.textContent = DATA.config.location;
+      locationDisplay.textContent =
+        DATA.config.location + " · " + DATA.config.serviceArea[currentLang];
     }
 
     if (serviceSelect) {
-      const prevVal = serviceSelect.value || new URLSearchParams(window.location.search).get("service") || "";
+      const prevVal =
+        serviceSelect.value || new URLSearchParams(window.location.search).get("service") || "";
       const opts = [
         '<option value="">' + escapeHtml(t("contactPage.placeholders.serviceDefault")) + "</option>"
       ];
@@ -1081,7 +1782,7 @@
         setFieldError(fields.service, "");
       }
 
-      if (fields.description.value.trim().length < 20) {
+      if (fields.description.value.trim().length < 15) {
         setFieldError(fields.description, t("contactPage.errors.description"));
         valid = false;
       } else {
@@ -1125,20 +1826,23 @@
       };
 
       const summaryText =
-        "Halo CLEOPATRA Digital Studio,\n" +
+        "Halo tim CLEOPATRA Digital Studio,\n" +
         "Nama: " + payload.fullName + "\n" +
-        "Bisnis: " + payload.businessName + "\n" +
+        "Usaha / Toko: " + payload.businessName + "\n" +
         "Email: " + payload.email + "\n" +
-        "Layanan: " + payload.service + "\n" +
-        "Estimasi Anggaran: " + payload.budget + "\n" +
-        "Deskripsi: " + payload.description;
+        "Kebutuhan Utama: " + payload.service + "\n" +
+        "Skala Proyek: " + payload.budget + "\n" +
+        "Cerita Kebutuhan: " + payload.description;
 
       submitBtn.disabled = true;
+      submitBtn.removeAttribute("data-roll-done");
       submitBtn.textContent = t("contactPage.labels.submitting");
 
       const completeSuccess = function () {
         submitBtn.disabled = false;
+        submitBtn.removeAttribute("data-roll-done");
         submitBtn.textContent = t("contactPage.labels.submit");
+        enhanceKineticButtons();
         if (successWaLink) {
           successWaLink.setAttribute("href", buildWhatsAppUrl(summaryText));
         }
@@ -1162,26 +1866,24 @@
           })
           .catch(function () {
             submitBtn.disabled = false;
+            submitBtn.removeAttribute("data-roll-done");
             submitBtn.textContent = t("contactPage.labels.submit");
+            enhanceKineticButtons();
             if (errorBox) errorBox.hidden = false;
           });
       } else {
-        // Static MVP mode: brief confirmation state + structured WhatsApp handoff
-        window.setTimeout(completeSuccess, 350);
+        window.setTimeout(completeSuccess, 280);
       }
     });
   }
 
   /* ========================================================================
-     Subtle Scroll Reveal (FR-10, respects reduced-motion)
+     Choreographed Scroll Reveal Observer
      ======================================================================== */
   function initRevealObserver() {
-    const nodes = document.querySelectorAll(".reveal:not(.is-visible)");
+    const nodes = document.querySelectorAll(".reveal:not(.is-visible), .stagger-item:not(.is-visible)");
     if (!nodes.length) return;
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       nodes.forEach(function (n) {
         n.classList.add("is-visible");
       });
@@ -1197,7 +1899,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
 
     nodes.forEach(function (n) {
@@ -1216,5 +1918,12 @@
     updateLangButtons();
     updateWhatsAppLinks();
     initContactForm();
+    enhanceMotionPrimitives();
+
+    // Trigger choreographed Hero entrance on next animation frame
+    window.requestAnimationFrame(function () {
+      const hero = document.querySelector(".hero-dark");
+      if (hero) hero.classList.add("hero-ready");
+    });
   });
 })();

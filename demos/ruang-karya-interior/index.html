@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Karya Interior | Live Demo Company Profile &amp; Booking Jasa</title>
+  <meta name="description" content="Demo website company profile, galeri proyek, kalkulator estimasi, dan booking survei WhatsApp untuk bisnis jasa interior &amp; furnitur custom.">
+  <meta name="theme-color" content="#201E1B">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F2EA;
+      --sand: #ECE5D8;
+      --white: #FFFFFF;
+      --ink: #211D18;
+      --muted: #6C6358;
+      --olive: #8A653A;
+      --olive-hover: #6E4F2B;
+      --olive-soft: #F3EAD9;
+      --border: rgba(33, 29, 24, 0.12);
+      --border-strong: rgba(33, 29, 24, 0.25);
+      --font-sans: 'Cormorant Garamond', Georgia, serif;
+      --font-ui: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    .demo-ribbon {
+      background: #141311;
+      color: #F5F2EB;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .demo-ribbon a { color: #A6C4A3; font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .disclaimer-bar {
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(1.25rem, 3vw, 2.5rem); }
+
+    /* Navbar */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 242, 235, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo { font-family: var(--font-sans); font-weight: 800; letter-spacing: 0.04em; font-size: 1.05rem; }
+    .logo span { color: var(--olive); }
+    .nav-links { display: flex; gap: 1.5rem; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1.5px solid transparent;
+      transition: background 180ms, transform 180ms, border-color 180ms;
+    }
+    .btn-primary { background: var(--olive); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--olive-hover); transform: translateY(-1px); }
+    .btn-outline { border-color: var(--border-strong); background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--sand); }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3rem, 6vw, 5.5rem);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      margin-bottom: 0.9rem;
+      display: block;
+    }
+    h1, h2, h3 { font-family: var(--font-sans); margin: 0; line-height: 1.06; letter-spacing: -0.01em; font-weight: 600; }
+    .hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.35rem); margin-bottom: 1.15rem; }
+    .hero-lead { color: var(--muted); font-size: 1.06rem; max-width: 50ch; margin-bottom: 1.75rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+    }
+    .facts dt { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+    .facts dd { margin: 0.2rem 0 0; font-weight: 700; font-size: 0.92rem; }
+
+    /* Architectural Hero Photo Frame */
+    .arch-card {
+      background: var(--ink);
+      color: #F5F2EB;
+      border-radius: 16px;
+      padding: 1rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .arch-photo {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #2B2824;
+    }
+    .arch-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .arch-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 0.35rem 0.25rem 0.15rem;
+      font-size: 0.8rem;
+      color: #C7C1B7;
+    }
+    .arch-specs strong { display: block; color: #FFFFFF; font-size: 0.9rem; margin-top: 0.15rem; }
+
+    /* Sections */
+    .section { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+    .section-sand { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+    .sec-head h2 { font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); max-width: 22ch; }
+
+    /* Gallery */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .f-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .f-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .work-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 220ms, box-shadow 220ms;
+    }
+    .work-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(32, 30, 27, 0.08); }
+    .work-visual {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--sand);
+    }
+    .work-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 420ms ease;
+    }
+    .work-card:hover .work-visual img { transform: scale(1.03); }
+    .work-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(32, 30, 27, 0.82);
+      color: #F5F2EB;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+    .work-spec-mini {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(32, 30, 27, 0.82);
+      color: #F5F2EB;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .modal-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--sand);
+    }
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .work-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .work-body h3 { font-size: 1.12rem; }
+    .work-body p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .work-foot {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0.25rem 0;
+      font-weight: 700;
+      color: var(--olive);
+      border-bottom: 1.5px solid var(--olive);
+    }
+
+    /* Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .step-num { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: var(--olive); margin-bottom: 0.6rem; }
+    .step-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .step-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    /* Estimator + Booking Form */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    .booking-grid > * { min-width: 0; }
+    .est-card {
+      background: var(--ink);
+      color: #F5F2EB;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: grid;
+      gap: 1.15rem;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .est-price {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+      font-weight: 800;
+      color: #A6C4A3;
+    }
+    .est-note { font-size: 0.82rem; color: #C2BCB2; margin: 0; }
+    .info-box {
+      padding: 1.1rem;
+      background: rgba(245, 242, 235, 0.06);
+      border: 1px solid rgba(245, 242, 235, 0.14);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field label { font-size: 0.84rem; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 16px;
+    }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .range-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+    .alert-ok {
+      padding: 1rem;
+      border-radius: 10px;
+      background: var(--olive-soft);
+      border: 1px solid var(--olive);
+      color: var(--olive);
+      font-size: 0.86rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 19, 17, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.65rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .modal-specs span { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+
+    footer {
+      background: var(--ink);
+      color: #C7C1B7;
+      padding: 2rem 0;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .booking-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .gallery-grid, .steps-grid, .facts, .form-row { grid-template-columns: 1fr; }
+      .est-card, .form-card { padding: 1.25rem; }
+      .hero-btns .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Showcase</strong> · Company Profile &amp; Booking Jasa oleh CLEOPATRA Digital Studio</span>
+    <div class="demo-ribbon-links">
+      <a href="../../projects.html">← Kembali ke Portofolio</a>
+      <a href="../../contact.html?service=company-profile">Ingin Website Seperti Ini?</a>
+    </div>
+  </div>
+  <div class="disclaimer-bar">
+    <strong>Disclaimer:</strong> Seluruh foto interior &amp; contoh proyek pada halaman demo ini hanya bersifat ilustrasi tampilan.
+  </div>
+
+  <header class="site-nav">
+    <div class="wrap nav-row">
+      <a href="#" class="logo">RUANG<span>KARYA</span></a>
+      <nav class="nav-links" aria-label="Navigasi Ruang Karya">
+        <a href="#galeri">Hasil Proyek</a>
+        <a href="#proses">Alur Kerja</a>
+        <a href="#booking">Estimasi &amp; Survei</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary">Jadwalkan Survei</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">Workshop Interior &amp; Furnitur Custom</span>
+          <h1>Interior &amp; kitchen set rapi, transparan dari survei hingga terpasang.</h1>
+          <p class="hero-lead">Kami membantu pemilik rumah dan kafe mewujudkan ruang fungsional dengan material plywood HPL pilihan, jadwal kerja jelas, dan estimasi biaya terbuka sebelum produksi dimulai.</p>
+          <div class="hero-btns">
+            <a href="#booking" class="btn btn-primary">Hitung Estimasi &amp; Booking</a>
+            <a href="#galeri" class="btn btn-outline">Lihat Galeri Proyek</a>
+          </div>
+          <dl class="facts">
+            <div><dt>Garansi Finishing</dt><dd>12 Bulan Engsel &amp; HPL</dd></div>
+            <div><dt>Rata-rata Produksi</dt><dd>14-21 Hari Kerja</dd></div>
+            <div><dt>Area Survei</dt><dd>Jabodetabek &amp; DIY</dd></div>
+          </dl>
+        </div>
+
+        <div class="arch-card" aria-label="Ilustrasi hasil pengerjaan interior">
+          <div class="arch-photo">
+            <img src="images/kitchen-lshape.jpg" alt="Ilustrasi kitchen set minimalis L-shape kayu oak dan kabinet putih doff" width="1200" height="900" fetchpriority="high">
+          </div>
+          <div class="arch-specs">
+            <div>Finishing<span><strong>HPL Matte Anti-Gores</strong></span></div>
+            <div>Hardware<span><strong>Slow-Motion Huben</strong></span></div>
+            <div>Desain 3D<span><strong>Gratis Saat Survei</strong></span></div>
+            <div>Catatan Visual<span><strong>*Foto hanya ilustrasi</strong></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeri">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker">Portofolio Pengerjaan</span>
+            <h2>Contoh hasil ruang lengkap dengan spesifikasi &amp; durasi.</h2>
+          </div>
+          <div class="filter-row" id="gallery-filters" role="group" aria-label="Filter kategori proyek"></div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="proses">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker">Tahapan Aman</span>
+            <h2>Empat langkah jelas sebelum Anda membayar DP produksi.</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01 / SURVEI</div>
+            <h3>Ukur Lokasi &amp; Diskusi</h3>
+            <p>Tim datang mengukur ruangan dan mencatat kebutuhan simpan serta anggaran Anda.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02 / DESAIN &amp; RAB</div>
+            <h3>Persetujuan 3D &amp; Biaya</h3>
+            <p>Anda melihat visual 3D serta rincian biaya per meter sebelum produksi berjalan.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03 / PRODUKSI</div>
+            <h3>Pengerjaan di Workshop</h3>
+            <p>Produksi kabinet di workshop kami agar rumah Anda tetap bersih tanpa debu kayu.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">04 / INSTALASI</div>
+            <h3>Pasang &amp; Garansi</h3>
+            <p>Pemasangan rapi dalam 2-3 hari disertai kartu garansi engsel dan finishing 1 tahun.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="wrap booking-grid">
+        <div class="est-card">
+          <div>
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:#A6C4A3;text-transform:uppercase;">Kalkulator Estimasi Cepat</span>
+            <h2 style="color:#FFFFFF;margin-top:0.45rem;font-size:1.65rem;">Perkiraan Biaya Pengerjaan</h2>
+          </div>
+          <div class="est-price tabular" id="est-range">Rp 11.200.000 - Rp 13.600.000</div>
+          <p class="est-note" id="est-detail">Untuk Kitchen Set sepanjang 4 meter (finishing Standar HPL Taco, termasuk survei &amp; pemasangan).</p>
+          <div class="info-box">
+            <strong>Workshop &amp; Showroom Ruang Karya</strong>
+            <span>Jl. Industri Kreatif No. 24 · Senin - Sabtu, 08.30 - 17.00 WIB</span>
+            <span>Estimasi akurat ditetapkan setelah tim melakukan pengukuran langsung di lokasi.</span>
+          </div>
+        </div>
+
+        <form class="form-card" id="booking-form">
+          <h2 style="font-size:1.35rem;">Jadwalkan Survei Lokasi</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="b-type">Jenis Ruangan</label>
+              <select id="b-type">
+                <option value="Kitchen Set">Kitchen Set</option>
+                <option value="Interior Kafe &amp; Toko">Interior Kafe &amp; Toko</option>
+                <option value="Ruang Keluarga / Backdrop TV">Ruang Keluarga / Backdrop TV</option>
+                <option value="Wardrobe &amp; Kamar Tidur">Wardrobe &amp; Kamar Tidur</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="b-tier">Pilihan Finishing</label>
+              <select id="b-tier">
+                <option value="hpl">Standar HPL Taco (Rp 2,8 jt / m)</option>
+                <option value="duco">Premium Cat Duco (Rp 4,1 jt / m)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="range-head">
+              <label for="b-meter">Perkiraan Panjang / Luas Area</label>
+              <span class="tabular" id="b-meter-val" style="color:var(--olive);font-family:var(--font-mono);">4 meter</span>
+            </div>
+            <input type="range" id="b-meter" min="2" max="15" value="4" style="min-height:auto;padding:0;">
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="b-name">Nama Anda</label>
+              <input type="text" id="b-name" required placeholder="Contoh: Hendra Pratama">
+            </div>
+            <div class="field">
+              <label for="b-city">Lokasi / Kecamatan</label>
+              <input type="text" id="b-city" required placeholder="Contoh: Sleman / BSD Tangerang">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="b-notes">Catatan Singkat (Opsional)</label>
+            <textarea id="b-notes" placeholder="Contoh: Ingin warna kayu oak + putih doff, target selesai sebelum bulan depan."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Siapkan Jadwal Survei ke WhatsApp</button>
+
+          <div class="alert-ok" id="booking-ok" hidden role="status">
+            <strong>Ringkasan jadwal survei siap dikirim!</strong>
+            <span id="booking-summary-text"></span>
+            <a class="btn btn-primary" id="booking-wa-link" href="#" target="_blank" rel="noopener noreferrer">Kirim Jadwal ke WhatsApp Admin</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+      <span><strong>Ruang Karya Interior</strong> · Demo Company Profile oleh CLEOPATRA Digital Studio · <em>Foto hanya ilustrasi</em></span>
+      <a href="../../index.html" style="color:#A6C4A3;font-weight:600;">Kembali ke Beranda CLEOPATRA</a>
+    </div>
+  </footer>
+
+  <!-- Project Spec Modal -->
+  <div class="modal-bg" id="work-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-photo" id="modal-photo"></div>
+      <span class="kicker" id="modal-cat" style="margin-bottom:0;"></span>
+      <h2 id="modal-title" style="font-size:1.45rem;"></h2>
+      <p id="modal-desc" style="margin:0;color:var(--muted);font-size:0.92rem;"></p>
+      <div class="modal-specs" id="modal-specs"></div>
+      <p style="margin:0;font-size:0.75rem;color:var(--muted);">*Foto ruangan hanya sebagai ilustrasi tampilan demo.</p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="modal-quote-btn" style="flex:1;">Hitung Estimasi Serupa</button>
+        <button type="button" class="btn btn-outline" id="modal-close-btn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const rp = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+
+      const works = [
+        { id: 1, title: "Kitchen Set L-Shape Rumah BSD", cat: "Kitchen Set", img: "images/kitchen-lshape.jpg", area: "4.5 meter lari", material: "Plywood 18mm + HPL Taco Oak", duration: "14 hari kerja", budget: "Rp 14,5 juta", meter: 5, desc: "Penataan ulang dapur agar memiliki ruang simpan maksimal, kabinet bawah motif kayu hangat, dan pencahayaan LED bawah kabinet." },
+        { id: 2, title: "Bar & Seating Kedai Kopi Senja", cat: "Kafe & Toko", img: "images/cafe-bar.jpg", area: "38 m²", material: "Panel Oak Fluted + Top Granit", duration: "21 hari kerja", budget: "Rp 36 juta", meter: 10, desc: "Meja bar kasir terintegrasi dengan jalur mesin espresso, rak display pastry kaca, serta bangku sudut hemat ruang." },
+        { id: 3, title: "Backdrop TV & Kabinet Ruang Keluarga", cat: "Ruang Keluarga", img: "images/living-backdrop.jpg", area: "3.6 meter lari", material: "Plywood + Wall Panel Fluted", duration: "10 hari kerja", budget: "Rp 11 juta", meter: 4, desc: "Menyembunyikan seluruh kabel TV dan Wi-Fi di balik panel kayu hangat dengan kabinet gantung rapi." },
+        { id: 4, title: "Kitchen Set Island Apartemen", cat: "Kitchen Set", img: "images/kitchen-island.jpg", area: "5.2 meter lari", material: "HPL Matte Sage + Quartz Top", duration: "16 hari kerja", budget: "Rp 19,5 juta", meter: 5, desc: "Dapur bersih bergaya minimalis hangat dengan meja island multifungsi untuk meja makan keluarga kecil." }
+      ];
+
+      const cats = ["Semua", "Kitchen Set", "Kafe & Toko", "Ruang Keluarga"];
+      let activeCat = "Semua";
+      let modalWork = null;
+
+      const filterEl = document.getElementById("gallery-filters");
+      const gridEl = document.getElementById("gallery-grid");
+      const modal = document.getElementById("work-modal");
+
+      function renderFilters() {
+        filterEl.innerHTML = cats
+          .map((c) => `<button type="button" class="f-btn" data-cat="${c}" aria-pressed="${activeCat === c}">${c}</button>`)
+          .join("");
+        filterEl.querySelectorAll("[data-cat]").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeCat = b.getAttribute("data-cat");
+            renderFilters();
+            renderWorks();
+          });
+        });
+      }
+
+      function renderWorks() {
+        const list = activeCat === "Semua" ? works : works.filter((w) => w.cat === activeCat);
+        gridEl.innerHTML = list
+          .map(
+            (w) => `
+            <article class="work-card">
+              <div class="work-visual">
+                <img src="${w.img}" alt="Ilustrasi ${w.title}" width="800" height="600" loading="lazy">
+                <span class="work-badge">${w.cat}</span>
+                <div class="work-spec-mini">${w.area} · ${w.duration}</div>
+              </div>
+              <div class="work-body">
+                <h3>${w.title}</h3>
+                <p>${w.desc}</p>
+                <div class="work-foot">
+                  <span style="font-family:var(--font-mono);color:var(--muted);">Kisaran ${w.budget}</span>
+                  <button type="button" class="link-btn" data-open="${w.id}">Lihat Detail</button>
+                </div>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+
+        gridEl.querySelectorAll("[data-open]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const w = works.find((x) => String(x.id) === btn.getAttribute("data-open"));
+            if (!w) return;
+            modalWork = w;
+            document.getElementById("modal-photo").innerHTML = `<img src="${w.img}" alt="Ilustrasi ${w.title}" width="800" height="500">`;
+            document.getElementById("modal-cat").textContent = w.cat;
+            document.getElementById("modal-title").textContent = w.title;
+            document.getElementById("modal-desc").textContent = w.desc;
+            document.getElementById("modal-specs").innerHTML = `
+              <div><span>Ukuran</span><strong>${w.area}</strong></div>
+              <div><span>Material</span><strong>${w.material}</strong></div>
+              <div><span>Durasi</span><strong>${w.duration}</strong></div>
+              <div><span>Kisaran Biaya</span><strong>${w.budget}</strong></div>
+            `;
+            modal.hidden = false;
+            document.getElementById("modal-close-btn").focus();
+          });
+        });
+      }
+
+      document.getElementById("modal-close-btn").addEventListener("click", () => { modal.hidden = true; });
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) modal.hidden = true; });
+
+      document.getElementById("modal-quote-btn").addEventListener("click", () => {
+        if (modalWork) {
+          const typeEl = document.getElementById("b-type");
+          if (modalWork.cat === "Kitchen Set") typeEl.value = "Kitchen Set";
+          else if (modalWork.cat === "Kafe & Toko") typeEl.value = "Interior Kafe & Toko";
+          else typeEl.value = "Ruang Keluarga / Backdrop TV";
+          document.getElementById("b-meter").value = modalWork.meter;
+          updateEstimator();
+        }
+        modal.hidden = true;
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Live Estimator
+      const bType = document.getElementById("b-type");
+      const bTier = document.getElementById("b-tier");
+      const bMeter = document.getElementById("b-meter");
+      const bMeterVal = document.getElementById("b-meter-val");
+      const estRange = document.getElementById("est-range");
+      const estDetail = document.getElementById("est-detail");
+
+      function updateEstimator() {
+        const m = Number(bMeter.value);
+        const rate = bTier.value === "duco" ? 4100000 : 2800000;
+        const low = m * rate;
+        const high = low * 1.18;
+        bMeterVal.textContent = `${m} meter`;
+        estRange.textContent = `${rp(low)} - ${rp(high)}`;
+        const tierLabel = bTier.value === "duco" ? "Premium Cat Duco" : "Standar HPL Taco";
+        estDetail.textContent = `Untuk ${bType.value} perkiraan ${m} meter (${tierLabel}, termasuk survei ukur & pemasangan).`;
+      }
+
+      [bType, bTier, bMeter].forEach((el) => el.addEventListener("input", updateEstimator));
+
+      document.getElementById("booking-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("b-name").value.trim();
+        const city = document.getElementById("b-city").value.trim();
+        const notes = document.getElementById("b-notes").value.trim() || "-";
+        if (!name || !city) return;
+
+        const msg =
+          `Halo Ruang Karya Interior, saya ingin jadwalkan survei lokasi:\n` +
+          `Nama: ${name}\nLokasi: ${city}\nKebutuhan: ${bType.value} (${bMeter.value} meter, ${bTier.options[bTier.selectedIndex].text})\n` +
+          `Estimasi Awal: ${estRange.textContent}\nCatatan: ${notes}`;
+
+        document.getElementById("booking-summary-text").textContent =
+          `${name} (${city}) · ${bType.value} ${bMeter.value}m · Estimasi ${estRange.textContent}`;
+        document.getElementById("booking-wa-link").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+        document.getElementById("booking-ok").hidden = false;
+      });
+
+      renderFilters();
+      renderWorks();
+      updateEstimator();
+    })();
+  </script>
+</body>
+</html>

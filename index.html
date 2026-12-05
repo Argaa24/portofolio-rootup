@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CLEOPATRA Digital Studio | Website Portofolio & Solusi Digital Bisnis</title>
-  <meta name="description" content="CLEOPATRA Digital Studio membantu pemilik bisnis dan UMKM membangun website profesional melalui desain terarah dan pengembangan web yang fungsional.">
-  <meta name="theme-color" content="#142C4C">
+  <title>CLEOPATRA Digital Studio | Website, Sistem Kasir &amp; Toko Online Custom untuk UMKM</title>
+  <meta name="description" content="Tim pengembang website company profile, sistem kasir (POS), dan toko online e-commerce custom untuk membantu UMKM dan toko tampil terpercaya serta rapi secara operasional.">
+  <meta name="theme-color" content="#1C1B19">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CLEOPATRA Digital Studio | Design With Purpose. Build With Impact.">
-  <meta property="og:description" content="Website portofolio CLEOPATRA Digital Studio: Web Development, UI/UX Design, Landing Page, dan Web Application untuk bisnis dan UMKM.">
-  <meta property="og:image" content="assets/images/hero-studio.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="CLEOPATRA Digital Studio | Website, Sistem Kasir &amp; Toko Online Custom untuk UMKM">
+  <meta property="og:description" content="Company Profile, Sistem Kasir (POS) &amp; Stok, hingga Toko Online E-Commerce custom sesuai alur usaha Anda.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,146 +20,182 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <!-- 01. Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
+    <!-- 01. Editorial Dark Hero with Choreographed Reveal & Sliding Preview Stage -->
+    <section class="hero-dark" aria-labelledby="hero-heading">
       <div class="wrap hero-grid">
         <div>
-          <p class="hero-kicker" data-i18n="hero.kicker">CLEOPATRA Digital Studio</p>
-          <h1 class="hero-title" id="hero-heading" data-i18n="hero.title">Website bisnis yang terukur, rapi, dan siap menghasilkan klien.</h1>
-          <p class="hero-desc" data-i18n="hero.desc">Kami memadukan desain antarmuka yang jernih dengan pengembangan web yang terstruktur agar pemilik bisnis dan UMKM dapat menjelaskan nilai produknya secara meyakinkan.</p>
+          <p class="hero-kicker">
+            <span class="hero-pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">Partner Digital Khusus UMKM &amp; Toko</span>
+          </p>
+          <h1 class="hero-title" id="hero-heading" data-split-reveal data-i18n="hero.title">Bikin usaha lebih dipercaya, kasir rapi, dan order online jalan terus.</h1>
+          <p class="hero-desc" data-i18n="hero.desc">Kami tim kecil berisi 3-5 developer dan desainer yang membangun website company profile, sistem kasir (POS), hingga toko online secara custom mengikuti cara kerja usaha Anda.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="contact.html" data-i18n="hero.ctaPrimary">Let's Talk</a>
-            <a class="btn btn-secondary" href="projects.html" data-i18n="hero.ctaSecondary">Explore Projects</a>
+            <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaPrimary">Lihat Demo Sistem</a>
+            <a class="btn btn-outline-light" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="hero.ctaSecondary">Konsultasi Gratis via WA</a>
           </div>
           <dl class="hero-facts">
             <div>
               <dt class="hero-fact-label" data-i18n="hero.fact1Label">Fokus Utama</dt>
-              <dd class="hero-fact-value" data-i18n="hero.fact1Value">Bisnis & UMKM</dd>
+              <dd class="hero-fact-value" data-i18n="hero.fact1Value">UMKM &amp; Toko Fisik</dd>
             </div>
             <div>
               <dt class="hero-fact-label" data-i18n="hero.fact2Label">Pendekatan</dt>
-              <dd class="hero-fact-value" data-i18n="hero.fact2Value">Desain + Development</dd>
+              <dd class="hero-fact-value" data-i18n="hero.fact2Value">100% Custom Sesuai Alur</dd>
             </div>
             <div>
-              <dt class="hero-fact-label" data-i18n="hero.fact3Label">Bahasa Website</dt>
-              <dd class="hero-fact-value" data-i18n="hero.fact3Value">Indonesia & English</dd>
+              <dt class="hero-fact-label" data-i18n="hero.fact3Label">Dukungan</dt>
+              <dd class="hero-fact-value" data-i18n="hero.fact3Value">Pelatihan + Pendampingan</dd>
             </div>
           </dl>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-frame">
-            <img src="assets/images/hero-studio.jpg" alt="CLEOPATRA Digital Studio workspace presenting a structured corporate web interface" width="1200" height="800" fetchpriority="high">
-          </div>
-          <div class="hero-plate">
-            <div>
-              <div class="hero-plate-title" data-i18n="hero.plateTitle">Tagline Studio</div>
-              <div class="hero-plate-sub" data-i18n="hero.plateSub">Design With Purpose. Build With Impact.</div>
-            </div>
-            <a class="btn btn-gold" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn">Chat via WhatsApp</a>
+        <div class="hero-showcase">
+          <div class="showcase-tabs" id="hero-preview-tabs" role="tablist" aria-label="System preview switcher"></div>
+          <div class="showcase-stage" id="hero-preview-stage" role="tabpanel"></div>
+          <div class="showcase-caption">
+            <strong data-i18n="hero.previewLabel">Pratinjau Sistem Custom:</strong>
+            <a class="text-link" id="hero-open-demo" href="demos/kopi-sanna-pos/index.html" style="color:var(--accent-on-dark);" data-i18n="hero.previewHint">Buka Demo Interaktif</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. About CLEOPATRA -->
-    <section class="section section-surface reveal" id="about" aria-labelledby="about-heading">
-      <div class="wrap about-grid">
-        <div>
-          <span class="meta-label" data-i18n="aboutPreview.kicker">01 / Tentang CLEOPATRA</span>
-          <h2 class="section-title" id="about-heading" data-i18n="aboutPreview.title">Lebih dari sekadar tampilan. Kami membangun sistem komunikasi digital untuk bisnis Anda.</h2>
-          <p class="about-statement" style="margin-top:1.35rem;" data-i18n="aboutPreview.statement"></p>
-          <p class="about-body" data-i18n="aboutPreview.body"></p>
-          <a class="text-link" href="about.html" data-i18n="aboutPreview.cta">Pelajari tentang studio kami</a>
+    <!-- Editorial Kinetic Capabilities Strip (With Accessible Pause Control) -->
+    <section class="marquee-band" id="capabilities-marquee" aria-label="Studio capabilities">
+      <div class="wrap marquee-inner">
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marquee-track"></div>
         </div>
-        <div class="pillars-list" id="home-about-pillars"></div>
+        <button type="button" class="marquee-toggle" id="marquee-toggle" aria-pressed="false">Jeda</button>
       </div>
     </section>
 
-    <!-- 03. Services -->
-    <section class="section reveal" id="services" aria-labelledby="services-heading">
+    <!-- 02. Interactive Editorial Business Solution Rows -->
+    <section class="section reveal" id="solutions" aria-labelledby="solutions-heading">
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="servicesSection.kicker">02 / Layanan</span>
-            <h2 class="section-title" id="services-heading" data-i18n="servicesSection.title">Layanan digital yang disusun sesuai kebutuhan nyata bisnis.</h2>
-            <p class="lead-text" data-i18n="servicesSection.lead"></p>
+            <span class="meta-label" data-i18n="solutionsSection.kicker">01 / Solusi Sesuai Tahap Usaha</span>
+            <h2 class="section-title" id="solutions-heading" data-split-reveal data-i18n="solutionsSection.title">Pilih sistem yang paling mendesak untuk usaha Anda saat ini.</h2>
+            <p class="lead-text" data-i18n="solutionsSection.lead"></p>
           </div>
-          <a class="text-link" href="services.html" data-i18n="servicesSection.cta">Lihat detail semua layanan</a>
+          <a class="text-link" href="services.html" data-i18n="solutionsSection.cta">Lihat rincian layanan</a>
         </div>
-        <div class="services-list" id="home-services-list"></div>
+
+        <div class="solutions-editorial" id="home-solutions-list"></div>
+
+        <div class="custom-callout stagger-item" style="--stagger:3">
+          <div>
+            <strong data-i18n="solutionsSection.calloutTitle"></strong>
+            <p data-i18n="solutionsSection.calloutDesc"></p>
+          </div>
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="solutionsSection.calloutBtn"></a>
+        </div>
       </div>
     </section>
 
-    <!-- 04. Selected Projects -->
-    <section class="section section-alt reveal" id="projects" aria-labelledby="projects-heading">
-      <div class="wrap">
+    <!-- 03. System Demos & Showcase (High-Contrast Espresso Band + Looping Demo Videos + Kinetic Backdrop) -->
+    <section class="section section-dark showcase-kinetic-section reveal" id="projects" aria-labelledby="projects-heading">
+      <div class="kinetic-watermark" id="kinetic-watermark" aria-hidden="true">CUSTOM SYSTEMS FOR GROWING BUSINESSES · COMPANY PROFILE · POS · E-COMMERCE</div>
+      <div class="wrap" style="position:relative;z-index:2;">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="projectsSection.kicker">03 / Proyek Pilihan</span>
-            <h2 class="section-title" id="projects-heading" data-i18n="projectsSection.title">Bukti kemampuan melalui studi kasus yang terstruktur.</h2>
+            <span class="meta-label" data-i18n="projectsSection.kicker">02 / Showcase &amp; Demo Sistem</span>
+            <h2 class="section-title" id="projects-heading" data-split-reveal data-i18n="projectsSection.title">Lihat gambaran nyata sebelum Anda memutuskan bekerja sama.</h2>
             <p class="lead-text" data-i18n="projectsSection.lead"></p>
           </div>
-          <a class="text-link" href="projects.html" data-i18n="projectsSection.cta">Lihat semua proyek</a>
+          <a class="text-link" href="projects.html" data-i18n="projectsSection.cta">Lihat semua showcase</a>
         </div>
         <div class="projects-grid" id="home-projects-grid"></div>
+        <p class="showcase-disclaimer" data-i18n="projectsSection.photoDisclaimer"></p>
       </div>
     </section>
 
-    <!-- 05. Why Choose Us -->
-    <section class="section section-dark reveal" id="why-us" aria-labelledby="why-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <span class="meta-label" data-i18n="whySection.kicker">04 / Mengapa CLEOPATRA</span>
-            <h2 class="section-title" id="why-heading" data-i18n="whySection.title">Pendekatan kerja yang memudahkan pemilik bisnis mengambil keputusan.</h2>
-            <p class="lead-text" data-i18n="whySection.lead"></p>
+    <!-- 04. Why Custom Over Rigid Templates (Sticky Editorial Split) -->
+    <section class="section section-sand reveal" id="why-us" aria-labelledby="why-heading">
+      <div class="wrap about-grid">
+        <div class="sticky-col">
+          <span class="meta-label" data-i18n="whySection.kicker">03 / Kenapa Sistem Custom?</span>
+          <h2 class="section-title" id="why-heading" data-split-reveal data-i18n="whySection.title">Aplikasi yang menyesuaikan cara kerja toko Anda, bukan sebaliknya.</h2>
+          <p class="about-statement" style="margin-top:1.25rem;" data-i18n="whySection.statement"></p>
+          <p class="about-body" data-i18n="whySection.body"></p>
+          <div class="compare-box">
+            <strong data-i18n="whySection.compareLabel"></strong>
+            <p data-i18n="whySection.compareText"></p>
           </div>
+          <a class="text-link" href="about.html" data-i18n="whySection.cta">Kenali cara kerja tim kami</a>
         </div>
-        <div class="why-grid" id="home-why-grid"></div>
+        <div class="pillars-list" id="home-why-pillars"></div>
       </div>
     </section>
 
-    <!-- 06. Our Workflow -->
+    <!-- 05. Safe Workflow with Animated Progress Rail -->
     <section class="section reveal" id="workflow" aria-labelledby="workflow-heading">
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="workflowSection.kicker">05 / Alur Kerja</span>
-            <h2 class="section-title" id="workflow-heading" data-i18n="workflowSection.title">Lima tahap terukur dari diskusi awal hingga website siap tayang.</h2>
+            <span class="meta-label" data-i18n="workflowSection.kicker">04 / Alur Kerja yang Aman</span>
+            <h2 class="section-title" id="workflow-heading" data-split-reveal data-i18n="workflowSection.title">Lima tahap transparan agar Anda selalu tahu progres proyek.</h2>
             <p class="lead-text" data-i18n="workflowSection.lead"></p>
           </div>
         </div>
-        <div class="workflow-track" id="home-workflow-track"></div>
+        <div class="workflow-wrap">
+          <div class="workflow-rail" aria-hidden="true">
+            <div class="workflow-rail-fill"></div>
+          </div>
+          <div class="workflow-track" id="home-workflow-track"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 07. Our Team -->
-    <section class="section section-surface reveal" id="team" aria-labelledby="team-heading">
+    <!-- 06. Real Team Behind the Work -->
+    <section class="section section-sand reveal" id="team" aria-labelledby="team-heading">
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="teamSection.kicker">06 / Tim Kami</span>
-            <h2 class="section-title" id="team-heading" data-i18n="teamSection.title">Orang-orang di balik desain dan kode CLEOPATRA.</h2>
+            <span class="meta-label" data-i18n="teamSection.kicker">05 / Tim Asli di Balik Layar</span>
+            <h2 class="section-title" id="team-heading" data-split-reveal data-i18n="teamSection.title">Dikerjakan langsung oleh tim kecil yang mudah dihubungi.</h2>
             <p class="lead-text" data-i18n="teamSection.lead"></p>
           </div>
         </div>
         <div class="team-grid" id="home-team-grid"></div>
+        <div class="team-trust-bar stagger-item" style="--stagger:4">
+          <div>
+            <strong data-i18n="teamSection.trustLocationLabel"></strong>
+            <span id="team-location-text"></span>
+          </div>
+          <a class="text-link" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="teamSection.trustCta"></a>
+        </div>
       </div>
     </section>
 
-    <!-- 08. Contact CTA -->
+    <!-- 07. Smooth Grid-Animated FAQ Accordion -->
+    <section class="section reveal" id="faq" aria-labelledby="faq-heading">
+      <div class="wrap faq-layout">
+        <div class="sticky-col">
+          <span class="meta-label" data-i18n="faqSection.kicker">06 / Pertanyaan yang Sering Ditanyakan</span>
+          <h2 class="section-title" id="faq-heading" data-split-reveal data-i18n="faqSection.title">Masih ragu memulai? Ini jawaban jujur dari kami.</h2>
+          <p class="lead-text" style="margin-top:0.9rem;margin-bottom:1.5rem;" data-i18n="faqSection.lead"></p>
+          <p class="muted-text" style="font-size:var(--text-sm);margin-bottom:0.85rem;" data-i18n="faqSection.ctaPrompt"></p>
+          <a class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="faqSection.ctaBtn"></a>
+        </div>
+        <div class="faq-list" id="home-faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 08. Low-Friction Closing CTA -->
     <section class="section-tight reveal" aria-labelledby="cta-heading">
       <div class="wrap">
         <div class="cta-band">
           <div>
-            <span class="meta-label" data-i18n="ctaBand.kicker">Siap Memulai Proyek?</span>
-            <h2 id="cta-heading" data-i18n="ctaBand.title">Diskusikan kebutuhan website bisnis Anda bersama tim kami.</h2>
+            <span class="meta-label" data-i18n="ctaBand.kicker">Mulai Tanpa Beban</span>
+            <h2 id="cta-heading" data-split-reveal data-i18n="ctaBand.title">Bingung mulai dari Company Profile, Kasir, atau Toko Online?</h2>
             <p data-i18n="ctaBand.desc"></p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-gold" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn">Chat via WhatsApp</a>
-            <a class="btn btn-outline-light" href="contact.html" data-i18n="ctaBand.contactBtn">Isi Formulir Inquiry</a>
+            <a class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn">Diskusi Gratis via WhatsApp</a>
+            <a class="btn btn-outline-light" href="contact.html" data-i18n="ctaBand.contactBtn">Isi Formulir Singkat</a>
           </div>
         </div>
       </div>

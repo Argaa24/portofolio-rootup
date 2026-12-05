@@ -1,1065 +1,1237 @@
 /**
- * CLEOPATRA Digital Studio - Single Source of Truth (PRD v1.0)
- * Update STUDIO_CONFIG below before production deployment (PRD Section 15).
+ * CLEOPATRA Digital Studio - Pusat Data & Konfigurasi (Bilingual ID / EN)
+ * -------------------------------------------------------------------------
+ * Panduan sebelum rilis ke calon klien:
+ * 1. Ubah `brandName`, `whatsappNumber`, `email`, `location`, dan `socials`.
+ * 2. Isi `team` dengan nama asli, foto (`photo: "assets/images/..."`), dan peran 3-5 anggota tim.
+ * 3. Setelah Tahap B selesai, isi `liveUrl` pada masing-masing proyek di `projects`.
+ * 4. Opsional: isi `formEndpoint` (Formspree / Web3Forms) agar formulir juga terkirim ke email.
  */
 
 window.CLEOPATRA_DATA = {
   config: {
     brandName: "CLEOPATRA",
     descriptor: "Digital Studio",
-    tagline: "Design With Purpose. Build With Impact.",
-    // Replace with official studio contacts before launch (PRD Section 15)
-    whatsappNumber: "6281200000000",
-    email: "hello@cleopatra-studio.example",
-    location: "Yogyakarta & Jakarta, Indonesia",
-    formEndpoint: "", // Optional: add Formspree or Web3Forms endpoint URL
+    tagline: {
+      id: "Website & Sistem Bisnis Custom untuk UMKM dan Toko",
+      en: "Custom Websites & Business Systems for Growing SMEs"
+    },
+    whatsappNumber: "62895416598090",
+    whatsappDisplay: "0895-4165-98090",
+    email: "kontak@cleopatra-studio.id",
+    location: "Purwokerto, Jawa Tengah, Indonesia",
+    serviceArea: {
+      id: "Melayani tatap muka di area Purwokerto & konsultasi online seluruh Indonesia",
+      en: "Available for in-person meetings in Purwokerto & online consultations across Indonesia"
+    },
+    formEndpoint: "",
     socials: [
-      { label: "Instagram", href: "https://instagram.com" },
-      { label: "LinkedIn", href: "https://linkedin.com" },
-      { label: "Dribbble", href: "https://dribbble.com" }
+      { label: "Instagram (Coming Soon)", href: "" }
     ]
   },
 
   i18n: {
     id: {
       meta: {
-        homeTitle: "CLEOPATRA Digital Studio | Website Portofolio & Solusi Digital Bisnis",
-        homeDesc: "CLEOPATRA Digital Studio membantu pemilik bisnis dan UMKM membangun website profesional melalui desain terarah dan pengembangan web yang fungsional.",
-        aboutTitle: "Tentang Kami | CLEOPATRA Digital Studio",
-        aboutDesc: "Kenali visi, nilai, pendekatan kerja hybrid desain dan development, serta tim CLEOPATRA Digital Studio.",
-        servicesTitle: "Layanan | CLEOPATRA Digital Studio",
-        servicesDesc: "Layanan Web Development, UI/UX Design, Landing Page, dan Web Application yang dirancang untuk membantu pertumbuhan bisnis dan UMKM.",
-        projectsTitle: "Proyek & Studi Kasus | CLEOPATRA Digital Studio",
-        projectsDesc: "Lihat portofolio dan studi kasus proyek CLEOPATRA Digital Studio lengkap dengan latar belakang, tantangan bisnis, proses, dan solusi.",
-        detailTitle: "Studi Kasus Proyek | CLEOPATRA Digital Studio",
-        detailDesc: "Detail studi kasus proyek dari CLEOPATRA Digital Studio.",
-        contactTitle: "Hubungi Kami | CLEOPATRA Digital Studio",
-        contactDesc: "Konsultasikan kebutuhan website dan produk digital bisnis Anda bersama tim CLEOPATRA Digital Studio."
+        homeTitle: "CLEOPATRA Digital Studio | Website, Sistem Kasir & Toko Online Custom untuk UMKM",
+        homeDesc: "Tim pengembang website company profile, sistem kasir (POS), dan toko online e-commerce custom untuk membantu UMKM dan toko tampil terpercaya serta rapi secara operasional.",
+        aboutTitle: "Tentang Tim | CLEOPATRA Digital Studio",
+        aboutDesc: "Kenali tim 3-5 orang di balik CLEOPATRA Digital Studio yang fokus membangun website dan sistem bisnis custom untuk UMKM Indonesia.",
+        servicesTitle: "Solusi & Layanan | CLEOPATRA Digital Studio",
+        servicesDesc: "Company Profile, Sistem Kasir (POS) & Stok, hingga Toko Online E-Commerce custom yang menyesuaikan alur kerja usaha Anda.",
+        projectsTitle: "Demo & Karya | CLEOPATRA Digital Studio",
+        projectsDesc: "Lihat contoh rancangan dan live showcase Company Profile, Sistem Kasir (POS), dan Toko Online E-Commerce buatan tim kami.",
+        detailTitle: "Detail Showcase | CLEOPATRA Digital Studio",
+        detailDesc: "Detail studi kasus dan fitur utama sistem custom untuk UMKM.",
+        contactTitle: "Konsultasi Gratis | CLEOPATRA Digital Studio",
+        contactDesc: "Diskusikan kebutuhan website, kasir, atau toko online usaha Anda secara gratis via WhatsApp atau formulir singkat."
       },
       nav: {
         skip: "Lewati ke konten utama",
         home: "Beranda",
-        about: "Tentang",
-        services: "Layanan",
-        projects: "Proyek",
+        services: "Solusi",
+        projects: "Demo & Karya",
+        about: "Tim Kami",
         contact: "Kontak",
-        cta: "Let's Talk",
+        cta: "Konsultasi WA",
         menuOpen: "Buka menu navigasi",
         menuClose: "Tutup menu navigasi"
       },
       hero: {
-        kicker: "CLEOPATRA Digital Studio",
-        title: "Website bisnis yang terukur, rapi, dan siap menghasilkan klien.",
-        desc: "Kami memadukan desain antarmuka yang jernih dengan pengembangan web yang terstruktur agar pemilik bisnis dan UMKM dapat menjelaskan nilai produknya secara meyakinkan.",
-        ctaPrimary: "Let's Talk",
-        ctaSecondary: "Explore Projects",
+        kicker: "Partner Digital Khusus UMKM & Toko",
+        title: "Bikin usaha lebih dipercaya, kasir rapi, dan order online jalan terus.",
+        desc: "Kami tim kecil berisi 3-5 developer dan desainer yang membangun website company profile, sistem kasir (POS), hingga toko online secara custom mengikuti cara kerja usaha Anda.",
+        ctaPrimary: "Lihat Demo Sistem",
+        ctaSecondary: "Konsultasi Gratis via WA",
         fact1Label: "Fokus Utama",
-        fact1Value: "Bisnis & UMKM",
+        fact1Value: "UMKM & Toko Fisik",
         fact2Label: "Pendekatan",
-        fact2Value: "Desain + Development",
-        fact3Label: "Bahasa Website",
-        fact3Value: "Indonesia & English",
-        plateTitle: "Tagline Studio",
-        plateSub: "Design With Purpose. Build With Impact."
-      },
-      aboutPreview: {
-        kicker: "01 / Tentang CLEOPATRA",
-        title: "Lebih dari sekadar tampilan. Kami membangun sistem komunikasi digital untuk bisnis Anda.",
-        statement: "Banyak bisnis memiliki produk yang kuat, tetapi kehilangan calon klien karena website mereka sulit dipahami atau tidak meyakinkan.",
-        body: "CLEOPATRA Digital Studio hadir dengan pendekatan hybrid antara strategi desain UI/UX dan pengembangan front-end yang rapi. Setiap keputusan tata letak, navigasi, dan tulisan diarahkan untuk membantu pengunjung memahami layanan Anda dan segera menghubungi tim.",
-        cta: "Pelajari tentang studio kami",
-        pillars: [
-          {
-            num: "01",
-            title: "Berorientasi Tujuan Bisnis",
-            desc: "Setiap halaman dirancang menjawab pertanyaan calon klien, bukan sekadar memajang elemen visual tanpa fungsi."
-          },
-          {
-            num: "02",
-            title: "Transparan dalam Proses",
-            desc: "Alur kerja terstruktur dari konsultasi kebutuhan hingga peluncuran sehingga pemilik usaha selalu tahu progres proyek."
-          },
-          {
-            num: "03",
-            title: "Kualitas Teknis Terjaga",
-            desc: "Kode semantik yang ringan, responsif di ponsel maupun desktop, serta siap dioptimasi untuk mesin pencari."
-          }
+        fact2Value: "100% Custom Sesuai Alur",
+        fact3Label: "Dukungan",
+        fact3Value: "Pelatihan + Pendampingan",
+        previewLabel: "Pratinjau Sistem Custom:",
+        previewHint: "Buka Demo Interaktif",
+        tabs: [
+          { id: "pos", label: "Kasir POS" },
+          { id: "company-profile", label: "Company Profile" },
+          { id: "ecommerce", label: "Toko Online" },
+          { id: "custom-system", label: "Sistem Custom" }
         ]
       },
-      servicesSection: {
-        kicker: "02 / Layanan",
-        title: "Layanan digital yang disusun sesuai kebutuhan nyata bisnis.",
-        lead: "Kami tidak hanya menjual jasa pembuatan kode. Setiap layanan dirancang untuk memecahkan kendala pemasaran, kredibilitas, dan operasional usaha Anda.",
-        cta: "Lihat detail semua layanan",
-        benefitLabel: "Manfaat Bisnis"
+      marquee: {
+        pauseLabel: "Jeda",
+        playLabel: "Putar",
+        items: [
+          "Company Profile UMKM",
+          "Sistem Kasir (POS) Custom",
+          "Toko Online E-Commerce",
+          "Pencatatan Stok & Omzet",
+          "Integrasi Order WhatsApp",
+          "Pelatihan & Pendampingan Tim"
+        ]
+      },
+      solutionsSection: {
+        kicker: "01 / Solusi Sesuai Tahap Usaha",
+        title: "Pilih sistem yang paling mendesak untuk usaha Anda saat ini.",
+        lead: "Tidak perlu langsung membeli semua fitur sekaligus. Setiap solusi dirancang untuk menyelesaikan masalah nyata pemilik toko dan UMKM.",
+        cta: "Lihat rincian layanan",
+        calloutTitle: "Harga menyesuaikan kebutuhan, bukan paket kaku.",
+        calloutDesc: "Anda bisa mulai dari satu sistem inti dulu (misalnya Company Profile atau Kasir), lalu tambah fitur kapan saja saat usaha makin berkembang.",
+        calloutBtn: "Tanya Estimasi via WA",
+        estimateLabel: "Estimasi:",
+        benefitLabel: "Dampak untuk Usaha"
       },
       projectsSection: {
-        kicker: "03 / Proyek Pilihan",
-        title: "Bukti kemampuan melalui studi kasus yang terstruktur.",
-        lead: "Setiap proyek dilengkapi konteks masalah, proses perancangan, teknologi yang dipakai, serta label status proyek yang jujur.",
-        cta: "Lihat semua proyek",
-        readCase: "Baca Studi Kasus"
+        kicker: "02 / Showcase & Demo Sistem",
+        title: "Lihat gambaran nyata sebelum Anda memutuskan bekerja sama.",
+        lead: "Empat contoh demo hidup dengan karakter desain berbeda sesuai industrinya: Sistem Kasir POS, Company Profile, Toko Online, dan Sistem Custom Booking & Antrean.",
+        cta: "Lihat semua showcase",
+        readCase: "Lihat Detail Fitur",
+        openDemo: "Buka Demo Live",
+        photoDisclaimer: "*Disclaimer: Seluruh foto menu, ruangan, dan produk pada pratinjau serta demo showcase hanya bersifat ilustrasi tampilan."
       },
       whySection: {
-        kicker: "04 / Mengapa CLEOPATRA",
-        title: "Pendekatan kerja yang memudahkan pemilik bisnis mengambil keputusan.",
-        lead: "Kami menjaga komunikasi tetap lugas tanpa istilah teknis yang membingungkan, dengan standar eksekusi yang konsisten.",
+        kicker: "03 / Kenapa Sistem Custom?",
+        title: "Aplikasi yang menyesuaikan cara kerja toko Anda, bukan sebaliknya.",
+        statement: "Banyak pemilik toko kecewa dengan template atau aplikasi langganan karena fiturnya kaku, membingungkan kasir, atau banyak menu yang tidak terpakai.",
+        body: "Sebagai tim startup yang fokus di jasa custom untuk UMKM, kami duduk bersama Anda dulu untuk memetakan alur harian toko, baru merancang tampilan dan fitur yang benar-benar membantu.",
+        compareLabel: "Bedanya dengan Jasa Lepas Tangan",
+        compareText: "Setelah website atau sistem kasir selesai, kami tidak langsung menghilang. Tim kami mendampingi pelatihan cara pakai untuk Anda maupun karyawan serta memberi garansi perbaikan jika ada kendala teknis.",
+        cta: "Kenali cara kerja tim kami",
         items: [
           {
             num: "01",
-            title: "Desain yang Memandu Aksi",
-            desc: "Hierarki informasi disusun agar calon pelanggan langsung memahami siapa Anda, layanan yang tersedia, dan cara menghubungi tim."
+            title: "Ikut Alur Usaha Anda",
+            desc: "Struktur katalog, alur pembayaran, hingga laporan omzet dibuat sesuai kebutuhan toko Anda tanpa fitur yang bikin bingung."
           },
           {
             num: "02",
-            title: "Komunikasi Kolaboratif",
-            desc: "Pemilik bisnis dan UMKM dilibatkan di setiap tonggak penting: struktur konten, rancangan visual, hingga uji coba sebelum rilis."
+            title: "Nyaman Dibuka dari HP",
+            desc: "Mayoritas pembeli UMKM dan pemilik toko memantau usaha lewat ponsel. Setiap halaman kami rancang ringan dan mudah dibaca di layar kecil."
           },
           {
             num: "03",
-            title: "Performa & Kemudahan Rawat",
-            desc: "Website dibangun dengan arsitektur bersih, optimasi gambar, dan struktur data rapi agar cepat diakses dan mudah diperbarui."
+            title: "Bisa Berkembang Bertahap",
+            desc: "Hari ini mulai dari Company Profile atau Kasir dulu; bulan depan ingin tambah toko online atau laporan cabang tinggal disambungkan."
+          },
+          {
+            num: "04",
+            title: "Pelatihan & Garansi Pasca-Rilis",
+            desc: "Anda mendapat panduan sederhana yang ramah pemula, sesi pelatihan pemakaian, dan akses langsung ke WhatsApp tim saat butuh bantuan."
           }
         ]
       },
       workflowSection: {
-        kicker: "05 / Alur Kerja",
-        title: "Lima tahap terukur dari diskusi awal hingga website siap tayang.",
-        lead: "Proses yang jelas membantu proyek selesai tepat sasaran tanpa revisi berlarut.",
+        kicker: "04 / Alur Kerja yang Aman",
+        title: "Lima tahap transparan agar Anda selalu tahu progres proyek.",
+        lead: "Tidak ada istilah teknis yang membingungkan. Setiap tahap disetujui bersama sebelum lanjut ke langkah berikutnya.",
         steps: [
           {
             num: "01",
-            title: "Discovery",
-            desc: "Memahami model bisnis, target pelanggan, kendala utama, dan sasaran website."
+            title: "Diskusi Gratis",
+            desc: "Ceritakan kondisi toko dan kendala utama Anda via WA atau meeting singkat 15 menit."
           },
           {
             num: "02",
-            title: "Planning",
-            desc: "Menyusun sitemap, struktur pesan bisnis, ruang lingkup fitur, dan jadwal kerja."
+            title: "Rancangan & Estimasi",
+            desc: "Kami kirimkan daftar fitur, sketsa tampilan awal, durasi kerja, dan estimasi biaya yang jelas."
           },
           {
             num: "03",
-            title: "Design",
-            desc: "Merancang wireframe dan antarmuka responsif sesuai karakter brand Anda."
+            title: "Pengerjaan Bertahap",
+            desc: "Tim membangun desain dan sistem dengan laporan progres berkala agar Anda bisa memberi masukan."
           },
           {
             num: "04",
-            title: "Development",
-            desc: "Mengimplementasikan tampilan, interaksi, SEO dasar, dan performa lintas perangkat."
+            title: "Uji Coba & Pelatihan",
+            desc: "Kita tes bareng di HP dan komputer, lalu kami ajarkan cara pakai ke Anda dan tim toko."
           },
           {
             num: "05",
-            title: "Launch",
-            desc: "Pengujian menyeluruh, publikasi ke domain resmi, dan pendampingan pasca-rilis."
+            title: "Rilis & Pendampingan",
+            desc: "Website atau sistem tayang resmi, disertai garansi perbaikan bug dan bantuan pasca-rilis."
           }
         ]
       },
       teamSection: {
-        kicker: "06 / Tim Kami",
-        title: "Orang-orang di balik desain dan kode CLEOPATRA.",
-        lead: "Tim inti dengan peran dan tanggung jawab jelas pada setiap tahap proyek.",
-        note: "Profil tim di bawah disusun sesuai struktur peran inti studio dan dapat diperbarui melalui file data pusat."
+        kicker: "05 / Tim Asli di Balik Layar",
+        title: "Dikerjakan langsung oleh tim kecil yang mudah dihubungi.",
+        lead: "Anda tidak akan dilempar ke banyak admin. Tim berisi 3-5 orang kami menangani langsung mulai dari diskusi kebutuhan, desain, sampai dukungan setelah tayang.",
+        trustLocationLabel: "Domisili & Pertemuan:",
+        trustCta: "Kenalan via WhatsApp",
+        photoPlaceholder: "[Foto Asli Tim]"
+      },
+      faqSection: {
+        kicker: "06 / Pertanyaan yang Sering Ditanyakan",
+        title: "Masih ragu memulai? Ini jawaban jujur dari kami.",
+        lead: "Beberapa pertanyaan yang paling sering disampaikan pemilik toko dan UMKM sebelum mulai membuat website atau sistem kasir.",
+        ctaPrompt: "Punya pertanyaan lain tentang kondisi usaha Anda?",
+        ctaBtn: "Tanya Langsung di WhatsApp",
+        items: [
+          {
+            q: "Kenapa tidak ada daftar harga tetap di website ini?",
+            a: "Karena setiap toko dan UMKM punya kebutuhan fitur yang berbeda. Website profil sederhana tentu berbeda biayanya dengan sistem kasir yang terhubung ke stok dan toko online. Setelah diskusi singkat 10-15 menit, kami berikan rincian fitur dan estimasi biaya yang transparan tanpa biaya tersembunyi."
+          },
+          {
+            q: "Saya kurang paham teknologi (gaptek), apakah nanti susah dipakai atau di-update?",
+            a: "Justru itu fokus utama kami. Tampilan admin dan kasir dirancang sesederhana mungkin untuk penggunaan harian di HP maupun komputer. Sebelum serah terima, kami juga berikan sesi pelatihan langsung serta panduan singkat agar Anda atau karyawan bisa ganti harga, tambah produk, dan cek laporan sendiri."
+          },
+          {
+            q: "Bagaimana kalau saya belum punya foto produk bagus, logo, atau tulisan website?",
+            a: "Tidak masalah. Kami bantu menyusun struktur teks promosi agar enak dibaca calon pembeli, serta memberi panduan sederhana cara memotret produk dengan HP agar tampil rapi. Anda tidak harus menunggu semuanya sempurna untuk mulai."
+          },
+          {
+            q: "Apakah ada biaya rutin bulanan atau tahunan setelah website jadi?",
+            a: "Untuk pembuatan sistem custom, biaya jasa pengembangan dibayar sesuai kesepakatan proyek. Biaya rutin yang biasanya ada hanyalah perpanjangan domain (.com / .id) dan server/hosting tahunan sesuai kebutuhan trafik usaha Anda, dan semua akun bisa didaftarkan atas nama usaha Anda sendiri."
+          },
+          {
+            q: "Berapa lama proses pengerjaan dan bagaimana sistem pembayarannya?",
+            a: "Rata-rata Company Profile selesai dalam 1-2 minggu, sedangkan Sistem Kasir atau Toko Online custom sekitar 2-5 minggu tergantung jumlah fitur. Pembayaran dilakukan bertahap (misalnya DP saat rancangan disetujui, lalu pelunasan setelah sistem diuji coba dan siap tayang)."
+          },
+          {
+            q: "Bisakah saya mulai dari Company Profile dulu, lalu nanti tambah Kasir atau Toko Online?",
+            a: "Bisa sekali. Justru kami menyarankan memulai dari fitur yang paling cepat berdampak ke omzet atau operasional Anda dulu. Arsitektur sistem kami susun modular supaya fitur baru bisa ditambahkan di kemudian hari tanpa harus bongkar dari nol."
+          }
+        ]
       },
       ctaBand: {
-        kicker: "Siap Memulai Proyek?",
-        title: "Diskusikan kebutuhan website bisnis Anda bersama tim kami.",
-        desc: "Ceritakan tantangan bisnis Anda. Kami bantu merumuskan struktur website dan layanan yang paling tepat tanpa komitmen awal.",
-        whatsappBtn: "Chat via WhatsApp",
-        contactBtn: "Isi Formulir Inquiry"
+        kicker: "Mulai Tanpa Beban",
+        title: "Bingung mulai dari Company Profile, Kasir, atau Toko Online?",
+        desc: "Ceritakan kondisi toko atau usaha Anda 10 menit via WhatsApp. Kami bantu petakan fitur yang paling dibutuhkan secara gratis, tanpa wajib langsung order.",
+        whatsappBtn: "Diskusi Gratis via WhatsApp",
+        contactBtn: "Isi Formulir Singkat"
       },
       aboutPage: {
-        kicker: "Tentang Studio",
-        title: "Membangun kehadiran digital yang dipercaya oleh bisnis dan UMKM.",
-        lead: "CLEOPATRA Digital Studio berdiri untuk menjembatani kesenjangan antara desain visual yang rapi dan pengembangan web yang benar-benar mendukung tujuan usaha.",
-        visionKicker: "Visi & Misi",
-        visionTitle: "Menjadi mitra digital yang dapat diandalkan bisnis dalam membangun pengalaman web yang jelas dan berdampak.",
-        visionBody: "Kami percaya website yang baik tidak diukur dari seberapa ramai animasinya, melainkan dari seberapa cepat pengunjung memahami nilai bisnis Anda dan merasa yakin untuk menghubungi tim Anda.",
-        valuesTitle: "Nilai Utama Studio",
+        kicker: "Tentang Tim Kami",
+        title: "Tim teknologi kecil yang hadir untuk membantu UMKM naik kelas secara praktis.",
+        lead: "CLEOPATRA Digital Studio dibangun oleh tim 3-5 orang dengan latar belakang desain antarmuka, pengembangan web, dan sistem bisnis yang ingin memudahkan pemilik toko memiliki website serta sistem kerja yang rapi.",
+        visionKicker: "Cara Pandang Kami",
+        visionTitle: "Teknologi untuk UMKM harus mudah dipakai setiap hari, bukan sekadar keren di presentasi.",
+        visionBody: "Banyak usaha lokal sebenarnya punya produk dan pelayanan yang bagus, tetapi kalah percaya diri saat bersaing online atau kewalahan mencatat transaksi harian. Fokus kami sederhana: menerjemahkan kebutuhan usaha Anda menjadi website dan sistem custom yang langsung terasa manfaatnya.",
+        valuesTitle: "Prinsip Kerja Tim",
         values: [
           {
             num: "01",
-            title: "Kejelasan di Atas Kerumitan",
-            desc: "Struktur informasi dan copywriting yang lugas selalu lebih efektif dibanding halaman yang penuh jargon."
+            title: "Jujur Soal Kemampuan & Status Proyek",
+            desc: "Kami membedakan secara terbuka antara showcase demo sistem dan proyek klien nyata, tanpa angka fiktif atau testimoni buatan."
           },
           {
             num: "02",
-            title: "Kejujuran Portofolio",
-            desc: "Kami selalu membedakan secara terbuka antara proyek klien, proyek konsep, proyek inisiatif mandiri, dan proyek akademik."
+            title: "Bahasa Manusia, Bukan Jargon Teknis",
+            desc: "Pemilik toko tidak perlu pusing dengan istilah pemrograman. Kami menjelaskan setiap pilihan fitur dari sisi manfaat bisnis dan efisiensi kerja."
           },
           {
             num: "03",
-            title: "Kualitas Detail",
-            desc: "Mulai dari keterbacaan di layar ponsel kecil hingga kontras warna dan aksesibilitas keyboard, detail teknis tetap menjadi prioritas."
+            title: "Tanggung Jawab Sampai Bisa Dipakai",
+            desc: "Proyek kami anggap selesai bukan saat kode beres, melainkan saat Anda dan tim toko benar-benar nyaman menggunakannya setiap hari."
           }
         ]
       },
       servicesPage: {
-        kicker: "Layanan Studio",
-        title: "Solusi desain dan pengembangan web sesuai tahap pertumbuhan bisnis Anda.",
-        lead: "Pilih layanan spesifik atau mulai dari sesi konsultasi jika Anda belum yakin format website mana yang paling cocok.",
-        deliverablesLabel: "Cakupan Utama",
+        kicker: "Solusi & Layanan Custom",
+        title: "Sistem dan website yang dibangun mengikuti kebutuhan nyata usaha Anda.",
+        lead: "Semua layanan dirancang custom dan dapat dimulai secara bertahap. Harga ditentukan transparan setelah kita memetakan fitur yang benar-benar Anda perlukan.",
+        deliverablesLabel: "Yang Termasuk dalam Pengerjaan",
         targetLabel: "Cocok Untuk",
-        consultCta: "Konsultasikan Layanan Ini",
-        guideKicker: "Belum Yakin Memilih?",
-        guideTitle: "Gunakan konsultasi singkat untuk memetakan prioritas Anda.",
-        guideBody: "Banyak pemilik UMKM ragu apakah harus memulai dari Landing Page atau Website Perusahaan lengkap. Ceritakan target pelanggan Anda, dan kami akan rekomendasikan opsi paling efisien."
+        estimateLabel: "Estimasi Pengerjaan",
+        consultCta: "Tanya Estimasi Layanan Ini",
+        guideKicker: "Masih Membandingkan Pilihan?",
+        guideTitle: "Ceritakan kendala harian toko Anda, kami bantu pilihkan prioritasnya.",
+        guideBody: "Tidak semua usaha langsung butuh toko online lengkap atau sistem kasir rumit. Kadang cukup mulai dari website profil dengan order WhatsApp dulu. Hubungi kami untuk saran paling efisien sesuai tahap usaha Anda."
       },
       projectsPage: {
-        kicker: "Portofolio & Studi Kasus",
-        title: "Karya pilihan beserta proses pemecahan masalahnya.",
-        lead: "Setiap studi kasus menunjukkan bagaimana CLEOPATRA menerjemahkan kebutuhan bisnis menjadi antarmuka dan implementasi web yang terukur.",
-        filterAll: "Semua Proyek",
-        legendTitle: "Keterangan Status Proyek:",
-        emptyTitle: "Belum ada proyek pada kategori ini.",
-        emptyDesc: "Silakan pilih kategori lain atau hubungi kami untuk berdiskusi tentang kebutuhan proyek spesifik Anda."
+        kicker: "Demo & Showcase Karya",
+        title: "Gambaran nyata kualitas desain dan alur sistem kami.",
+        lead: "Setiap showcase dirancang berdasarkan skenario nyata UMKM di Indonesia: mulai dari transaksi kasir Rupiah, booking jasa via WhatsApp, hingga toko online produk lokal.",
+        filterAll: "Semua Showcase",
+        legendTitle: "Keterangan Status:",
+        emptyTitle: "Belum ada showcase pada kategori ini.",
+        emptyDesc: "Silakan pilih kategori lain atau hubungi kami via WhatsApp untuk berdiskusi mengenai sistem khusus bagi usaha Anda."
       },
       detailPage: {
-        backToProjects: "Semua Proyek",
-        metaCategory: "Kategori",
-        metaStatus: "Status Proyek",
-        metaRole: "Peran Tim",
+        backToProjects: "Semua Showcase",
+        metaCategory: "Jenis Sistem",
+        metaStatus: "Status",
+        metaTarget: "Sektor Usaha",
         metaYear: "Tahun",
-        tocTitle: "Struktur Studi Kasus",
+        tocTitle: "Ringkasan Showcase",
         sections: {
-          overview: "01. Ringkasan Proyek",
-          background: "02. Latar Belakang",
-          challenges: "03. Tantangan Bisnis",
-          objectives: "04. Tujuan Proyek",
-          solutions: "05. Solusi yang Diusulkan",
-          design: "06. Proses Desain",
-          development: "07. Proses Pengembangan",
-          features: "08. Fitur Utama",
-          result: "09. Hasil Akhir",
-          demo: "10. Teknologi & Demo"
+          overview: "01. Gambaran Sistem",
+          background: "02. Masalah Umum di Lapangan",
+          challenges: "03. Kendala Pemilik Usaha",
+          solutions: "04. Solusi yang Dirancang",
+          features: "05. Fitur Utama untuk Operasional",
+          result: "06. Dampak bagi Usaha",
+          demo: "07. Teknologi & Akses Demo"
         },
-        contributionLabel: "Transparansi Status & Kontribusi Tim",
-        techLabel: "Teknologi yang Digunakan",
-        liveBtn: "Buka Tautan Demo",
-        demoUnavailable: "Proyek konsep / internal: tautan live eksternal belum dipublikasikan. Hubungi kami untuk walkthrough langsung.",
-        nextProject: "Lihat Studi Kasus Berikutnya",
-        discussProject: "Butuh Solusi Serupa?"
+        contributionLabel: "Transparansi Status Showcase",
+        techLabel: "Fondasi Teknis",
+        liveBtn: "Buka Demo Interaktif",
+        demoUnavailable: "Demo interaktif penuh sedang disiapkan pada Tahap B. Pratinjau antarmuka di atas menampilkan struktur tampilan nyata, dan kami siap melakukan walkthrough langsung via video call atau WhatsApp.",
+        nextProject: "Lihat Showcase Berikutnya",
+        discussProject: "Ingin Sistem Serupa untuk Usaha Anda?"
       },
       contactPage: {
-        kicker: "Hubungi Kami",
-        title: "Mulai percakapan tentang proyek digital Anda.",
-        lead: "Sampaikan kebutuhan bisnis Anda melalui formulir di bawah atau hubungi tim secara langsung lewat WhatsApp untuk respons lebih cepat.",
-        waCardTitle: "Konsultasi Cepat via WhatsApp",
-        waCardDesc: "Cocok untuk diskusi awal mengenai jenis website, estimasi waktu pengerjaan, dan rekomendasi layanan.",
-        waCardBtn: "Buka Chat WhatsApp",
-        infoTitle: "Informasi Kontak Resmi",
-        infoEmail: "Email Studio",
-        infoLocation: "Basis Operasional",
+        kicker: "Konsultasi Gratis",
+        title: "Ceritakan kebutuhan toko atau usaha Anda.",
+        lead: "Klik WhatsApp untuk ngobrol santai lebih cepat, atau isi formulir singkat di samping agar tim kami bisa menyiapkan rekomendasi fitur dan estimasi waktu sebelum diskusi.",
+        waCardTitle: "Ngobrol Langsung via WhatsApp",
+        waCardDesc: "Cara paling cepat untuk tanya estimasi, minta demo langsung, atau sekadar konsultasi apakah usaha Anda lebih cocok mulai dari Company Profile, Kasir, atau Toko Online.",
+        waCardBtn: "Mulai Chat WhatsApp",
+        infoTitle: "Informasi Tim",
+        infoEmail: "Email Resmi",
+        infoLocation: "Domisili & Area Layanan",
         infoHours: "Jam Respons",
-        infoHoursVal: "Senin sampai Jumat, 09.00 - 17.00 WIB",
-        formTitle: "Formulir Inquiry Proyek",
-        formIntro: "Lengkapi detail di bawah agar tim kami dapat menyiapkan rekomendasi yang relevan sebelum berdiskusi.",
+        infoHoursVal: "Senin - Sabtu, 09.00 - 18.00 WIB",
+        formTitle: "Formulir Ringkas Kebutuhan Usaha",
+        formIntro: "Tidak perlu menulis teknis. Cukup ceritakan jenis usaha Anda dan kendala apa yang ingin dibantu.",
         labels: {
-          fullName: "Nama Lengkap",
-          businessName: "Nama Bisnis / Organisasi",
-          email: "Alamat Email",
-          service: "Layanan yang Dibutuhkan",
-          budget: "Estimasi Anggaran",
+          fullName: "Nama Anda",
+          businessName: "Nama Usaha / Toko",
+          email: "Email atau Kontak Aktif",
+          service: "Kebutuhan Utama",
+          budget: "Gambaran Skala Proyek",
           optional: "(Opsional)",
-          description: "Deskripsi Proyek & Kebutuhan",
-          submit: "Kirim Inquiry",
-          submitting: "Memproses inquiry..."
+          description: "Ceritakan Singkat Tentang Usaha & Kebutuhan Anda",
+          submit: "Siapkan Ringkasan Konsultasi",
+          submitting: "Menyiapkan ringkasan..."
         },
         placeholders: {
-          fullName: "Contoh: Budi Santoso",
-          businessName: "Contoh: Sanna Roastery",
-          email: "nama@bisnisanda.com",
-          serviceDefault: "Pilih layanan utama",
-          budgetDefault: "Pilih rentang anggaran (opsional)",
-          description: "Ceritakan singkat tentang bisnis Anda, tujuan website, dan target waktu peluncuran."
+          fullName: "Contoh: Rina Wijaya",
+          businessName: "Contoh: Kedai Kopi Sanna / Toko Karsa",
+          email: "nama@usahaanda.com",
+          serviceDefault: "Pilih kebutuhan utama",
+          budgetDefault: "Pilih skala proyek (opsional)",
+          description: "Contoh: Saya punya toko kue & kopi fisik, ingin sistem kasir biar stok dan laporan harian rapi, plus halaman profil agar gampang dicari di Google."
         },
         budgetOptions: [
-          "Belum ditentukan / perlu konsultasi",
-          "Di bawah Rp 5 juta",
-          "Rp 5 juta - Rp 15 juta",
-          "Rp 15 juta - Rp 30 juta",
-          "Di atas Rp 30 juta"
+          "Belum tahu, ingin diskusi & minta rekomendasi dulu",
+          "Mulai dari sistem inti (Company Profile / Katalog WA)",
+          "Sistem operasional (Kasir POS / Stok / Booking)",
+          "Toko Online E-Commerce atau Paket Lengkap Custom"
         ],
-        serviceConsult: "Konsultasi Kebutuhan Bisnis",
-        formNote: "Setelah dikirim, ringkasan inquiry Anda akan dikonfirmasi dan dapat langsung diteruskan ke WhatsApp tim.",
+        serviceConsult: "Belum yakin, butuh rekomendasi dulu",
+        formNote: "Setelah dikirim, ringkasan kebutuhan Anda siap langsung diteruskan ke WhatsApp tim kami dalam 1 klik.",
         errors: {
-          fullName: "Mohon isi nama lengkap Anda.",
-          businessName: "Mohon isi nama bisnis atau organisasi Anda.",
+          fullName: "Mohon isi nama Anda.",
+          businessName: "Mohon isi nama usaha atau toko Anda.",
           emailRequired: "Mohon isi alamat email aktif Anda.",
           emailInvalid: "Format alamat email belum valid.",
-          service: "Mohon pilih layanan yang dibutuhkan.",
-          description: "Mohon tuliskan deskripsi singkat minimal 20 karakter agar kami memahami kebutuhan Anda."
+          service: "Mohon pilih kebutuhan utama usaha Anda.",
+          description: "Mohon tuliskan cerita singkat minimal 15 karakter agar tim kami memahami kebutuhan Anda."
         },
-        successTitle: "Inquiry Anda berhasil dicatat.",
-        successBody: "Terima kasih telah menghubungi CLEOPATRA Digital Studio. Klik tombol di bawah jika Anda juga ingin meneruskan ringkasan ini langsung ke WhatsApp tim kami.",
-        successWaBtn: "Teruskan Ringkasan ke WhatsApp",
+        successTitle: "Ringkasan konsultasi Anda siap dikirim.",
+        successBody: "Terima kasih sudah menghubungi kami. Klik tombol di bawah untuk langsung meneruskan ringkasan ini ke WhatsApp tim kami agar segera dibalas.",
+        successWaBtn: "Kirim Ringkasan ke WhatsApp",
         errorBanner: "Terjadi kendala saat mengirim formulir. Silakan periksa kembali isian atau hubungi kami langsung lewat WhatsApp."
       },
       footer: {
-        navHeading: "Navigasi",
-        contactHeading: "Kontak & Kanal",
+        navHeading: "Halaman",
+        contactHeading: "Kontak Tim",
         rights: "Seluruh hak cipta dilindungi.",
-        builtNote: "MVP v1.0: Bilingual ID/EN"
+        builtNote: "Website & Sistem Bisnis Custom untuk UMKM",
+        floatWa: "Konsultasi WA"
       },
-      whatsappPrefill: "Halo tim CLEOPATRA Digital Studio, saya ingin berkonsultasi mengenai kebutuhan website untuk bisnis saya."
+      whatsappPrefill: "Halo tim CLEOPATRA, saya melihat website portfolio Anda dan ingin konsultasi gratis mengenai pembuatan website / sistem untuk usaha saya."
     },
 
     en: {
       meta: {
-        homeTitle: "CLEOPATRA Digital Studio | Business Portfolio & Digital Solutions",
-        homeDesc: "CLEOPATRA Digital Studio helps business owners and SMEs build credible, conversion-focused websites through purposeful design and clean web engineering.",
-        aboutTitle: "About Us | CLEOPATRA Digital Studio",
-        aboutDesc: "Learn about the vision, values, hybrid design-and-development approach, and team behind CLEOPATRA Digital Studio.",
-        servicesTitle: "Services | CLEOPATRA Digital Studio",
-        servicesDesc: "Web Development, UI/UX Design, Landing Pages, and Web Applications structured around measurable business needs.",
-        projectsTitle: "Projects & Case Studies | CLEOPATRA Digital Studio",
-        projectsDesc: "Explore CLEOPATRA Digital Studio projects and full case studies with honest project status labels, challenges, process, and solutions.",
-        detailTitle: "Project Case Study | CLEOPATRA Digital Studio",
-        detailDesc: "Structured project case study by CLEOPATRA Digital Studio.",
-        contactTitle: "Contact Us | CLEOPATRA Digital Studio",
-        contactDesc: "Start a conversation about your business website or digital product with CLEOPATRA Digital Studio."
+        homeTitle: "CLEOPATRA Digital Studio | Custom Websites, POS Systems & Online Stores for SMEs",
+        homeDesc: "A focused team of 3-5 builders crafting custom company profiles, POS cashier systems, and e-commerce stores tailored for local businesses and shops.",
+        aboutTitle: "Our Team | CLEOPATRA Digital Studio",
+        aboutDesc: "Meet the 3-5 person team behind CLEOPATRA Digital Studio building practical custom digital systems for SMEs.",
+        servicesTitle: "Solutions | CLEOPATRA Digital Studio",
+        servicesDesc: "Custom Company Profiles, POS Cashier & Inventory Systems, and E-Commerce Online Stores scoped around your daily workflow.",
+        projectsTitle: "Demos & Work | CLEOPATRA Digital Studio",
+        projectsDesc: "Explore realistic interactive showcases for POS Cashier, Service Company Profile, and Local Brand E-Commerce.",
+        detailTitle: "Showcase Detail | CLEOPATRA Digital Studio",
+        detailDesc: "Structured showcase breakdown covering business problems, workflow solutions, and core features.",
+        contactTitle: "Free Consultation | CLEOPATRA Digital Studio",
+        contactDesc: "Discuss your business website, cashier system, or online store needs via WhatsApp or a short inquiry form."
       },
       nav: {
         skip: "Skip to main content",
         home: "Home",
-        about: "About",
-        services: "Services",
-        projects: "Projects",
+        services: "Solutions",
+        projects: "Demos & Work",
+        about: "Our Team",
         contact: "Contact",
-        cta: "Let's Talk",
+        cta: "WhatsApp Us",
         menuOpen: "Open navigation menu",
         menuClose: "Close navigation menu"
       },
       hero: {
-        kicker: "CLEOPATRA Digital Studio",
-        title: "Structured business websites built to earn client trust.",
-        desc: "We combine clear interface design with disciplined web development so business owners and growing SMEs can present their value clearly and turn visitors into inquiries.",
-        ctaPrimary: "Let's Talk",
-        ctaSecondary: "Explore Projects",
+        kicker: "Custom Digital Partner for SMEs & Local Shops",
+        title: "Look credible online, tidy up cashier ops, and sell 24/7.",
+        desc: "We are a hands-on team of 3-5 designers and engineers building custom company profiles, POS cashier systems, and online stores shaped around how your business actually runs.",
+        ctaPrimary: "Explore System Demos",
+        ctaSecondary: "Free WhatsApp Chat",
         fact1Label: "Primary Focus",
-        fact1Value: "Business & SMEs",
-        fact2Label: "Methodology",
-        fact2Value: "Design + Development",
-        fact3Label: "Languages",
-        fact3Value: "Indonesian & English",
-        plateTitle: "Studio Standard",
-        plateSub: "Design With Purpose. Build With Impact."
-      },
-      aboutPreview: {
-        kicker: "01 / About CLEOPATRA",
-        title: "More than visual polish. We build structured digital communication for your business.",
-        statement: "Many capable businesses lose qualified leads because their website fails to explain what they solve or how to get in touch.",
-        body: "CLEOPATRA Digital Studio brings together UI/UX strategy and dependable front-end engineering. Every layout choice, navigation path, and line of copy is written to help prospective clients evaluate your offer and reach out with confidence.",
-        cta: "Read more about our studio",
-        pillars: [
-          {
-            num: "01",
-            title: "Business-Oriented Strategy",
-            desc: "Every section is structured to answer buyer questions directly rather than filling space with ornamental blocks."
-          },
-          {
-            num: "02",
-            title: "Transparent Collaboration",
-            desc: "A clear step-by-step workflow from discovery to launch so business owners always know what happens next."
-          },
-          {
-            num: "03",
-            title: "Dependable Engineering",
-            desc: "Lightweight semantic markup, responsive layouts across mobile and desktop, and solid technical SEO foundations."
-          }
+        fact1Value: "SMEs & Retail Shops",
+        fact2Label: "Approach",
+        fact2Value: "100% Custom Workflow",
+        fact3Label: "After Launch",
+        fact3Value: "Training + Support",
+        previewLabel: "Custom System Preview:",
+        previewHint: "Open Interactive Demo",
+        tabs: [
+          { id: "pos", label: "POS Cashier" },
+          { id: "company-profile", label: "Company Profile" },
+          { id: "ecommerce", label: "Online Store" },
+          { id: "custom-system", label: "Custom System" }
         ]
       },
-      servicesSection: {
-        kicker: "02 / Services",
-        title: "Digital services structured around practical business goals.",
-        lead: "We do not just sell code. Each service is scoped to address credibility, lead generation, and digital workflow needs.",
-        cta: "Explore all services",
+      marquee: {
+        pauseLabel: "Pause",
+        playLabel: "Play",
+        items: [
+          "Custom Company Profiles",
+          "Web POS Cashier Systems",
+          "Local Brand E-Commerce",
+          "Live Inventory & Sales",
+          "WhatsApp Order Flows",
+          "Staff Training & Support"
+        ]
+      },
+      solutionsSection: {
+        kicker: "01 / Solutions by Business Stage",
+        title: "Start with the exact system your business needs most today.",
+        lead: "You do not have to buy everything at once. Each pillar solves a concrete credibility, operational, or sales bottleneck.",
+        cta: "See full solution details",
+        calloutTitle: "Custom pricing matched to your scope, never rigid bloat.",
+        calloutDesc: "Start with one core system (such as a Company Profile or POS Cashier) and expand seamlessly as your business grows.",
+        calloutBtn: "Ask for an Estimate",
+        estimateLabel: "Timeline:",
         benefitLabel: "Business Outcome"
       },
       projectsSection: {
-        kicker: "03 / Selected Projects",
-        title: "Demonstrated capability through structured case studies.",
-        lead: "Every project documents the real problem, design reasoning, technical stack, and an honest project status label.",
-        cta: "View all projects",
-        readCase: "Read Case Study"
+        kicker: "02 / System Demos & Showcase",
+        title: "See how our systems look and work before you commit.",
+        lead: "Four interactive live demos with distinct brand themes tailored to each industry: POS Cashier, Service Company Profile, E-Commerce Store, and Custom Booking & Queue System.",
+        cta: "View all showcases",
+        readCase: "Inspect Features",
+        openDemo: "Open Live Demo",
+        photoDisclaimer: "*Disclaimer: Menu, interior, and product photos shown across previews and demo showcases are for illustration purposes only."
       },
       whySection: {
-        kicker: "04 / Why Choose Us",
-        title: "A disciplined working model built for busy business owners.",
-        lead: "We keep communication plain and free of unnecessary jargon while maintaining high execution standards.",
+        kicker: "03 / Why Custom Software?",
+        title: "Software that fits your shop workflow, not the other way around.",
+        statement: "Many shop owners outgrow rigid templates and subscription apps that force clunky workarounds or charge monthly for features nobody uses.",
+        body: "As a dedicated custom-build team for SMEs, we map your daily shop operations first, then craft clean interfaces your owners and staff can actually enjoy using.",
+        compareLabel: "No Hand-Off and Disappear",
+        compareText: "After launch, we guide your owners and staff through hands-on training and remain reachable on WhatsApp with post-launch bug coverage.",
+        cta: "Meet the team behind the work",
         items: [
           {
             num: "01",
-            title: "Conversion-Aware Hierarchy",
-            desc: "Information architecture guides prospective clients from understanding your offer directly to starting a conversation."
+            title: "Built Around Your Real Flow",
+            desc: "Catalog structure, payment methods, and daily sales summaries match how your team already operates."
           },
           {
             num: "02",
-            title: "Collaborative Milestones",
-            desc: "Clients review clear checkpoints across content structure, visual design, and pre-launch testing."
+            title: "Fast & Clear on Mobile Phones",
+            desc: "Most SME buyers and owners check everything from smartphones, so every screen is engineered mobile-first."
           },
           {
             num: "03",
-            title: "Fast & Maintainable Output",
-            desc: "Clean code, optimized images, and structured content make updates straightforward as your business evolves."
+            title: "Modular Room to Grow",
+            desc: "Begin with a Company Profile or POS today; add online ordering or branch reporting later without rebuilding from scratch."
+          },
+          {
+            num: "04",
+            title: "Staff Training & Post-Launch Care",
+            desc: "Plain-language user guides, live onboarding walkthroughs, and dependable technical support after go-live."
           }
         ]
       },
       workflowSection: {
-        kicker: "05 / Our Workflow",
-        title: "Five clear stages from initial consultation to launch.",
-        lead: "A predictable sequence keeps scope focused and avoids unnecessary revision loops.",
+        kicker: "04 / Safe, Transparent Workflow",
+        title: "Five clear checkpoints so you always know what comes next.",
+        lead: "Zero confusing tech jargon. Each milestone is reviewed and approved together before moving forward.",
         steps: [
           {
             num: "01",
-            title: "Discovery",
-            desc: "Understand your business model, audience, core challenges, and website goals."
+            title: "Free Discovery",
+            desc: "Share your current shop operations and goals via WhatsApp or a brief 15-minute call."
           },
           {
             num: "02",
-            title: "Planning",
-            desc: "Define the sitemap, business messaging structure, feature scope, and timeline."
+            title: "Scope & Estimate",
+            desc: "We outline the exact features, initial layout direction, timeline, and transparent custom quote."
           },
           {
             num: "03",
-            title: "Design",
-            desc: "Craft wireframes and responsive interfaces aligned with your brand identity."
+            title: "Iterative Build",
+            desc: "Our team builds design and code with regular progress previews so you can give early feedback."
           },
           {
             num: "04",
-            title: "Development",
-            desc: "Build semantic, fast-loading pages with cross-device responsiveness and SEO basics."
+            title: "Testing & Training",
+            desc: "We test across phones and desktops together, then train you and your staff to use it comfortably."
           },
           {
             num: "05",
-            title: "Launch",
-            desc: "Run QA audits, publish to your domain, and provide structured post-launch handoff."
+            title: "Launch & Care",
+            desc: "Official deployment to your domain backed by bug-fix warranty and responsive WhatsApp support."
           }
         ]
       },
       teamSection: {
-        kicker: "06 / Our Team",
-        title: "The people behind CLEOPATRA design and engineering.",
-        lead: "A focused core team with clear ownership across strategy, visual systems, and implementation.",
-        note: "Team profiles below reflect our core studio roles and can be updated centrally in the data configuration."
+        kicker: "05 / The Real Team",
+        title: "Built directly by a small, accountable team you can actually reach.",
+        lead: "No endless account managers. Our 3-5 person core team works with you directly from discovery through launch and after-care.",
+        trustLocationLabel: "Base & Meetings:",
+        trustCta: "Say Hello on WhatsApp",
+        photoPlaceholder: "[Real Team Photo]"
+      },
+      faqSection: {
+        kicker: "06 / Frequently Asked Questions",
+        title: "Honest answers to the questions business owners ask most.",
+        lead: "Clear expectations around custom pricing, ease of use, content readiness, and ongoing support.",
+        ctaPrompt: "Have a specific question about your shop or workflow?",
+        ctaBtn: "Ask Directly on WhatsApp",
+        items: [
+          {
+            q: "Why are there no fixed price tables on this site?",
+            a: "Because every SME has different scope needs. A streamlined company profile costs very differently from a custom POS connected to inventory and an online store. After a quick 10-15 minute chat, we send a clear feature list and transparent quote with no hidden fees."
+          },
+          {
+            q: "I am not technical. Will it be hard to update products or operate the cashier?",
+            a: "Ease of use is our top priority. Admin and cashier screens are intentionally clean and straightforward on both phones and computers. Before handover, we run live training and provide a simple guide so you and your staff can update prices, stock, and products independently."
+          },
+          {
+            q: "What if I do not have professional product photos, a logo, or website copy yet?",
+            a: "We help you structure clear customer-facing copy and give practical smartphone photography guidelines so your catalog looks clean and credible without waiting months to launch."
+          },
+          {
+            q: "Are there mandatory monthly software fees after launch?",
+            a: "Custom build fees are scoped per project. Typical recurring costs are only standard domain (.com / .id) and hosting/server renewals scaled to your traffic, registered transparently under your own business name."
+          },
+          {
+            q: "How long does a project take and how does payment work?",
+            a: "Company profiles typically take 1-2 weeks, while custom POS systems or e-commerce stores take 2-5 weeks depending on feature depth. Payments are milestone-based (deposit upon scope approval, final balance once tested and ready to launch)."
+          },
+          {
+            q: "Can we start with a Company Profile now and add POS or E-Commerce later?",
+            a: "Yes. We often recommend starting with the highest-impact bottleneck first. Our architecture is modular so POS or online ordering can be layered in smoothly as your business scales."
+          }
+        ]
       },
       ctaBand: {
-        kicker: "Ready to Start?",
-        title: "Discuss your business website goals with our team.",
-        desc: "Share your current challenge. We will help map the right website structure and scope with zero upfront commitment.",
-        whatsappBtn: "Chat on WhatsApp",
-        contactBtn: "Open Inquiry Form"
+        kicker: "Zero-Pressure Start",
+        title: "Not sure whether to start with a Profile, POS, or Online Store?",
+        desc: "Tell us about your shop in a quick 10-minute WhatsApp chat. We will map the most practical starting point for free with zero obligation.",
+        whatsappBtn: "Free WhatsApp Consultation",
+        contactBtn: "Fill Short Form"
       },
       aboutPage: {
-        kicker: "About the Studio",
-        title: "Building trustworthy digital experiences for businesses and SMEs.",
-        lead: "CLEOPATRA Digital Studio bridges purposeful interface design with reliable web development so growing businesses can compete professionally online.",
-        visionKicker: "Vision & Approach",
-        visionTitle: "To be a trusted digital partner that helps businesses turn clarity into measurable client inquiries.",
-        visionBody: "We measure a website not by decorative complexity, but by how quickly a visitor understands what you offer, trusts your capability, and knows how to contact your team.",
-        valuesTitle: "Core Studio Values",
+        kicker: "About Our Team",
+        title: "A dedicated small tech team helping local businesses modernize practically.",
+        lead: "CLEOPATRA Digital Studio is a 3-5 person team combining product design, web engineering, and business workflow thinking to help SMEs build credible digital systems.",
+        visionKicker: "Our Perspective",
+        visionTitle: "SME technology should feel effortless every day, not just impressive in a pitch.",
+        visionBody: "Many great local businesses lose customers online or struggle with manual daily bookkeeping simply because existing tools feel rigid or intimidating. Our job is turning your real shop workflow into clean software you can rely on.",
+        valuesTitle: "How We Operate",
         values: [
           {
             num: "01",
-            title: "Clarity Over Clutter",
-            desc: "Plain business messaging and well-ordered layouts consistently outperform decorative noise."
+            title: "Complete Portfolio Honesty",
+            desc: "We clearly distinguish interactive system demos from commissioned client work, with zero fabricated metrics or fake reviews."
           },
           {
             num: "02",
-            title: "Portfolio Honesty",
-            desc: "We clearly distinguish client projects from concept, self-initiated, and student projects."
+            title: "Plain Business Language",
+            desc: "Owners should never have to decode developer jargon. Every recommendation is tied directly to trust, time saved, or sales clarity."
           },
           {
             num: "03",
-            title: "Attention to Craft",
-            desc: "From 320px mobile screens to WCAG color contrast and keyboard access, foundational quality is non-negotiable."
+            title: "Accountable Until Daily Adoption",
+            desc: "A project is only done when you and your shop staff feel confident operating it smoothly every day."
           }
         ]
       },
       servicesPage: {
-        kicker: "Studio Services",
-        title: "Design and web engineering tailored to your stage of business.",
-        lead: "Choose a focused deliverable below or book a quick consultation if you want help deciding the best starting point.",
-        deliverablesLabel: "Key Deliverables",
-        targetLabel: "Best Suited For",
-        consultCta: "Discuss This Service",
-        guideKicker: "Not Sure Where to Start?",
-        guideTitle: "Start with a brief business needs consultation.",
-        guideBody: "Many SME owners wonder whether to launch a focused Landing Page first or invest in a full multi-page website. Tell us your goal and we will recommend the most practical path."
+        kicker: "Custom Solutions",
+        title: "Websites and business systems shaped around how your business actually works.",
+        lead: "Every solution is custom-scoped and modular. Pricing is tailored transparently after mapping your essential features.",
+        deliverablesLabel: "What Is Included",
+        targetLabel: "Ideal For",
+        estimateLabel: "Estimated Timeline",
+        consultCta: "Request Custom Estimate",
+        guideKicker: "Comparing Options?",
+        guideTitle: "Share your daily shop bottleneck and we will recommend the leanest first step.",
+        guideBody: "Not every business needs a full e-commerce platform on day one. Sometimes a focused profile with structured WhatsApp ordering creates immediate momentum. Chat with us for honest guidance."
       },
       projectsPage: {
-        kicker: "Portfolio & Case Studies",
-        title: "Selected work and how each problem was solved.",
-        lead: "Each case study walks through business context, design decisions, technical implementation, and transparent project status.",
-        filterAll: "All Projects",
-        legendTitle: "Project Status Legend:",
-        emptyTitle: "No projects match this category yet.",
-        emptyDesc: "Try selecting another category or contact us to discuss a custom project for your business."
+        kicker: "Demos & Work",
+        title: "Concrete blueprints of how we design and build SME systems.",
+        lead: "Each showcase is modeled on real Indonesian SME workflows: Rupiah POS checkout, structured WhatsApp booking, and frictionless local online stores.",
+        filterAll: "All Showcases",
+        legendTitle: "Status Legend:",
+        emptyTitle: "No showcases match this category yet.",
+        emptyDesc: "Select another category or message us on WhatsApp to discuss a custom build for your business."
       },
       detailPage: {
-        backToProjects: "All Projects",
-        metaCategory: "Category",
-        metaStatus: "Project Status",
-        metaRole: "Team Role",
+        backToProjects: "All Showcases",
+        metaCategory: "System Type",
+        metaStatus: "Status",
+        metaTarget: "Business Sector",
         metaYear: "Year",
-        tocTitle: "Case Study Outline",
+        tocTitle: "Showcase Outline",
         sections: {
-          overview: "01. Project Overview",
-          background: "02. Background",
-          challenges: "03. Business Challenges",
-          objectives: "04. Objectives",
-          solutions: "05. Proposed Solutions",
-          design: "06. Design Process",
-          development: "07. Development Process",
-          features: "08. Key Features",
-          result: "09. Final Result",
-          demo: "10. Tech Stack & Live Demo"
+          overview: "01. System Overview",
+          background: "02. Common Business Reality",
+          challenges: "03. Owner Pain Points",
+          solutions: "04. Proposed Custom Solution",
+          features: "05. Key Operational Features",
+          result: "06. Business Impact",
+          demo: "07. Technical Foundation & Demo"
         },
-        contributionLabel: "Project Status & Team Contribution Transparency",
-        techLabel: "Technology Stack",
-        liveBtn: "Open Live Demo",
-        demoUnavailable: "Concept or internal build: external live URL is not publicly deployed yet. Contact us for a live walkthrough.",
-        nextProject: "View Next Case Study",
-        discussProject: "Need a Similar Solution?"
+        contributionLabel: "Showcase Status Transparency",
+        techLabel: "Technical Stack",
+        liveBtn: "Open Interactive Demo",
+        demoUnavailable: "The standalone interactive live demo is scheduled next in Phase B. The interface preview above shows the planned structure, and we are happy to walk you through it live via WhatsApp or video call.",
+        nextProject: "View Next Showcase",
+        discussProject: "Want a Similar System for Your Business?"
       },
       contactPage: {
-        kicker: "Contact Us",
-        title: "Start a conversation about your digital project.",
-        lead: "Send your project details through the inquiry form or message our team directly on WhatsApp for a faster response.",
-        waCardTitle: "Direct WhatsApp Consultation",
-        waCardDesc: "Ideal for quick alignment on website scope, timeline estimates, and choosing the right service.",
+        kicker: "Free Consultation",
+        title: "Tell us about your shop or business goals.",
+        lead: "Message us directly on WhatsApp for the quickest response, or complete this short form so our team can prepare relevant feature recommendations.",
+        waCardTitle: "Chat Directly on WhatsApp",
+        waCardDesc: "Best for quick questions about scope, timeline estimates, or deciding between Company Profile, POS Cashier, and E-Commerce.",
         waCardBtn: "Open WhatsApp Chat",
-        infoTitle: "Official Studio Channels",
-        infoEmail: "Studio Email",
-        infoLocation: "Operating Base",
+        infoTitle: "Team Information",
+        infoEmail: "Official Email",
+        infoLocation: "Base & Coverage",
         infoHours: "Response Hours",
-        infoHoursVal: "Monday to Friday, 09:00 - 17:00 WIB",
-        formTitle: "Project Inquiry Form",
-        formIntro: "Share a brief overview below so our team can prepare relevant recommendations before our first call.",
+        infoHoursVal: "Monday - Saturday, 09:00 - 18:00 WIB",
+        formTitle: "Short Business Inquiry Form",
+        formIntro: "No technical specification required. Just describe your business and what you want to improve.",
         labels: {
-          fullName: "Full Name",
-          businessName: "Business / Organization Name",
-          email: "Email Address",
-          service: "Service Needed",
-          budget: "Estimated Budget",
+          fullName: "Your Name",
+          businessName: "Business / Shop Name",
+          email: "Active Email Address",
+          service: "Primary Need",
+          budget: "Expected Project Scope",
           optional: "(Optional)",
-          description: "Project Description",
-          submit: "Send Inquiry",
-          submitting: "Processing inquiry..."
+          description: "Brief Description of Your Business & Goals",
+          submit: "Prepare Consultation Summary",
+          submitting: "Preparing summary..."
         },
         placeholders: {
-          fullName: "Example: Sarah Wijaya",
-          businessName: "Example: Sanna Roastery",
+          fullName: "Example: Rina Wijaya",
+          businessName: "Example: Kopi Sanna / Karsa Goods",
           email: "name@yourbusiness.com",
-          serviceDefault: "Select primary service",
-          budgetDefault: "Select budget range (optional)",
-          description: "Briefly describe your business, what the website needs to accomplish, and your target timeline."
+          serviceDefault: "Select your primary need",
+          budgetDefault: "Select project scope (optional)",
+          description: "Example: We run a local bakery and coffee shop and need a simple POS for daily sales and stock, plus a clean business website."
         },
         budgetOptions: [
-          "Undecided / need consultation",
-          "Under IDR 5M",
-          "IDR 5M - IDR 15M",
-          "IDR 15M - IDR 30M",
-          "Above IDR 30M"
+          "Undecided, would like a recommendation first",
+          "Core Starter (Company Profile / WhatsApp Catalog)",
+          "Operational System (POS Cashier / Stock / Booking)",
+          "Online Store E-Commerce or Complete Custom Suite"
         ],
-        serviceConsult: "Business Needs Consultation",
-        formNote: "Once submitted, your inquiry summary is confirmed on screen and can be forwarded directly to our WhatsApp channel.",
+        serviceConsult: "Not sure yet, need guidance first",
+        formNote: "Once submitted, your structured summary can be forwarded directly to our WhatsApp in one tap.",
         errors: {
-          fullName: "Please enter your full name.",
-          businessName: "Please enter your business or organization name.",
-          emailRequired: "Please enter your email address.",
+          fullName: "Please enter your name.",
+          businessName: "Please enter your business or shop name.",
+          emailRequired: "Please enter your active email address.",
           emailInvalid: "Please enter a valid email address.",
-          service: "Please select the service you need.",
-          description: "Please provide at least 20 characters so we can understand your project needs."
+          service: "Please select your primary need.",
+          description: "Please write at least 15 characters so our team understands your context."
         },
-        successTitle: "Your inquiry has been recorded.",
-        successBody: "Thank you for reaching out to CLEOPATRA Digital Studio. Use the button below if you would also like to send this structured summary straight to our WhatsApp.",
+        successTitle: "Your consultation summary is ready.",
+        successBody: "Thank you for reaching out. Tap the button below to send this structured summary straight to our team on WhatsApp.",
         successWaBtn: "Forward Summary to WhatsApp",
-        errorBanner: "Unable to send your form right now. Please review the highlighted fields or contact us directly via WhatsApp."
+        errorBanner: "Unable to submit right now. Please review the highlighted fields or chat with us directly on WhatsApp."
       },
       footer: {
-        navHeading: "Navigation",
-        contactHeading: "Contact & Channels",
+        navHeading: "Pages",
+        contactHeading: "Team Contact",
         rights: "All rights reserved.",
-        builtNote: "MVP v1.0: Bilingual ID/EN"
+        builtNote: "Custom Websites & Business Systems for SMEs",
+        floatWa: "WhatsApp Us"
       },
-      whatsappPrefill: "Hello CLEOPATRA Digital Studio team, I would like to discuss a website project for my business."
+      whatsappPrefill: "Hello CLEOPATRA team, I visited your portfolio website and would like a free consultation about building a website or custom system for my business."
     }
   },
 
   categories: [
-    { id: "web-development", label: { id: "Website Development", en: "Website Development" } },
-    { id: "ui-ux", label: { id: "UI/UX Design", en: "UI/UX Design" } },
-    { id: "landing-page", label: { id: "Landing Page", en: "Landing Page" } },
-    { id: "web-application", label: { id: "Web Application", en: "Web Application" } }
+    { id: "company-profile", label: { id: "Company Profile", en: "Company Profile" } },
+    { id: "pos-kasir", label: { id: "Sistem Kasir (POS)", en: "POS Cashier" } },
+    { id: "ecommerce", label: { id: "Toko Online / E-Commerce", en: "Online Store / E-Commerce" } },
+    { id: "custom-system", label: { id: "Sistem Custom", en: "Custom System" } }
   ],
 
   statusTypes: {
+    demo: {
+      className: "status-demo",
+      label: { id: "Live Demo Showcase", en: "Live Demo Showcase" },
+      desc: {
+        id: "Contoh sistem & antarmuka buatan tim kami untuk mendemonstrasikan alur kerja nyata UMKM.",
+        en: "System blueprint & interface built by our team to demonstrate real SME workflows."
+      }
+    },
     client: {
       className: "status-client",
       label: { id: "Client Project", en: "Client Project" },
       desc: {
-        id: "Proyek komersial yang dikerjakan langsung untuk klien.",
-        en: "Commercial project commissioned directly by a client."
-      }
-    },
-    concept: {
-      className: "status-concept",
-      label: { id: "Concept Project", en: "Concept Project" },
-      desc: {
-        id: "Eksplorasi konsep strategis untuk mendemonstrasikan solusi bisnis nyata.",
-        en: "Strategic concept work demonstrating solutions for real business scenarios."
-      }
-    },
-    self: {
-      className: "status-self",
-      label: { id: "Self-Initiated Project", en: "Self-Initiated Project" },
-      desc: {
-        id: "Produk digital yang diinisiasi dan dikembangkan secara internal oleh tim.",
-        en: "Digital product initiated and engineered internally by the team."
-      }
-    },
-    student: {
-      className: "status-student",
-      label: { id: "Student Project", en: "Student Project" },
-      desc: {
-        id: "Proyek akademik atau kolaborasi pembelajaran dengan cakupan terdokumentasi.",
-        en: "Academic or educational build with documented team contributions."
+        id: "Proyek komersial yang sudah dibangun dan digunakan langsung oleh usaha klien.",
+        en: "Commercial system built for and used directly by a client business."
       }
     }
   },
 
   services: [
     {
-      id: "web-development",
+      id: "company-profile",
       num: "01",
-      title: { id: "Web Development", en: "Web Development" },
-      tag: { id: "Company Profile & Portofolio Bisnis", en: "Business Websites & Portfolios" },
+      stage: { id: "Tahap 1: Kredibilitas", en: "Stage 1: Credibility" },
+      title: { id: "Company Profile & Booking", en: "Company Profile & Booking" },
+      tag: { id: "Profil Usaha, Katalog & Peta Lokasi", en: "Business Profile, Catalog & Maps" },
+      estimate: { id: "1-2 minggu", en: "1-2 weeks" },
       desc: {
-        id: "Pengembangan website bisnis yang cepat, terstruktur, dan responsif di seluruh perangkat untuk memperkuat kredibilitas perusahaan maupun UMKM.",
-        en: "Fast, structured, and responsive business websites engineered to build credibility for companies and growing SMEs."
+        id: "Website resmi yang rapi agar usaha Anda mudah ditemukan di Google, meyakinkan calon pembeli, dan tidak lagi repot kirim foto katalog satu-satu di chat.",
+        en: "A clean official website so buyers find you on Google, trust your brand instantly, and browse offerings without waiting for manual chat replies."
       },
       benefit: {
-        id: "Calon pelanggan dapat memverifikasi profil, layanan, dan portofolio bisnis Anda dengan mudah kapan saja.",
-        en: "Prospective buyers can evaluate your services, proof of work, and contact channels clearly at any time."
+        id: "Meningkatkan kepercayaan calon klien saat Anda mengirim penawaran lewat WA, IG, atau ikut tender lokal.",
+        en: "Elevates instant trust when sharing your link over WhatsApp, Instagram, or local business proposals."
       },
       target: {
-        id: "Pemilik bisnis, UMKM berkembang, perusahaan jasa, dan organisasi.",
-        en: "Business owners, growing SMEs, service firms, and organizations."
+        id: "UMKM jasa lokal (klinik, interior, bengkel, catering, kontraktor) dan brand yang belum punya website resmi.",
+        en: "Local service SMEs (clinics, interior studios, workshops, catering) and brands launching their first official site."
+      },
+      highlights: {
+        id: [
+          "Tampilan rapi di HP dengan katalog layanan/produk terstruktur",
+          "Integrasi Google Maps, jam buka, dan tombol booking ke WhatsApp",
+          "Setup domain resmi, SSL aman, dan optimasi pencarian lokal (SEO)"
+        ],
+        en: [
+          "Mobile-first layout with clear service or product catalog",
+          "Google Maps, opening hours, and pre-filled WhatsApp booking flow",
+          "Domain setup, SSL security, and local search SEO foundations"
+        ]
       },
       deliverables: {
         id: [
-          "Arsitektur halaman multi-section dan navigasi responsif",
-          "Optimasi kecepatan muat, gambar, dan SEO dasar",
-          "Integrasi WhatsApp CTA dan formulir inquiry tervalidasi",
-          "Dukungan konten bilingual (Indonesia & Inggris) bila dibutuhkan"
+          "Desain custom sesuai karakter usaha (bukan template pasaran)",
+          "Halaman profil, galeri hasil kerja, daftar layanan, dan FAQ",
+          "Form permintaan penawaran / booking jadwal terhubung ke WhatsApp",
+          "Panduan singkat cara update konten + garansi perbaikan pasca-tayang"
         ],
         en: [
-          "Multi-page information architecture and responsive navigation",
-          "Image optimization, clean semantic HTML, and technical SEO setup",
-          "WhatsApp CTA integration and validated inquiry forms",
-          "Optional bilingual content architecture (Indonesian & English)"
+          "Custom visual design tailored to your brand identity",
+          "Profile, work gallery, service breakdown, and customer FAQ",
+          "Structured inquiry or booking intake routed to WhatsApp",
+          "Simple content update guide plus post-launch bug warranty"
         ]
       }
     },
     {
-      id: "ui-ux",
+      id: "pos-kasir",
       num: "02",
-      title: { id: "UI/UX Design", en: "UI/UX Design" },
-      tag: { id: "Riset Alur & Sistem Desain", en: "User Flow & Design Systems" },
+      stage: { id: "Tahap 2: Kontrol Operasional", en: "Stage 2: Ops Control" },
+      title: { id: "Sistem Kasir (POS) & Stok Custom", en: "Custom POS Cashier & Inventory" },
+      tag: { id: "Transaksi Harian, Struk & Laporan Omzet", en: "Daily Sales, Receipts & Stock" },
+      estimate: { id: "2-4 minggu", en: "2-4 weeks" },
       desc: {
-        id: "Perancangan arsitektur informasi, wireframe, dan desain antarmuka modern yang mempermudah pengguna memahami produk tanpa kebingungan.",
-        en: "Information architecture, wireframes, and cohesive interface design crafted to remove friction from user journeys."
+        id: "Aplikasi kasir berbasis web yang ringan untuk toko fisik, kafe, atau bengkel agar pencatatan transaksi, stok barang, dan laporan omzet harian tercatat otomatis tanpa bocor.",
+        en: "Lightweight web-based cashier software for retail shops and cafes to automate checkout, track stock levels, and eliminate manual bookkeeping errors."
       },
       benefit: {
-        id: "Mengurangi kebingungan pengunjung, meningkatkan kejelasan pesan, dan mempercepat proses development.",
-        en: "Reduces visitor drop-off, clarifies product messaging, and gives developers a clean blueprint to build from."
+        id: "Pemilik toko bisa memantau omzet harian, produk terlaris, dan stok menipis kapan saja langsung dari HP.",
+        en: "Shop owners monitor daily revenue, top sellers, and low-stock alerts anytime straight from their phone."
       },
       target: {
-        id: "Startup, tim produk, dan bisnis yang ingin merancang ulang tampilan website lama.",
-        en: "Startups, product teams, and businesses modernizing outdated interfaces."
+        id: "Toko fisik, kedai kopi, bakery, toko baju, pet shop, dan usaha ritel yang masih mencatat manual di buku atau Excel.",
+        en: "Physical shops, cafes, bakeries, boutiques, and local retail stores still tracking sales on paper or spreadsheets."
+      },
+      highlights: {
+        id: [
+          "Layar kasir cepat dengan hitung kembalian tunai, QRIS, & transfer",
+          "Struk digital siap cetak printer thermal atau kirim ke WhatsApp pembeli",
+          "Dashboard omzet harian, laporan laba ringkas, & peringatan stok menipis"
+        ],
+        en: [
+          "Fast checkout supporting cash change calculation, QRIS, and bank transfer",
+          "Digital receipts ready for thermal printing or WhatsApp sharing",
+          "Owner dashboard with daily revenue, top items, and low-stock alerts"
+        ]
       },
       deliverables: {
         id: [
-          "Audit alur pengguna (user flow) dan struktur konten",
-          "Wireframe desktop dan mobile sebelum masuk visual akhir",
-          "Design system warna, tipografi, dan komponen UI konsisten",
-          "Prototipe interaktif siap uji sebelum tahap coding"
+          "Antarmuka kasir sederhana yang mudah dipahami karyawan baru",
+          "Manajemen produk, varian harga, stok masuk/keluar, dan hak akses kasir",
+          "Laporan transaksi harian/bulanan yang bisa diekspor ke Excel/PDF",
+          "Sesi pelatihan langsung untuk pemilik & kasir + pendampingan awal"
         ],
         en: [
-          "User flow mapping and content hierarchy audit",
-          "Desktop and mobile wireframes before visual styling",
-          "Consistent color, typography, and component design tokens",
-          "Interactive prototypes ready for validation and handoff"
+          "Intuitive cashier screen easy for new staff to learn quickly",
+          "Product & variant catalog, stock movement tracking, and staff roles",
+          "Daily and monthly sales reports exportable to Excel/PDF",
+          "Live onboarding training for owners & cashiers plus launch support"
         ]
       }
     },
     {
-      id: "landing-page",
+      id: "ecommerce",
       num: "03",
-      title: { id: "Landing Page", en: "Landing Page" },
-      tag: { id: "Halaman Kampanye & Akuisisi Lead", en: "Focused Campaign & Lead Pages" },
+      stage: { id: "Tahap 3: Penjualan 24 Jam", en: "Stage 3: 24/7 Sales" },
+      title: { id: "Toko Online / E-Commerce", en: "Custom Online Store / E-Commerce" },
+      tag: { id: "Katalog, Keranjang & Checkout Mandiri", en: "Catalog, Cart & Direct Checkout" },
+      estimate: { id: "3-5 minggu", en: "3-5 weeks" },
       desc: {
-        id: "Halaman khusus yang berfokus pada satu produk, penawaran, atau kampanye iklan untuk mengarahkan pengunjung langsung menuju tindakan.",
-        en: "Single-focus pages built around a specific product, service offer, or marketing campaign to drive direct inquiries."
+        id: "Toko online atas nama brand Anda sendiri agar pelanggan dari Instagram, TikTok, maupun Google bisa memilih varian, melihat stok, dan checkout kapan saja tanpa potongan marketplace.",
+        en: "Your own branded online storefront so visitors from Instagram, TikTok, or search can browse variants, check stock, and place orders 24/7 without marketplace commissions."
       },
       benefit: {
-        id: "Memperjelas penawaran utama dan memaksimalkan konversi dari trafik media sosial atau iklan berbayar.",
-        en: "Sharpens your primary value proposition and improves conversion from social media or paid search traffic."
+        id: "Mengurangi beban admin balas chat berulang dan menjaga margin keuntungan tetap utuh di saluran jualan sendiri.",
+        en: "Cuts repetitive manual order chats while keeping margins healthy on your own direct sales channel."
       },
       target: {
-        id: "Peluncuran produk baru, promo UMKM, event, dan kampanye pemasaran digital.",
-        en: "Product launches, SME promotions, events, and targeted digital campaigns."
+        id: "Brand fashion lokal, kuliner kemasan, hampers, skincare, dan UMKM produk yang ingin jalur jualan mandiri.",
+        en: "Local fashion brands, packaged F&B, gift hampers, skincare, and retail SMEs building a direct-to-consumer channel."
+      },
+      highlights: {
+        id: [
+          "Pencarian produk, filter kategori, pilihan ukuran/rasa, dan info stok",
+          "Keranjang belanja otomatis, kode voucher promo, & estimasi ongkir",
+          "Bisa pakai checkout lengkap (payment gateway) atau checkout cepat via WA"
+        ],
+        en: [
+          "Product search, category filters, size/flavor variants, and stock status",
+          "Live cart totals, promo voucher codes, and shipping calculation",
+          "Flexible checkout: online payment gateway or instant WhatsApp order"
+        ]
       },
       deliverables: {
         id: [
-          "Struktur copywriting persuasif yang fokus pada manfaat pelanggan",
-          "Tata letak cepat muat dengan CTA jelas di setiap bagian kunci",
-          "Integrasi pelacakan tautan WhatsApp atau formulir pendaftaran",
-          "Tampilan mobile-first karena mayoritas trafik iklan berasal dari ponsel"
+          "Etalase toko online mobile-first yang cepat dibuka dari link bio IG/TikTok",
+          "Panel admin mudah untuk tambah produk, atur promo, dan pantau pesanan",
+          "Opsi integrasi pembayaran otomatis (QRIS/VA) atau konfirmasi WA",
+          "Pelatihan pengelolaan produk & pesanan + dukungan teknis pasca-tayang"
         ],
         en: [
-          "Benefit-led copy structure tailored to a single offer",
-          "Fast-loading layout with clear calls to action",
-          "Direct WhatsApp pre-filled links or lead capture form integration",
-          "Mobile-first responsiveness tuned for social and search visitors"
+          "Fast mobile-first storefront optimized for Instagram & TikTok bio traffic",
+          "Clean admin panel to manage products, promos, and incoming orders",
+          "Optional payment gateway (QRIS/VA) or structured WhatsApp order flow",
+          "Store management training plus post-launch technical support"
         ]
       }
     },
     {
-      id: "web-application",
+      id: "custom-system",
       num: "04",
-      title: { id: "Web Application", en: "Web Application" },
-      tag: { id: "Aplikasi Web Interaktif & Sistem Bisnis", en: "Interactive Web Systems" },
+      stage: { id: "Tahap 4: Sistem Khusus", en: "Stage 4: Tailored Ops" },
+      title: { id: "Sistem Custom (Booking, Antrean & Integrasi)", en: "Custom Systems (Booking, Queue & Ops)" },
+      tag: { id: "Reservasi Jadwal, Antrean Live, Portal Member & Stok", en: "Scheduling, Live Queues, Portals & Sync" },
+      estimate: { id: "Menyesuaikan ruang lingkup", en: "Scoped to needs" },
       desc: {
-        id: "Pengembangan aplikasi berbasis web seperti katalog interaktif, sistem reservasi, atau portal tiket dengan alur pengguna yang rapi.",
-        en: "Interactive browser-based applications such as booking flows, ticketing portals, and structured catalogs tailored to operational needs."
+        id: "Untuk usaha yang membutuhkan alur khusus di luar website biasa: seperti sistem booking jadwal & antrean klinik/salon/bengkel, tracking status servis/laundry, portal reseller, hingga sinkronisasi stok offline-online.",
+        en: "For businesses needing specialized workflows beyond standard sites: online booking & live queues for clinics/salons/workshops, repair/laundry status tracking, reseller portals, or offline-online inventory sync."
       },
       benefit: {
-        id: "Mengotomatiskan alur pemesanan atau pendataan manual sehingga tim dapat melayani pelanggan lebih efisien.",
-        en: "Streamlines repetitive booking or catalog workflows so your team serves customers faster with fewer manual errors."
+        id: "Menghilangkan antrean semrawut, jadwal bentrok, dan pencatatan manual sehingga tim melayani lebih banyak pelanggan dengan rapi.",
+        en: "Eliminates double-bookings, chaotic queues, and manual tracking so your staff serves more customers smoothly."
       },
       target: {
-        id: "Bisnis jasa, penyelenggara acara, startup tahap awal, dan operasional UMKM.",
-        en: "Service businesses, event organizers, early-stage startups, and structured SMEs."
+        id: "Klinik, salon, barbershop, bengkel, laundry, kursus, dan UMKM dengan alur kerja operasional khusus.",
+        en: "Clinics, salons, barbershops, workshops, laundries, studios, and SMEs with specialized daily operations."
+      },
+      highlights: {
+        id: [
+          "Booking jadwal online anti-bentrok dengan pilihan layanan & praktisi",
+          "Panel resepsionis / admin dengan status antrean & tracking pengerjaan live",
+          "Pengingat otomatis via WhatsApp serta integrasi stok, member, atau cabang"
+        ],
+        en: [
+          "Conflict-free online scheduling with service & staff selection",
+          "Receptionist / admin panel with live queue and job-status tracking",
+          "WhatsApp reminders plus optional inventory, membership, or branch sync"
+        ]
       },
       deliverables: {
         id: [
-          "Perancangan alur fitur utama, status loading, kosong, dan error",
-          "Antarmuka front-end terstruktur yang siap terhubung ke API",
-          "Filter data, pencarian, dan validasi formulir sisi pengguna",
-          "Dokumentasi teknis untuk memudahkan pengembangan lanjutan"
+          "Pemetaan alur operasional bisnis bersama tim sebelum coding",
+          "Arsitektur sistem modular yang aman dan siap dikembangkan",
+          "Uji coba menyeluruh pada skenario harian toko",
+          "Dokumentasi penggunaan, pelatihan tim, dan opsi perawatan berkala"
         ],
         en: [
-          "Structured feature flows including loading, empty, and error states",
-          "Modular front-end architecture ready for backend API integration",
-          "Client-side filtering, search, and resilient form validation",
-          "Clear handoff documentation for future scaling"
+          "Joint operational workflow mapping before development begins",
+          "Secure modular architecture built for long-term reliability",
+          "End-to-end testing against real daily shop scenarios",
+          "Usage documentation, team training, and optional ongoing maintenance"
         ]
       }
     }
   ],
 
+  teamPhoto: {
+    src: "assets/images/team-creathon.jpg",
+    width: 576,
+    height: 1024,
+    badge: {
+      id: "Tim Inti 5 Orang · CREATHON 2026 (Bank Indonesia)",
+      en: "5-Person Core Team · CREATHON 2026 (Bank Indonesia)"
+    },
+    alt: {
+      id: "Foto bersama 5 anggota tim CLEOPATRA di Festival Karya CREATHON CBP Rupiah 2026 Bank Indonesia saat meraih Juara Harapan 3",
+      en: "Group photo of the 5-person CLEOPATRA team winning 3rd Runner-Up at Festival Karya CREATHON CBP Rupiah 2026 by Bank Indonesia"
+    },
+    captionTitle: {
+      id: "Juara Harapan 3 · Festival Karya CREATHON CBP Rupiah 2026 (Bank Indonesia)",
+      en: "3rd Runner-Up · Festival Karya CREATHON CBP Rupiah 2026 (Bank Indonesia)"
+    },
+    captionBody: {
+      id: "Tim 5 orang yang aktif membangun aplikasi dan website praktis untuk membantu UMKM merapikan keuangan, operasional toko, hingga penjualan online.",
+      en: "A hands-on 5-person team actively building practical web applications and business systems to help SMEs streamline finances, shop operations, and online sales."
+    }
+  },
+
   team: [
     {
-      initials: "AR",
-      name: "Arga Pratama",
-      role: { id: "Founder & Lead Product Designer", en: "Founder & Lead Product Designer" },
+      num: "01",
+      name: { id: "Product Strategy & UI/UX", en: "Product Strategy & UI/UX" },
+      role: { id: "Perancangan Alur & Tampilan", en: "Workflow & Interface Design" },
       bio: {
-        id: "Memimpin strategi produk, arsitektur informasi, dan arah visual agar setiap website selaras dengan target bisnis klien.",
-        en: "Leads product strategy, information architecture, and visual direction so every website aligns with client business objectives."
+        id: "Memetakan kebutuhan bisnis pemilik UMKM dan merancang tampilan website serta kasir agar mudah dipakai di HP maupun komputer.",
+        en: "Maps business owner workflows and designs clean web and cashier interfaces that feel intuitive on phones and desktops."
       },
-      skills: ["UI/UX Architecture", "Design Systems", "Brand Direction"]
+      skills: ["Riset Alur Bisnis", "UI/UX Design", "Copywriting UMKM"]
     },
     {
-      initials: "NR",
-      name: "Nadia Rahmawati",
-      role: { id: "Front-End Engineer", en: "Front-End Engineer" },
+      num: "02",
+      name: { id: "Front-End & E-Commerce", en: "Front-End & E-Commerce" },
+      role: { id: "Website & Toko Online", en: "Websites & Online Stores" },
       bio: {
-        id: "Bertanggung jawab atas implementasi antarmuka responsif, performa halaman, aksesibilitas, dan kerapian struktur kode.",
-        en: "Owns responsive interface engineering, page performance, accessibility compliance, and clean front-end architecture."
+        id: "Membangun tampilan company profile dan toko online yang cepat muat, responsif di ponsel, dan siap ditemukan di Google.",
+        en: "Builds fast, mobile-first company profiles and online storefronts engineered for crisp responsiveness and search visibility."
       },
-      skills: ["HTML & CSS", "JavaScript", "Web Performance"]
+      skills: ["Web Development", "E-Commerce UI", "Mobile Performance"]
     },
     {
-      initials: "DP",
-      name: "Dimas Putra",
-      role: { id: "Full-Stack & Solutions Developer", en: "Full-Stack & Solutions Developer" },
+      num: "03",
+      name: { id: "Back-End, Kasir & Sistem Custom", en: "Back-End, POS & Custom Systems" },
+      role: { id: "Logika Sistem & Database", en: "System Logic & Data Security" },
       bio: {
-        id: "Menangani integrasi formulir, arsitektur aplikasi web interaktif, manajemen deployment, serta pengujian lintas perangkat.",
-        en: "Handles form integrations, interactive web application logic, deployment pipelines, and cross-device QA."
+        id: "Menangani logika sistem kasir (POS), pencatatan stok otomatis, booking anti-bentrok, laporan omzet harian, serta keamanan data.",
+        en: "Engineers POS checkout logic, automated inventory tracking, conflict-free booking, daily sales reporting, and reliable data storage."
       },
-      skills: ["Web Apps", "API Integration", "Technical SEO"]
+      skills: ["POS & Stok", "Sistem Booking", "Database & API"]
+    },
+    {
+      num: "04",
+      name: { id: "Implementasi & Pendampingan", en: "Onboarding & Client Care" },
+      role: { id: "Pelatihan & Support WA", en: "Training & WhatsApp Support" },
+      bio: {
+        id: "Mendampingi komunikasi proyek dari diskusi awal, uji coba di perangkat toko, pelatihan karyawan, hingga bantuan pasca-rilis.",
+        en: "Guides client communication from initial discovery through device QA, staff onboarding training, and post-launch care."
+      },
+      skills: ["Konsultasi UMKM", "QA Testing", "Pelatihan & Support"]
     }
   ],
 
   projects: [
     {
-      slug: "sanna-coffee",
-      featured: true,
-      name: "Sanna Coffee",
-      category: "web-development",
-      filterKeys: ["web-development", "landing-page", "ui-ux"],
-      status: "concept",
+      slug: "kopi-sanna-pos",
+      featured: false,
+      previewType: "pos",
+      name: "Kopi Sanna POS",
+      category: "pos-kasir",
+      filterKeys: ["pos-kasir"],
+      status: "demo",
       year: "2026",
-      clientType: { id: "UMKM Kedai Kopi & Roastery", en: "Specialty Coffee Shop & Roastery SME" },
-      teamRole: { id: "UI/UX Design & Front-End Development", en: "UI/UX Design & Front-End Development" },
-      image: "assets/images/project-sanna-coffee.jpg",
-      imageAlt: {
-        id: "Tampilan website Sanna Coffee di layar laptop di atas meja kayu kafe",
-        en: "Sanna Coffee website presentation on a laptop resting on an oak cafe table"
-      },
-      techStack: ["HTML5", "CSS3", "JavaScript", "Responsive Grid", "WhatsApp Order Flow"],
-      liveUrl: "",
+      clientType: { id: "Kedai Kopi, Bakery & Toko Ritel", en: "Coffee Shop, Bakery & Local Retail" },
+      teamRole: { id: "Sistem Kasir Custom, Stok & Dashboard Omzet", en: "Custom POS Cashier, Stock & Revenue Dashboard" },
+      techStack: ["Web POS", "Hitung Kembalian & QRIS", "Struk Digital", "Alert Stok Menipis"],
+      liveUrl: "demos/kopi-sanna-pos/index.html",
+      video: "assets/videos/demo-kopi-sanna-pos.mp4",
+      videoWebm: "assets/videos/demo-kopi-sanna-pos.webm",
+      poster: "assets/videos/poster-kopi-sanna-pos.jpg",
       summary: {
-        id: "Konsep website brand dan katalog menu untuk UMKM kopi lokal agar pelanggan mudah mengenal produk, lokasi, dan memesan biji kopi langsung via WhatsApp.",
-        en: "A brand website and digital menu concept for a local specialty coffee SME designed to clarify menu offerings, store details, and direct WhatsApp ordering."
+        id: "Rancangan sistem kasir (POS) berbasis web untuk kafe dan toko ritel agar pencatatan penjualan, pembayaran tunai/QRIS, struk digital, dan pemantauan stok harian berjalan cepat tanpa selisih.",
+        en: "A web-based POS cashier system blueprint for cafes and retail shops designed to speed up checkout, cash/QRIS payments, digital receipts, and daily inventory control."
       },
       contributionNote: {
-        id: "Status: Concept Project. Proyek ini dikembangkan oleh tim CLEOPATRA sebagai studi kasus kapabilitas untuk sektor kuliner & UMKM kopi, mencakup riset struktur informasi, desain UI responsif, hingga prototipe halaman web.",
-        en: "Status: Concept Project. Built by the CLEOPATRA team as a capability case study for the specialty coffee and SME sector, covering information architecture, responsive UI design, and front-end prototyping."
+        id: "Status: Live Demo Showcase. Anda dapat langsung membuka demo interaktif untuk mencoba transaksi kasir, hitung kembalian, cetak struk digital, hingga restok di dashboard pemilik.",
+        en: "Status: Live Demo Showcase. Open the interactive demo directly to test cashier checkout, change calculation, digital receipts, and live owner stock management."
       },
       caseStudy: {
         overview: {
-          id: "Sanna Coffee dirancang sebagai representasi bagaimana bisnis kedai kopi dan roastery lokal dapat mengubah profil media sosial yang tersebar menjadi satu website resmi yang rapi, hangat, dan langsung mendorong pemesanan.",
-          en: "Sanna Coffee was designed to show how a local coffee shop and roastery can unify scattered social media details into one clear website that builds brand trust and drives direct orders."
+          id: "Kopi Sanna POS memperlihatkan bagaimana toko fisik dan kedai kopi dapat berpindah dari pencatatan nota kertas atau aplikasi kasir kaku menuju sistem kasir custom yang ringan dibuka di tablet maupun HP.",
+          en: "Kopi Sanna POS demonstrates how physical shops and cafes can move away from paper notebooks or bloated subscription apps toward a fast custom web cashier usable on tablets and phones."
         },
         background: {
-          id: "Banyak UMKM kopi mengandalkan tautan bio sederhana atau katalog PDF yang berat dibuka di ponsel. Akibatnya, calon pembeli kesulitan melihat daftar biji kopi unggulan, jam operasional, dan cara pemesanan kemasan retail maupun hampers.",
-          en: "Many local coffee SMEs rely on basic link trees or heavy PDF menus that are awkward to read on phones. As a result, visitors struggle to check available beans, opening hours, and how to place retail or gift box orders."
+          id: "Banyak pemilik kafe dan toko ritel kesulitan mencocokkan uang di laci dengan catatan buku di akhir hari. Di sisi lain, aplikasi kasir pasaran sering terlalu rumit bagi karyawan baru atau membebankan biaya langganan tinggi untuk fitur yang jarang dipakai.",
+          en: "Many cafe and shop owners struggle to reconcile cash drawers against paper notes at closing time, while off-the-shelf POS apps often overwhelm staff or lock basic reports behind expensive monthly tiers."
         },
         challenges: {
           id: [
-            "Informasi menu minuman, biji kopi kemasan, dan lokasi kedai tidak terstruktur dalam satu tempat.",
-            "Pengalaman membuka katalog di perangkat seluler lambat dan memerlukan zoom berulang kali.",
-            "Tidak ada alur pemesanan cepat untuk pelanggan yang ingin membeli biji kopi secara langsung."
+            "Antrean melambat saat jam ramai karena kasir harus menghitung manual dan menulis nota satu per satu.",
+            "Pemilik toko baru sadar bahan atau produk best-seller habis ketika pelanggan sudah memesan.",
+            "Rekap omzet harian dan perbandingan pembayaran Tunai vs QRIS memakan waktu berjam-jam tiap minggu."
           ],
           en: [
-            "Menu items, packaged coffee beans, and cafe visit information were scattered across separate channels.",
-            "Mobile visitors faced slow-loading PDF menus that required constant pinching and zooming.",
-            "Customers lacked a clear, low-friction path to inquire or order roasted beans directly."
-          ]
-        },
-        objectives: {
-          id: [
-            "Menghadirkan identitas visual kedai kopi yang hangat dan modern tanpa mengorbankan keterbacaan.",
-            "Menyusun katalog menu dan biji kopi yang nyaman dipindai di layar ponsel.",
-            "Menghubungkan setiap produk unggulan langsung ke pesan WhatsApp otomatis berisi nama produk."
-          ],
-          en: [
-            "Establish a warm, modern coffee brand presence without sacrificing legibility.",
-            "Organize drinks and roasted bean offerings for effortless scanning on mobile screens.",
-            "Connect featured products directly to pre-filled WhatsApp ordering messages."
+            "Peak-hour queues slow down when cashiers calculate totals and write receipts manually.",
+            "Owners only discover best-selling items are out of stock after customers ask for them.",
+            "Reconciling daily cash versus QRIS totals takes hours of manual work every week."
           ]
         },
         solutions: {
-          id: "Kami merancang website satu ekosistem yang membagi informasi ke empat titik fokus: cerita singkat roastery, menu pilihan terstruktur berdasarkan kategori, informasi kunjungan kedai yang jelas, serta tombol pemesanan WhatsApp kontekstual.",
-          en: "We designed a focused multi-section website centered on four buyer needs: a concise roastery introduction, categorized signature menus, clear visit details, and contextual WhatsApp order buttons."
-        },
-        designProcess: {
-          id: "Proses desain dimulai dari pemetaan pertanyaan paling umum pelanggan kedai kopi (lokasi, jam buka, menu best-seller, dan cara beli biji kopi). Wireframe disusun mobile-first agar hierarki harga dan deskripsi rasa tetap ringkas, lalu dilanjutkan ke sistem tipografi hangat dan foto editorial beresolusi teroptimasi.",
-          en: "Design started by mapping the most common cafe visitor questions (location, opening hours, signature menu, and bean ordering). Wireframes were crafted mobile-first so flavor notes and pricing stayed scannable, followed by warm editorial typography and optimized photography."
-        },
-        developmentProcess: {
-          id: "Implementasi menggunakan HTML semantik, CSS modular dengan custom properties, dan JavaScript ringan untuk filter kategori menu serta generator pesan WhatsApp otomatis tanpa ketergantungan framework berat.",
-          en: "Implementation used semantic HTML, modular CSS custom properties, and lightweight JavaScript for menu category filtering and automated WhatsApp order message links without heavy framework overhead."
+          id: "Kami merancang antarmuka dua fokus: layar kasir super ringkas (pilih menu/varian dalam 2 ketukan, hitung kembalian tunai atau QRIS otomatis, cetak/kirim struk digital) serta dashboard pemilik untuk memantau omzet harian dan peringatan stok menipis secara real-time.",
+          en: "We structured two focused views: a clutter-free cashier screen (select item/variant in two taps, automated cash change or QRIS checkout, digital receipt) and an owner dashboard surfacing live daily revenue and low-stock alerts."
         },
         features: {
           id: [
-            "Katalog menu dan biji kopi dengan filter kategori cepat",
-            "Kartu informasi lokasi, jam buka, dan tautan peta langsung",
-            "Tombol pesan via WhatsApp dengan format pesan otomatis per item",
-            "Tampilan mobile-first dengan optimasi lazy loading gambar"
+            "Layar kasir cepat dengan kategori menu, varian ukuran/topping, dan keranjang live",
+            "Metode bayar Tunai (kalkulator kembalian otomatis), QRIS, dan Transfer Bank",
+            "Pratinjau struk digital siap cetak printer thermal atau kirim ke WhatsApp pelanggan",
+            "Dashboard pemilik: omzet hari ini, jumlah transaksi, menu terlaris, dan alert stok menipis"
           ],
           en: [
-            "Structured drinks and roasted bean catalog with quick category filtering",
-            "Clear visit block with opening hours and map direction link",
-            "Per-item WhatsApp order buttons with automated message pre-fill",
-            "Mobile-first responsive grid with lazy-loaded image assets"
+            "Fast cashier grid with categories, size/add-on variants, and live order cart",
+            "Cash (automated change calculator), QRIS, and Bank Transfer payment recording",
+            "Digital receipt preview ready for thermal printing or WhatsApp sharing",
+            "Owner dashboard showing today's revenue, transaction count, top sellers, and low-stock alerts"
           ]
         },
         result: {
-          id: "Menghasilkan blueprint website UMKM kuliner yang ringkas, mudah dipahami dalam beberapa detik pertama, serta memangkas langkah pemesanan pelanggan dari penelusuran menu hingga chat WhatsApp menjadi dua klik.",
-          en: "Delivered a concise SME food-and-beverage website blueprint that communicates the brand within seconds and reduces the customer journey from menu browsing to WhatsApp ordering to two clicks."
+          id: "Memberikan kendali penuh atas arus kas dan stok toko harian dalam tampilan sederhana yang bisa dipelajari kasir baru dalam hitungan menit.",
+          en: "Gives shop owners immediate visibility over daily cash flow and inventory in a clean interface new cashiers can learn in minutes."
         }
       }
     },
     {
-      slug: "passgo",
+      slug: "ruang-karya-interior",
       featured: false,
-      name: "PassGo",
-      category: "web-application",
-      filterKeys: ["web-application", "ui-ux"],
-      status: "self",
+      previewType: "company-profile",
+      name: "Ruang Karya Interior",
+      category: "company-profile",
+      filterKeys: ["company-profile"],
+      status: "demo",
       year: "2026",
-      clientType: { id: "Produk Digital Event & Tiket", en: "Event & Digital Ticketing Platform" },
-      teamRole: { id: "Product Design, UI System & Web App Architecture", en: "Product Design, UI System & Web App Architecture" },
-      image: "assets/images/project-passgo.jpg",
-      imageAlt: {
-        id: "Antarmuka aplikasi web PassGo untuk pengelolaan tiket acara di layar desktop dan ponsel",
-        en: "PassGo event ticketing web application shown across desktop monitor and smartphone"
-      },
-      techStack: ["HTML5", "CSS3", "JavaScript", "Component UI", "Form Validation"],
-      liveUrl: "",
+      clientType: { id: "Jasa Interior, Furnitur & Usaha Jasa Lokal", en: "Interior Studio, Furniture & Local Services" },
+      teamRole: { id: "Company Profile, Galeri Proyek & Booking WA", en: "Company Profile, Work Gallery & WhatsApp Booking" },
+      techStack: ["Company Profile", "Galeri Proyek", "Google Maps", "Form Booking WA"],
+      liveUrl: "demos/ruang-karya-interior/index.html",
+      video: "assets/videos/demo-ruang-karya-interior.mp4",
+      videoWebm: "assets/videos/demo-ruang-karya-interior.webm",
+      poster: "assets/videos/poster-ruang-karya-interior.jpg",
       summary: {
-        id: "Aplikasi web pengelolaan acara dan tiket digital yang dirancang untuk menyederhanakan pendaftaran peserta, verifikasi pass, dan pemantauan kuota acara.",
-        en: "A digital event ticketing web application designed to simplify attendee registration, pass validation, and capacity tracking for community and business events."
+        id: "Rancangan website company profile untuk bisnis jasa lokal agar portofolio pengerjaan, daftar layanan, dan jadwal survei/booking tampil meyakinkan dan langsung masuk ke WhatsApp.",
+        en: "A company profile website blueprint for local service businesses pairing a curated work gallery and transparent process with structured WhatsApp consultation booking."
       },
       contributionNote: {
-        id: "Status: Self-Initiated Project. PassGo adalah proyek inisiatif internal tim untuk mengeksplorasi alur aplikasi web pemesanan tiket yang cepat di perangkat mobile dengan validasi formulir yang ketat.",
-        en: "Status: Self-Initiated Project. PassGo was initiated internally by our team to design and engineer a resilient mobile-friendly ticketing and attendee registration web flow."
+        id: "Status: Live Demo Showcase. Buka demo interaktif untuk mencoba filter galeri proyek, detail spesifikasi ruang, kalkulator estimasi biaya, dan jadwal survei ke WhatsApp.",
+        en: "Status: Live Demo Showcase. Open the live demo to test project filtering, spec modals, the instant cost estimator, and WhatsApp survey booking."
       },
       caseStudy: {
         overview: {
-          id: "PassGo adalah aplikasi web tiket acara yang berfokus pada kecepatan pendaftaran peserta dan kemudahan penyelenggara mengelola kategori tiket (Reguler, VIP, atau Workshop) tanpa proses checkout yang berbelit.",
-          en: "PassGo is an event ticketing web application focused on fast attendee registration and clear ticket tier selection without convoluted multi-step checkouts."
+          id: "Ruang Karya Interior menunjukkan cara UMKM jasa lokal (seperti interior, klinik, catering, atau kontraktor) menyatukan foto hasil kerja yang tersebar di Instagram menjadi satu website resmi yang rapi dan siap menyaring calon klien serius.",
+          en: "Ruang Karya Interior shows how local service businesses (interiors, clinics, catering, contractors) turn scattered social posts into one structured official website that qualifies serious inquiries."
         },
         background: {
-          id: "Penyelenggara acara skala komunitas maupun seminar bisnis sering masih memakai formulir umum dan pencocokan bukti transfer secara manual, yang rawan salah input data serta memperlambat antrean registrasi ulang.",
-          en: "Community and business event organizers often rely on generic forms and manual spreadsheet checks, leading to registration errors and slow check-in queues on event day."
+          id: "Calon klien jasa sering ragu karena hanya melihat profil media sosial tanpa alamat jelas, tanpa rincian tahapan kerja, dan harus menunggu lama untuk sekadar tahu layanan apa saja yang tersedia.",
+          en: "Prospective service buyers often hesitate when a business only has a social page without clear scope details, transparent steps, or an organized way to book a consultation."
         },
         challenges: {
           id: [
-            "Formulir pendaftaran panjang membuat calon peserta batal menyelesaikan pemesanan di ponsel.",
-            "Informasi jadwal, lokasi, dan sisa kuota tiket tidak ditampilkan secara jelas sebelum pengisian data.",
-            "Peserta membutuhkan ringkasan tiket digital yang mudah diakses kembali saat hari acara."
+            "Admin menghabiskan banyak waktu menjawab pertanyaan dasar yang berulang di DM dan WA.",
+            "Foto hasil pengerjaan bagus tidak dilengkapi informasi jenis ruang, estimasi durasi, dan cakupan jasa.",
+            "Tidak ada alur booking jadwal survei atau konsultasi yang rapi."
           ],
           en: [
-            "Long, cluttered registration forms caused mobile attendees to abandon sign-ups.",
-            "Schedule, venue details, and ticket tier availability were unclear before starting registration.",
-            "Attendees needed a readable digital pass summary accessible immediately on event day."
-          ]
-        },
-        objectives: {
-          id: [
-            "Menyusun alur pemilihan tiket hingga konfirmasi peserta dalam satu antarmuka yang ringkas.",
-            "Menyediakan validasi formulir real-time beserta state loading dan error yang informatif.",
-            "Memastikan tampilan tiket digital terbaca jelas dengan kontras tinggi pada layar ponsel."
-          ],
-          en: [
-            "Compress ticket selection and attendee confirmation into a clear, guided web flow.",
-            "Provide real-time form validation with transparent loading and error feedback.",
-            "Ensure the resulting digital pass screen maintains high legibility on mobile devices."
+            "Admins lose hours repeating basic service explanations over DM and WhatsApp.",
+            "Strong project photos lack scope context such as room size, timeline, and deliverables.",
+            "No structured intake exists for booking site visits or initial consultations."
           ]
         },
         solutions: {
-          id: "Tim merancang sistem kartu acara terstruktur dengan filter kategori, panel pemilihan tiket transparan yang langsung menghitung ringkasan biaya, serta tampilan e-pass bersih berisi kode referensi unik.",
-          en: "Our team designed structured event cards with category filters, a transparent ticket selection summary that updates totals live, and a clean digital pass screen carrying a unique reference code."
-        },
-        designProcess: {
-          id: "Fokus utama berada pada kejelasan status dan hierarki angka. Kami menggunakan tipografi tabular untuk jadwal dan harga tiket, memisahkan langkah pemilihan tiket dari pengisian identitas peserta, serta menguji kontras warna pada kondisi layar terang.",
-          en: "Design prioritized state clarity and typographic hierarchy. We paired structured tabular typography for schedules and pricing, separated tier selection from attendee details, and verified WCAG contrast across interactive states."
-        },
-        developmentProcess: {
-          id: "Aplikasi dibangun dengan arsitektur JavaScript modular untuk pengelolaan state keranjang tiket, validasi input sisi klien, penyimpanan ringkasan sementara, dan desain responsif penuh mulai dari lebar layar 320px.",
-          en: "Built with modular JavaScript state management for ticket selection, client-side input validation, state persistence, and responsive layouts verified down to 320px viewports."
+          id: "Website disusun fokus pada empat hal yang dicari calon klien: bukti hasil kerja lengkap dengan detail pengerjaan, daftar paket layanan, alur kerja transparan dari survei hingga serah terima, dan form booking yang langsung merangkum kebutuhan klien ke WhatsApp.",
+          en: "The site centers on four buyer priorities: proof of completed work with real scope notes, clear service tiers, a transparent delivery sequence, and a booking form that formats inquiries directly into WhatsApp."
         },
         features: {
           id: [
-            "Katalog acara dengan pencarian dan filter kategori",
-            "Pemilih kategori tiket dengan kalkulasi ringkasan otomatis",
-            "Validasi formulir peserta dengan pesan error spesifik per kolom",
-            "Tampilan pass digital terstruktur siap digunakan saat registrasi ulang"
+            "Galeri hasil kerja terkurasi lengkap dengan kategori layanan dan detail ruang",
+            "Penjelasan tahapan kerja yang menenangkan calon klien sebelum DP",
+            "Blok lokasi Google Maps, jam operasional, dan kontak resmi usaha",
+            "Form booking jadwal survei/konsultasi otomatis terhubung ke WhatsApp admin"
           ],
           en: [
-            "Event directory with instant category filtering",
-            "Interactive ticket tier selector with live order summary calculation",
-            "Field-level attendee form validation with clear error guidance",
-            "High-contrast digital pass view ready for event check-in"
+            "Curated work gallery with service categories and project scope notes",
+            "Clear step-by-step process section that builds pre-deposit confidence",
+            "Google Maps location block, opening hours, and verified business channels",
+            "Structured site-visit booking form routed directly to admin WhatsApp"
           ]
         },
         result: {
-          id: "Menghasilkan prototipe aplikasi web fungsional yang membuktikan kemampuan tim CLEOPATRA menangani logika antarmuka interaktif, validasi data, dan pengalaman pengguna mobile pada produk berbasis transaksi.",
-          en: "Produced a functional web application prototype demonstrating CLEOPATRA's capability in interactive front-end state, resilient validation, and mobile usability for transaction-oriented products."
+          id: "Membantu bisnis jasa tampil jauh lebih profesional saat dicari di Google sekaligus membuat pesan masuk dari calon klien jauh lebih jelas dan siap ditindaklanjuti.",
+          en: "Positions local service firms credibly on Google while ensuring incoming client inquiries arrive structured and ready to quote."
         }
       }
     },
     {
-      slug: "karya-ruang",
+      slug: "karsa-goods",
       featured: false,
-      name: "Karya Ruang Studio",
-      category: "landing-page",
-      filterKeys: ["landing-page", "ui-ux", "web-development"],
-      status: "concept",
+      previewType: "ecommerce",
+      name: "Karsa Goods Store",
+      category: "ecommerce",
+      filterKeys: ["ecommerce"],
+      status: "demo",
       year: "2026",
-      clientType: { id: "Bisnis Interior & Furnitur Kustom", en: "Custom Furniture & Interior Business" },
-      teamRole: { id: "Visual Direction, Copy Structure & Landing Page", en: "Visual Direction, Copy Structure & Landing Page" },
-      image: "assets/images/project-karya-ruang.jpg",
-      imageAlt: {
-        id: "Tampilan landing page Karya Ruang Studio pada laptop di meja studio interior",
-        en: "Karya Ruang Studio landing page displayed on a laptop beside interior material swatches"
-      },
-      techStack: ["HTML5", "CSS3", "JavaScript", "SEO Metadata", "Lead Form"],
-      liveUrl: "",
+      clientType: { id: "Brand Fashion, Hampers & Produk Lokal", en: "Local Fashion, Gift Hampers & Retail Brand" },
+      teamRole: { id: "Toko Online Custom, Varian & Checkout Fleksibel", en: "Custom Online Store, Variants & Flexible Checkout" },
+      techStack: ["Katalog Produk", "Filter & Varian", "Keranjang & Voucher", "Checkout WA / Online"],
+      liveUrl: "demos/karsa-goods/index.html",
+      video: "assets/videos/demo-karsa-goods.mp4",
+      videoWebm: "assets/videos/demo-karsa-goods.webm",
+      poster: "assets/videos/poster-karsa-goods.jpg",
       summary: {
-        id: "Konsep landing page untuk bisnis interior dan furnitur kustom yang memadukan galeri proyek terkurasi dengan alur konsultasi survei lokasi.",
-        en: "A focused landing page concept for a custom interior and furniture business pairing curated spatial showcases with a structured site-visit consultation flow."
+        id: "Rancangan toko online e-commerce untuk brand produk lokal lengkap dengan filter kategori, pilihan varian ukuran/warna, keranjang otomatis, voucher promo, dan checkout cepat via WhatsApp.",
+        en: "An e-commerce storefront blueprint for local product brands featuring category filtering, size/color variants, live cart totals, promo codes, and flexible online or WhatsApp checkout."
       },
       contributionNote: {
-        id: "Status: Concept Project. Dikembangkan oleh CLEOPATRA Digital Studio untuk memperlihatkan pendekatan landing page bernilai tinggi bagi bisnis jasa dan manufaktur kustom.",
-        en: "Status: Concept Project. Created by CLEOPATRA Digital Studio to demonstrate a high-trust landing page framework for service and custom-craft businesses."
+        id: "Status: Live Demo Showcase. Buka demo interaktif untuk mencoba pilih varian, keranjang belanja, kode voucher HEMAT10 / ONGKIRFREE, serta simulasi checkout lengkap dan order WhatsApp.",
+        en: "Status: Live Demo Showcase. Open the live demo to test variant selection, shopping cart, promo codes HEMAT10 / ONGKIRFREE, and full or WhatsApp checkout."
       },
       caseStudy: {
         overview: {
-          id: "Karya Ruang Studio menunjukkan bagaimana bisnis jasa desain interior dan furnitur kustom dapat mempresentasikan kualitas pengerjaan sekaligus menyaring calon klien potensial melalui formulir konsultasi yang tepat.",
-          en: "Karya Ruang Studio illustrates how a custom interior and furniture business can showcase craftsmanship while qualifying leads through a structured consultation intake."
+          id: "Karsa Goods Store menggambarkan bagaimana UMKM fashion, kuliner kemasan, atau hampers dapat mengubah pengikut Instagram dan TikTok menjadi pembeli langsung di website toko sendiri tanpa tergerus biaya admin marketplace.",
+          en: "Karsa Goods Store illustrates how local fashion, packaged food, or gift brands convert Instagram and TikTok traffic into direct website orders without steep marketplace fees."
         },
         background: {
-          id: "Pelaku bisnis interior sering menerima banyak pesan masuk yang hanya menanyakan harga umum tanpa informasi ukuran ruang atau kebutuhan material, sehingga waktu tim banyak habis pada tahap penyaringan awal.",
-          en: "Interior businesses frequently receive vague pricing inquiries lacking room dimensions or scope details, consuming significant team time during initial qualification."
+          id: "Pembeli dari media sosial sering batal beli karena harus menanyakan ketersediaan ukuran, warna, dan total harga plus ongkir lewat chat yang baru dibalas beberapa jam kemudian.",
+          en: "Social media shoppers frequently drop off when they have to message an admin just to verify available sizes, colors, and shipping totals."
         },
         challenges: {
           id: [
-            "Portofolio foto ruangan belum dilengkapi konteks kebutuhan klien dan ruang lingkup pengerjaan.",
-            "Calon klien belum memahami tahapan kerja dari survei lokasi hingga instalasi.",
-            "Saluran kontak tidak menangkap detail jenis ruangan dan estimasi jadwal pengerjaan."
+            "Pembeli tidak bisa langsung melihat ketersediaan varian dan total belanja secara mandiri.",
+            "Potongan biaya admin marketplace terus menekan margin keuntungan UMKM.",
+            "Saat promo ramai, admin kewalahan merekap format order manual dari ratusan chat."
           ],
           en: [
-            "Room galleries lacked context on client requirements and project scope.",
-            "Prospective clients were unsure how the workflow progressed from site survey to installation.",
-            "Existing contact channels failed to capture room type or target timeline upfront."
-          ]
-        },
-        objectives: {
-          id: [
-            "Menampilkan hasil pengerjaan ruang secara editorial dengan ruang napas visual yang lega.",
-            "Menjelaskan alur layanan 4 tahap dari konsultasi hingga serah terima secara transparan.",
-            "Menyediakan formulir permintaan survei yang ringkas namun cukup informatif bagi tim sales."
-          ],
-          en: [
-            "Present completed interior work in an editorial layout with generous visual breathing room.",
-            "Explain the four-step delivery process from consultation to handover transparently.",
-            "Provide a concise site-visit request form that captures essential scope details upfront."
+            "Shoppers cannot self-check variant stock and order totals instantly.",
+            "Rising marketplace commissions squeeze local brand profit margins.",
+            "During promos, admins struggle to manually copy order details from busy chat threads."
           ]
         },
         solutions: {
-          id: "Kami menyusun landing page bergaya editorial dengan fokus pada tiga elemen: studi proyek berformat ringkas (luas ruang, material, durasi), penjelasan tahapan kerja transparan, dan CTA jadwal konsultasi terstruktur.",
-          en: "We crafted an editorial landing page centered on three elements: concise project specs (room area, materials, duration), a transparent delivery process, and a structured consultation request flow."
-        },
-        designProcess: {
-          id: "Menggunakan palet netral hangat agar foto material kayu dan kain tetap menjadi pusat perhatian. Komposisi dibuat bervariasi antara bagian galeri besar dan daftar proses kerja agar halaman tidak terasa monoton.",
-          en: "Applied a warm neutral palette so wood and textile photography stayed the focal point. Section rhythm alternated between full-width spatial highlights and structured process rows to avoid template monotony."
-        },
-        developmentProcess: {
-          id: "Dibangun secara statis dengan struktur heading semantik, rasio aspek gambar terkunci untuk mencegah layout shift (CLS), serta validasi formulir konsultasi sisi klien.",
-          en: "Built as a lightweight static page with semantic headings, locked image aspect ratios to prevent layout shift (CLS), and clean client-side consultation form validation."
+          id: "Kami merancang toko online ringan bergaya editorial yang cepat dibuka dari link bio HP: pembeli tinggal cari produk, pilih varian, masukkan keranjang, pakai kode promo, lalu pilih checkout standar atau kirim rincian keranjang otomatis ke WhatsApp.",
+          en: "We designed a fast, mobile-first editorial storefront built for social bio links: shoppers filter products, pick variants, apply promo codes, and complete either standard checkout or one-tap WhatsApp order summary."
         },
         features: {
           id: [
-            "Galeri proyek editorial lengkap dengan metadata ruang dan material",
-            "Bagian alur kerja jasa dari konsultasi awal hingga instalasi",
-            "Formulir permintaan konsultasi dengan pilihan jenis ruang dan anggaran opsional",
-            "Optimasi SEO lokal dan Open Graph untuk dibagikan di WhatsApp maupun media sosial"
+            "Katalog produk dengan pencarian cepat, filter kategori, dan status stok varian",
+            "Keranjang belanja otomatis lengkap dengan perhitungan subtotal dan kode voucher",
+            "Dua jalur checkout fleksibel: formulir checkout lengkap & order cepat via WhatsApp",
+            "Tampilan mobile-first ringan yang nyaman dibuka lewat browser Instagram/TikTok"
           ],
           en: [
-            "Editorial project showcase paired with room dimension and material metadata",
-            "Transparent service timeline from initial consultation to installation",
-            "Structured consultation intake form with room type and optional budget range",
-            "Technical SEO and Open Graph metadata tuned for WhatsApp and social sharing"
+            "Product catalog with instant search, category filters, and variant stock visibility",
+            "Live shopping cart with automatic subtotal calculation and voucher support",
+            "Dual checkout flexibility: full checkout form or one-tap WhatsApp order summary",
+            "Lightweight mobile-first experience tuned for in-app social browsers"
           ]
         },
         result: {
-          id: "Menghasilkan konsep landing page yang memosisikan bisnis furnitur kustom secara lebih profesional sekaligus membantu tim menerima inquiry yang lebih terarah sejak pesan pertama.",
-          en: "Delivered a polished landing page concept that elevates perceived craft while equipping the business to receive clearer, better-qualified inquiries from the first message."
+          id: "Memungkinkan toko menerima pesanan mandiri 24 jam dengan margin lebih sehat serta pengalaman belanja yang terasa setara brand besar.",
+          en: "Enables 24/7 self-serve ordering with healthier margins and a shopping experience that elevates perceived brand quality."
+        }
+      }
+    },
+    {
+      slug: "selaras-booking",
+      featured: false,
+      previewType: "custom-system",
+      name: "Selaras Booking & Antrean",
+      category: "custom-system",
+      filterKeys: ["custom-system"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Klinik, Salon, Barbershop & Jasa Reservasi", en: "Clinics, Salons, Barbershops & Service Studios" },
+      teamRole: { id: "Sistem Custom Booking Anti-Bentrok & Panel Antrean Live", en: "Custom Conflict-Free Booking & Live Queue System" },
+      techStack: ["Booking Slot Anti-Bentrok", "Panel Resepsionis Live", "Nomor Antrean Otomatis", "Pengingat WA"],
+      liveUrl: "demos/selaras-booking/index.html",
+      video: "assets/videos/demo-selaras-booking.mp4",
+      videoWebm: "assets/videos/demo-selaras-booking.webm",
+      poster: "assets/videos/poster-selaras-booking.jpg",
+      summary: {
+        id: "Contoh sistem custom reservasi jadwal dan antrean live (cocok untuk klinik, salon, bengkel, maupun jasa servis) agar jadwal tidak bentrok dan resepsionis mudah memantau giliran pelanggan.",
+        en: "A custom online scheduling and live queue system demo (ideal for clinics, salons, workshops, and repair services) that prevents double-booking and streamlines front-desk operations."
+      },
+      contributionNote: {
+        id: "Status: Live Demo Showcase. Buka demo interaktif untuk mencoba booking jam dari sisi pelanggan, mengunci slot anti-bentrok, lalu kelola antrean live dari Panel Resepsionis.",
+        en: "Status: Live Demo Showcase. Open the live demo to book a time slot as a customer, see automatic slot locking, and manage the live queue from the Receptionist Panel."
+      },
+      caseStudy: {
+        overview: {
+          id: "Selaras Booking & Antrean memperlihatkan bagaimana tim kami membangun sistem operasional custom yang tidak tersedia di template website biasa: menyatukan reservasi pelanggan di HP dengan papan antrean resepsionis secara langsung.",
+          en: "Selaras Booking & Queue demonstrates how our team builds tailored operational systems beyond standard websites, connecting mobile customer scheduling directly with a live front-desk queue board."
+        },
+        background: {
+          id: "Banyak klinik lokal, salon, barbershop, hingga bengkel masih mencatat janji temu di buku agenda atau chat WhatsApp. Akibatnya jadwal sering bentrok, pelanggan menunggu terlalu lama di ruang tunggu, dan admin kewalahan mengirim pengingat satu per satu.",
+          en: "Many local clinics, salons, barbershops, and workshops still log appointments in paper notebooks or chat threads, leading to double-bookings, long waiting times, and stressed receptionists."
+        },
+        challenges: {
+          id: [
+            "Jadwal dua pelanggan sering bentrok pada jam dan petugas yang sama karena pencatatan manual.",
+            "Pelanggan tidak tahu slot jam mana yang masih kosong sehingga harus bolak-balik chat admin.",
+            "Pemilik usaha sulit memantau jumlah kunjungan harian dan status layanan yang sedang berjalan."
+          ],
+          en: [
+            "Two customers often get booked into the same slot due to manual notebook scheduling.",
+            "Customers have to message back and forth just to ask which appointment hours are still open.",
+            "Business owners lack clear visibility into daily bookings and live service status."
+          ]
+        },
+        solutions: {
+          id: "Kami merancang sistem dua sisi dalam satu web ringan: halaman Booking Pelanggan yang menampilkan slot jam tersedia secara real-time (otomatis mengunci slot setelah dipesan), serta Panel Resepsionis untuk memanggil antrean, mengubah status layanan, dan mengirim pengingat WhatsApp dalam 1 klik.",
+          en: "We engineered a dual-mode web system: a Customer Booking flow showing real-time open time slots (auto-locking booked slots), paired with a Receptionist Panel to call queues, update service states, and trigger one-click WhatsApp reminders."
+        },
+        features: {
+          id: [
+            "Pilihan layanan dengan durasi & estimasi biaya jelas serta pilihan praktisi/petugas",
+            "Pemilih slot jam anti-bentrok yang langsung terkunci otomatis setelah booking berhasil",
+            "Nomor antrean otomatis lengkap dengan bukti reservasi siap simpan ke WhatsApp",
+            "Panel Resepsionis dengan KPI kunjungan, update status live (Menunggu / Dilayani / Selesai), dan pengingat WA"
+          ],
+          en: [
+            "Service picker with clear duration, estimated fee, and staff selection",
+            "Conflict-free time slot grid that locks automatically upon confirmation",
+            "Instant queue ticket generation with WhatsApp confirmation handoff",
+            "Receptionist dashboard with live status controls (Waiting / Serving / Done) and WhatsApp reminders"
+          ]
+        },
+        result: {
+          id: "Membuktikan kemampuan tim CLEOPATRA membangun sistem operasional bisnis custom yang rapi, cepat dipelajari staf, dan bisa disesuaikan untuk berbagai industri jasa maupun operasional UMKM.",
+          en: "Demonstrates CLEOPATRA's ability to engineer custom operational software that staff learn quickly and that adapts cleanly to diverse service and SME workflows."
         }
       }
     }

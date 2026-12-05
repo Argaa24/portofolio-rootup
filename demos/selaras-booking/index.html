@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selaras Booking &amp; Antrean | Live Demo Sistem Custom UMKM</title>
+  <meta name="description" content="Demo interaktif sistem custom booking jadwal online, antrean live, dan panel resepsionis untuk klinik, salon, barbershop, atau bengkel buatan CLEOPATRA Digital Studio.">
+  <meta name="theme-color" content="#17213A">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F8FC;
+      --surface: #FFFFFF;
+      --soft: #EEF2FA;
+      --ink: #17213A;
+      --muted: #586580;
+      --indigo: #2F49C8;
+      --indigo-hover: #243AA6;
+      --indigo-soft: #E8EEFD;
+      --ok: #0F766E;
+      --ok-soft: #E0F5F2;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --border: rgba(23, 33, 58, 0.11);
+      --border-strong: rgba(23, 33, 58, 0.24);
+      --font-sans: 'Outfit', -apple-system, sans-serif;
+      --font-ui: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    .demo-ribbon {
+      background: #101729;
+      color: #F6F8FC;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .demo-ribbon a { color: #9BB2FA; font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .disclaimer-bar {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.7rem; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--indigo);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .brand-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.05rem; margin: 0; line-height: 1.15; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .live-queue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    /* Booking View */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .booking-layout > * { min-width: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 24px rgba(23, 33, 58, 0.04);
+      max-width: 100%;
+    }
+    .step-title {
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .srv-card {
+      padding: 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .srv-card[aria-pressed="true"] {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+    .srv-name { font-weight: 700; font-size: 0.9rem; }
+    .srv-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+    .slot-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem;
+    }
+    .slot-btn span { font-size: 0.62rem; font-family: var(--font-ui); color: var(--muted); }
+    .slot-btn[aria-pressed="true"] {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .slot-btn[aria-pressed="true"] span { color: #DCE4FD; }
+    .slot-btn.is-booked {
+      background: var(--soft);
+      border-style: dashed;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.38rem; }
+    .field label { font-size: 0.82rem; font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 16px;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 86px;
+      background: var(--ink);
+      color: #F6F8FC;
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .summary-card h2 { font-family: var(--font-sans); font-size: 1.2rem; margin: 0; }
+    .sum-list { display: grid; gap: 0.6rem; font-size: 0.86rem; color: #C1CBE0; }
+    .sum-row { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 0.5rem; }
+    .sum-row strong { color: #FFFFFF; text-align: right; }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 10px;
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--indigo-hover); }
+
+    .ticket-ok {
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--ok-soft);
+      color: #0D4B46;
+      border: 1px solid var(--ok);
+      font-size: 0.85rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .btn-wa {
+      min-height: 42px;
+      border-radius: 8px;
+      background: var(--ok);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+    }
+
+    /* Admin Receptionist Panel */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+    .kpi span { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .kpi strong { display: block; font-family: var(--font-sans); font-size: 1.65rem; margin-top: 0.25rem; }
+
+    .queue-list { display: grid; gap: 0.8rem; }
+    .q-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .q-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+    .st-wait { background: var(--warn-soft); color: var(--warn); }
+    .st-active { background: var(--indigo-soft); color: var(--indigo); }
+    .st-done { background: var(--ok-soft); color: var(--ok); }
+    .q-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .btn-sm.is-accent { background: var(--indigo); border-color: var(--indigo); color: #FFFFFF; }
+    .btn-sm.is-ok { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
+
+    @media (max-width: 960px) {
+      .booking-layout { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .service-grid, .form-grid, .kpi-row { grid-template-columns: 1fr; }
+      .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card, .summary-card { padding: 1.15rem; }
+      .shell { padding: 1rem 0.85rem 3rem; }
+      .mode-switch { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Showcase</strong> · Sistem Custom Booking &amp; Antrean oleh CLEOPATRA Digital Studio</span>
+    <div class="demo-ribbon-links">
+      <a href="../../projects.html">← Kembali ke Portofolio</a>
+      <a href="../../contact.html?service=custom-system">Ingin Sistem Custom Seperti Ini?</a>
+    </div>
+  </div>
+  <div class="disclaimer-bar">
+    <strong>Disclaimer:</strong> Halaman ini adalah simulasi sistem custom (cocok untuk klinik, salon, bengkel, &amp; jasa reservasi); seluruh jadwal dan nama praktisi hanya bersifat ilustrasi.
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SC</div>
+        <div>
+          <h1 class="brand-title">Selaras Booking System</h1>
+          <div class="brand-sub">Reservasi Jadwal · Antrean Live · Pengingat WA</div>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Pilih mode sistem">
+        <button type="button" class="mode-btn" id="btn-mode-guest" aria-pressed="true">Booking Pelanggan</button>
+        <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Panel Resepsionis</button>
+      </div>
+
+      <span class="live-queue-pill" id="live-queue-pill">Antrean Aktif: #SLR-012</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- MODE 1: CUSTOMER BOOKING -->
+    <section id="view-guest" class="booking-layout" aria-label="Formulir booking pelanggan">
+      <div class="card">
+        <h2 class="step-title"><span class="step-badge">1</span> Pilih Layanan &amp; Praktisi</h2>
+        <div class="service-grid" id="service-grid"></div>
+
+        <div class="form-grid" style="margin-bottom:1.5rem;">
+          <div class="field">
+            <label for="f-staff">Pilih Praktisi / Petugas</label>
+            <select id="f-staff">
+              <option value="drg. Rania Putri (Ruang 1)">drg. Rania Putri (Ruang 1)</option>
+              <option value="drg. Bagas Mahendra (Ruang 2)">drg. Bagas Mahendra (Ruang 2)</option>
+              <option value="Siapa saja yang tersedia lebih cepat">Siapa saja yang tersedia lebih cepat</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-date">Tanggal Kunjungan</label>
+            <input type="date" id="f-date">
+          </div>
+        </div>
+
+        <h2 class="step-title"><span class="step-badge">2</span> Pilih Jam Tersedia (Anti-Bentrok)</h2>
+        <div class="slot-grid" id="slot-grid"></div>
+
+        <h2 class="step-title"><span class="step-badge">3</span> Data Pelanggan</h2>
+        <form id="booking-form" class="form-grid">
+          <div class="field">
+            <label for="f-name">Nama Lengkap</label>
+            <input type="text" id="f-name" required placeholder="Contoh: Dimas Saputra">
+          </div>
+          <div class="field">
+            <label for="f-phone">Nomor WhatsApp (untuk pengingat)</label>
+            <input type="tel" id="f-phone" required placeholder="0812xxxxxxxx">
+          </div>
+        </form>
+      </div>
+
+      <aside class="summary-card" aria-label="Ringkasan reservasi">
+        <h2>Ringkasan Booking</h2>
+        <div class="sum-list tabular">
+          <div class="sum-row"><span>Layanan</span><strong id="sum-srv">-</strong></div>
+          <div class="sum-row"><span>Durasi</span><strong id="sum-dur">-</strong></div>
+          <div class="sum-row"><span>Praktisi</span><strong id="sum-staff">-</strong></div>
+          <div class="sum-row"><span>Jadwal</span><strong id="sum-slot">Pilih jam</strong></div>
+          <div class="sum-row"><span>Estimasi Biaya</span><strong id="sum-price">Rp 0</strong></div>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-confirm">Konfirmasi &amp; Ambil Nomor Antrean</button>
+
+        <div class="ticket-ok" id="ticket-ok" hidden role="status">
+          <strong id="ticket-code">Booking Berhasil!</strong>
+          <span id="ticket-desc"></span>
+          <a class="btn-wa" id="ticket-wa" href="#" target="_blank" rel="noopener noreferrer">Simpan Bukti Booking ke WhatsApp</a>
+          <button type="button" class="btn-sm" id="btn-jump-admin" style="width:100%;">Lihat Masuk di Panel Resepsionis →</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MODE 2: RECEPTIONIST LIVE QUEUE -->
+    <section id="view-admin" hidden aria-label="Panel resepsionis dan antrean live">
+      <div class="kpi-row tabular">
+        <div class="kpi"><span>Total Booking Hari Ini</span><strong id="kpi-total">0</strong></div>
+        <div class="kpi"><span>Sedang Dilayani</span><strong id="kpi-active" style="color:var(--indigo);">0</strong></div>
+        <div class="kpi"><span>Menunggu</span><strong id="kpi-wait" style="color:var(--warn);">0</strong></div>
+        <div class="kpi"><span>Selesai</span><strong id="kpi-done" style="color:var(--ok);">0</strong></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;">
+          <h2 style="font-family:var(--font-sans);font-size:1.15rem;margin:0;">Daftar Antrean Live Hari Ini</h2>
+          <span style="font-size:0.8rem;color:var(--muted);">Klik tombol status untuk simulasi alur kerja resepsionis</span>
+        </div>
+        <div class="queue-list" id="queue-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+      const services = [
+        { id: "scaling", name: "Scaling & Pembersihan Karang", dur: "45 menit", price: 250000 },
+        { id: "tambal", name: "Konsultasi & Tambal Estetis", dur: "40 menit", price: 320000 },
+        { id: "bleaching", name: "Perawatan Bleaching Cerah", dur: "60 menit", price: 850000 },
+        { id: "kontrol", name: "Kontrol Rutin / Behel", dur: "30 menit", price: 175000 }
+      ];
+
+      const slots = [
+        { time: "09:00", booked: true },
+        { time: "10:00", booked: true },
+        { time: "11:00", booked: false },
+        { time: "13:00", booked: false },
+        { time: "14:00", booked: true },
+        { time: "15:00", booked: false },
+        { time: "16:00", booked: false },
+        { time: "17:00", booked: false }
+      ];
+
+      const queue = [
+        { code: "SLR-011", name: "Anita Kusuma", phone: "08123450011", service: "Kontrol Rutin / Behel", staff: "drg. Rania Putri (Ruang 1)", time: "09:00", status: "done" },
+        { code: "SLR-012", name: "Rizky Fadillah", phone: "08123450012", service: "Scaling & Pembersihan Karang", staff: "drg. Rania Putri (Ruang 1)", time: "10:00", status: "active" },
+        { code: "SLR-013", name: "Dewi Lestari", phone: "08123450013", service: "Konsultasi & Tambal Estetis", staff: "drg. Bagas Mahendra (Ruang 2)", time: "14:00", status: "wait" }
+      ];
+      let nextNum = 14;
+      let selectedService = services[0];
+      let selectedSlot = "11:00";
+
+      const dateInput = document.getElementById("f-date");
+      dateInput.value = new Date().toISOString().split("T")[0];
+
+      const staffSelect = document.getElementById("f-staff");
+      const nameInput = document.getElementById("f-name");
+      const phoneInput = document.getElementById("f-phone");
+
+      function renderServices() {
+        const el = document.getElementById("service-grid");
+        el.innerHTML = services
+          .map(
+            (s) => `
+            <button type="button" class="srv-card" data-sid="${s.id}" aria-pressed="${selectedService.id === s.id}">
+              <span class="srv-name">${s.name}</span>
+              <span class="srv-meta"><span>${s.dur}</span><strong class="tabular" style="color:var(--indigo);">${rp(s.price)}</strong></span>
+            </button>
+          `
+          )
+          .join("");
+        el.querySelectorAll("[data-sid]").forEach((b) => {
+          b.addEventListener("click", () => {
+            selectedService = services.find((x) => x.id === b.getAttribute("data-sid")) || services[0];
+            renderServices();
+            renderSummary();
+          });
+        });
+      }
+
+      function renderSlots() {
+        const el = document.getElementById("slot-grid");
+        el.innerHTML = slots
+          .map(
+            (sl) => `
+            <button type="button" class="slot-btn ${sl.booked ? "is-booked" : ""}" data-time="${sl.time}" aria-pressed="${selectedSlot === sl.time}" ${sl.booked ? "disabled" : ""}>
+              ${sl.time}
+              <span>${sl.booked ? "Penuh" : "Tersedia"}</span>
+            </button>
+          `
+          )
+          .join("");
+        el.querySelectorAll("[data-time]").forEach((b) => {
+          b.addEventListener("click", () => {
+            selectedSlot = b.getAttribute("data-time");
+            renderSlots();
+            renderSummary();
+          });
+        });
+      }
+
+      function renderSummary() {
+        document.getElementById("sum-srv").textContent = selectedService.name;
+        document.getElementById("sum-dur").textContent = selectedService.dur;
+        document.getElementById("sum-staff").textContent = staffSelect.value;
+        document.getElementById("sum-slot").textContent = selectedSlot ? `${dateInput.value} · ${selectedSlot} WIB` : "Pilih jam tersedia";
+        document.getElementById("sum-price").textContent = rp(selectedService.price);
+        document.getElementById("btn-confirm").disabled = !selectedSlot;
+      }
+
+      function renderAdmin() {
+        const active = queue.filter((q) => q.status === "active");
+        const wait = queue.filter((q) => q.status === "wait");
+        const done = queue.filter((q) => q.status === "done");
+
+        document.getElementById("kpi-total").textContent = queue.length;
+        document.getElementById("kpi-active").textContent = active.length;
+        document.getElementById("kpi-wait").textContent = wait.length;
+        document.getElementById("kpi-done").textContent = done.length;
+        document.getElementById("live-queue-pill").textContent =
+          active.length ? `Antrean Aktif: #${active[0].code}` : "Antrean Aktif: Siap Panggil";
+
+        const stMap = {
+          wait: { cls: "st-wait", txt: "Menunggu" },
+          active: { cls: "st-active", txt: "Sedang Dilayani" },
+          done: { cls: "st-done", txt: "Selesai" }
+        };
+
+        document.getElementById("queue-list").innerHTML = queue
+          .map((q, idx) => {
+            const st = stMap[q.status];
+            const waText = `Halo Kak ${q.name}, pengingat jadwal reservasi Selaras (#${q.code}) pukul ${q.time} WIB untuk ${q.service} bersama ${q.staff}.`;
+            return `
+              <div class="q-item">
+                <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+                  <span class="q-code">#${q.code}</span>
+                  <div>
+                    <div style="font-weight:700;">${q.name} · <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--indigo);">${q.time} WIB</span></div>
+                    <div style="font-size:0.8rem;color:var(--muted);">${q.service} · ${q.staff}</div>
+                  </div>
+                  <span class="status-pill ${st.cls}">${st.txt}</span>
+                </div>
+                <div class="q-actions">
+                  ${q.status === "wait" ? `<button type="button" class="btn-sm is-accent" data-set="${idx}:active">Panggil / Layani</button>` : ""}
+                  ${q.status === "active" ? `<button type="button" class="btn-sm is-ok" data-set="${idx}:done">Tandai Selesai</button>` : ""}
+                  <a class="btn-sm" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer">Pengingat WA</a>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-set]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [i, nextSt] = btn.getAttribute("data-set").split(":");
+            queue[Number(i)].status = nextSt;
+            renderAdmin();
+          });
+        });
+      }
+
+      [staffSelect, dateInput].forEach((el) => el.addEventListener("change", renderSummary));
+
+      document.getElementById("btn-confirm").addEventListener("click", () => {
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        if (!name || !phone) {
+          if (!name) nameInput.focus();
+          else phoneInput.focus();
+          return;
+        }
+        const slotObj = slots.find((s) => s.time === selectedSlot);
+        if (!slotObj || slotObj.booked) return;
+
+        slotObj.booked = true;
+        const code = "SLR-0" + nextNum++;
+        queue.push({
+          code,
+          name,
+          phone,
+          service: selectedService.name,
+          staff: staffSelect.value,
+          time: selectedSlot,
+          status: "wait"
+        });
+
+        const msg =
+          `Konfirmasi Booking Selaras (#${code})\n` +
+          `Nama: ${name}\nLayanan: ${selectedService.name}\nPraktisi: ${staffSelect.value}\nJadwal: ${dateInput.value} pukul ${selectedSlot} WIB`;
+
+        document.getElementById("ticket-code").textContent = `Nomor Antrean #${code} Terdaftar!`;
+        document.getElementById("ticket-desc").textContent =
+          `${name} · ${selectedService.name} pukul ${selectedSlot} WIB. Slot jam ${selectedSlot} otomatis terkunci agar tidak bentrok.`;
+        document.getElementById("ticket-wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+        document.getElementById("ticket-ok").hidden = false;
+
+        const nextFree = slots.find((s) => !s.booked);
+        selectedSlot = nextFree ? nextFree.time : "";
+        nameInput.value = "";
+        phoneInput.value = "";
+        renderSlots();
+        renderSummary();
+        renderAdmin();
+      });
+
+      const btnGuest = document.getElementById("btn-mode-guest");
+      const btnAdmin = document.getElementById("btn-mode-admin");
+      const viewGuest = document.getElementById("view-guest");
+      const viewAdmin = document.getElementById("view-admin");
+
+      const showAdmin = () => {
+        btnGuest.setAttribute("aria-pressed", "false");
+        btnAdmin.setAttribute("aria-pressed", "true");
+        viewGuest.hidden = true;
+        viewAdmin.hidden = false;
+        renderAdmin();
+      };
+
+      btnGuest.addEventListener("click", () => {
+        btnGuest.setAttribute("aria-pressed", "true");
+        btnAdmin.setAttribute("aria-pressed", "false");
+        viewGuest.hidden = false;
+        viewAdmin.hidden = true;
+      });
+      btnAdmin.addEventListener("click", showAdmin);
+      document.getElementById("btn-jump-admin").addEventListener("click", showAdmin);
+
+      renderServices();
+      renderSlots();
+      renderSummary();
+      renderAdmin();
+    })();
+  </script>
+</body>
+</html>
