@@ -1,15 +1,15 @@
-# CLEOPATRA Digital Studio - Portfolio Website (MVP v1.0)
+# RootUp.dev - Portfolio Website (UMKM & Toko Custom Systems)
 
-Website portofolio bilingual (**Bahasa Indonesia & English**) untuk **CLEOPATRA Digital Studio**, dibangun berdasarkan PRD v1.0 dengan fokus pada pembuktian kapabilitas melalui studi kasus, penjelasan layanan berorientasi bisnis, dan konversi lead via WhatsApp serta Contact Form.
+Website portofolio bilingual (**Bahasa Indonesia & English**) dengan tema **Warm Minimalist + Forest Green**, dirancang khusus untuk membangun kepercayaan calon klien UMKM dan toko fisik yang dijangkau lewat WhatsApp dan Instagram.
 
 ## Struktur Halaman
 
-- `index.html` - Homepage (8 section: Hero, About CLEOPATRA, Services, Selected Projects, Why Choose Us, Our Workflow, Our Team, Contact CTA)
-- `about.html` - Profil studio, visi, nilai utama, dan tim inti
-- `services.html` - Detail layanan (Web Development, UI/UX Design, Landing Page, Web Application)
-- `projects.html` - Daftar portofolio lengkap dengan filter kategori dan legenda status proyek
-- `project-detail.html` - Halaman Case Study terstruktur 10 bagian (`?slug=sanna-coffee`, `passgo`, `karya-ruang`)
-- `contact.html` - Kanal WhatsApp langsung dan formulir inquiry tervalidasi
+- `index.html` - Beranda (Hero kontras dengan pratinjau interaktif 3 sistem, 3 Jalur Solusi UMKM, Showcase & Demo Sistem, Kenapa Custom, Alur Kerja Aman, Tim Asli 3-5 Orang, FAQ UMKM, CTA WhatsApp + tombol WA mengambang)
+- `services.html` - Rincian solusi custom (Company Profile & Booking, Sistem Kasir POS & Stok, Toko Online E-Commerce, Integrasi Custom)
+- `projects.html` - Daftar showcase dengan filter kategori dan keterangan status transparan
+- `project-detail.html` - Detail showcase fitur & dampak bisnis (`?slug=kopi-sanna-pos`, `ruang-karya-interior`, `karsa-goods`)
+- `about.html` - Cara pandang tim, prinsip kerja, dan profil tim inti
+- `contact.html` - Konsultasi langsung WhatsApp dan formulir kebutuhan singkat tervalidasi
 
 ## Menjalankan Secara Lokal
 
@@ -21,10 +21,11 @@ python -m http.server 8000
 
 Lalu buka `http://localhost:8000`.
 
-## Konfigurasi Sebelum Rilis (PRD Bagian 15)
+## Konfigurasi Sebelum Dibagikan ke Klien
 
-Perbarui data pada `assets/js/data.js` (`CLEOPATRA_DATA.config` dan `team`) serta domain produksi pada `sitemap.xml` dan `robots.txt`:
+Perbarui `assets/js/data.js` (`ROOTUP_DATA.config`, `team`, dan `projects`):
 
-1. Ganti `whatsappNumber`, `email`, dan tautan `socials` dengan kontak resmi studio.
-2. Opsional: isi `formEndpoint` dengan URL Formspree atau Web3Forms untuk penerusan email otomatis.
-3. Sesuaikan daftar anggota tim dan tambahkan `liveUrl` pada proyek yang sudah tayang publik.
+1. Ganti `brandName` (jika berubah), `whatsappNumber`, `email`, `location`, dan `socials` dengan kontak resmi tim.
+2. Ganti nama, peran, dan tambahkan path foto asli anggota tim di `team[i].photo`.
+3. Setelah Tahap B selesai, isi `liveUrl` pada setiap proyek di `projects` agar tombol demo mengarah ke live demo interaktif.
+4. Opsional: isi `formEndpoint` dengan URL Formspree atau Web3Forms untuk penerusan email otomatis.
