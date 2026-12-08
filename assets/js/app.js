@@ -348,7 +348,15 @@
       }
       const waFloat = document.querySelector(".wa-float");
       if (waFloat) {
-        waFloat.classList.toggle("is-visible", scrollY > 360);
+        const isHome = document.body.getAttribute("data-page") === "home";
+        const pastHero = !isHome || scrollY > 360;
+        const ctaEl = document.querySelector(".cta-band");
+        const footerEl = document.querySelector(".site-footer");
+        const vh = window.innerHeight;
+        const nearCta = Boolean(ctaEl && ctaEl.getBoundingClientRect().top < vh - 32);
+        const nearFooter = Boolean(footerEl && footerEl.getBoundingClientRect().top < vh - 16);
+        const drawerOpen = document.body.classList.contains("drawer-open");
+        waFloat.classList.toggle("is-visible", pastHero && !nearCta && !nearFooter && !drawerOpen);
       }
       if (progressBar) {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -398,7 +406,9 @@
         drawer.setAttribute("aria-hidden", open ? "false" : "true");
         toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
         toggleBtn.setAttribute("aria-label", open ? t("nav.menuClose") : t("nav.menuOpen"));
+        document.body.classList.toggle("drawer-open", open);
         document.body.style.overflow = open ? "hidden" : "";
+        updateScrollEffects();
       };
 
       toggleBtn.addEventListener("click", function () {
