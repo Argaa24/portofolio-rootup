@@ -340,12 +340,29 @@
     const header = document.getElementById("site-header");
     const progressBar = document.getElementById("scroll-progress-bar");
     let ticking = false;
+    let lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+
+    if (header) {
+      header.addEventListener("focusin", function () {
+        header.classList.remove("is-hidden");
+      });
+    }
 
     const updateScrollEffects = function () {
-      const scrollY = window.scrollY || window.pageYOffset;
+      const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      const drawerOpen = document.body.classList.contains("drawer-open");
       if (header) {
         header.classList.toggle("is-scrolled", scrollY > 18);
+        const hasFocusInside = header.contains(document.activeElement);
+        if (scrollY <= 100 || drawerOpen || hasFocusInside) {
+          header.classList.remove("is-hidden");
+        } else if (scrollY - lastScrollY > 6) {
+          header.classList.add("is-hidden");
+        } else if (lastScrollY - scrollY > 6) {
+          header.classList.remove("is-hidden");
+        }
       }
+      lastScrollY = scrollY;
       const waFloat = document.querySelector(".wa-float");
       if (waFloat) {
         const isHome = document.body.getAttribute("data-page") === "home";
@@ -355,7 +372,6 @@
         const vh = window.innerHeight;
         const nearCta = Boolean(ctaEl && ctaEl.getBoundingClientRect().top < vh - 32);
         const nearFooter = Boolean(footerEl && footerEl.getBoundingClientRect().top < vh - 16);
-        const drawerOpen = document.body.classList.contains("drawer-open");
         waFloat.classList.toggle("is-visible", pastHero && !nearCta && !nearFooter && !drawerOpen);
       }
       if (progressBar) {
