@@ -74,40 +74,31 @@ window.ROOTUP_DATA = {
         previewHint: "Buka Demo Live",
         tabs: [
           {
-            id: "pos",
+            id: "custom-system",
             num: "01",
-            label: "Kopi Sanna",
-            caption: "Kopi Sanna · Sistem Kasir POS",
+            label: "Sistem Booking",
+            caption: "Sistem Booking & Antrean Live",
+            image: "assets/images/hero/hero-selaras-booking.jpg",
+            pos: "center center",
+            liveUrl: "demos/selaras-booking/index.html"
+          },
+          {
+            id: "pos",
+            num: "02",
+            label: "Sistem Kasir",
+            caption: "Sistem Kasir (POS) & Stok",
             image: "assets/images/hero/hero-kopi-sanna.jpg",
             pos: "32% center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
           {
-            id: "company-profile",
-            num: "02",
-            label: "Ruang Karya",
-            caption: "Ruang Karya · Company Profile Interior",
-            image: "assets/images/hero/hero-ruang-karya.jpg",
-            pos: "center center",
-            liveUrl: "demos/ruang-karya-interior/index.html"
-          },
-          {
             id: "ecommerce",
             num: "03",
-            label: "Karsa Goods",
-            caption: "Karsa Goods · Toko Online E-Commerce",
+            label: "E-Commerce",
+            caption: "Toko Online / E-Commerce",
             image: "assets/images/hero/hero-karsa-goods.jpg",
             pos: "center center",
             liveUrl: "demos/karsa-goods/index.html"
-          },
-          {
-            id: "custom-system",
-            num: "04",
-            label: "Selaras",
-            caption: "Selaras · Booking & Antrean Live",
-            image: "assets/images/hero/hero-selaras-booking.jpg",
-            pos: "center center",
-            liveUrl: "demos/selaras-booking/index.html"
           }
         ]
       },
@@ -137,11 +128,12 @@ window.ROOTUP_DATA = {
       projectsSection: {
         kicker: "02 / Showcase & Demo Sistem",
         title: "Lihat gambaran nyata sebelum Anda memutuskan bekerja sama.",
-        lead: "Empat contoh demo hidup dengan karakter desain berbeda sesuai industrinya: Sistem Kasir POS, Company Profile, Toko Online, dan Sistem Custom Booking & Antrean.",
+        lead: "Empat contoh demo hidup dengan karakter desain berbeda sesuai industrinya, ditambah layanan custom website yang dirancang khusus mengikuti kebutuhan usaha Anda.",
         cta: "Lihat semua showcase",
         readCase: "Lihat Detail Fitur",
         openDemo: "Buka Demo Live",
-        photoDisclaimer: "*Disclaimer: Seluruh foto menu, ruangan, dan produk pada pratinjau serta demo showcase hanya bersifat ilustrasi tampilan."
+        discussCustom: "Diskusikan via WA",
+        photoDisclaimer: "*Disclaimer: Seluruh nama brand demo, foto menu, ruangan, dan produk pada showcase bersifat fiktif/ilustrasi untuk pratinjau sistem."
       },
       whySection: {
         kicker: "03 / Kenapa Sistem Custom?",
@@ -430,40 +422,31 @@ window.ROOTUP_DATA = {
         previewHint: "Open Live Demo",
         tabs: [
           {
-            id: "pos",
+            id: "custom-system",
             num: "01",
-            label: "Kopi Sanna",
-            caption: "Kopi Sanna · POS Cashier System",
+            label: "Booking System",
+            caption: "Live Booking & Queue System",
+            image: "assets/images/hero/hero-selaras-booking.jpg",
+            pos: "center center",
+            liveUrl: "demos/selaras-booking/index.html"
+          },
+          {
+            id: "pos",
+            num: "02",
+            label: "POS Cashier",
+            caption: "POS Cashier & Inventory",
             image: "assets/images/hero/hero-kopi-sanna.jpg",
             pos: "32% center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
           {
-            id: "company-profile",
-            num: "02",
-            label: "Ruang Karya",
-            caption: "Ruang Karya · Interior Company Profile",
-            image: "assets/images/hero/hero-ruang-karya.jpg",
-            pos: "center center",
-            liveUrl: "demos/ruang-karya-interior/index.html"
-          },
-          {
             id: "ecommerce",
             num: "03",
-            label: "Karsa Goods",
-            caption: "Karsa Goods · E-Commerce Store",
+            label: "E-Commerce",
+            caption: "Online Store / E-Commerce",
             image: "assets/images/hero/hero-karsa-goods.jpg",
             pos: "center center",
             liveUrl: "demos/karsa-goods/index.html"
-          },
-          {
-            id: "custom-system",
-            num: "04",
-            label: "Selaras",
-            caption: "Selaras · Booking & Live Queue",
-            image: "assets/images/hero/hero-selaras-booking.jpg",
-            pos: "center center",
-            liveUrl: "demos/selaras-booking/index.html"
           }
         ]
       },
@@ -493,11 +476,12 @@ window.ROOTUP_DATA = {
       projectsSection: {
         kicker: "02 / System Demos & Showcase",
         title: "See how our systems look and work before you commit.",
-        lead: "Four interactive live demos with distinct brand themes tailored to each industry: POS Cashier, Service Company Profile, E-Commerce Store, and Custom Booking & Queue System.",
+        lead: "Four interactive live demos with original fictional themes tailored to each industry, plus a fully custom website track built around your exact business needs.",
         cta: "View all showcases",
         readCase: "Inspect Features",
         openDemo: "Open Live Demo",
-        photoDisclaimer: "*Disclaimer: Menu, interior, and product photos shown across previews and demo showcases are for illustration purposes only."
+        discussCustom: "Discuss on WA",
+        photoDisclaimer: "*Disclaimer: All demo brand names, menu items, interiors, and product photos shown across showcases are fictional illustrations."
       },
       whySection: {
         kicker: "03 / Why Custom Software?",
@@ -768,6 +752,14 @@ window.ROOTUP_DATA = {
         id: "Proyek komersial yang sudah dibangun dan digunakan langsung oleh usaha klien.",
         en: "Commercial system built for and used directly by a client business."
       }
+    },
+    custom: {
+      className: "status-client",
+      label: { id: "Custom Sesuai Kebutuhan", en: "Tailored Custom Build" },
+      desc: {
+        id: "Sistem website dirancang dari nol mengikuti alur unik, fitur, dan budget usaha Anda.",
+        en: "Web system engineered from scratch around your unique workflow, features, and budget."
+      }
     }
   },
 
@@ -1028,7 +1020,7 @@ window.ROOTUP_DATA = {
       slug: "kopi-sanna-pos",
       featured: false,
       previewType: "pos",
-      name: "Kopi Sanna POS",
+      name: "Kedai Morva POS",
       category: "pos-kasir",
       filterKeys: ["pos-kasir"],
       status: "demo",
@@ -1050,8 +1042,8 @@ window.ROOTUP_DATA = {
       },
       caseStudy: {
         overview: {
-          id: "Kopi Sanna POS memperlihatkan bagaimana toko fisik dan kedai kopi dapat berpindah dari pencatatan nota kertas atau aplikasi kasir kaku menuju sistem kasir custom yang ringan dibuka di tablet maupun HP.",
-          en: "Kopi Sanna POS demonstrates how physical shops and cafes can move away from paper notebooks or bloated subscription apps toward a fast custom web cashier usable on tablets and phones."
+          id: "Kedai Morva POS memperlihatkan bagaimana toko fisik dan kedai kopi dapat berpindah dari pencatatan nota kertas atau aplikasi kasir kaku menuju sistem kasir custom yang ringan dibuka di tablet maupun HP.",
+          en: "Kedai Morva POS demonstrates how physical shops and cafes can move away from paper notebooks or bloated subscription apps toward a fast custom web cashier usable on tablets and phones."
         },
         background: {
           id: "Banyak pemilik kafe dan toko ritel kesulitan mencocokkan uang di laci dengan catatan buku di akhir hari. Di sisi lain, aplikasi kasir pasaran sering terlalu rumit bagi karyawan baru atau membebankan biaya langganan tinggi untuk fitur yang jarang dipakai.",
@@ -1097,7 +1089,7 @@ window.ROOTUP_DATA = {
       slug: "ruang-karya-interior",
       featured: false,
       previewType: "company-profile",
-      name: "Ruang Karya Interior",
+      name: "Teras Vora Interior",
       category: "company-profile",
       filterKeys: ["company-profile"],
       status: "demo",
@@ -1119,8 +1111,8 @@ window.ROOTUP_DATA = {
       },
       caseStudy: {
         overview: {
-          id: "Ruang Karya Interior menunjukkan cara UMKM jasa lokal (seperti interior, klinik, catering, atau kontraktor) menyatukan foto hasil kerja yang tersebar di Instagram menjadi satu website resmi yang rapi dan siap menyaring calon klien serius.",
-          en: "Ruang Karya Interior shows how local service businesses (interiors, clinics, catering, contractors) turn scattered social posts into one structured official website that qualifies serious inquiries."
+          id: "Teras Vora Interior menunjukkan cara UMKM jasa lokal (seperti interior, klinik, catering, atau kontraktor) menyatukan foto hasil kerja yang tersebar di Instagram menjadi satu website resmi yang rapi dan siap menyaring calon klien serius.",
+          en: "Teras Vora Interior shows how local service businesses (interiors, clinics, catering, contractors) turn scattered social posts into one structured official website that qualifies serious inquiries."
         },
         background: {
           id: "Calon klien jasa sering ragu karena hanya melihat profil media sosial tanpa alamat jelas, tanpa rincian tahapan kerja, dan harus menunggu lama untuk sekadar tahu layanan apa saja yang tersedia.",
@@ -1166,7 +1158,7 @@ window.ROOTUP_DATA = {
       slug: "karsa-goods",
       featured: false,
       previewType: "ecommerce",
-      name: "Karsa Goods Store",
+      name: "Nuvra Goods",
       category: "ecommerce",
       filterKeys: ["ecommerce"],
       status: "demo",
@@ -1188,8 +1180,8 @@ window.ROOTUP_DATA = {
       },
       caseStudy: {
         overview: {
-          id: "Karsa Goods Store menggambarkan bagaimana UMKM fashion, kuliner kemasan, atau hampers dapat mengubah pengikut Instagram dan TikTok menjadi pembeli langsung di website toko sendiri tanpa tergerus biaya admin marketplace.",
-          en: "Karsa Goods Store illustrates how local fashion, packaged food, or gift brands convert Instagram and TikTok traffic into direct website orders without steep marketplace fees."
+          id: "Nuvra Goods menggambarkan bagaimana UMKM fashion, kuliner kemasan, atau hampers dapat mengubah pengikut Instagram dan TikTok menjadi pembeli langsung di website toko sendiri tanpa tergerus biaya admin marketplace.",
+          en: "Nuvra Goods illustrates how local fashion, packaged food, or gift brands convert Instagram and TikTok traffic into direct website orders without steep marketplace fees."
         },
         background: {
           id: "Pembeli dari media sosial sering batal beli karena harus menanyakan ketersediaan ukuran, warna, dan total harga plus ongkir lewat chat yang baru dibalas beberapa jam kemudian.",
@@ -1235,7 +1227,7 @@ window.ROOTUP_DATA = {
       slug: "selaras-booking",
       featured: false,
       previewType: "custom-system",
-      name: "Selaras Booking & Antrean",
+      name: "Veralis Booking & Antrean",
       category: "custom-system",
       filterKeys: ["custom-system"],
       status: "demo",
@@ -1257,8 +1249,8 @@ window.ROOTUP_DATA = {
       },
       caseStudy: {
         overview: {
-          id: "Selaras Booking & Antrean memperlihatkan bagaimana tim kami membangun sistem operasional custom yang tidak tersedia di template website biasa: menyatukan reservasi pelanggan di HP dengan papan antrean resepsionis secara langsung.",
-          en: "Selaras Booking & Queue demonstrates how our team builds tailored operational systems beyond standard websites, connecting mobile customer scheduling directly with a live front-desk queue board."
+          id: "Veralis Booking & Antrean memperlihatkan bagaimana tim kami membangun sistem operasional custom yang tidak tersedia di template website biasa: menyatukan reservasi pelanggan di HP dengan papan antrean resepsionis secara langsung.",
+          en: "Veralis Booking & Queue demonstrates how our team builds tailored operational systems beyond standard websites, connecting mobile customer scheduling directly with a live front-desk queue board."
         },
         background: {
           id: "Banyak klinik lokal, salon, barbershop, hingga bengkel masih mencatat janji temu di buku agenda atau chat WhatsApp. Akibatnya jadwal sering bentrok, pelanggan menunggu terlalu lama di ruang tunggu, dan admin kewalahan mengirim pengingat satu per satu.",
@@ -1297,6 +1289,83 @@ window.ROOTUP_DATA = {
         result: {
           id: "Membuktikan kemampuan tim RootUp membangun sistem operasional bisnis custom yang rapi, cepat dipelajari staf, dan bisa disesuaikan untuk berbagai industri jasa maupun operasional UMKM.",
           en: "Demonstrates RootUp's ability to engineer custom operational software that staff learn quickly and that adapts cleanly to diverse service and SME workflows."
+        }
+      }
+    },
+    {
+      slug: "custom-website-kebutuhan",
+      featured: true,
+      isCustomOffer: true,
+      previewType: "custom-offer",
+      name: {
+        id: "Custom Website Sesuai Kebutuhan Customer",
+        en: "Custom Website Built Around Customer Needs"
+      },
+      category: "custom-system",
+      filterKeys: ["custom-system", "company-profile", "pos-kasir", "ecommerce"],
+      status: "custom",
+      year: "2026",
+      clientType: {
+        id: "Semua Jenis Usaha dengan Alur Kerja Khusus",
+        en: "Any Business with Unique Operational Workflows"
+      },
+      teamRole: {
+        id: "Diskusi Kendala → Rancang Konsep → Bangun Website Custom",
+        en: "Discovery → Architecture → Tailored Web System"
+      },
+      techStack: ["Tracking Nota Realtime", "Portal Member & Stok", "Kalkulator Estimasi", "Integrasi WA & Admin"],
+      liveUrl: "",
+      poster: "",
+      summary: {
+        id: "Punya kebutuhan khusus di luar Company Profile, Kasir, atau Toko Online? Mulai dari halaman cek status servis/produksi realtime, portal reseller, hingga sistem internal—kita diskusiin dulu kendalanya lalu wujudkan jadi website yang benar-benar kepakai.",
+        en: "Need something beyond a standard Company Profile, POS, or Online Store? From real-time repair/order status tracking and reseller portals to internal dashboards—we map your workflow first and engineer the exact website you need."
+      },
+      contributionNote: {
+        id: "Status: Layanan Custom On-Demand. Ceritakan alur kerja dan budget usaha Anda via WhatsApp—kami bantu pecah pengerjaan per tahap agar ringan dan tepat guna.",
+        en: "Status: On-Demand Custom Build. Share your workflow and budget on WhatsApp—we scope development in practical phases tailored to your business."
+      },
+      caseStudy: {
+        overview: {
+          id: "Setiap usaha punya alur operasional yang berbeda. Showcase ini merangkum layanan pembuatan website custom RootUp di mana kami memulai dari mendengarkan kendala harian Anda, bukan memaksakan template jadi.",
+          en: "Every business runs differently. This track covers RootUp's bespoke web engineering service where we start from your daily operational bottlenecks rather than forcing a rigid template."
+        },
+        background: {
+          id: "Banyak usaha lokal seperti bengkel, service HP/laptop, konveksi, percetakan, salon mobil, hingga bisnis distribusi membutuhkan fitur spesifik—seperti cek progres pesanan realtime oleh pelanggan atau panel admin khusus—yang tidak ada di template website biasa.",
+          en: "Local businesses like repair shops, detailing studios, garment workshops, print houses, and distributors often need specific tools—such as real-time order tracking or custom admin dashboards—that off-the-shelf templates simply cannot provide."
+        },
+        challenges: {
+          id: [
+            "Admin habis waktu membalas chat berulang dari pelanggan yang menanyakan progres pengerjaan atau ketersediaan slot.",
+            "Rekap data tersebar di banyak chat WA, catatan kertas, dan file Excel yang rawan salah hitung.",
+            "Software langganan siap pakai sering terlalu mahal dan penuh fitur rumit yang tidak sesuai cara kerja tim."
+          ],
+          en: [
+            "Staff lose hours answering repetitive messages asking for job status or availability.",
+            "Operational records are scattered across chats, notebooks, and spreadsheets prone to errors.",
+            "Subscription SaaS apps are often expensive and bloated with features teams never touch."
+          ]
+        },
+        solutions: {
+          id: "Kami memetakan kebutuhan inti Anda lewat diskusi singkat 15 menit, menyusun pratinjau alur layar terlebih dahulu, lalu membangun website & panel admin custom yang ringan diakses dari HP maupun komputer.",
+          en: "We map your core workflow in a 15-minute discovery chat, align on a clear screen blueprint first, and build a lightweight custom web app and admin panel accessible from phones and desktops."
+        },
+        features: {
+          id: [
+            "Halaman Cek Status / Tracking Nota Realtime (masukkan kode nota langsung lihat progres)",
+            "Panel Khusus Admin untuk pantau orderan, ubah status, dan rekap harian otomatis",
+            "Kalkulator estimasi proyek, form pemesanan custom, atau portal member/reseller",
+            "Bisa dibangun bertahap (Fase 1 fitur wajib jalan dulu) menyesuaikan budget usaha"
+          ],
+          en: [
+            "Real-time order / repair status tracking page (enter ticket code to view live progress)",
+            "Dedicated Admin Panel to monitor incoming orders, update statuses, and export summaries",
+            "Custom quote calculators, tailored intake forms, or member/reseller portals",
+            "Phased delivery starting with essential features first to match your budget"
+          ]
+        },
+        result: {
+          id: "Usaha Anda memiliki sistem website sendiri yang 100% mengikuti cara kerja tim—lebih rapi, hemat waktu admin, dan siap dikembangkan kapan saja.",
+          en: "Your business gets a custom web system built 100% around how your team actually works—cleaner, faster, and ready to grow."
         }
       }
     }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selaras Booking &amp; Antrean | Live Demo Sistem Custom UMKM</title>
+  <title>Veralis Booking &amp; Antrean | Live Demo Sistem Custom UMKM</title>
   <meta name="description" content="Demo interaktif sistem custom booking jadwal online, antrean live, dan panel resepsionis untuk klinik, salon, barbershop, atau bengkel buatan RootUp.dev.">
   <meta name="theme-color" content="#17213A">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
@@ -401,9 +401,9 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">SC</div>
+        <div class="brand-mark" aria-hidden="true">VR</div>
         <div>
-          <h1 class="brand-title">Selaras Booking System</h1>
+          <h1 class="brand-title">Veralis Booking System</h1>
           <div class="brand-sub">Reservasi Jadwal · Antrean Live · Pengingat WA</div>
         </div>
       </div>
@@ -413,7 +413,7 @@
         <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Panel Resepsionis</button>
       </div>
 
-      <span class="live-queue-pill" id="live-queue-pill">Antrean Aktif: #SLR-012</span>
+      <span class="live-queue-pill" id="live-queue-pill">Antrean Aktif: #VRL-012</span>
     </div>
   </header>
 
@@ -519,9 +519,9 @@
       ];
 
       const queue = [
-        { code: "SLR-011", name: "Anita Kusuma", phone: "08123450011", service: "Kontrol Rutin / Behel", staff: "drg. Rania Putri (Ruang 1)", time: "09:00", status: "done" },
-        { code: "SLR-012", name: "Rizky Fadillah", phone: "08123450012", service: "Scaling & Pembersihan Karang", staff: "drg. Rania Putri (Ruang 1)", time: "10:00", status: "active" },
-        { code: "SLR-013", name: "Dewi Lestari", phone: "08123450013", service: "Konsultasi & Tambal Estetis", staff: "drg. Bagas Mahendra (Ruang 2)", time: "14:00", status: "wait" }
+        { code: "VRL-011", name: "Anita Kusuma", phone: "08123450011", service: "Kontrol Rutin / Behel", staff: "drg. Rania Putri (Ruang 1)", time: "09:00", status: "done" },
+        { code: "VRL-012", name: "Rizky Fadillah", phone: "08123450012", service: "Scaling & Pembersihan Karang", staff: "drg. Rania Putri (Ruang 1)", time: "10:00", status: "active" },
+        { code: "VRL-013", name: "Dewi Lestari", phone: "08123450013", service: "Konsultasi & Tambal Estetis", staff: "drg. Bagas Mahendra (Ruang 2)", time: "14:00", status: "wait" }
       ];
       let nextNum = 14;
       let selectedService = services[0];
@@ -606,7 +606,7 @@
         document.getElementById("queue-list").innerHTML = queue
           .map((q, idx) => {
             const st = stMap[q.status];
-            const waText = `Halo Kak ${q.name}, pengingat jadwal reservasi Selaras (#${q.code}) pukul ${q.time} WIB untuk ${q.service} bersama ${q.staff}.`;
+            const waText = `Halo Kak ${q.name}, pengingat jadwal reservasi Veralis (#${q.code}) pukul ${q.time} WIB untuk ${q.service} bersama ${q.staff}.`;
             return `
               <div class="q-item">
                 <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
@@ -650,7 +650,7 @@
         if (!slotObj || slotObj.booked) return;
 
         slotObj.booked = true;
-        const code = "SLR-0" + nextNum++;
+        const code = "VRL-0" + nextNum++;
         queue.push({
           code,
           name,
@@ -662,7 +662,7 @@
         });
 
         const msg =
-          `Konfirmasi Booking Selaras (#${code})\n` +
+          `Konfirmasi Booking Veralis (#${code})\n` +
           `Nama: ${name}\nLayanan: ${selectedService.name}\nPraktisi: ${staffSelect.value}\nJadwal: ${dateInput.value} pukul ${selectedSlot} WIB`;
 
         document.getElementById("ticket-code").textContent = `Nomor Antrean #${code} Terdaftar!`;

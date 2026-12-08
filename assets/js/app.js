@@ -18,7 +18,7 @@
 
   let currentLang = getInitialLang();
   let currentFilter = "all";
-  let activeHeroTab = "pos";
+  let activeHeroTab = "custom-system";
   let activeSolutionIdx = 0;
   let marqueePaused = prefersReducedMotion;
   let heroAutoTimer = null;
@@ -784,14 +784,60 @@
     return found ? found.label[currentLang] : catId;
   }
 
+  function getProjectName(project) {
+    if (!project || !project.name) return "";
+    return typeof project.name === "string" ? project.name : project.name[currentLang] || project.name.id || "";
+  }
+
+  function renderCustomOfferBlueprint() {
+    const isId = currentLang === "id";
+    const modules = isId
+      ? [
+          { num: "01", title: "Tracking Nota Realtime", note: "Cek status servis, konveksi & cetak" },
+          { num: "02", title: "Panel Khusus Admin", note: "Pantau order & rekap tanpa chat berulang" },
+          { num: "03", title: "Portal Member & Stok", note: "Data pelanggan, reseller & inventori" },
+          { num: "04", title: "Alur Sesuai Budget", note: "Mulai dari Fase 1, tambah fitur kapan saja" }
+        ]
+      : [
+          { num: "01", title: "Real-Time Order Tracking", note: "Live repair, production & print status" },
+          { num: "02", title: "Dedicated Admin Panel", note: "Manage orders without endless chat logs" },
+          { num: "03", title: "Member & Stock Portal", note: "Customer records, resellers & inventory" },
+          { num: "04", title: "Phased to Your Budget", note: "Ship Phase 1 first, expand anytime" }
+        ];
+    return (
+      '<div class="custom-blueprint" aria-hidden="true">' +
+      '  <div class="custom-blueprint-head">' +
+      '    <span class="custom-bp-brand">RootUp<span class="custom-bp-suffix">.dev</span></span>' +
+      '    <span class="custom-bp-tag">' + (isId ? "Arsitektur Custom" : "Custom Architecture") + "</span>" +
+      "  </div>" +
+      '  <div class="custom-bp-grid">' +
+      modules
+        .map(function (m) {
+          return (
+            '<div class="custom-bp-item">' +
+            '  <span class="custom-bp-num">' + m.num + "</span>" +
+            '  <strong class="custom-bp-title">' + escapeHtml(m.title) + "</strong>" +
+            '  <span class="custom-bp-note">' + escapeHtml(m.note) + "</span>" +
+            "</div>"
+          );
+        })
+        .join("") +
+      "  </div>" +
+      "</div>"
+    );
+  }
+
   function renderProjectVideoMarkup(project, isLinkWrapped, mediaHref, pillLabel) {
-    const thumbEl = project.poster
-      ? '<img class="project-video" src="' +
-        escapeHtml(project.poster) +
-        '" alt="Pratinjau ' +
-        escapeHtml(project.name) +
-        '" width="1040" height="650" loading="lazy">'
-      : renderPreviewUi(project.previewType);
+    const pName = getProjectName(project);
+    const thumbEl = project.isCustomOffer
+      ? renderCustomOfferBlueprint()
+      : project.poster
+        ? '<img class="project-video" src="' +
+          escapeHtml(project.poster) +
+          '" alt="Pratinjau ' +
+          escapeHtml(pName) +
+          '" width="1040" height="650" loading="lazy">'
+        : renderPreviewUi(project.previewType);
 
     if (!isLinkWrapped) {
       return (
@@ -806,7 +852,7 @@
       '  <a class="project-media" href="' +
       escapeHtml(mediaHref) +
       '" aria-label="' +
-      escapeHtml(project.name) +
+      escapeHtml(pName) +
       '">' +
       '    <span class="project-cursor-pill" aria-hidden="true">' +
       escapeHtml(pillLabel) +
@@ -820,6 +866,7 @@
   }
 
   function renderProjectCard(project, allowFeatured, idx) {
+    const pName = getProjectName(project);
     const statusInfo = DATA.statusTypes[project.status] || DATA.statusTypes.demo;
     const isFeatured = allowFeatured && project.featured;
     const techHtml = project.techStack
@@ -830,7 +877,11 @@
       .join("");
 
     const mediaHref = project.liveUrl ? project.liveUrl : "project-detail.html?slug=" + encodeURIComponent(project.slug);
-    const pillLabel = project.liveUrl ? t("projectsSection.openDemo") : t("projectsSection.readCase");
+    const pillLabel = project.liveUrl
+      ? t("projectsSection.openDemo")
+      : project.isCustomOffer
+        ? t("projectsSection.discussCustom")
+        : t("projectsSection.readCase");
     const detailLink =
       '<a class="text-link" href="project-detail.html?slug=' +
       encodeURIComponent(project.slug) +
@@ -840,12 +891,20 @@
     const actionHtml = project.liveUrl
       ? '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.85rem;">' +
         detailLink +
-        '<a class="btn btn-primary" style="min-height:44px;padding:0.5rem 1.05rem;font-size:0.82rem;" href="' +
+        '<a class="btn btn-primary" style="min-height:44px;padding:0.5rem 1.05rem;font-size:var(--text-small);" href="' +
         escapeHtml(project.liveUrl) +
         '">' +
         escapeHtml(t("projectsSection.openDemo")) +
         "</a></div>"
-      : detailLink;
+      : project.isCustomOffer
+        ? '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.85rem;">' +
+          detailLink +
+          '<a class="btn btn-primary" style="min-height:44px;padding:0.5rem 1.05rem;font-size:var(--text-small);" href="' +
+          escapeHtml(buildWhatsAppUrl()) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(t("projectsSection.discussCustom")) +
+          "</a></div>"
+        : detailLink;
 
     return (
       '<article class="project-card stagger-item' +
@@ -869,7 +928,7 @@
       '      <h3 class="project-title"><a href="project-detail.html?slug=' +
       encodeURIComponent(project.slug) +
       '">' +
-      escapeHtml(project.name) +
+      escapeHtml(pName) +
       "</a></h3>" +
       '      <p class="project-summary">' +
       escapeHtml(project.summary[currentLang]) +
@@ -1552,7 +1611,9 @@
     const cs = project.caseStudy;
     const secLabels = t("detailPage.sections");
 
-    document.title = project.name + " | " + DATA.config.brandName + " " + DATA.config.descriptor;
+    const pName = getProjectName(project);
+    const nextName = getProjectName(nextProject);
+    document.title = pName + " | " + DATA.config.brandName + (DATA.config.brandSuffix || "");
 
     const headMount = document.getElementById("case-header-mount");
     if (headMount) {
@@ -1563,7 +1624,7 @@
         "</a>" +
         '  <span aria-hidden="true">/</span>' +
         "  <span>" +
-        escapeHtml(project.name) +
+        escapeHtml(pName) +
         "</span>" +
         "</nav>" +
         '<div class="project-meta">' +
@@ -1577,7 +1638,7 @@
         "</span>" +
         "</div>" +
         "<h1>" +
-        escapeHtml(project.name) +
+        escapeHtml(pName) +
         "</h1>" +
         '<p class="lead-text">' +
         escapeHtml(project.summary[currentLang]) +
@@ -1708,7 +1769,7 @@
         '">' +
         escapeHtml(t("detailPage.nextProject")) +
         ": " +
-        escapeHtml(nextProject.name) +
+        escapeHtml(nextName) +
         "</a>" +
         '    <a class="btn btn-primary" href="contact.html?service=' +
         encodeURIComponent(project.category) +

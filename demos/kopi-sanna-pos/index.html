@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kopi Sanna POS | Live Demo Sistem Kasir &amp; Stok UMKM</title>
+  <title>Kedai Morva POS | Live Demo Sistem Kasir &amp; Stok UMKM</title>
   <meta name="description" content="Demo interaktif sistem kasir (POS), struk digital, dan dashboard omzet harian untuk kafe dan toko ritel buatan RootUp.dev.">
   <meta name="theme-color" content="#1F1A17">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
@@ -637,9 +637,9 @@
 
   <header class="app-header">
     <div class="brand">
-      <div class="brand-icon" aria-hidden="true">KS</div>
+      <div class="brand-icon" aria-hidden="true">MV</div>
       <div>
-        <h1 class="brand-title">Kopi Sanna POS</h1>
+        <h1 class="brand-title">Kedai Morva POS</h1>
         <div class="brand-sub">Cabang Utama · Shift Pagi · Kasir 01</div>
       </div>
     </div>
@@ -801,9 +801,9 @@
       ];
 
       const transactions = [
-        { id: "KS-066", time: "09:12", summary: "2x Es Kopi Susu, 1x Croissant", method: "QRIS", total: 76000 },
-        { id: "KS-067", time: "10:04", summary: "1x Biji Kopi Gayo 250g, 1x Americano", method: "Transfer", total: 117000 },
-        { id: "KS-068", time: "11:25", summary: "2x Matcha Oat Latte, 2x Banana Cake", method: "Tunai", total: 116000 }
+        { id: "MV-066", time: "09:12", summary: "2x Es Kopi Susu, 1x Croissant", method: "QRIS", total: 76000 },
+        { id: "MV-067", time: "10:04", summary: "1x Biji Kopi Gayo 250g, 1x Americano", method: "Transfer", total: 117000 },
+        { id: "MV-068", time: "11:25", summary: "2x Matcha Oat Latte, 2x Banana Cake", method: "Tunai", total: 116000 }
       ];
       let nextBillNum = 69;
 
@@ -1054,7 +1054,7 @@
 
         document.getElementById("receipt-paper").innerHTML = `
           <div class="receipt-center">
-            <strong style="font-size:0.92rem;">KOPI SANNA ROASTERY</strong><br>
+            <strong style="font-size:0.92rem;">KEDAI MORVA ROASTERY</strong><br>
             Jl. Contoh Usaha No. 18 · Kasir 01<br>
             Nota ${bill.id} · ${bill.time} WIB
           </div>
@@ -1071,7 +1071,7 @@
         `;
 
         const waMsg =
-          `Struk Digital Kopi Sanna (${bill.id})\n` +
+          `Struk Digital Kedai Morva (${bill.id})\n` +
           bill.items.map((i) => `- ${i.qty}x ${i.name}: ${rp(i.price * i.qty)}`).join("\n") +
           `\nTotal: ${rp(bill.total)} (${bill.method})\nTerima kasih!`;
         document.getElementById("btn-wa-receipt").href = "https://wa.me/?text=" + encodeURIComponent(waMsg);
@@ -1150,7 +1150,7 @@
 
         const now = new Date();
         const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-        const billId = "KS-0" + nextBillNum++;
+        const billId = "MV-0" + nextBillNum++;
         const paid = payMethod === "Tunai" ? cashReceived : total;
         const change = Math.max(0, paid - total);
 
