@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CLEOPATRA Digital Studio - Design Tokens (Warm Minimalist + Forest Green)
+   RootUp.dev - Design Tokens (Warm Minimalist + Forest Green)
    Editorial Agency Scale & Motion Choreography (Eloqwnt-inspired)
    ========================================================================== */
 
@@ -46,28 +46,25 @@
   --success-ink: #1C3B2D;
   --success-border: #2E4A3E;
 
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography — Editorial Studio Pairing (Clash Display + Satoshi) */
+  --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-display);
+  --font-ui: var(--font-body);
+  --font-mono: var(--font-body);
 
-  /* Editorial Agency Fluid Type Scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: clamp(1.4rem, 1.15rem + 1.05vw, 2rem);
-  --text-3xl: clamp(1.9rem, 1.35rem + 2.1vw, 3.15rem);
-  --text-4xl: clamp(2.35rem, 1.5rem + 3.2vw, 4.35rem);
-  --text-display: clamp(2.55rem, 1.55rem + 4.1vw, 4.9rem);
+  /* Disciplined 4-Step Editorial Type Scale (Zero text below 14px) */
+  --text-display: clamp(2.125rem, 1.4rem + 3.2vw, 4.25rem);  /* Display / H1 (34px → 68px) */
+  --text-heading: clamp(1.5rem, 1.15rem + 1.35vw, 2.25rem);  /* Heading / H2 & major titles (24px → 36px) */
+  --text-body: 1rem;                                         /* Body & UI — 16px (paragraphs, nav, buttons, labels) */
+  --text-small: 0.875rem;                                    /* Small — 14px (captions, tags, metadata) */
 
   /* Layout & Spacing */
   --container-max: 1280px;
   --gutter: clamp(1.25rem, 3.5vw, 3rem);
   --section-py: clamp(4.75rem, 8.5vw, 7.75rem);
   --section-py-tight: clamp(3.25rem, 5.5vw, 5rem);
-  --nav-height: 78px;
+  --nav-height: 64px;
 
   /* Controlled Radii */
   --radius-sm: 6px;

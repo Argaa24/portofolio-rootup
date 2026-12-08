@@ -3,59 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CLEOPATRA Digital Studio | Website, Sistem Kasir &amp; Toko Online Custom untuk UMKM</title>
+  <title>RootUp.dev | Website, Sistem Kasir &amp; Toko Online Custom untuk UMKM</title>
   <meta name="description" content="Tim pengembang website company profile, sistem kasir (POS), dan toko online e-commerce custom untuk membantu UMKM dan toko tampil terpercaya serta rapi secara operasional.">
   <meta name="theme-color" content="#1C1B19">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CLEOPATRA Digital Studio | Website, Sistem Kasir &amp; Toko Online Custom untuk UMKM">
+  <meta property="og:title" content="RootUp.dev | Website, Sistem Kasir &amp; Toko Online Custom untuk UMKM">
   <meta property="og:description" content="Company Profile, Sistem Kasir (POS) &amp; Stok, hingga Toko Online E-Commerce custom sesuai alur usaha Anda.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body data-page="home">
+  <!-- Minimalist Espresso Curtain Preloader (~0.9s, bypassed on prefers-reduced-motion) -->
+  <div class="site-preloader" id="site-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <svg class="preloader-mark" viewBox="0 0 64 70" fill="none" aria-hidden="true">
+          <path d="M17 0H64V46H51V20L26.5 44.5L18 36L41 13H17V0Z" fill="currentColor"/>
+          <path d="M0 14H12V48H35V61H25V70H12V61H0V14Z" fill="currentColor"/>
+          <rect x="38" y="51" width="13" height="13" fill="currentColor"/>
+        </svg>
+        <span class="preloader-wordmark">RootUp<span class="preloader-suffix">.dev</span></span>
+      </div>
+      <div class="preloader-meter">
+        <div class="preloader-bar"><span class="preloader-bar-fill" id="preloader-bar-fill"></span></div>
+        <span class="preloader-count" id="preloader-count">00</span>
+      </div>
+    </div>
+  </div>
+
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <!-- 01. Editorial Dark Hero with Choreographed Reveal & Sliding Preview Stage -->
-    <section class="hero-dark" aria-labelledby="hero-heading">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="hero-kicker">
-            <span class="hero-pulse-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.kicker">Partner Digital Khusus UMKM &amp; Toko</span>
-          </p>
-          <h1 class="hero-title" id="hero-heading" data-split-reveal data-i18n="hero.title">Bikin usaha lebih dipercaya, kasir rapi, dan order online jalan terus.</h1>
-          <p class="hero-desc" data-i18n="hero.desc">Kami tim kecil berisi 3-5 developer dan desainer yang membangun website company profile, sistem kasir (POS), hingga toko online secara custom mengikuti cara kerja usaha Anda.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaPrimary">Lihat Demo Sistem</a>
-            <a class="btn btn-outline-light" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="hero.ctaSecondary">Konsultasi Gratis via WA</a>
+    <!-- 01. Full-Screen Cinematic Hero with Asymmetric Editorial Layout & Media Switcher -->
+    <section class="hero-cinema" id="hero-cinema" aria-labelledby="hero-heading">
+      <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero-canvas">
+        <div class="hero-top-bar">
+          <div class="hero-active-meta">
+            <span class="hero-scene-label" id="hero-scene-label">Kopi Sanna · Sistem Kasir POS</span>
+            <a class="hero-demo-link" id="hero-open-demo" href="demos/kopi-sanna-pos/index.html">
+              <span data-i18n="hero.previewHint">Buka Demo Live</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
           </div>
-          <dl class="hero-facts">
-            <div>
-              <dt class="hero-fact-label" data-i18n="hero.fact1Label">Fokus Utama</dt>
-              <dd class="hero-fact-value" data-i18n="hero.fact1Value">UMKM &amp; Toko Fisik</dd>
-            </div>
-            <div>
-              <dt class="hero-fact-label" data-i18n="hero.fact2Label">Pendekatan</dt>
-              <dd class="hero-fact-value" data-i18n="hero.fact2Value">100% Custom Sesuai Alur</dd>
-            </div>
-            <div>
-              <dt class="hero-fact-label" data-i18n="hero.fact3Label">Dukungan</dt>
-              <dd class="hero-fact-value" data-i18n="hero.fact3Value">Pelatihan + Pendampingan</dd>
-            </div>
-          </dl>
+
+          <div class="hero-switcher" id="hero-preview-tabs" role="tablist" aria-label="Pilih demo sistem"></div>
         </div>
 
-        <div class="hero-showcase">
-          <div class="showcase-tabs" id="hero-preview-tabs" role="tablist" aria-label="System preview switcher"></div>
-          <div class="showcase-stage" id="hero-preview-stage" role="tabpanel"></div>
-          <div class="showcase-caption">
-            <strong data-i18n="hero.previewLabel">Pratinjau Sistem Custom:</strong>
-            <a class="text-link" id="hero-open-demo" href="demos/kopi-sanna-pos/index.html" style="color:var(--accent-on-dark);" data-i18n="hero.previewHint">Buka Demo Interaktif</a>
+        <div class="hero-bottom-bar">
+          <h1 class="hero-title" id="hero-heading" data-split-reveal data-i18n="hero.title">Website &amp; sistem custom untuk usaha lokal.</h1>
+
+          <div class="hero-right-col">
+            <div class="hero-reveal-mask">
+              <p class="hero-desc" data-i18n="hero.desc">Tim 5 siswa SMK Telkom Purwokerto — bangun company profile, kasir, toko online &amp; sistem booking.</p>
+            </div>
+            <div class="hero-reveal-mask">
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaPrimary">Lihat Demo Sistem</a>
+                <a class="hero-secondary-link" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="hero.ctaSecondary">Konsultasi via WA</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -76,7 +89,6 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="solutionsSection.kicker">01 / Solusi Sesuai Tahap Usaha</span>
             <h2 class="section-title" id="solutions-heading" data-split-reveal data-i18n="solutionsSection.title">Pilih sistem yang paling mendesak untuk usaha Anda saat ini.</h2>
             <p class="lead-text" data-i18n="solutionsSection.lead"></p>
           </div>
@@ -101,7 +113,6 @@
       <div class="wrap" style="position:relative;z-index:2;">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="projectsSection.kicker">02 / Showcase &amp; Demo Sistem</span>
             <h2 class="section-title" id="projects-heading" data-split-reveal data-i18n="projectsSection.title">Lihat gambaran nyata sebelum Anda memutuskan bekerja sama.</h2>
             <p class="lead-text" data-i18n="projectsSection.lead"></p>
           </div>
@@ -116,7 +127,6 @@
     <section class="section section-sand reveal" id="why-us" aria-labelledby="why-heading">
       <div class="wrap about-grid">
         <div class="sticky-col">
-          <span class="meta-label" data-i18n="whySection.kicker">03 / Kenapa Sistem Custom?</span>
           <h2 class="section-title" id="why-heading" data-split-reveal data-i18n="whySection.title">Aplikasi yang menyesuaikan cara kerja toko Anda, bukan sebaliknya.</h2>
           <p class="about-statement" style="margin-top:1.25rem;" data-i18n="whySection.statement"></p>
           <p class="about-body" data-i18n="whySection.body"></p>
@@ -135,7 +145,6 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="workflowSection.kicker">04 / Alur Kerja yang Aman</span>
             <h2 class="section-title" id="workflow-heading" data-split-reveal data-i18n="workflowSection.title">Lima tahap transparan agar Anda selalu tahu progres proyek.</h2>
             <p class="lead-text" data-i18n="workflowSection.lead"></p>
           </div>
@@ -154,7 +163,6 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="meta-label" data-i18n="teamSection.kicker">05 / Tim Asli di Balik Layar</span>
             <h2 class="section-title" id="team-heading" data-split-reveal data-i18n="teamSection.title">Dikerjakan langsung oleh tim kecil yang mudah dihubungi.</h2>
             <p class="lead-text" data-i18n="teamSection.lead"></p>
           </div>
@@ -174,10 +182,9 @@
     <section class="section reveal" id="faq" aria-labelledby="faq-heading">
       <div class="wrap faq-layout">
         <div class="sticky-col">
-          <span class="meta-label" data-i18n="faqSection.kicker">06 / Pertanyaan yang Sering Ditanyakan</span>
           <h2 class="section-title" id="faq-heading" data-split-reveal data-i18n="faqSection.title">Masih ragu memulai? Ini jawaban jujur dari kami.</h2>
           <p class="lead-text" style="margin-top:0.9rem;margin-bottom:1.5rem;" data-i18n="faqSection.lead"></p>
-          <p class="muted-text" style="font-size:var(--text-sm);margin-bottom:0.85rem;" data-i18n="faqSection.ctaPrompt"></p>
+          <p class="muted-text" style="font-size:var(--text-small);margin-bottom:0.85rem;" data-i18n="faqSection.ctaPrompt"></p>
           <a class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="faqSection.ctaBtn"></a>
         </div>
         <div class="faq-list" id="home-faq-list"></div>
@@ -189,7 +196,6 @@
       <div class="wrap">
         <div class="cta-band">
           <div>
-            <span class="meta-label" data-i18n="ctaBand.kicker">Mulai Tanpa Beban</span>
             <h2 id="cta-heading" data-split-reveal data-i18n="ctaBand.title">Bingung mulai dari Company Profile, Kasir, atau Toko Online?</h2>
             <p data-i18n="ctaBand.desc"></p>
           </div>

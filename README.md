@@ -1,4 +1,4 @@
-# CLEOPATRA Digital Studio - Portfolio Website (UMKM & Toko Custom Systems)
+# RootUp.dev - Portfolio Website (UMKM & Toko Custom Systems)
 
 Website portofolio bilingual (**Bahasa Indonesia & English**) dengan tema **Warm Minimalist + Forest Green**, dirancang khusus untuk membangun kepercayaan calon klien UMKM dan toko fisik yang dijangkau lewat WhatsApp dan Instagram.
 
@@ -23,7 +23,7 @@ Lalu buka `http://localhost:8000`.
 
 ## Konfigurasi Sebelum Dibagikan ke Klien
 
-Perbarui `assets/js/data.js` (`CLEOPATRA_DATA.config`, `team`, dan `projects`):
+Perbarui `assets/js/data.js` (`ROOTUP_DATA.config`, `team`, dan `projects`):
 
 1. Ganti `brandName` (jika berubah), `whatsappNumber`, `email`, `location`, dan `socials` dengan kontak resmi tim.
 2. Ganti nama, peran, dan tambahkan path foto asli anggota tim di `team[i].photo`.

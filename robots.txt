@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cleopatra-studio.id/sitemap.xml
+Sitemap: https://rootup.dev/sitemap.xml

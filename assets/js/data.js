@@ -1,5 +1,5 @@
 /**
- * CLEOPATRA Digital Studio - Pusat Data & Konfigurasi (Bilingual ID / EN)
+ * RootUp.dev - Pusat Data & Konfigurasi (Bilingual ID / EN)
  * -------------------------------------------------------------------------
  * Panduan sebelum rilis ke calon klien:
  * 1. Ubah `brandName`, `whatsappNumber`, `email`, `location`, dan `socials`.
@@ -8,17 +8,18 @@
  * 4. Opsional: isi `formEndpoint` (Formspree / Web3Forms) agar formulir juga terkirim ke email.
  */
 
-window.CLEOPATRA_DATA = {
+window.ROOTUP_DATA = {
   config: {
-    brandName: "CLEOPATRA",
-    descriptor: "Digital Studio",
+    brandName: "RootUp",
+    brandSuffix: ".dev",
+    descriptor: "Web Development",
     tagline: {
       id: "Website & Sistem Bisnis Custom untuk UMKM dan Toko",
       en: "Custom Websites & Business Systems for Growing SMEs"
     },
     whatsappNumber: "62895416598090",
     whatsappDisplay: "0895-4165-98090",
-    email: "kontak@cleopatra-studio.id",
+    email: "kontak@rootup.dev",
     location: "Purwokerto, Jawa Tengah, Indonesia",
     serviceArea: {
       id: "Melayani tatap muka di area Purwokerto & konsultasi online seluruh Indonesia",
@@ -33,25 +34,25 @@ window.CLEOPATRA_DATA = {
   i18n: {
     id: {
       meta: {
-        homeTitle: "CLEOPATRA Digital Studio | Website, Sistem Kasir & Toko Online Custom untuk UMKM",
+        homeTitle: "RootUp.dev | Website, Sistem Kasir & Toko Online Custom untuk UMKM",
         homeDesc: "Tim pengembang website company profile, sistem kasir (POS), dan toko online e-commerce custom untuk membantu UMKM dan toko tampil terpercaya serta rapi secara operasional.",
-        aboutTitle: "Tentang Tim | CLEOPATRA Digital Studio",
-        aboutDesc: "Kenali tim 3-5 orang di balik CLEOPATRA Digital Studio yang fokus membangun website dan sistem bisnis custom untuk UMKM Indonesia.",
-        servicesTitle: "Solusi & Layanan | CLEOPATRA Digital Studio",
+        aboutTitle: "Tentang Tim | RootUp.dev",
+        aboutDesc: "Kenali tim 3-5 orang di balik RootUp yang fokus membangun website dan sistem bisnis custom untuk UMKM Indonesia.",
+        servicesTitle: "Solusi & Layanan | RootUp.dev",
         servicesDesc: "Company Profile, Sistem Kasir (POS) & Stok, hingga Toko Online E-Commerce custom yang menyesuaikan alur kerja usaha Anda.",
-        projectsTitle: "Demo & Karya | CLEOPATRA Digital Studio",
+        projectsTitle: "Demo & Karya | RootUp.dev",
         projectsDesc: "Lihat contoh rancangan dan live showcase Company Profile, Sistem Kasir (POS), dan Toko Online E-Commerce buatan tim kami.",
-        detailTitle: "Detail Showcase | CLEOPATRA Digital Studio",
+        detailTitle: "Detail Showcase | RootUp.dev",
         detailDesc: "Detail studi kasus dan fitur utama sistem custom untuk UMKM.",
-        contactTitle: "Konsultasi Gratis | CLEOPATRA Digital Studio",
+        contactTitle: "Konsultasi Gratis | RootUp.dev",
         contactDesc: "Diskusikan kebutuhan website, kasir, atau toko online usaha Anda secara gratis via WhatsApp atau formulir singkat."
       },
       nav: {
         skip: "Lewati ke konten utama",
         home: "Beranda",
         services: "Solusi",
-        projects: "Demo & Karya",
-        about: "Tim Kami",
+        projects: "Karya",
+        about: "Tim",
         contact: "Kontak",
         cta: "Konsultasi WA",
         menuOpen: "Buka menu navigasi",
@@ -59,10 +60,10 @@ window.CLEOPATRA_DATA = {
       },
       hero: {
         kicker: "Partner Digital Khusus UMKM & Toko",
-        title: "Bikin usaha lebih dipercaya, kasir rapi, dan order online jalan terus.",
-        desc: "Kami tim kecil berisi 3-5 developer dan desainer yang membangun website company profile, sistem kasir (POS), hingga toko online secara custom mengikuti cara kerja usaha Anda.",
+        title: "Website & sistem custom untuk usaha lokal.",
+        desc: "Tim 5 siswa SMK Telkom Purwokerto — bangun company profile, kasir, toko online & sistem booking.",
         ctaPrimary: "Lihat Demo Sistem",
-        ctaSecondary: "Konsultasi Gratis via WA",
+        ctaSecondary: "Konsultasi via WA",
         fact1Label: "Fokus Utama",
         fact1Value: "UMKM & Toko Fisik",
         fact2Label: "Pendekatan",
@@ -70,12 +71,44 @@ window.CLEOPATRA_DATA = {
         fact3Label: "Dukungan",
         fact3Value: "Pelatihan + Pendampingan",
         previewLabel: "Pratinjau Sistem Custom:",
-        previewHint: "Buka Demo Interaktif",
+        previewHint: "Buka Demo Live",
         tabs: [
-          { id: "pos", label: "Kasir POS" },
-          { id: "company-profile", label: "Company Profile" },
-          { id: "ecommerce", label: "Toko Online" },
-          { id: "custom-system", label: "Sistem Custom" }
+          {
+            id: "pos",
+            num: "01",
+            label: "Kopi Sanna",
+            caption: "Kopi Sanna · Sistem Kasir POS",
+            image: "assets/images/hero/hero-kopi-sanna.jpg",
+            pos: "32% center",
+            liveUrl: "demos/kopi-sanna-pos/index.html"
+          },
+          {
+            id: "company-profile",
+            num: "02",
+            label: "Ruang Karya",
+            caption: "Ruang Karya · Company Profile Interior",
+            image: "assets/images/hero/hero-ruang-karya.jpg",
+            pos: "center center",
+            liveUrl: "demos/ruang-karya-interior/index.html"
+          },
+          {
+            id: "ecommerce",
+            num: "03",
+            label: "Karsa Goods",
+            caption: "Karsa Goods · Toko Online E-Commerce",
+            image: "assets/images/hero/hero-karsa-goods.jpg",
+            pos: "center center",
+            liveUrl: "demos/karsa-goods/index.html"
+          },
+          {
+            id: "custom-system",
+            num: "04",
+            label: "Selaras",
+            caption: "Selaras · Booking & Antrean Live",
+            image: "assets/images/hero/hero-selaras-booking.jpg",
+            pos: "center center",
+            liveUrl: "demos/selaras-booking/index.html"
+          }
         ]
       },
       marquee: {
@@ -224,7 +257,7 @@ window.CLEOPATRA_DATA = {
       aboutPage: {
         kicker: "Tentang Tim Kami",
         title: "Tim teknologi kecil yang hadir untuk membantu UMKM naik kelas secara praktis.",
-        lead: "CLEOPATRA Digital Studio dibangun oleh tim 3-5 orang dengan latar belakang desain antarmuka, pengembangan web, dan sistem bisnis yang ingin memudahkan pemilik toko memiliki website serta sistem kerja yang rapi.",
+        lead: "RootUp dibangun oleh tim 3-5 orang dengan latar belakang desain antarmuka, pengembangan web, dan sistem bisnis yang ingin memudahkan pemilik toko memiliki website serta sistem kerja yang rapi.",
         visionKicker: "Cara Pandang Kami",
         visionTitle: "Teknologi untuk UMKM harus mudah dipakai setiap hari, bukan sekadar keren di presentasi.",
         visionBody: "Banyak usaha lokal sebenarnya punya produk dan pelayanan yang bagus, tetapi kalah percaya diri saat bersaing online atau kewalahan mencatat transaksi harian. Fokus kami sederhana: menerjemahkan kebutuhan usaha Anda menjadi website dan sistem custom yang langsung terasa manfaatnya.",
@@ -352,30 +385,30 @@ window.CLEOPATRA_DATA = {
         builtNote: "Website & Sistem Bisnis Custom untuk UMKM",
         floatWa: "Konsultasi WA"
       },
-      whatsappPrefill: "Halo tim CLEOPATRA, saya melihat website portfolio Anda dan ingin konsultasi gratis mengenai pembuatan website / sistem untuk usaha saya."
+      whatsappPrefill: "Halo tim RootUp, saya melihat website portfolio Anda dan ingin konsultasi gratis mengenai pembuatan website / sistem untuk usaha saya."
     },
 
     en: {
       meta: {
-        homeTitle: "CLEOPATRA Digital Studio | Custom Websites, POS Systems & Online Stores for SMEs",
+        homeTitle: "RootUp.dev | Custom Websites, POS Systems & Online Stores for SMEs",
         homeDesc: "A focused team of 3-5 builders crafting custom company profiles, POS cashier systems, and e-commerce stores tailored for local businesses and shops.",
-        aboutTitle: "Our Team | CLEOPATRA Digital Studio",
-        aboutDesc: "Meet the 3-5 person team behind CLEOPATRA Digital Studio building practical custom digital systems for SMEs.",
-        servicesTitle: "Solutions | CLEOPATRA Digital Studio",
+        aboutTitle: "Our Team | RootUp.dev",
+        aboutDesc: "Meet the 3-5 person team behind RootUp building practical custom digital systems for SMEs.",
+        servicesTitle: "Solutions | RootUp.dev",
         servicesDesc: "Custom Company Profiles, POS Cashier & Inventory Systems, and E-Commerce Online Stores scoped around your daily workflow.",
-        projectsTitle: "Demos & Work | CLEOPATRA Digital Studio",
+        projectsTitle: "Demos & Work | RootUp.dev",
         projectsDesc: "Explore realistic interactive showcases for POS Cashier, Service Company Profile, and Local Brand E-Commerce.",
-        detailTitle: "Showcase Detail | CLEOPATRA Digital Studio",
+        detailTitle: "Showcase Detail | RootUp.dev",
         detailDesc: "Structured showcase breakdown covering business problems, workflow solutions, and core features.",
-        contactTitle: "Free Consultation | CLEOPATRA Digital Studio",
+        contactTitle: "Free Consultation | RootUp.dev",
         contactDesc: "Discuss your business website, cashier system, or online store needs via WhatsApp or a short inquiry form."
       },
       nav: {
         skip: "Skip to main content",
         home: "Home",
         services: "Solutions",
-        projects: "Demos & Work",
-        about: "Our Team",
+        projects: "Work",
+        about: "Team",
         contact: "Contact",
         cta: "WhatsApp Us",
         menuOpen: "Open navigation menu",
@@ -383,10 +416,10 @@ window.CLEOPATRA_DATA = {
       },
       hero: {
         kicker: "Custom Digital Partner for SMEs & Local Shops",
-        title: "Look credible online, tidy up cashier ops, and sell 24/7.",
-        desc: "We are a hands-on team of 3-5 designers and engineers building custom company profiles, POS cashier systems, and online stores shaped around how your business actually runs.",
+        title: "Custom websites & systems for local businesses.",
+        desc: "A 5-student team from SMK Telkom Purwokerto — company profiles, POS cashiers, online stores & booking.",
         ctaPrimary: "Explore System Demos",
-        ctaSecondary: "Free WhatsApp Chat",
+        ctaSecondary: "Chat on WhatsApp",
         fact1Label: "Primary Focus",
         fact1Value: "SMEs & Retail Shops",
         fact2Label: "Approach",
@@ -394,12 +427,44 @@ window.CLEOPATRA_DATA = {
         fact3Label: "After Launch",
         fact3Value: "Training + Support",
         previewLabel: "Custom System Preview:",
-        previewHint: "Open Interactive Demo",
+        previewHint: "Open Live Demo",
         tabs: [
-          { id: "pos", label: "POS Cashier" },
-          { id: "company-profile", label: "Company Profile" },
-          { id: "ecommerce", label: "Online Store" },
-          { id: "custom-system", label: "Custom System" }
+          {
+            id: "pos",
+            num: "01",
+            label: "Kopi Sanna",
+            caption: "Kopi Sanna · POS Cashier System",
+            image: "assets/images/hero/hero-kopi-sanna.jpg",
+            pos: "32% center",
+            liveUrl: "demos/kopi-sanna-pos/index.html"
+          },
+          {
+            id: "company-profile",
+            num: "02",
+            label: "Ruang Karya",
+            caption: "Ruang Karya · Interior Company Profile",
+            image: "assets/images/hero/hero-ruang-karya.jpg",
+            pos: "center center",
+            liveUrl: "demos/ruang-karya-interior/index.html"
+          },
+          {
+            id: "ecommerce",
+            num: "03",
+            label: "Karsa Goods",
+            caption: "Karsa Goods · E-Commerce Store",
+            image: "assets/images/hero/hero-karsa-goods.jpg",
+            pos: "center center",
+            liveUrl: "demos/karsa-goods/index.html"
+          },
+          {
+            id: "custom-system",
+            num: "04",
+            label: "Selaras",
+            caption: "Selaras · Booking & Live Queue",
+            image: "assets/images/hero/hero-selaras-booking.jpg",
+            pos: "center center",
+            liveUrl: "demos/selaras-booking/index.html"
+          }
         ]
       },
       marquee: {
@@ -548,7 +613,7 @@ window.CLEOPATRA_DATA = {
       aboutPage: {
         kicker: "About Our Team",
         title: "A dedicated small tech team helping local businesses modernize practically.",
-        lead: "CLEOPATRA Digital Studio is a 3-5 person team combining product design, web engineering, and business workflow thinking to help SMEs build credible digital systems.",
+        lead: "RootUp is a 3-5 person team combining product design, web engineering, and business workflow thinking to help SMEs build credible digital systems.",
         visionKicker: "Our Perspective",
         visionTitle: "SME technology should feel effortless every day, not just impressive in a pitch.",
         visionBody: "Many great local businesses lose customers online or struggle with manual daily bookkeeping simply because existing tools feel rigid or intimidating. Our job is turning your real shop workflow into clean software you can rely on.",
@@ -676,7 +741,7 @@ window.CLEOPATRA_DATA = {
         builtNote: "Custom Websites & Business Systems for SMEs",
         floatWa: "WhatsApp Us"
       },
-      whatsappPrefill: "Hello CLEOPATRA team, I visited your portfolio website and would like a free consultation about building a website or custom system for my business."
+      whatsappPrefill: "Hello RootUp team, I visited your portfolio website and would like a free consultation about building a website or custom system for my business."
     }
   },
 
@@ -902,8 +967,8 @@ window.CLEOPATRA_DATA = {
       en: "5-Person Core Team · CREATHON 2026 (Bank Indonesia)"
     },
     alt: {
-      id: "Foto bersama 5 anggota tim CLEOPATRA di Festival Karya CREATHON CBP Rupiah 2026 Bank Indonesia saat meraih Juara Harapan 3",
-      en: "Group photo of the 5-person CLEOPATRA team winning 3rd Runner-Up at Festival Karya CREATHON CBP Rupiah 2026 by Bank Indonesia"
+      id: "Foto bersama 5 anggota tim RootUp di Festival Karya CREATHON CBP Rupiah 2026 Bank Indonesia saat meraih Juara Harapan 3",
+      en: "Group photo of the 5-person RootUp team winning 3rd Runner-Up at Festival Karya CREATHON CBP Rupiah 2026 by Bank Indonesia"
     },
     captionTitle: {
       id: "Juara Harapan 3 · Festival Karya CREATHON CBP Rupiah 2026 (Bank Indonesia)",
@@ -1230,8 +1295,8 @@ window.CLEOPATRA_DATA = {
           ]
         },
         result: {
-          id: "Membuktikan kemampuan tim CLEOPATRA membangun sistem operasional bisnis custom yang rapi, cepat dipelajari staf, dan bisa disesuaikan untuk berbagai industri jasa maupun operasional UMKM.",
-          en: "Demonstrates CLEOPATRA's ability to engineer custom operational software that staff learn quickly and that adapts cleanly to diverse service and SME workflows."
+          id: "Membuktikan kemampuan tim RootUp membangun sistem operasional bisnis custom yang rapi, cepat dipelajari staf, dan bisa disesuaikan untuk berbagai industri jasa maupun operasional UMKM.",
+          en: "Demonstrates RootUp's ability to engineer custom operational software that staff learn quickly and that adapts cleanly to diverse service and SME workflows."
         }
       }
     }

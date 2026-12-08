@@ -1,5 +1,5 @@
 /**
- * CLEOPATRA Digital Studio - Interactive & Motion Controller (Bilingual ID / EN)
+ * RootUp.dev - Interactive & Motion Controller (Bilingual ID / EN)
  * Eloqwnt-inspired editorial choreography: scroll progress bar, masked split-word
  * reveals, kinetic rolling-text magnetic buttons, sliding hero tab indicator,
  * pauseable marquee ticker, interactive editorial solutions list, pointer-tracked
@@ -9,10 +9,10 @@
 (function () {
   "use strict";
 
-  const DATA = window.CLEOPATRA_DATA;
+  const DATA = window.ROOTUP_DATA;
   if (!DATA) return;
 
-  const STORAGE_KEY = "cleopatra_lang";
+  const STORAGE_KEY = "rootup_lang";
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -140,7 +140,6 @@
     const footerMount = document.getElementById("site-footer-mount");
 
     const navItems = [
-      { key: "home", href: "index.html" },
       { key: "services", href: "services.html" },
       { key: "projects", href: "projects.html" },
       { key: "about", href: "about.html" },
@@ -148,11 +147,10 @@
     ];
 
     const monogramSvg =
-      '<svg class="brand-monogram" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
-      '<rect width="64" height="64" rx="10" fill="#1C1B19"/>' +
-      '<path d="M44 21.5L36.5 14H24L16 22V42L24 50H36.5L44 42.5" stroke="#F8F7F4" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>' +
-      '<path d="M46 32H34" stroke="#8EB8A4" stroke-width="3.5" stroke-linecap="square"/>' +
-      '<rect x="46" y="30" width="4" height="4" fill="#8EB8A4"/>' +
+      '<svg class="brand-monogram" viewBox="0 0 64 70" fill="none" aria-hidden="true">' +
+      '<path d="M17 0H64V46H51V20L26.5 44.5L18 36L41 13H17V0Z" fill="currentColor"/>' +
+      '<path d="M0 14H12V48H35V61H25V70H12V61H0V14Z" fill="currentColor"/>' +
+      '<rect x="38" y="51" width="13" height="13" fill="currentColor"/>' +
       "</svg>";
 
     const waIconSvg =
@@ -200,33 +198,34 @@
         '<a class="skip-link" href="#main-content" data-i18n="nav.skip"></a>' +
         '<header class="site-header" id="site-header">' +
         '  <div class="wrap nav-inner">' +
-        '    <a class="brand-mark" href="index.html" aria-label="CLEOPATRA Digital Studio Home">' +
+        '    <a class="brand-mark" href="index.html" aria-label="RootUp.dev Home">' +
         monogramSvg +
         '      <span class="brand-text">' +
         '        <span class="brand-name">' +
         escapeHtml(DATA.config.brandName) +
-        "</span>" +
-        '        <span class="brand-sub">' +
-        escapeHtml(DATA.config.descriptor) +
-        "</span>" +
+        '<span class="brand-suffix">' +
+        escapeHtml(DATA.config.brandSuffix || "") +
+        "</span></span>" +
         "      </span>" +
         "    </a>" +
-        '    <nav aria-label="Primary">' +
-        '      <ul class="nav-links">' +
+        '    <div class="nav-right">' +
+        '      <nav aria-label="Primary">' +
+        '        <ul class="nav-links">' +
         desktopLinks +
-        "      </ul>" +
-        "    </nav>" +
-        '    <div class="nav-actions">' +
-        '      <div class="lang-switch" role="group" aria-label="Language Switcher">' +
-        '        <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="true">ID</button>' +
-        '        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>' +
+        "        </ul>" +
+        "      </nav>" +
+        '      <div class="nav-actions">' +
+        '        <div class="lang-switch" role="group" aria-label="Language Switcher">' +
+        '          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="true">ID</button>' +
+        '          <span class="lang-sep" aria-hidden="true">/</span>' +
+        '          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>' +
+        "        </div>" +
+        '        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menuOpen">' +
+        '          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+        '            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>' +
+        "          </svg>" +
+        "        </button>" +
         "      </div>" +
-        '      <a class="btn btn-primary nav-cta" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="nav.cta"></a>' +
-        '      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menuOpen">' +
-        '        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
-        '          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>' +
-        "        </svg>" +
-        "      </button>" +
         "    </div>" +
         "  </div>" +
         "</header>" +
@@ -267,7 +266,7 @@
               "</a></li>"
             );
           }
-          return '<li style="font-size:var(--text-sm);color:var(--ink-on-dark-muted);">' + escapeHtml(s.label) + "</li>";
+          return '<li style="font-size:var(--text-small);color:var(--ink-on-dark-muted);">' + escapeHtml(s.label) + "</li>";
         })
         .join("");
 
@@ -277,10 +276,12 @@
         '    <div class="footer-grid">' +
         "      <div>" +
         '        <div class="footer-brand-name">' +
+        monogramSvg +
+        "<span>" +
         escapeHtml(DATA.config.brandName) +
-        " " +
-        escapeHtml(DATA.config.descriptor) +
-        "</div>" +
+        '<span class="brand-suffix">' +
+        escapeHtml(DATA.config.brandSuffix || "") +
+        "</span></span></div>" +
         '        <p class="footer-tagline" id="footer-tagline-text">' +
         escapeHtml(DATA.config.tagline[currentLang]) +
         "</p>" +
@@ -314,8 +315,7 @@
         new Date().getFullYear() +
         " " +
         escapeHtml(DATA.config.brandName) +
-        " " +
-        escapeHtml(DATA.config.descriptor) +
+        escapeHtml(DATA.config.brandSuffix || "") +
         '. <span data-i18n="footer.rights"></span></span>' +
         '      <span data-i18n="footer.builtNote"></span>' +
         "    </div>" +
@@ -345,6 +345,10 @@
       const scrollY = window.scrollY || window.pageYOffset;
       if (header) {
         header.classList.toggle("is-scrolled", scrollY > 18);
+      }
+      const waFloat = document.querySelector(".wa-float");
+      if (waFloat) {
+        waFloat.classList.toggle("is-visible", scrollY > 360);
       }
       if (progressBar) {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -451,15 +455,17 @@
       const headingObs = new IntersectionObserver(
         function (entries, obs) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
               entry.target.classList.add("is-inview");
               obs.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
       );
       document.querySelectorAll("[data-split-reveal]:not(.is-inview)").forEach(function (el) {
+        // Hero headline reveal is synchronized with the preloader curtain exit via .hero-ready
+        if (el.closest(".hero-cinema")) return;
         headingObs.observe(el);
       });
     } else {
@@ -948,51 +954,79 @@
 
   function renderHeroPreview(animateStage) {
     const tabsEl = document.getElementById("hero-preview-tabs");
-    const stageEl = document.getElementById("hero-preview-stage");
-    if (!tabsEl || !stageEl) return;
+    const backdropEl = document.getElementById("hero-backdrop");
+    if (!tabsEl || !backdropEl) return;
 
     const tabs = t("hero.tabs") || [];
-    const activeIdx = Math.max(
-      0,
-      tabs.findIndex(function (tb) {
-        return tb.id === activeHeroTab;
-      })
-    );
+    if (!tabs.length) return;
 
-    tabsEl.innerHTML =
-      '<span class="showcase-tab-indicator" aria-hidden="true" style="transform:translateX(calc(' +
-      activeIdx +
-      " * (100% + 0.3rem)));\"></span>" +
-      tabs
-        .map(function (tab) {
+    // Mount all 4 backdrop layers once to guarantee zero layout shift & instant crossfade
+    if (!backdropEl.hasAttribute("data-slides-mounted")) {
+      backdropEl.setAttribute("data-slides-mounted", "true");
+      backdropEl.innerHTML = tabs
+        .map(function (tab, idx) {
+          const isActive = tab.id === activeHeroTab;
           return (
-            '<button type="button" class="showcase-tab" role="tab" data-hero-tab="' +
+            '<div class="hero-slide' +
+            (isActive ? " is-active" : "") +
+            '" data-hero-slide="' +
             escapeHtml(tab.id) +
-            '" aria-selected="' +
-            (activeHeroTab === tab.id ? "true" : "false") +
             '">' +
-            escapeHtml(tab.label) +
-            "</button>"
+            '<img src="' +
+            escapeHtml(tab.image) +
+            '" alt="" decoding="async"' +
+            (idx === 0 ? ' fetchpriority="high"' : "") +
+            ' style="object-position:' +
+            escapeHtml(tab.pos || "center center") +
+            ';">' +
+            "</div>"
           );
         })
         .join("");
+    } else {
+      backdropEl.querySelectorAll("[data-hero-slide]").forEach(function (slide) {
+        const match = slide.getAttribute("data-hero-slide") === activeHeroTab;
+        slide.classList.toggle("is-active", match);
+      });
+    }
 
-    stageEl.innerHTML =
-      '<div class="' +
-      (animateStage ? "showcase-stage-enter" : "") +
-      '">' +
-      renderPreviewUi(activeHeroTab) +
-      "</div>";
+    const activeScene =
+      tabs.find(function (tb) {
+        return tb.id === activeHeroTab;
+      }) || tabs[0];
+
+    const sceneLabelEl = document.getElementById("hero-scene-label");
+    if (sceneLabelEl && activeScene) {
+      sceneLabelEl.textContent = activeScene.caption || activeScene.label;
+    }
 
     const heroDemoLink = document.getElementById("hero-open-demo");
-    if (heroDemoLink) {
-      const matchedProject = DATA.projects.find(function (p) {
-        return p.previewType === activeHeroTab;
-      });
-      if (matchedProject && matchedProject.liveUrl) {
-        heroDemoLink.setAttribute("href", matchedProject.liveUrl);
-      }
+    if (heroDemoLink && activeScene && activeScene.liveUrl) {
+      heroDemoLink.setAttribute("href", activeScene.liveUrl);
     }
+
+    tabsEl.innerHTML = tabs
+      .map(function (tab) {
+        const isSelected = activeHeroTab === tab.id;
+        return (
+          '<button type="button" class="hero-switch-btn' +
+          (isSelected ? " is-active" : "") +
+          (!heroUserInteracted && !prefersReducedMotion && isSelected ? " is-auto" : "") +
+          '" role="tab" data-hero-tab="' +
+          escapeHtml(tab.id) +
+          '" aria-selected="' +
+          (isSelected ? "true" : "false") +
+          '">' +
+          '<span class="hero-switch-num">' +
+          escapeHtml(tab.num || "") +
+          "</span>" +
+          '<span class="hero-switch-name">' +
+          escapeHtml(tab.label) +
+          "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
 
     tabsEl.querySelectorAll("[data-hero-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1008,25 +1042,20 @@
       });
     });
 
-    const showcaseBox = tabsEl.closest(".hero-showcase");
-    if (showcaseBox && !showcaseBox.hasAttribute("data-cycle-bound")) {
-      showcaseBox.setAttribute("data-cycle-bound", "true");
-      showcaseBox.addEventListener("pointerenter", function () {
-        heroUserInteracted = true;
-        if (heroAutoTimer) {
-          window.clearInterval(heroAutoTimer);
-          heroAutoTimer = null;
-        }
-      });
+    const heroSection = document.getElementById("hero-cinema");
+    if (heroSection && !heroSection.hasAttribute("data-cycle-bound")) {
+      heroSection.setAttribute("data-cycle-bound", "true");
       if (!prefersReducedMotion && !heroUserInteracted && !heroAutoTimer) {
         heroAutoTimer = window.setInterval(function () {
           if (heroUserInteracted) return;
           const allTabs = t("hero.tabs") || [];
           if (!allTabs.length) return;
-          const curIdx = allTabs.findIndex(function (tb) { return tb.id === activeHeroTab; });
+          const curIdx = allTabs.findIndex(function (tb) {
+            return tb.id === activeHeroTab;
+          });
           activeHeroTab = allTabs[(curIdx + 1) % allTabs.length].id;
           renderHeroPreview(true);
-        }, 5500);
+        }, 7000);
       }
     }
   }
@@ -1721,7 +1750,7 @@
   }
 
   function initContactForm() {
-    const form = document.getElementById("cleopatra-contact-form");
+    const form = document.getElementById("rootup-contact-form");
     if (!form) return;
 
     const fields = {
@@ -1826,7 +1855,7 @@
       };
 
       const summaryText =
-        "Halo tim CLEOPATRA Digital Studio,\n" +
+        "Halo tim RootUp,\n" +
         "Nama: " + payload.fullName + "\n" +
         "Usaha / Toko: " + payload.businessName + "\n" +
         "Email: " + payload.email + "\n" +
@@ -1893,18 +1922,76 @@
     const observer = new IntersectionObserver(
       function (entries, obs) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             entry.target.classList.add("is-visible");
             obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
     );
 
     nodes.forEach(function (n) {
       observer.observe(n);
     });
+  }
+
+  /* ========================================================================
+     Minimalist Espresso Preloader (~0.9s) + Synchronized Hero Reveal
+     ======================================================================== */
+  function runPreloaderAndHeroReveal() {
+    const hero = document.querySelector(".hero-cinema, .hero-dark");
+    const preloader = document.getElementById("site-preloader");
+    const revealHero = function () {
+      if (hero) hero.classList.add("hero-ready");
+    };
+
+    if (!preloader || prefersReducedMotion) {
+      if (preloader) preloader.classList.add("is-done");
+      window.requestAnimationFrame(revealHero);
+      return;
+    }
+
+    const barFill = document.getElementById("preloader-bar-fill");
+    const countEl = document.getElementById("preloader-count");
+    const duration = 560; // ~0.56s count + ~0.48s curtain wipe = ~1.0s total
+    const start = performance.now();
+    let finished = false;
+
+    const finishPreloader = function () {
+      if (finished) return;
+      finished = true;
+      if (barFill) barFill.style.transform = "scaleX(1)";
+      if (countEl) countEl.textContent = "100";
+      preloader.classList.add("is-exiting");
+      // Trigger staggered Hero text reveal just as the curtain clears the viewport
+      window.setTimeout(revealHero, 220);
+      window.setTimeout(function () {
+        preloader.classList.add("is-done");
+      }, 600);
+    };
+
+    const tick = function (now) {
+      if (finished) return;
+      const elapsed = now - start;
+      const raw = Math.min(1, elapsed / duration);
+      // Expo ease-out curve for crisp studio feel
+      const eased = raw === 1 ? 1 : 1 - Math.pow(2, -10 * raw);
+      if (barFill) barFill.style.transform = "scaleX(" + eased.toFixed(4) + ")";
+      if (countEl) {
+        const val = Math.round(eased * 100);
+        countEl.textContent = val < 10 ? "0" + val : String(val);
+      }
+      if (raw < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        window.setTimeout(finishPreloader, 70);
+      }
+    };
+
+    window.requestAnimationFrame(tick);
+    // Hard failsafe so preloader can never block page in backgrounded tabs
+    window.setTimeout(finishPreloader, 1100);
   }
 
   /* ========================================================================
@@ -1919,11 +2006,6 @@
     updateWhatsAppLinks();
     initContactForm();
     enhanceMotionPrimitives();
-
-    // Trigger choreographed Hero entrance on next animation frame
-    window.requestAnimationFrame(function () {
-      const hero = document.querySelector(".hero-dark");
-      if (hero) hero.classList.add("hero-ready");
-    });
+    runPreloaderAndHeroReveal();
   });
 })();
