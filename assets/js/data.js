@@ -19,7 +19,7 @@ window.ROOTUP_DATA = {
     },
     whatsappNumber: "62895416598090",
     whatsappDisplay: "0895-4165-98090",
-    email: "kontak@rootup.dev",
+    email: "rootup.dev@gmail.com",
     location: "Purwokerto, Jawa Tengah, Indonesia",
     serviceArea: {
       id: "Melayani tatap muka di area Purwokerto & konsultasi online seluruh Indonesia",
