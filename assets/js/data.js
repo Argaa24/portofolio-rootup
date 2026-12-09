@@ -966,9 +966,9 @@ window.ROOTUP_DATA = {
   ],
 
   teamPhoto: {
-    src: "assets/images/team-creathon.webp",
+    src: "assets/images/team-creathon.webp?v=2",
     width: 576,
-    height: 1024,
+    height: 720,
     badge: {
       id: "Tim Inti 5 Orang · CREATHON 2026 (Bank Indonesia)",
       en: "5-Person Core Team · CREATHON 2026 (Bank Indonesia)"
@@ -1045,16 +1045,16 @@ window.ROOTUP_DATA = {
       techStack: ["Web POS", "Hitung Kembalian & QRIS", "Struk Digital", "Alert Stok Menipis"],
       liveUrl: "demos/kopi-sanna-pos/index.html",
       metrics: {
-        performance: 98,
+        performance: 94,
         accessibility: 100,
         bestPractices: 100,
         seo: 100,
-        loadTime: "2.3s",
+        loadTime: "3.0s",
         cls: "0.00"
       },
       video: "assets/videos/demo-kopi-sanna-pos.mp4",
       videoWebm: "assets/videos/demo-kopi-sanna-pos.webm",
-      poster: "assets/videos/poster-kopi-sanna-pos.webp",
+      poster: "assets/videos/poster-kopi-sanna-pos.webp?v=2",
       summary: {
         id: "Rancangan sistem kasir (POS) berbasis web untuk kafe dan toko ritel agar pencatatan penjualan, pembayaran tunai/QRIS, struk digital, dan pemantauan stok harian berjalan cepat tanpa selisih.",
         en: "A web-based POS cashier system blueprint for cafes and retail shops designed to speed up checkout, cash/QRIS payments, digital receipts, and daily inventory control."
@@ -1345,6 +1345,7 @@ window.ROOTUP_DATA = {
       previewType: "custom-system",
       name: "Garasi Raka — Tracking Servis",
       category: "custom-system",
+      categoryLabel: { id: "Sistem Live Tracking", en: "Live Tracking System" },
       filterKeys: ["custom-system"],
       status: "demo",
       year: "2026",
@@ -1354,13 +1355,13 @@ window.ROOTUP_DATA = {
       liveUrl: "demos/garasi-raka-tracking/index.html",
       metrics: {
         performance: 100,
-        accessibility: 100,
+        accessibility: 96,
         bestPractices: 100,
         seo: 100,
         loadTime: "1.5s",
         cls: "0.01"
       },
-      poster: "assets/videos/poster-garasi-raka.webp",
+      poster: "assets/videos/poster-garasi-raka.webp?v=2",
       summary: {
         id: "Sistem pelacakan status servis realtime untuk bengkel, servis gadget, atau laundry: pelanggan cukup masukkan kode nota untuk melihat tahapan pengerjaan & rincian biaya, sementara admin mengupdate progres live.",
         en: "A real-time service tracking system for workshops, gadget repair, and laundry shops: customers enter a ticket code to see live progress and itemized costs while staff update stages in one tap."
@@ -1419,30 +1420,31 @@ window.ROOTUP_DATA = {
       featured: false,
       previewType: "ecommerce",
       name: "Dapur Nusa Catering",
-      category: "ecommerce",
-      filterKeys: ["ecommerce", "company-profile"],
+      category: "custom-system",
+      categoryLabel: { id: "Sistem Katering & Proposal", en: "Catering & Quote Builder" },
+      filterKeys: ["custom-system", "company-profile"],
       status: "demo",
       year: "2026",
       clientType: { id: "Katering Harian, Nasi Kotak, Tumpeng & Kuliner Acara", en: "Catering, Meal Boxes, Event Buffets & Food Brands" },
-      teamRole: { id: "Katalog Katering Editorial & Kalkulator Paket Acara", en: "Editorial Catering Catalog & Event Quote Calculator" },
-      techStack: ["Katalog Paket Menu", "Kalkulator Porsi Live", "Diskon Grosir Otomatis", "Order Rinci ke WA"],
+      teamRole: { id: "Custom Menu Box Builder & Proposal Penawaran PDF", en: "Custom Meal Box Builder & Printable PDF Quote System" },
+      techStack: ["Susun Menu Box Sendiri", "Kalkulator Grosir 5–10%", "Cetak Proposal PDF", "Order Rinci ke WA"],
       liveUrl: "demos/dapur-nusa-catering/index.html",
       metrics: {
-        performance: 98,
+        performance: 100,
         accessibility: 100,
         bestPractices: 100,
         seo: 100,
-        loadTime: "2.1s",
-        cls: "0.01"
+        loadTime: "1.5s",
+        cls: "0.00"
       },
-      poster: "assets/videos/poster-dapur-nusa.webp",
+      poster: "assets/videos/poster-dapur-nusa.webp?v=2",
       summary: {
-        id: "Website katalog katering Nusantara dengan filter kategori acara, kalkulator estimasi porsi otomatis lengkap dengan potongan grosir (100+ dan 250+ porsi), tambahan lauk/peralatan, dan kirim rincian ke WhatsApp.",
-        en: "An Indonesian catering catalog website featuring event category filters, a live portion calculator with automatic bulk-tier discounts, add-on options, and structured WhatsApp order handoff."
+        id: "Sistem perencana menu katering acara (berbeda dari toko online ritel): panitia bisa memilih paket siap saji atau menyusun sendiri lauk per box, menghitung diskon grosir otomatis, lalu mencetak Proposal Penawaran Resmi (PDF).",
+        en: "An interactive event catering planner distinct from retail e-commerce: organizers either pick curated packages or build custom meal boxes step-by-step, compute bulk discounts, and print a formal PDF quotation."
       },
       contributionNote: {
-        id: "Status: Live Demo Showcase. Buka demo untuk mencoba filter kategori paket, geser slider jumlah porsi untuk melihat diskon grosir otomatis 5%–10%, pilih tambahan, dan uji tombol order WhatsApp.",
-        en: "Status: Live Demo Showcase. Open the demo to filter menu packages, slide portion counts to trigger automatic 5%–10% bulk discounts, toggle add-ons, and test WhatsApp quote handoff."
+        id: "Status: Live Demo Showcase. Coba pindah ke mode 'Susun Menu Box Sendiri' untuk meracik isi kotak acara, atur jumlah porsi (diskon 5%–10% otomatis), lalu klik 'Lihat & Cetak Proposal Penawaran (PDF)'.",
+        en: "Status: Live Demo Showcase. Switch to 'Susun Menu Box Sendiri' to build a custom meal box, adjust portion tiers (automatic 5%–10% bulk discount), and preview/print the formal PDF quotation."
       },
       caseStudy: {
         overview: {
