@@ -1268,6 +1268,7 @@ window.ROOTUP_DATA = {
       previewType: "custom-system",
       name: "Veralis Booking & Antrean",
       category: "custom-system",
+      categoryLabel: { id: "Sistem Booking", en: "Booking System" },
       filterKeys: ["custom-system"],
       status: "demo",
       year: "2026",
