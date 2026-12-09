@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dapur Nusa Catering — Katalog Menu &amp; Kalkulator Paket Acara | RootUp</title>
+  <meta name="description" content="Live demo website katalog katering Nusantara, kalkulator estimasi paket acara otomatis dengan diskon porsi besar, dan order WhatsApp buatan RootUp.">
+  <meta name="theme-color" content="#231914">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="images/nasi-kotak.webp" fetchpriority="high" type="image/webp">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --soft: #F1E9DD;
+      --ink: #231914;
+      --muted: #5C4D44;
+      --accent: #9A3412;
+      --accent-hover: #7C2D12;
+      --accent-soft: #FFEDD5;
+      --herb: #2F5233;
+      --herb-soft: #E3EFE5;
+      --border: rgba(35, 25, 20, 0.12);
+      --border-strong: rgba(35, 25, 20, 0.25);
+      --radius: 14px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href] { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Showcase Ribbon */
+    .demo-ribbon {
+      background: #1B130F;
+      color: #FAF6F0;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .demo-ribbon a { color: #FDBA74; font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .disclaimer-bar {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 0; line-height: 1.1; }
+    .brand-tag { font-size: 0.82rem; color: var(--muted); }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: var(--herb-soft);
+      color: var(--herb);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Hero Intro */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.85rem 1.25rem 3.75rem;
+    }
+    .intro-band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .intro-band h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+      max-width: 18ch;
+    }
+    .intro-lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 52ch;
+      font-size: 0.98rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      min-height: 44px;
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main Split Layout */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.88fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      min-height: 920px;
+    }
+    .pkg-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .pkg-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(35, 25, 20, 0.08);
+    }
+    .pkg-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(154, 52, 18, 0.16);
+    }
+    .pkg-media {
+      aspect-ratio: 4 / 3;
+      background: var(--soft);
+      overflow: hidden;
+      position: relative;
+    }
+    .pkg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pkg-cat-tag {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(35, 25, 20, 0.84);
+      color: #FAF6F0;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pkg-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.55rem;
+    }
+    .pkg-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .pkg-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .pkg-items {
+      margin: 0.25rem 0 0.5rem;
+      padding-left: 1.1rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+      display: grid;
+      gap: 0.2rem;
+    }
+    .pkg-foot {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .pkg-price {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: block;
+    }
+    .pkg-min {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: #382921; }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
+    .btn-outline:hover { background: var(--soft); border-color: var(--ink); }
+
+    /* Calculator Sticky Panel */
+    .calc-panel {
+      position: sticky;
+      top: 5.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+    .calc-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .calc-selected-box {
+      padding: 0.9rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .calc-selected-box strong { font-size: 0.98rem; }
+    .calc-selected-box span {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .portion-presets {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+    .preset-btn {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 36px;
+      cursor: pointer;
+    }
+
+    .tier-badge {
+      padding: 0.55rem 0.8rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--soft);
+      color: var(--muted);
+    }
+    .tier-badge.is-active {
+      background: var(--herb-soft);
+      color: var(--herb);
+    }
+
+    .addons-list {
+      display: grid;
+      gap: 0.5rem;
+      min-height: 204px;
+    }
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .addon-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+    .addon-left { display: flex; align-items: center; gap: 0.55rem; }
+    .addon-price { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+    .text-input:focus { border-color: var(--accent); background: var(--surface); outline: none; }
+
+    .quote-rows {
+      display: grid;
+      gap: 0.45rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .quote-row.is-discount { color: var(--herb); font-weight: 600; }
+    .quote-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.85rem;
+      border-top: 1.5px solid var(--ink);
+    }
+    .quote-total strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    .calc-actions {
+      display: grid;
+      gap: 0.6rem;
+    }
+    .calc-actions .btn { min-height: 48px; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 90;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 0.8rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .toast.is-open { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .catalog-layout { grid-template-columns: 1fr; }
+      .calc-panel { position: static; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 1.2rem 0.95rem 2.75rem; }
+      .menu-grid, .input-pair { grid-template-columns: 1fr; }
+      .calc-panel { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Showcase</strong> &middot; Website Katering &amp; Kalkulator Paket Acara oleh RootUp</span>
+    <div class="demo-ribbon-links">
+      <a href="../../index.html#projects">&larr; Kembali ke Portofolio</a>
+      <a href="../../contact.html?service=ecommerce">Ingin Sistem Seperti Ini?</a>
+    </div>
+  </div>
+  <div class="disclaimer-bar">
+    Disclaimer: Seluruh foto menu, harga paket, dan simulasi kalkulator katering di halaman ini bersifat ilustrasi untuk pratinjau sistem.
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DN</span>
+        <div>
+          <p class="brand-name">Dapur Nusa Catering</p>
+          <span class="brand-tag">Katering Nusantara &middot; Acara Kantor, Arisan &amp; Syukuran</span>
+        </div>
+      </div>
+      <span class="header-pill">100% Halal &middot; Masak Fresh Hari-H</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro-band">
+      <div>
+        <h1>Pilih menu katering dan hitung estimasi acara secara transparan.</h1>
+        <p class="intro-lead">Tidak perlu menunggu balas chat untuk tahu estimasi biaya acara Anda. Pilih paket di kiri, atur jumlah porsi, dan dapatkan potongan porsi besar otomatis.</p>
+      </div>
+      <div class="filter-row" id="cat-filter-row" role="group" aria-label="Filter kategori paket"></div>
+    </div>
+
+    <div class="catalog-layout">
+      <section aria-label="Daftar paket menu katering">
+        <div class="menu-grid" id="menu-grid"></div>
+      </section>
+
+      <aside class="calc-panel" aria-labelledby="calc-heading">
+        <h2 class="calc-title" id="calc-heading">Kalkulator Paket Acara</h2>
+
+        <div class="calc-selected-box">
+          <strong id="calc-pkg-name">Nasi Kotak Nusantara Premium</strong>
+          <span id="calc-pkg-price" class="tabular">Rp 34.000/porsi</span>
+        </div>
+
+        <div>
+          <div class="field-label">
+            <label for="portion-range">Jumlah Porsi</label>
+            <strong id="portion-display" class="tabular">50 porsi</strong>
+          </div>
+          <input type="range" id="portion-range" class="range-input" min="20" max="500" step="10" value="50">
+          <div class="portion-presets" id="portion-presets">
+            <button type="button" class="preset-btn" data-qty="30" aria-pressed="false">30</button>
+            <button type="button" class="preset-btn" data-qty="50" aria-pressed="true">50</button>
+            <button type="button" class="preset-btn" data-qty="100" aria-pressed="false">100</button>
+            <button type="button" class="preset-btn" data-qty="250" aria-pressed="false">250</button>
+          </div>
+        </div>
+
+        <div class="tier-badge" id="tier-badge">
+          Pesan 100+ porsi hemat 5% &middot; 250+ porsi hemat 10% otomatis.
+        </div>
+
+        <div>
+          <span class="field-label" style="margin-bottom:0.5rem;">Tambahan Opsional</span>
+          <div class="addons-list" id="addons-list"></div>
+        </div>
+
+        <div class="input-pair">
+          <div>
+            <label class="field-label" for="event-date">Tanggal Acara</label>
+            <input type="date" id="event-date" class="text-input">
+          </div>
+          <div>
+            <label class="field-label" for="event-area">Area Pengiriman</label>
+            <input type="text" id="event-area" class="text-input" placeholder="Purwokerto Kota" value="Purwokerto Kota">
+          </div>
+        </div>
+
+        <div class="quote-rows" id="quote-rows"></div>
+
+        <div class="quote-total">
+          <span>Estimasi Total</span>
+          <strong id="quote-total" class="tabular">Rp 1.700.000</strong>
+        </div>
+
+        <div class="calc-actions">
+          <a class="btn btn-primary" id="btn-order-wa" href="#" target="_blank" rel="noopener noreferrer">Kirim Rincian Pesanan via WhatsApp</a>
+          <button type="button" class="btn btn-outline" id="btn-copy-quote">Salin Ringkasan Penawaran</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PACKAGES = [
+        {
+          id: "nasi-kotak",
+          name: "Nasi Kotak Nusantara Premium",
+          cat: "Nasi Kotak",
+          price: 34000,
+          minOrder: 20,
+          img: "images/nasi-kotak.webp",
+          desc: "Pilihan favorit rapat kantor, seminar, dan kunjungan dinas dengan kemasan kraft rapi.",
+          items: [
+            "Nasi Liwet Harum / Nasi Putih Pulen",
+            "Ayam Bakar Madu & Sambal Goreng Kentang Ati",
+            "Urap Sayur Segar, Kerupuk Udang & Sambal Terasi"
+          ]
+        },
+        {
+          id: "prasmanan",
+          name: "Paket Prasmanan Kenduri",
+          cat: "Prasmanan",
+          price: 58000,
+          minOrder: 50,
+          img: "images/prasmanan.webp",
+          desc: "Sajian buffet lengkap untuk syukuran rumah, gathering perusahaan, hingga lamaran.",
+          items: [
+            "Rendang Daging Empuk & Ayam Woku Kemangi",
+            "Sate Lilit Bali & Tumis Buncis Bakso",
+            "Sop Kimlo Hangat, Kerupuk & Es Buah Segar"
+          ]
+        },
+        {
+          id: "tumpeng-mini",
+          name: "Tumpeng Mini & Hampers Syukuran",
+          cat: "Tumpeng",
+          price: 42000,
+          minOrder: 20,
+          img: "images/tumpeng-mini.webp",
+          desc: "Nasi kuning gurih beralas daun pisang dengan tampilan fotogenik untuk syukuran & ulang tahun.",
+          items: [
+            "Nasi Kuning Rempah Daun Jeruk",
+            "Ayam Goreng Lengkuas, Perkedel & Telur Balado",
+            "Kering Tempe Kacang, Mie Goreng & Sambal"
+          ]
+        },
+        {
+          id: "coffee-break",
+          name: "Coffee Break & Jajan Pasar Box",
+          cat: "Coffee Break",
+          price: 24000,
+          minOrder: 30,
+          img: "images/coffee-break.webp",
+          desc: "Kombinasi 3 kue tradisional + minuman seduh untuk workshop, pelatihan, dan meeting pagi.",
+          items: [
+            "Pastel Ragout, Risol Mayo Smoked Beef & Klepon",
+            "Kue Lapis Legit / Lemper Ayam Bakar",
+            "Kopi Susu Gula Aren / Teh Melati Dingin"
+          ]
+        }
+      ];
+
+      const ADDONS = [
+        { id: "water", label: "Air Mineral Botol 330ml", price: 4000, perPortion: true },
+        { id: "fruit", label: "Buah Potong Segar Cup", price: 6000, perPortion: true },
+        { id: "pudding", label: "Pudding Cokelat Vla Cup", price: 5500, perPortion: true },
+        { id: "setup", label: "Peralatan Prasmanan & 2 Waiter", price: 350000, perPortion: false }
+      ];
+
+      let activeCat = "Semua";
+      let selectedPkgId = "nasi-kotak";
+      let portions = 50;
+      const selectedAddons = new Set();
+      let toastTimer = null;
+
+      const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("is-open");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-open"), 2500);
+      }
+
+      function renderFilters() {
+        const cats = ["Semua", "Nasi Kotak", "Prasmanan", "Tumpeng", "Coffee Break"];
+        const row = document.getElementById("cat-filter-row");
+        row.innerHTML = cats
+          .map(
+            (c) =>
+              '<button type="button" class="filter-btn" data-cat="' +
+              c +
+              '" aria-pressed="' +
+              (c === activeCat ? "true" : "false") +
+              '">' +
+              c +
+              "</button>"
+          )
+          .join("");
+        row.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.getAttribute("data-cat");
+            renderFilters();
+            renderMenu();
+          });
+        });
+      }
+
+      function renderMenu() {
+        const grid = document.getElementById("menu-grid");
+        const list = activeCat === "Semua" ? PACKAGES : PACKAGES.filter((p) => p.cat === activeCat);
+        grid.innerHTML = list
+          .map((p, idx) => {
+            const isSel = p.id === selectedPkgId;
+            const imgAttr = idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+            return (
+              '<article class="pkg-card' +
+              (isSel ? " is-selected" : "") +
+              '">' +
+              '  <div class="pkg-media">' +
+              '    <img src="' +
+              p.img +
+              '" alt="' +
+              p.name +
+              '" width="720" height="540" decoding="async" ' +
+              imgAttr +
+              ">" +
+              '    <span class="pkg-cat-tag">' +
+              p.cat +
+              "</span>" +
+              "  </div>" +
+              '  <div class="pkg-body">' +
+              '    <h2 class="pkg-title">' +
+              p.name +
+              "</h2>" +
+              '    <p class="pkg-desc">' +
+              p.desc +
+              "</p>" +
+              '    <ul class="pkg-items">' +
+              p.items.map((it) => "<li>" + it + "</li>").join("") +
+              "    </ul>" +
+              '    <div class="pkg-foot">' +
+              "      <div>" +
+              '        <span class="pkg-price tabular">' +
+              rp(p.price) +
+              "</span>" +
+              '        <span class="pkg-min">Min. ' +
+              p.minOrder +
+              " porsi</span>" +
+              "      </div>" +
+              '      <button type="button" class="btn ' +
+              (isSel ? "btn-dark" : "btn-outline") +
+              '" data-select-pkg="' +
+              p.id +
+              '">' +
+              (isSel ? "Dipilih &#10003;" : "Pilih Paket") +
+              "</button>" +
+              "    </div>" +
+              "  </div>" +
+              "</article>"
+            );
+          })
+          .join("");
+
+        grid.querySelectorAll("[data-select-pkg]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedPkgId = btn.getAttribute("data-select-pkg");
+            const pkg = PACKAGES.find((x) => x.id === selectedPkgId);
+            if (pkg && portions < pkg.minOrder) {
+              portions = pkg.minOrder;
+              document.getElementById("portion-range").value = String(portions);
+            }
+            renderMenu();
+            renderCalc();
+          });
+        });
+      }
+
+      function renderAddons() {
+        const mount = document.getElementById("addons-list");
+        mount.innerHTML = ADDONS.map((ad) => {
+          const checked = selectedAddons.has(ad.id) ? "checked" : "";
+          const unit = ad.perPortion ? "/porsi" : " flat";
+          return (
+            '<label class="addon-item">' +
+            '  <span class="addon-left">' +
+            '    <input type="checkbox" data-addon="' +
+            ad.id +
+            '" ' +
+            checked +
+            ">" +
+            "    <span>" +
+            ad.label +
+            "</span>" +
+            "  </span>" +
+            '  <span class="addon-price tabular">+' +
+            rp(ad.price) +
+            unit +
+            "</span>" +
+            "</label>"
+          );
+        }).join("");
+
+        mount.querySelectorAll("[data-addon]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const id = cb.getAttribute("data-addon");
+            if (cb.checked) selectedAddons.add(id);
+            else selectedAddons.delete(id);
+            renderCalc();
+          });
+        });
+      }
+
+      function buildQuoteData() {
+        const pkg = PACKAGES.find((x) => x.id === selectedPkgId) || PACKAGES[0];
+        const qty = Math.max(pkg.minOrder, portions);
+        const baseTotal = pkg.price * qty;
+        let addonTotal = 0;
+        const addonLabels = [];
+        ADDONS.forEach((ad) => {
+          if (selectedAddons.has(ad.id)) {
+            addonTotal += ad.perPortion ? ad.price * qty : ad.price;
+            addonLabels.push(ad.label);
+          }
+        });
+        const discountRate = qty >= 250 ? 0.1 : qty >= 100 ? 0.05 : 0;
+        const discountAmount = Math.round(baseTotal * discountRate);
+        const grandTotal = baseTotal + addonTotal - discountAmount;
+        return { pkg, qty, baseTotal, addonTotal, addonLabels, discountRate, discountAmount, grandTotal };
+      }
+
+      function renderCalc() {
+        const q = buildQuoteData();
+        document.getElementById("calc-pkg-name").textContent = q.pkg.name;
+        document.getElementById("calc-pkg-price").textContent = rp(q.pkg.price) + "/porsi";
+        document.getElementById("portion-display").textContent = q.qty + " porsi";
+        document.getElementById("portion-range").min = String(q.pkg.minOrder);
+        document.getElementById("portion-range").value = String(q.qty);
+
+        document.querySelectorAll("#portion-presets [data-qty]").forEach((btn) => {
+          const val = Number(btn.getAttribute("data-qty"));
+          btn.setAttribute("aria-pressed", String(val === q.qty));
+        });
+
+        const tierEl = document.getElementById("tier-badge");
+        if (q.discountRate > 0) {
+          tierEl.classList.add("is-active");
+          tierEl.textContent =
+            "Potongan porsi besar " +
+            Math.round(q.discountRate * 100) +
+            "% aktif — Anda hemat " +
+            rp(q.discountAmount) +
+            "!";
+        } else {
+          tierEl.classList.remove("is-active");
+          tierEl.textContent = "Pesan 100+ porsi hemat 5% · 250+ porsi hemat 10% otomatis.";
+        }
+
+        const rows = [
+          '<div class="quote-row"><span>Paket (' + q.qty + ' porsi)</span><span class="tabular">' + rp(q.baseTotal) + "</span></div>"
+        ];
+        if (q.addonTotal > 0) {
+          rows.push(
+            '<div class="quote-row"><span>Tambahan (' + q.addonLabels.length + ' item)</span><span class="tabular">+' + rp(q.addonTotal) + "</span></div>"
+          );
+        }
+        if (q.discountAmount > 0) {
+          rows.push(
+            '<div class="quote-row is-discount"><span>Diskon Grosir (' + Math.round(q.discountRate * 100) + '%)</span><span class="tabular">-' + rp(q.discountAmount) + "</span></div>"
+          );
+        }
+        document.getElementById("quote-rows").innerHTML = rows.join("");
+        document.getElementById("quote-total").textContent = rp(q.grandTotal);
+
+        const dateVal = document.getElementById("event-date").value || "(belum ditentukan)";
+        const areaVal = document.getElementById("event-area").value.trim() || "Purwokerto";
+        const msg =
+          "Halo Dapur Nusa Catering, saya ingin konsultasi pesanan:\n" +
+          "- Paket: " + q.pkg.name + "\n" +
+          "- Jumlah: " + q.qty + " porsi\n" +
+          (q.addonLabels.length ? "- Tambahan: " + q.addonLabels.join(", ") + "\n" : "") +
+          "- Tanggal acara: " + dateVal + "\n" +
+          "- Area kirim: " + areaVal + "\n" +
+          "- Estimasi total: " + rp(q.grandTotal);
+
+        document.getElementById("btn-order-wa").href =
+          "https://wa.me/62895416598090?text=" + encodeURIComponent(msg);
+      }
+
+      document.getElementById("portion-range").addEventListener("input", (e) => {
+        portions = Number(e.target.value) || 50;
+        renderCalc();
+      });
+
+      document.querySelectorAll("#portion-presets [data-qty]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          portions = Number(btn.getAttribute("data-qty")) || 50;
+          renderCalc();
+        });
+      });
+
+      document.getElementById("event-date").addEventListener("change", renderCalc);
+      document.getElementById("event-area").addEventListener("input", renderCalc);
+
+      document.getElementById("btn-copy-quote").addEventListener("click", () => {
+        const q = buildQuoteData();
+        const text =
+          "Estimasi Dapur Nusa Catering — " +
+          q.pkg.name +
+          " (" +
+          q.qty +
+          " porsi): " +
+          rp(q.grandTotal);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        showToast("Ringkasan penawaran disalin!");
+      });
+
+      renderFilters();
+      renderMenu();
+      renderAddons();
+      renderCalc();
+    })();
+  </script>
+</body>
+</html>

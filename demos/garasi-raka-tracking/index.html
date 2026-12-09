@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garasi Raka — Cek Status Servis &amp; Tracking Nota Realtime | RootUp</title>
+  <meta name="description" content="Live demo sistem tracking nota servis realtime dan panel bengkel/servis custom buatan RootUp untuk bengkel, servis gadget, dan jasa perbaikan UMKM.">
+  <meta name="theme-color" content="#18181B">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F5F4;
+      --surface: #FFFFFF;
+      --surface-soft: #ECECE9;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --accent-soft: #FEF3C7;
+      --ok: #047857;
+      --ok-soft: #D1FAE5;
+      --info: #1D4ED8;
+      --info-soft: #DBEAFE;
+      --border: rgba(24, 24, 27, 0.11);
+      --border-strong: rgba(24, 24, 27, 0.24);
+      --radius: 12px;
+      --font-display: 'Space Grotesk', -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    /* Showcase Top Ribbon */
+    .demo-ribbon {
+      background: #141416;
+      color: #F5F5F4;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .demo-ribbon a { color: #FCD34D; font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .disclaimer-bar {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Sticky App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FCD34D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 0; line-height: 1.15; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: 0.45rem 1.05rem;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    /* Search & Ticket Picker Band */
+    .lookup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .lookup-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .lookup-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .lookup-desc {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .lookup-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+    .lookup-input {
+      flex: 1;
+      min-width: 220px;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .lookup-input:focus { border-color: var(--accent); background: var(--surface); outline: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 48px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 180ms ease, border-color 180ms ease, transform 140ms ease;
+    }
+    .btn-primary { background: var(--ink); color: #FFFFFF; }
+    .btn-primary:hover { background: #27272A; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); background: var(--surface-soft); }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .sample-chip {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .sample-chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #78350F;
+    }
+
+    /* Ticket Tracking View */
+    .track-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .ticket-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .ticket-code {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .ticket-vehicle {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      margin: 0.25rem 0 0.2rem;
+      line-height: 1.2;
+    }
+    .ticket-owner {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-pill.is-done { background: var(--ok-soft); color: #065F46; }
+    .status-pill.is-progress { background: var(--accent-soft); color: #78350F; }
+    .status-pill.is-qc { background: var(--info-soft); color: #1E40AF; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    /* 5-Step Progress Timeline */
+    .stepper {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.95rem;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+      position: relative;
+    }
+    .step-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 34px;
+      bottom: -14px;
+      width: 2px;
+      background: var(--border);
+    }
+    .step-item.is-completed:not(:last-child)::after { background: var(--ok); }
+    .step-item.is-current:not(:last-child)::after { background: var(--accent); }
+
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+    .step-item.is-completed .step-badge {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    .step-item.is-current .step-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .step-title { font-weight: 700; font-size: 0.98rem; margin: 0; }
+    .step-meta { font-size: 0.88rem; color: var(--muted); margin: 0.15rem 0 0; }
+    .step-item.is-pending .step-title { color: var(--muted); font-weight: 600; }
+
+    /* Cost & Mechanic Summary */
+    .summary-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 0 0 1rem;
+    }
+    .info-pairs {
+      display: grid;
+      gap: 0.65rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .info-row span:first-child { color: var(--muted); }
+    .info-row strong { text-align: right; }
+
+    .cost-list {
+      list-style: none;
+      margin: 1.15rem 0;
+      padding: 0;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+    }
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .cost-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.95rem;
+      border-top: 1.5px solid var(--ink);
+      margin-bottom: 1.25rem;
+    }
+    .cost-total strong {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+    .panel-actions {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    /* Mechanic Admin View */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+    }
+    .kpi-label { font-size: 0.85rem; color: var(--muted); display: block; }
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(310px, 0.85fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .ticket-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+    .admin-ticket {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .admin-ticket-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .admin-ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .admin-ticket-actions .btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.88rem;
+    }
+
+    .form-grid { display: grid; gap: 0.9rem; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.95rem;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 90;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 0.8rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .toast.is-open { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .track-grid, .admin-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .shell { padding: 1.15rem 0.95rem 2.75rem; }
+      .lookup-card, .panel { padding: 1.15rem; }
+      .mode-switch { width: 100%; }
+      .mode-btn { flex: 1; padding-inline: 0.65rem; font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Showcase</strong> &middot; Sistem Tracking Nota Servis Custom oleh RootUp</span>
+    <div class="demo-ribbon-links">
+      <a href="../../index.html#projects">&larr; Kembali ke Portofolio</a>
+      <a href="../../contact.html?service=custom-system">Ingin Sistem Seperti Ini?</a>
+    </div>
+  </div>
+  <div class="disclaimer-bar">
+    Disclaimer: Seluruh data nota servis, nama bengkel, dan estimasi biaya pada halaman ini adalah simulasi interaktif untuk pratinjau sistem.
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">GR</span>
+        <div>
+          <p class="brand-title">Garasi Raka Service</p>
+          <span class="brand-sub">Purwokerto &middot; Tracking Nota Realtime</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Pilih tampilan">
+        <button type="button" class="mode-btn" id="btn-mode-customer" aria-pressed="true">Cek Status Pelanggan</button>
+        <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Panel Bengkel</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- CUSTOMER VIEW -->
+    <section id="view-customer" aria-labelledby="customer-heading">
+      <div class="lookup-card">
+        <div class="lookup-head">
+          <div>
+            <h1 id="customer-heading">Pantau progres servis kendaraan atau perangkat Anda.</h1>
+            <p class="lookup-desc">Masukkan kode nota servis untuk melihat tahapan pengerjaan, mekanik bertugas, dan rincian biaya secara transparan tanpa perlu chat bolak-balik.</p>
+          </div>
+        </div>
+
+        <form class="lookup-form" id="lookup-form">
+          <label for="ticket-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Kode Nota Servis</label>
+          <input type="text" id="ticket-search" class="lookup-input" placeholder="Contoh: SRV-2041" value="SRV-2041" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Lacak Nota</button>
+        </form>
+
+        <div class="sample-row" id="sample-chips" role="group" aria-label="Contoh kode nota aktif"></div>
+      </div>
+
+      <div id="track-result-mount"></div>
+    </section>
+
+    <!-- ADMIN / MECHANIC VIEW -->
+    <section id="view-admin" aria-labelledby="admin-heading" hidden>
+      <div class="lookup-head" style="margin-bottom:1.15rem;">
+        <div>
+          <h2 id="admin-heading" style="font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,1.85rem);margin:0;">Panel Operasional Bengkel &amp; Update Status Live</h2>
+          <p class="lookup-desc">Perbarui tahap pengerjaan di sini—status di halaman Cek Pelanggan otomatis berubah secara realtime.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="admin-kpi-grid"></div>
+
+      <div class="admin-grid">
+        <div class="ticket-list" id="admin-ticket-list"></div>
+
+        <aside class="panel">
+          <h3 class="summary-title">Catat Nota Servis Baru</h3>
+          <form class="form-grid" id="new-ticket-form">
+            <div class="field">
+              <label for="new-owner">Nama Pelanggan</label>
+              <input type="text" id="new-owner" required placeholder="Contoh: Budi Santoso">
+            </div>
+            <div class="field">
+              <label for="new-vehicle">Unit / Kendaraan / Perangkat</label>
+              <input type="text" id="new-vehicle" required placeholder="Contoh: Honda Vario 160 (R 4821 XY)">
+            </div>
+            <div class="field">
+              <label for="new-issue">Keluhan / Jenis Servis</label>
+              <input type="text" id="new-issue" required placeholder="Contoh: Servis CVT + Ganti Oli">
+            </div>
+            <div class="field">
+              <label for="new-mechanic">Mekanik Bertugas</label>
+              <select id="new-mechanic">
+                <option value="Mas Hendra (Senior Mekanik)">Mas Hendra (Senior Mekanik)</option>
+                <option value="Mas Bagas (Spesialis Injeksi)">Mas Bagas (Spesialis Injeksi)</option>
+                <option value="Mas Arif (Kelistrikan &amp; Rem)">Mas Arif (Kelistrikan &amp; Rem)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="new-cost">Estimasi Biaya (Rp)</label>
+              <input type="number" id="new-cost" min="25000" step="5000" value="185000" required>
+            </div>
+            <button type="submit" class="btn btn-accent">Buat Nota &amp; Masuk Antrean</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STAGES = [
+        { key: "masuk", title: "Unit Masuk & Registrasi", desc: "Kendaraan diterima dan keluhan dicatat di sistem." },
+        { key: "diagnosa", title: "Pengecekan & Diagnosa", desc: "Mekanik memeriksa komponen dan mengonfirmasi estimasi biaya." },
+        { key: "pengerjaan", title: "Proses Pengerjaan", desc: "Servis berkala / penggantian suku cadang sedang dilakukan." },
+        { key: "qc", title: "Quality Check & Uji Jalan", desc: "Pemeriksaan ulang rem, kelistrikan, dan kebersihan unit." },
+        { key: "siap", title: "Siap Diambil", desc: "Unit selesai dan siap diambil di kasir Garasi Raka." }
+      ];
+
+      let tickets = [
+        {
+          code: "SRV-2041",
+          owner: "Dimas Pratama",
+          phone: "6281234567890",
+          vehicle: "Honda PCX 160 · R 5512 KB",
+          issue: "Servis Berkala 12.000 km + Bersih CVT",
+          mechanic: "Mas Hendra (Senior Mekanik)",
+          eta: "Hari ini, 15.30 WIB",
+          stageIndex: 2,
+          updatedAt: "13.15 WIB",
+          items: [
+            { name: "Jasa Servis Berkala & Injeksi", price: 85000 },
+            { name: "Oli Mesin Synthetic 0.8L", price: 72000 },
+            { name: "Pembersihan & Grease CVT", price: 45000 },
+            { name: "Filter Udara Original", price: 58000 }
+          ]
+        },
+        {
+          code: "SRV-2042",
+          owner: "Rina Wulandari",
+          phone: "6281398765432",
+          vehicle: "Yamaha NMAX 155 · R 3109 DA",
+          issue: "Ganti Kampas Rem Depan & Cek Aki",
+          mechanic: "Mas Arif (Kelistrikan & Rem)",
+          eta: "Selesai · Siap Diambil",
+          stageIndex: 4,
+          updatedAt: "12.40 WIB",
+          items: [
+            { name: "Kampas Rem Depan Original", price: 95000 },
+            { name: "Jasa Pemasangan & Bleed Rem", price: 35000 },
+            { name: "Pengecekan Tegangan Aki & Charging", price: 20000 }
+          ]
+        },
+        {
+          code: "SRV-2043",
+          owner: "Fajar Nugroho",
+          phone: "6285711223344",
+          vehicle: "Toyota Avanza Veloz · R 1842 EG",
+          issue: "Tune Up Mesin + Ganti Oli & Spooring",
+          mechanic: "Mas Bagas (Spesialis Injeksi)",
+          eta: "Hari ini, 16.45 WIB",
+          stageIndex: 3,
+          updatedAt: "13.05 WIB",
+          items: [
+            { name: "Paket Tune Up + Scanner OBD", price: 275000 },
+            { name: "Oli Full Synthetic 4L + Filter", price: 420000 },
+            { name: "Spooring & Balancing 4 Roda", price: 225000 }
+          ]
+        }
+      ];
+
+      let activeCode = "SRV-2041";
+      let toastTimer = null;
+
+      const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+      const getTotal = (tk) => tk.items.reduce((sum, it) => sum + it.price, 0);
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("is-open");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-open"), 2600);
+      }
+
+      function statusPillHtml(stageIndex) {
+        if (stageIndex >= 4) {
+          return '<span class="status-pill is-done"><span class="status-dot"></span>Siap Diambil</span>';
+        }
+        if (stageIndex === 3) {
+          return '<span class="status-pill is-qc"><span class="status-dot"></span>Quality Check</span>';
+        }
+        return '<span class="status-pill is-progress"><span class="status-dot"></span>' + STAGES[stageIndex].title + "</span>";
+      }
+
+      function renderChips() {
+        const mount = document.getElementById("sample-chips");
+        mount.innerHTML =
+          '<span>Coba nota aktif:</span>' +
+          tickets
+            .map(
+              (tk) =>
+                '<button type="button" class="sample-chip" data-code="' +
+                tk.code +
+                '" aria-pressed="' +
+                (tk.code === activeCode ? "true" : "false") +
+                '">' +
+                tk.code +
+                "</button>"
+            )
+            .join("");
+
+        mount.querySelectorAll("[data-code]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCode = btn.getAttribute("data-code");
+            document.getElementById("ticket-search").value = activeCode;
+            renderCustomerView();
+          });
+        });
+      }
+
+      function renderCustomerView() {
+        renderChips();
+        const mount = document.getElementById("track-result-mount");
+        const tk = tickets.find((x) => x.code.toUpperCase() === activeCode.toUpperCase());
+
+        if (!tk) {
+          mount.innerHTML =
+            '<div class="panel"><h2 class="summary-title">Kode nota "' +
+            activeCode.replace(/[<>&"]/g, "") +
+            '" tidak ditemukan.</h2><p class="lookup-desc">Pastikan kode nota sesuai struk masuk (misalnya <strong>SRV-2041</strong>, <strong>SRV-2042</strong>, atau <strong>SRV-2043</strong>).</p></div>';
+          return;
+        }
+
+        const total = getTotal(tk);
+        const waMsg = encodeURIComponent(
+          "Halo Garasi Raka, saya ingin menanyakan update nota servis " +
+            tk.code +
+            " (" +
+            tk.vehicle +
+            ") atas nama " +
+            tk.owner +
+            "."
+        );
+
+        const stepsHtml = STAGES.map((st, idx) => {
+          const state = idx < tk.stageIndex ? "is-completed" : idx === tk.stageIndex ? "is-current" : "is-pending";
+          const icon = idx < tk.stageIndex ? "&#10003;" : String(idx + 1);
+          const note =
+            idx === tk.stageIndex
+              ? st.desc + " · Update " + tk.updatedAt
+              : idx < tk.stageIndex
+                ? "Selesai diverifikasi mekanik."
+                : "Menunggu tahap sebelumnya.";
+          return (
+            '<li class="step-item ' +
+            state +
+            '">' +
+            '  <span class="step-badge" aria-hidden="true">' +
+            icon +
+            "</span>" +
+            "  <div>" +
+            '    <p class="step-title">' +
+            st.title +
+            "</p>" +
+            '    <p class="step-meta">' +
+            note +
+            "</p>" +
+            "  </div>" +
+            "</li>"
+          );
+        }).join("");
+
+        const costRows = tk.items
+          .map(
+            (it) =>
+              '<li class="cost-row"><span>' +
+              it.name +
+              '</span><strong class="tabular">' +
+              rp(it.price) +
+              "</strong></li>"
+          )
+          .join("");
+
+        mount.innerHTML =
+          '<div class="track-grid">' +
+          '  <div class="panel">' +
+          '    <div class="ticket-top">' +
+          "      <div>" +
+          '        <span class="ticket-code">' +
+          tk.code +
+          " &middot; Update " +
+          tk.updatedAt +
+          "</span>" +
+          '        <h2 class="ticket-vehicle">' +
+          tk.vehicle +
+          "</h2>" +
+          '        <p class="ticket-owner">Pemilik: <strong>' +
+          tk.owner +
+          "</strong> &middot; " +
+          tk.issue +
+          "</p>" +
+          "      </div>" +
+          statusPillHtml(tk.stageIndex) +
+          "    </div>" +
+          '    <ol class="stepper" aria-label="Tahapan pengerjaan servis">' +
+          stepsHtml +
+          "    </ol>" +
+          "  </div>" +
+          '  <aside class="panel">' +
+          '    <h3 class="summary-title">Rincian Biaya &amp; Estimasi</h3>' +
+          '    <div class="info-pairs">' +
+          '      <div class="info-row"><span>Mekanik</span><strong>' +
+          tk.mechanic +
+          "</strong></div>" +
+          '      <div class="info-row"><span>Estimasi Selesai</span><strong>' +
+          tk.eta +
+          "</strong></div>" +
+          '      <div class="info-row"><span>Status Bayar</span><strong>Bayar saat ambil unit</strong></div>' +
+          "    </div>" +
+          '    <ul class="cost-list">' +
+          costRows +
+          "    </ul>" +
+          '    <div class="cost-total"><span>Total Estimasi</span><strong class="tabular">' +
+          rp(total) +
+          "</strong></div>" +
+          '    <div class="panel-actions">' +
+          '      <a class="btn btn-accent" href="https://wa.me/62895416598090?text=' +
+          waMsg +
+          '" target="_blank" rel="noopener noreferrer">Tanya Mekanik via WhatsApp</a>' +
+          '      <button type="button" class="btn btn-outline" id="btn-copy-ticket">Salin Ringkasan Nota</button>' +
+          "    </div>" +
+          "  </aside>" +
+          "</div>";
+
+        document.getElementById("btn-copy-ticket").addEventListener("click", () => {
+          const text =
+            "Status Servis " +
+            tk.code +
+            " (" +
+            tk.vehicle +
+            "): " +
+            STAGES[tk.stageIndex].title +
+            " | Estimasi: " +
+            rp(total);
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          showToast("Ringkasan nota " + tk.code + " disalin!");
+        });
+      }
+
+      function renderAdminView() {
+        const activeCount = tickets.filter((t) => t.stageIndex < 4).length;
+        const readyCount = tickets.filter((t) => t.stageIndex >= 4).length;
+        const revenue = tickets.reduce((s, t) => s + getTotal(t), 0);
+
+        document.getElementById("admin-kpi-grid").innerHTML =
+          '<div class="kpi-card"><span class="kpi-label">Total Nota Hari Ini</span><span class="kpi-val tabular">' +
+          tickets.length +
+          "</span></div>" +
+          '<div class="kpi-card"><span class="kpi-label">Sedang Diproses</span><span class="kpi-val tabular">' +
+          activeCount +
+          "</span></div>" +
+          '<div class="kpi-card"><span class="kpi-label">Siap Diambil</span><span class="kpi-val tabular" style="color:var(--ok);">' +
+          readyCount +
+          "</span></div>" +
+          '<div class="kpi-card"><span class="kpi-label">Estimasi Omzet</span><span class="kpi-val tabular">' +
+          rp(revenue) +
+          "</span></div>";
+
+        const listEl = document.getElementById("admin-ticket-list");
+        listEl.innerHTML = tickets
+          .map((tk) => {
+            const canAdvance = tk.stageIndex < STAGES.length - 1;
+            const nextStageTitle = canAdvance ? STAGES[tk.stageIndex + 1].title : "Sudah Selesai";
+            const waUpdate = encodeURIComponent(
+              "Halo Kak " +
+                tk.owner +
+                ", update nota servis *" +
+                tk.code +
+                "* (" +
+                tk.vehicle +
+                ") saat ini berstatus: *" +
+                STAGES[tk.stageIndex].title +
+                "*. Estimasi biaya: " +
+                rp(getTotal(tk)) +
+                "."
+            );
+            return (
+              '<article class="admin-ticket">' +
+              '  <div class="admin-ticket-head">' +
+              "    <div>" +
+              '      <span class="ticket-code">' +
+              tk.code +
+              " &middot; " +
+              tk.mechanic +
+              "</span>" +
+              '      <h3 style="font-family:var(--font-display);margin:0.2rem 0;font-size:1.12rem;">' +
+              tk.vehicle +
+              "</h3>" +
+              '      <p class="ticket-owner">' +
+              tk.owner +
+              " &middot; " +
+              tk.issue +
+              ' &middot; <strong class="tabular">' +
+              rp(getTotal(tk)) +
+              "</strong></p>" +
+              "    </div>" +
+              statusPillHtml(tk.stageIndex) +
+              "  </div>" +
+              '  <div class="admin-ticket-actions">' +
+              '    <button type="button" class="btn btn-primary" data-advance="' +
+              tk.code +
+              '" ' +
+              (canAdvance ? "" : "disabled") +
+              ">" +
+              (canAdvance ? "Lanjut ke: " + nextStageTitle + " &rarr;" : "Selesai &#10003;") +
+              "</button>" +
+              '    <button type="button" class="btn btn-outline" data-preview="' +
+              tk.code +
+              '">Lihat Layar Pelanggan</button>' +
+              '    <a class="btn btn-outline" href="https://wa.me/62895416598090?text=' +
+              waUpdate +
+              '" target="_blank" rel="noopener noreferrer">Kirim Update WA</a>' +
+              "  </div>" +
+              "</article>"
+            );
+          })
+          .join("");
+
+        listEl.querySelectorAll("[data-advance]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const code = btn.getAttribute("data-advance");
+            const tk = tickets.find((x) => x.code === code);
+            if (!tk || tk.stageIndex >= STAGES.length - 1) return;
+            tk.stageIndex += 1;
+            const now = new Date();
+            tk.updatedAt =
+              String(now.getHours()).padStart(2, "0") +
+              "." +
+              String(now.getMinutes()).padStart(2, "0") +
+              " WIB";
+            if (tk.stageIndex === 4) tk.eta = "Selesai · Siap Diambil";
+            renderAdminView();
+            renderCustomerView();
+            showToast(tk.code + " diperbarui ke: " + STAGES[tk.stageIndex].title);
+          });
+        });
+
+        listEl.querySelectorAll("[data-preview]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCode = btn.getAttribute("data-preview");
+            document.getElementById("ticket-search").value = activeCode;
+            switchMode("customer");
+          });
+        });
+      }
+
+      function switchMode(mode) {
+        const isCustomer = mode === "customer";
+        document.getElementById("view-customer").hidden = !isCustomer;
+        document.getElementById("view-admin").hidden = isCustomer;
+        document.getElementById("btn-mode-customer").setAttribute("aria-pressed", String(isCustomer));
+        document.getElementById("btn-mode-admin").setAttribute("aria-pressed", String(!isCustomer));
+        if (isCustomer) renderCustomerView();
+        else renderAdminView();
+      }
+
+      document.getElementById("btn-mode-customer").addEventListener("click", () => switchMode("customer"));
+      document.getElementById("btn-mode-admin").addEventListener("click", () => switchMode("admin"));
+
+      document.getElementById("lookup-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        activeCode = (document.getElementById("ticket-search").value || "").trim().toUpperCase();
+        renderCustomerView();
+      });
+
+      document.getElementById("new-ticket-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const owner = document.getElementById("new-owner").value.trim();
+        const vehicle = document.getElementById("new-vehicle").value.trim();
+        const issue = document.getElementById("new-issue").value.trim();
+        const mechanic = document.getElementById("new-mechanic").value;
+        const cost = Number(document.getElementById("new-cost").value) || 150000;
+        if (!owner || !vehicle || !issue) return;
+        const nextNum = 2041 + tickets.length;
+        const code = "SRV-" + nextNum;
+        const now = new Date();
+        const timeStr =
+          String(now.getHours()).padStart(2, "0") +
+          "." +
+          String(now.getMinutes()).padStart(2, "0") +
+          " WIB";
+        tickets.unshift({
+          code,
+          owner,
+          phone: "62895416598090",
+          vehicle,
+          issue,
+          mechanic,
+          eta: "Hari ini, estimasi 2 jam",
+          stageIndex: 0,
+          updatedAt: timeStr,
+          items: [
+            { name: "Jasa Pengerjaan & Pengecekan", price: Math.round(cost * 0.45) },
+            { name: "Estimasi Suku Cadang / Material", price: Math.round(cost * 0.55) }
+          ]
+        });
+        activeCode = code;
+        e.target.reset();
+        document.getElementById("new-cost").value = "185000";
+        renderAdminView();
+        showToast("Nota baru " + code + " berhasil dibuat!");
+      });
+
+      renderCustomerView();
+      renderAdminView();
+    })();
+  </script>
+</body>
+</html>
