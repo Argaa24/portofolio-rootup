@@ -812,6 +812,15 @@
     return found ? found.label[currentLang] : catId;
   }
 
+  function getProjectCategoryLabel(project) {
+    if (project && project.categoryLabel) {
+      return typeof project.categoryLabel === "string"
+        ? project.categoryLabel
+        : project.categoryLabel[currentLang] || project.categoryLabel.id || "";
+    }
+    return getCategoryLabel(project ? project.category : "");
+  }
+
   function getProjectName(project) {
     if (!project || !project.name) return "";
     return typeof project.name === "string" ? project.name : project.name[currentLang] || project.name.id || "";
@@ -955,7 +964,7 @@
       "    <div>" +
       '      <div class="project-meta">' +
       '        <span class="project-category">' +
-      escapeHtml(getCategoryLabel(project.category)) +
+      escapeHtml(getProjectCategoryLabel(project)) +
       "</span>" +
       '        <span class="status-badge ' +
       escapeHtml(statusInfo.className) +
@@ -1699,7 +1708,7 @@
         "</nav>" +
         '<div class="project-meta">' +
         '  <span class="project-category">' +
-        escapeHtml(getCategoryLabel(project.category)) +
+        escapeHtml(getProjectCategoryLabel(project)) +
         "</span>" +
         '  <span class="status-badge ' +
         escapeHtml(statusInfo.className) +
@@ -1724,7 +1733,7 @@
         '  <div class="case-meta-item"><dt>' +
         escapeHtml(t("detailPage.metaCategory")) +
         "</dt><dd>" +
-        escapeHtml(getCategoryLabel(project.category)) +
+        escapeHtml(getProjectCategoryLabel(project)) +
         "</dd></div>" +
         '  <div class="case-meta-item"><dt>' +
         escapeHtml(t("detailPage.metaStatus")) +

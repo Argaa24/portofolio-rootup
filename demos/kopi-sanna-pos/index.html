@@ -12,19 +12,19 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F1F5F9;
-      --surface: #FFFFFF;
-      --sand: #E2E8F0;
-      --espresso: #0F172A;
-      --muted: #475569;
-      --sage: #0F766E;
-      --sage-hover: #115E59;
-      --sage-soft: #CCFBF1;
-      --alert: #C2410C;
-      --alert-soft: #FFEDD5;
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(15, 23, 42, 0.22);
-      --radius: 12px;
+      --bg: #11100E;
+      --surface: #1B1815;
+      --sand: #28231E;
+      --espresso: #F5F1EA;
+      --muted: #B4AAA0;
+      --sage: #F59E0B;
+      --sage-hover: #D97706;
+      --sage-soft: rgba(245, 158, 11, 0.16);
+      --alert: #FB923C;
+      --alert-soft: rgba(251, 146, 60, 0.16);
+      --border: rgba(245, 241, 234, 0.1);
+      --border-strong: rgba(245, 241, 234, 0.22);
+      --radius: 14px;
       --font-sans: 'DM Sans', -apple-system, sans-serif;
       --font-ui: 'DM Sans', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -70,7 +70,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(22, 19, 17, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 1.25rem;
@@ -89,8 +89,8 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--espresso);
-      color: #F6F2EC;
+      background: var(--sage);
+      color: #11100E;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -120,8 +120,8 @@
       transition: background 180ms, color 180ms;
     }
     .mode-btn[aria-pressed="true"] {
-      background: var(--espresso);
-      color: #FFFFFF;
+      background: var(--sage);
+      color: #11100E;
     }
 
     .header-meta {
@@ -199,7 +199,7 @@
     .cat-btn[aria-pressed="true"] {
       background: var(--sage);
       border-color: var(--sage);
-      color: #FFFFFF;
+      color: #11100E;
     }
 
     .menu-grid {
@@ -249,7 +249,7 @@
     }
     .menu-card.in-cart {
       border-color: var(--sage);
-      background: #F6FBF8;
+      background: #241F17;
     }
     .menu-top {
       display: flex;
@@ -273,7 +273,7 @@
       color: var(--espresso);
     }
     .stock-tag.is-low { background: var(--alert-soft); color: var(--alert); }
-    .stock-tag.is-out { background: #E4DFD8; color: var(--muted); }
+    .stock-tag.is-out { background: #2D2823; color: var(--muted); }
     .menu-name {
       font-family: var(--font-sans);
       font-size: 0.96rem;
@@ -305,7 +305,7 @@
     }
     .menu-card.in-cart .menu-add {
       background: var(--sage);
-      color: #FFFFFF;
+      color: #11100E;
     }
 
     /* Order Cart Panel */
@@ -409,9 +409,9 @@
       font-weight: 600;
     }
     .pay-btn[aria-pressed="true"] {
-      background: var(--espresso);
-      border-color: var(--espresso);
-      color: #FFFFFF;
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #11100E;
     }
 
     .cash-box {
@@ -496,7 +496,7 @@
       border: none;
       border-radius: 10px;
       background: var(--sage);
-      color: #FFFFFF;
+      color: #11100E;
       font-weight: 700;
       font-size: 0.92rem;
       transition: background 180ms;
@@ -563,7 +563,7 @@
       font-size: 0.76rem;
       white-space: nowrap;
     }
-    .btn-restock:hover { background: var(--sage); color: #FFFFFF; }
+    .btn-restock:hover { background: var(--sage); color: #11100E; }
 
     /* Receipt Modal */
     .modal-backdrop {
@@ -586,7 +586,8 @@
     }
     .receipt-paper {
       background: #FCFBF9;
-      border: 1px dashed var(--border-strong);
+      color: #18181B;
+      border: 1px dashed rgba(24, 24, 27, 0.28);
       border-radius: 10px;
       padding: 1.15rem;
       font-family: var(--font-mono);

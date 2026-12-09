@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dapur Nusa Catering — Katalog Menu &amp; Kalkulator Paket Acara | RootUp</title>
-  <meta name="description" content="Live demo website katalog katering Nusantara, kalkulator estimasi paket acara otomatis dengan diskon porsi besar, dan order WhatsApp buatan RootUp.">
-  <meta name="theme-color" content="#231914">
+  <title>Dapur Nusa Catering — Sistem Susun Menu &amp; Proposal Acara | RootUp</title>
+  <meta name="description" content="Live demo sistem katering acara dengan fitur Susun Menu Box Sendiri (Mix &amp; Match Lauk), kalkulator diskon grosir otomatis, dan cetak proposal penawaran resmi buatan RootUp.">
+  <meta name="theme-color" content="#163020">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,19 +13,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF6F0;
+      --pandan: #163020;
+      --pandan-mid: #1F432D;
+      --pandan-soft: #E5EFE8;
+      --cream: #FAF5EC;
       --surface: #FFFFFF;
-      --soft: #F1E9DD;
-      --ink: #231914;
-      --muted: #5C4D44;
-      --accent: #9A3412;
-      --accent-hover: #7C2D12;
-      --accent-soft: #FFEDD5;
-      --herb: #2F5233;
-      --herb-soft: #E3EFE5;
-      --border: rgba(35, 25, 20, 0.12);
-      --border-strong: rgba(35, 25, 20, 0.25);
-      --radius: 14px;
+      --sand: #EFE6D8;
+      --ink: #1D1A16;
+      --muted: #5A5147;
+      --spice: #9A3412;
+      --spice-hover: #7C2D12;
+      --gold: #D97706;
+      --gold-light: #FDE68A;
+      --border: rgba(29, 26, 22, 0.12);
+      --border-strong: rgba(29, 26, 22, 0.25);
+      --radius: 16px;
       --font-display: 'Fraunces', Georgia, serif;
       --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -35,7 +37,7 @@
     body {
       margin: 0;
       font-family: var(--font-body);
-      background: var(--bg);
+      background: var(--cream);
       color: var(--ink);
       line-height: 1.55;
       overflow-x: clip;
@@ -43,60 +45,54 @@
     a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
     button:not(:disabled), a[href] { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .tabular { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
 
-    /* Top Showcase Ribbon */
+    /* Showcase Top Ribbon */
     .demo-ribbon {
-      background: #1B130F;
-      color: #FAF6F0;
+      background: #0F2216;
+      color: #F3EDE2;
       padding: 0.6rem 1.25rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+      border-bottom: 1px solid rgba(250, 245, 236, 0.12);
     }
-    .demo-ribbon a { color: #FDBA74; font-weight: 600; }
+    .demo-ribbon a { color: var(--gold-light); font-weight: 600; }
     .demo-ribbon a:hover { text-decoration: underline; }
     .demo-ribbon-links { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-    .disclaimer-bar {
-      background: var(--soft);
-      border-bottom: 1px solid var(--border);
-      padding: 0.45rem 1.25rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-align: center;
+    /* Deep Pandan Culinary Hero Banner (Distinct Visual Identity) */
+    .culinary-hero {
+      background: linear-gradient(135deg, var(--pandan) 0%, var(--pandan-mid) 100%);
+      color: #FAF5EC;
+      padding: 1.5rem 1.25rem 2.25rem;
     }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(250, 246, 240, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.25rem;
-    }
-    .header-inner {
+    .hero-inner {
       max-width: 1240px;
       margin: 0 auto;
+    }
+    .hero-nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 1rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(250, 245, 236, 0.16);
+      margin-bottom: 1.5rem;
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand-mark {
-      width: 40px;
-      height: 40px;
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
+    .brand-seal {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--accent);
-      color: #FFFFFF;
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold-light);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -104,56 +100,168 @@
       font-weight: 700;
       font-size: 1.05rem;
     }
-    .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 0; line-height: 1.1; }
-    .brand-tag { font-size: 0.82rem; color: var(--muted); }
+    .brand-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin: 0; line-height: 1.1; }
+    .brand-tag { font-size: 0.82rem; color: rgba(250, 245, 236, 0.78); }
 
-    .header-pill {
+    /* 2-Mode System Switcher right in the Deep Pandan Hero */
+    .system-tabs {
       display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.4rem 0.9rem;
+      background: rgba(15, 34, 22, 0.65);
+      border: 1px solid rgba(250, 245, 236, 0.2);
       border-radius: 999px;
-      background: var(--herb-soft);
-      color: var(--herb);
-      font-size: 0.84rem;
-      font-weight: 700;
+      padding: 4px;
+    }
+    .system-tab {
+      min-height: 44px;
+      padding: 0.45rem 1.15rem;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(250, 245, 236, 0.8);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .system-tab[aria-pressed="true"] {
+      background: #FAF5EC;
+      color: var(--pandan);
     }
 
-    /* Hero Intro */
+    .hero-copy-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.5rem 2.5rem;
+      align-items: end;
+    }
+    .hero-copy-row h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .hero-lead {
+      margin: 0;
+      color: rgba(250, 245, 236, 0.86);
+      font-size: 0.96rem;
+    }
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    .hero-chip {
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(250, 245, 236, 0.12);
+      border: 1px solid rgba(250, 245, 236, 0.2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .disclaimer-bar {
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Main Workspace */
     .shell {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 1.85rem 1.25rem 3.75rem;
+      padding: 1.85rem 1.25rem 3.5rem;
     }
-    .intro-band {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.75rem;
-    }
-    .intro-band h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin: 0 0 0.5rem;
-      max-width: 18ch;
-    }
-    .intro-lead {
-      margin: 0;
-      color: var(--muted);
-      max-width: 52ch;
-      font-size: 0.98rem;
+    .planner-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.88fr);
+      gap: 1.6rem;
+      align-items: start;
     }
 
+    /* Mode 1: Custom Susun Menu Box Builder */
+    .builder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .builder-intro h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin: 0 0 0.35rem;
+    }
+    .builder-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .step-group {
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+    .step-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .step-group-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      margin: 0;
+    }
+    .step-group-head span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .choice-btn {
+      text-align: left;
+      min-height: 62px;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .choice-btn:hover { border-color: var(--pandan); }
+    .choice-btn[aria-pressed="true"] {
+      background: var(--pandan-soft);
+      border-color: var(--pandan);
+      box-shadow: inset 0 0 0 1px var(--pandan);
+    }
+    .choice-name { font-weight: 700; font-size: 0.94rem; display: block; color: var(--ink); }
+    .choice-note { font-size: 0.82rem; color: var(--muted); display: block; }
+    .choice-price {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--spice);
+      white-space: nowrap;
+    }
+
+    /* Mode 2: Paket Siap Pilih with Editorial Food Photos */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin-bottom: 1.15rem;
       min-height: 44px;
     }
     .filter-btn {
@@ -165,27 +273,17 @@
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--muted);
-      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
     }
     .filter-btn[aria-pressed="true"] {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
+      background: var(--pandan);
+      border-color: var(--pandan);
+      color: #FAF5EC;
     }
-
-    /* Main Split Layout */
-    .catalog-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.88fr);
-      gap: 1.5rem;
-      align-items: start;
-    }
-
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.15rem;
-      min-height: 920px;
+      min-height: 860px;
     }
     .pkg-card {
       background: var(--surface);
@@ -194,19 +292,16 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+      transition: border-color 180ms ease, transform 180ms ease;
     }
-    .pkg-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(35, 25, 20, 0.08);
-    }
+    .pkg-card:hover { transform: translateY(-2px); }
     .pkg-card.is-selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(154, 52, 18, 0.16);
+      border-color: var(--pandan);
+      box-shadow: 0 0 0 2px rgba(22, 48, 32, 0.18);
     }
     .pkg-media {
       aspect-ratio: 4 / 3;
-      background: var(--soft);
+      background: var(--sand);
       overflow: hidden;
       position: relative;
     }
@@ -220,58 +315,161 @@
       position: absolute;
       top: 0.7rem;
       left: 0.7rem;
-      padding: 0.28rem 0.7rem;
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
-      background: rgba(35, 25, 20, 0.84);
-      color: #FAF6F0;
+      background: rgba(22, 48, 32, 0.9);
+      color: #FAF5EC;
       font-size: 0.78rem;
       font-weight: 600;
     }
     .pkg-body {
-      padding: 1.15rem;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
-    .pkg-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      line-height: 1.25;
-      margin: 0;
-    }
-    .pkg-desc {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .pkg-title { font-family: var(--font-display); font-size: 1.15rem; margin: 0; line-height: 1.25; }
+    .pkg-desc { margin: 0; font-size: 0.88rem; color: var(--muted); }
     .pkg-items {
       margin: 0.25rem 0 0.5rem;
-      padding-left: 1.1rem;
-      font-size: 0.86rem;
-      color: var(--ink);
+      padding-left: 1.05rem;
+      font-size: 0.85rem;
       display: grid;
-      gap: 0.2rem;
+      gap: 0.18rem;
     }
     .pkg-foot {
       margin-top: auto;
-      padding-top: 0.85rem;
+      padding-top: 0.8rem;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
-    .pkg-price {
-      font-family: var(--font-mono);
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--accent);
-      display: block;
+    .pkg-price { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; color: var(--spice); display: block; }
+    .pkg-min { font-size: 0.8rem; color: var(--muted); }
+
+    /* Dark Pandan Sticky Quotation & Proposal Panel */
+    .quote-panel {
+      position: sticky;
+      top: 1.25rem;
+      background: var(--pandan);
+      color: #FAF5EC;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.1rem;
+      box-shadow: 0 20px 44px rgba(22, 48, 32, 0.2);
     }
-    .pkg-min {
-      font-size: 0.8rem;
-      color: var(--muted);
+    .quote-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .quote-title { font-family: var(--font-display); font-size: 1.35rem; margin: 0; }
+    .quote-no { font-family: var(--font-mono); font-size: 0.8rem; color: var(--gold-light); }
+
+    .selected-summary {
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(250, 245, 236, 0.08);
+      border: 1px solid rgba(250, 245, 236, 0.16);
+      display: grid;
+      gap: 0.35rem;
+    }
+    .selected-summary strong { font-size: 0.98rem; }
+    .selected-sub { font-size: 0.84rem; color: rgba(250, 245, 236, 0.8); }
+    .selected-unit-price { font-family: var(--font-mono); font-size: 0.92rem; color: var(--gold-light); font-weight: 600; }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: rgba(250, 245, 236, 0.9);
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--gold-light);
+      height: 36px;
+      cursor: pointer;
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+    .preset-btn {
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1px solid rgba(250, 245, 236, 0.24);
+      background: rgba(250, 245, 236, 0.06);
+      color: #FAF5EC;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--pandan);
+    }
+    .tier-pill {
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(250, 245, 236, 0.08);
+      color: rgba(250, 245, 236, 0.85);
+    }
+    .tier-pill.is-active {
+      background: rgba(253, 230, 138, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .dark-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid rgba(250, 245, 236, 0.24);
+      background: rgba(15, 34, 22, 0.7);
+      color: #FAF5EC;
+      font-size: 0.9rem;
+    }
+    .dark-input::placeholder { color: rgba(250, 245, 236, 0.5); }
+
+    .quote-rows {
+      display: grid;
+      gap: 0.45rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(250, 245, 236, 0.16);
+      font-size: 0.9rem;
+    }
+    .quote-row { display: flex; justify-content: space-between; gap: 0.75rem; }
+    .quote-row.is-discount { color: var(--gold-light); font-weight: 600; }
+    .quote-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.85rem;
+      border-top: 1.5px solid rgba(250, 245, 236, 0.35);
+    }
+    .quote-total strong {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--gold-light);
     }
 
     .btn {
@@ -279,191 +477,95 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      min-height: 44px;
+      min-height: 46px;
       padding: 0.55rem 1.05rem;
       border-radius: 10px;
       border: 1px solid transparent;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       transition: background 160ms ease, border-color 160ms ease;
     }
-    .btn-primary { background: var(--accent); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-dark { background: var(--ink); color: #FFFFFF; }
-    .btn-dark:hover { background: #382921; }
-    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
-    .btn-outline:hover { background: var(--soft); border-color: var(--ink); }
-
-    /* Calculator Sticky Panel */
-    .calc-panel {
-      position: sticky;
-      top: 5.5rem;
+    .btn-gold { background: var(--gold-light); color: var(--pandan); }
+    .btn-gold:hover { background: #FCD34D; }
+    .btn-spice { background: var(--spice); color: #FFFFFF; }
+    .btn-spice:hover { background: var(--spice-hover); }
+    .btn-ghost-light {
+      background: rgba(250, 245, 236, 0.08);
+      border-color: rgba(250, 245, 236, 0.28);
+      color: #FAF5EC;
+    }
+    .btn-ghost-light:hover { background: rgba(250, 245, 236, 0.16); }
+    .btn-outline-dark {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .btn-outline-dark:hover { border-color: var(--pandan); background: var(--pandan-soft); }
+    .btn-pandan { background: var(--pandan); color: #FAF5EC; }
+
+    .panel-actions { display: grid; gap: 0.6rem; }
+
+    /* Printable Quotation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 34, 22, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal-sheet {
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      color: var(--ink);
       border-radius: var(--radius);
-      padding: 1.4rem;
-      display: grid;
-      gap: 1.1rem;
+      padding: 1.75rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
     }
-    .calc-title {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      margin: 0;
-      line-height: 1.2;
-    }
-    .calc-selected-box {
-      padding: 0.9rem 1rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .proposal-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--pandan);
+      margin-bottom: 1.15rem;
     }
-    .calc-selected-box strong { font-size: 0.98rem; }
-    .calc-selected-box span {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .field-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-    .portion-presets {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.45rem;
-      margin-top: 0.55rem;
-    }
-    .preset-btn {
-      min-height: 44px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .preset-btn[aria-pressed="true"] {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .range-input {
+    .proposal-head h3 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; }
+    .proposal-table {
       width: 100%;
-      accent-color: var(--accent);
-      height: 36px;
-      cursor: pointer;
+      border-collapse: collapse;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.92rem;
     }
-
-    .tier-badge {
-      padding: 0.55rem 0.8rem;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: var(--soft);
-      color: var(--muted);
+    .proposal-table th, .proposal-table td {
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
     }
-    .tier-badge.is-active {
-      background: var(--herb-soft);
-      color: var(--herb);
-    }
-
-    .addons-list {
-      display: grid;
-      gap: 0.5rem;
-      min-height: 204px;
-    }
-    .addon-item {
+    .proposal-table th:last-child, .proposal-table td:last-child { text-align: right; }
+    .modal-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-height: 44px;
-      padding: 0.45rem 0.75rem;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .addon-item input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      margin: 0;
-    }
-    .addon-left { display: flex; align-items: center; gap: 0.55rem; }
-    .addon-price { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
-
-    .input-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 0.65rem;
+      margin-top: 1.25rem;
     }
-    .text-input {
-      width: 100%;
-      min-height: 44px;
-      padding: 0.5rem 0.75rem;
-      border-radius: 9px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg);
-      font-size: 0.9rem;
-    }
-    .text-input:focus { border-color: var(--accent); background: var(--surface); outline: none; }
-
-    .quote-rows {
-      display: grid;
-      gap: 0.45rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-    .quote-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .quote-row.is-discount { color: var(--herb); font-weight: 600; }
-    .quote-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-top: 0.85rem;
-      border-top: 1.5px solid var(--ink);
-    }
-    .quote-total strong {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      color: var(--accent);
-    }
-    .calc-actions {
-      display: grid;
-      gap: 0.6rem;
-    }
-    .calc-actions .btn { min-height: 48px; }
 
     .toast {
       position: fixed;
       bottom: 1.25rem;
       right: 1.25rem;
-      z-index: 90;
+      z-index: 140;
       background: var(--ink);
       color: #FFFFFF;
       padding: 0.8rem 1.15rem;
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -471,71 +573,109 @@
     }
     .toast.is-open { opacity: 1; transform: translateY(0); }
 
+    @media print {
+      body > *:not(.modal-backdrop) { display: none !important; }
+      .modal-backdrop { position: static; background: none; padding: 0; }
+      .modal-sheet { box-shadow: none; max-height: none; width: 100%; }
+      .modal-actions { display: none !important; }
+    }
+
     @media (max-width: 980px) {
-      .catalog-layout { grid-template-columns: 1fr; }
-      .calc-panel { position: static; }
+      .hero-copy-row, .planner-layout { grid-template-columns: 1fr; }
+      .quote-panel { position: static; }
     }
     @media (max-width: 640px) {
       .shell { padding: 1.2rem 0.95rem 2.75rem; }
-      .menu-grid, .input-pair { grid-template-columns: 1fr; }
-      .calc-panel { padding: 1.15rem; }
+      .menu-grid, .choice-grid, .input-pair { grid-template-columns: 1fr; }
+      .system-tabs { width: 100%; }
+      .system-tab { flex: 1; padding-inline: 0.65rem; font-size: 0.84rem; }
     }
   </style>
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo Showcase</strong> &middot; Website Katering &amp; Kalkulator Paket Acara oleh RootUp</span>
+    <span><strong>Live Demo Showcase</strong> &middot; Sistem Susun Menu Katering &amp; Proposal Acara oleh RootUp</span>
     <div class="demo-ribbon-links">
       <a href="../../index.html#projects">&larr; Kembali ke Portofolio</a>
-      <a href="../../contact.html?service=ecommerce">Ingin Sistem Seperti Ini?</a>
+      <a href="../../contact.html?service=custom-system">Ingin Sistem Seperti Ini?</a>
     </div>
   </div>
-  <div class="disclaimer-bar">
-    Disclaimer: Seluruh foto menu, harga paket, dan simulasi kalkulator katering di halaman ini bersifat ilustrasi untuk pratinjau sistem.
-  </div>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">DN</span>
-        <div>
-          <p class="brand-name">Dapur Nusa Catering</p>
-          <span class="brand-tag">Katering Nusantara &middot; Acara Kantor, Arisan &amp; Syukuran</span>
+  <header class="culinary-hero">
+    <div class="hero-inner">
+      <div class="hero-nav">
+        <div class="brand">
+          <span class="brand-seal" aria-hidden="true">DN</span>
+          <div>
+            <p class="brand-name">Dapur Nusa Catering</p>
+            <span class="brand-tag">Perencana Menu Acara &amp; Proposal Katering Instan</span>
+          </div>
+        </div>
+
+        <div class="system-tabs" role="group" aria-label="Pilih mode pemesanan katering">
+          <button type="button" class="system-tab" id="tab-packages" aria-pressed="true">Paket Siap Pilih</button>
+          <button type="button" class="system-tab" id="tab-builder" aria-pressed="false">Susun Menu Box Sendiri</button>
         </div>
       </div>
-      <span class="header-pill">100% Halal &middot; Masak Fresh Hari-H</span>
+
+      <div class="hero-copy-row">
+        <h1>Rancang menu acara, hitung porsi grosir, dan cetak proposal resmi.</h1>
+        <div>
+          <p class="hero-lead">Berbeda dari toko online ritel biasa—panitia kantor atau keluarga bisa memilih paket siap saji atau meracik sendiri lauk per box, lalu langsung mengunduh lembar penawaran resmi untuk persetujuan panitia.</p>
+          <div class="hero-highlights">
+            <span class="hero-chip">100% Halal &amp; Fresh Hari-H</span>
+            <span class="hero-chip">Diskon Porsi 5%–10%</span>
+            <span class="hero-chip">Proposal Siap Cetak PDF</span>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
+  <div class="disclaimer-bar">
+    Disclaimer: Seluruh foto menu, harga per porsi, dan surat penawaran katering pada halaman ini adalah simulasi interaktif untuk pratinjau sistem.
+  </div>
+
   <main class="shell">
-    <div class="intro-band">
+    <div class="planner-layout">
+      <!-- LEFT COLUMN: 2 Distinct Modes -->
       <div>
-        <h1>Pilih menu katering dan hitung estimasi acara secara transparan.</h1>
-        <p class="intro-lead">Tidak perlu menunggu balas chat untuk tahu estimasi biaya acara Anda. Pilih paket di kiri, atur jumlah porsi, dan dapatkan potongan porsi besar otomatis.</p>
+        <!-- MODE A: PAKET SIAP PILIH -->
+        <section id="panel-packages" aria-label="Paket katering siap pilih">
+          <div class="filter-row" id="cat-filter-row" role="group" aria-label="Filter kategori acara"></div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </section>
+
+        <!-- MODE B: SUSUN MENU BOX SENDIRI (CUSTOM MEAL BUILDER) -->
+        <section id="panel-builder" class="builder-card" aria-label="Susun menu box sendiri" hidden>
+          <div class="builder-intro">
+            <h2>Susun Isi Nasi Box Acara Anda Sendiri</h2>
+            <p>Pilih 1 karbohidrat, 1 lauk utama, 1 sayur pendamping, dan 1 pelengkap. Harga per box dan total proposal di sebelah kanan langsung terhitung otomatis.</p>
+          </div>
+          <div id="builder-steps-mount"></div>
+        </section>
       </div>
-      <div class="filter-row" id="cat-filter-row" role="group" aria-label="Filter kategori paket"></div>
-    </div>
 
-    <div class="catalog-layout">
-      <section aria-label="Daftar paket menu katering">
-        <div class="menu-grid" id="menu-grid"></div>
-      </section>
+      <!-- RIGHT COLUMN: DARK PANDAN PROPOSAL & QUOTATION PANEL -->
+      <aside class="quote-panel" aria-labelledby="quote-heading">
+        <div class="quote-head">
+          <h2 class="quote-title" id="quote-heading">Proposal &amp; Estimasi Acara</h2>
+          <span class="quote-no">QT-DN-2026-089</span>
+        </div>
 
-      <aside class="calc-panel" aria-labelledby="calc-heading">
-        <h2 class="calc-title" id="calc-heading">Kalkulator Paket Acara</h2>
-
-        <div class="calc-selected-box">
-          <strong id="calc-pkg-name">Nasi Kotak Nusantara Premium</strong>
-          <span id="calc-pkg-price" class="tabular">Rp 34.000/porsi</span>
+        <div class="selected-summary">
+          <strong id="q-title">Nasi Kotak Nusantara Premium</strong>
+          <span class="selected-sub" id="q-sub">Paket Siap Pilih &middot; Min. 20 porsi</span>
+          <span class="selected-unit-price tabular" id="q-unit">Rp 34.000 / porsi</span>
         </div>
 
         <div>
           <div class="field-label">
-            <label for="portion-range">Jumlah Porsi</label>
+            <label for="portion-range">Jumlah Porsi Acara</label>
             <strong id="portion-display" class="tabular">50 porsi</strong>
           </div>
           <input type="range" id="portion-range" class="range-input" min="20" max="500" step="10" value="50">
-          <div class="portion-presets" id="portion-presets">
+          <div class="preset-row" id="portion-presets">
             <button type="button" class="preset-btn" data-qty="30" aria-pressed="false">30</button>
             <button type="button" class="preset-btn" data-qty="50" aria-pressed="true">50</button>
             <button type="button" class="preset-btn" data-qty="100" aria-pressed="false">100</button>
@@ -543,40 +683,54 @@
           </div>
         </div>
 
-        <div class="tier-badge" id="tier-badge">
+        <div class="tier-pill" id="tier-pill">
           Pesan 100+ porsi hemat 5% &middot; 250+ porsi hemat 10% otomatis.
-        </div>
-
-        <div>
-          <span class="field-label" style="margin-bottom:0.5rem;">Tambahan Opsional</span>
-          <div class="addons-list" id="addons-list"></div>
         </div>
 
         <div class="input-pair">
           <div>
-            <label class="field-label" for="event-date">Tanggal Acara</label>
-            <input type="date" id="event-date" class="text-input">
+            <label class="field-label" for="event-name">Nama Acara / Instansi</label>
+            <input type="text" id="event-name" class="dark-input" value="Rapat Kerja Tahunan" placeholder="Nama acara">
           </div>
           <div>
-            <label class="field-label" for="event-area">Area Pengiriman</label>
-            <input type="text" id="event-area" class="text-input" placeholder="Purwokerto Kota" value="Purwokerto Kota">
+            <label class="field-label" for="event-date">Tanggal &amp; Jam Antar</label>
+            <input type="date" id="event-date" class="dark-input">
           </div>
         </div>
 
         <div class="quote-rows" id="quote-rows"></div>
 
         <div class="quote-total">
-          <span>Estimasi Total</span>
+          <span>Total Penawaran</span>
           <strong id="quote-total" class="tabular">Rp 1.700.000</strong>
         </div>
 
-        <div class="calc-actions">
-          <a class="btn btn-primary" id="btn-order-wa" href="#" target="_blank" rel="noopener noreferrer">Kirim Rincian Pesanan via WhatsApp</a>
-          <button type="button" class="btn btn-outline" id="btn-copy-quote">Salin Ringkasan Penawaran</button>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-gold" id="btn-open-proposal">Lihat &amp; Cetak Proposal Penawaran (PDF)</button>
+          <a class="btn btn-ghost-light" id="btn-order-wa" href="#" target="_blank" rel="noopener noreferrer">Kirim Proposal via WhatsApp</a>
         </div>
       </aside>
     </div>
   </main>
+
+  <!-- Printable Formal Quotation Modal -->
+  <div class="modal-backdrop" id="proposal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="proposal-title">
+    <div class="modal-sheet">
+      <div class="proposal-head">
+        <div>
+          <h3 id="proposal-title">Surat Penawaran Katering Resmi</h3>
+          <span style="font-size:0.86rem;color:var(--muted);">Dapur Nusa Catering &middot; Purwokerto &middot; Halal &amp; Fresh Hari-H</span>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:0.85rem;font-weight:600;color:var(--pandan);">No. QT-DN-2026-089</span>
+      </div>
+      <div id="proposal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline-dark" id="btn-close-proposal">Tutup</button>
+        <button type="button" class="btn btn-outline-dark" id="btn-copy-proposal">Salin Teks</button>
+        <button type="button" class="btn btn-pandan" id="btn-print-proposal">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -591,11 +745,7 @@
           minOrder: 20,
           img: "images/nasi-kotak.webp",
           desc: "Pilihan favorit rapat kantor, seminar, dan kunjungan dinas dengan kemasan kraft rapi.",
-          items: [
-            "Nasi Liwet Harum / Nasi Putih Pulen",
-            "Ayam Bakar Madu & Sambal Goreng Kentang Ati",
-            "Urap Sayur Segar, Kerupuk Udang & Sambal Terasi"
-          ]
+          items: ["Nasi Liwet Harum / Nasi Putih", "Ayam Bakar Madu & Sambal Goreng Kentang", "Urap Sayur Segar & Kerupuk Udang"]
         },
         {
           id: "prasmanan",
@@ -605,11 +755,7 @@
           minOrder: 50,
           img: "images/prasmanan.webp",
           desc: "Sajian buffet lengkap untuk syukuran rumah, gathering perusahaan, hingga lamaran.",
-          items: [
-            "Rendang Daging Empuk & Ayam Woku Kemangi",
-            "Sate Lilit Bali & Tumis Buncis Bakso",
-            "Sop Kimlo Hangat, Kerupuk & Es Buah Segar"
-          ]
+          items: ["Rendang Daging & Ayam Woku Kemangi", "Sate Lilit Bali & Tumis Buncis Bakso", "Sop Kimlo Hangat & Es Buah Segar"]
         },
         {
           id: "tumpeng-mini",
@@ -619,11 +765,7 @@
           minOrder: 20,
           img: "images/tumpeng-mini.webp",
           desc: "Nasi kuning gurih beralas daun pisang dengan tampilan fotogenik untuk syukuran & ulang tahun.",
-          items: [
-            "Nasi Kuning Rempah Daun Jeruk",
-            "Ayam Goreng Lengkuas, Perkedel & Telur Balado",
-            "Kering Tempe Kacang, Mie Goreng & Sambal"
-          ]
+          items: ["Nasi Kuning Rempah Daun Jeruk", "Ayam Goreng Lengkuas, Perkedel & Telur Balado", "Kering Tempe Kacang & Sambal"]
         },
         {
           id: "coffee-break",
@@ -633,25 +775,67 @@
           minOrder: 30,
           img: "images/coffee-break.webp",
           desc: "Kombinasi 3 kue tradisional + minuman seduh untuk workshop, pelatihan, dan meeting pagi.",
-          items: [
-            "Pastel Ragout, Risol Mayo Smoked Beef & Klepon",
-            "Kue Lapis Legit / Lemper Ayam Bakar",
-            "Kopi Susu Gula Aren / Teh Melati Dingin"
+          items: ["Pastel Ragout, Risol Mayo & Klepon", "Kue Lapis Legit / Lemper Bakar", "Kopi Susu Gula Aren / Teh Melati"]
+        }
+      ];
+
+      const BUILDER_STEPS = [
+        {
+          key: "carbs",
+          title: "1. Pilih Dasar Karbohidrat",
+          hint: "Wajib pilih 1",
+          options: [
+            { id: "nasi-putih", name: "Nasi Putih Pulen", note: "Beras premium wangi", price: 6000 },
+            { id: "nasi-liwet", name: "Nasi Liwet Teri Medan", note: "Gurih rempah daun salam", price: 9000 },
+            { id: "nasi-kuning", name: "Nasi Kuning Nusantara", note: "Kunyit & santan segar", price: 8500 },
+            { id: "nasi-daun-jeruk", name: "Nasi Daun Jeruk", note: "Aroma segar khas restoran", price: 9500 }
+          ]
+        },
+        {
+          key: "main",
+          title: "2. Pilih Lauk Utama",
+          hint: "Wajib pilih 1",
+          options: [
+            { id: "ayam-bakar", name: "Ayam Bakar Madu", note: "Paha/dada bakar arang", price: 16000 },
+            { id: "rendang", name: "Rendang Daging Sapi", note: "Empuk dimasak 6 jam", price: 24000 },
+            { id: "empal", name: "Empal Gepuk Manis", note: "Tabur bawang goreng renyah", price: 22000 },
+            { id: "ikan-jimbaran", name: "Ikan Fillet Bakar Jimbaran", note: "Tanpa duri + sambal matah", price: 20000 }
+          ]
+        },
+        {
+          key: "side",
+          title: "3. Pilih Sayur & Pendamping",
+          hint: "Wajib pilih 1",
+          options: [
+            { id: "urap", name: "Urap Sayur Kelapa Sangrai", note: "Bumbu dipisah agar awet", price: 5000 },
+            { id: "capcay", name: "Capcay Sayur Bakso", note: "Tumis renyah gurih", price: 6500 },
+            { id: "sambal-kentang", name: "Sambal Goreng Kentang Ati", note: "Favorit acara kantor", price: 7500 },
+            { id: "oseng-buncis", name: "Oseng Buncis Tempe Pedas", note: "Cepat saji & tidak berkuah", price: 5500 }
+          ]
+        },
+        {
+          key: "extra",
+          title: "4. Pilih Pelengkap & Minuman",
+          hint: "Wajib pilih 1",
+          options: [
+            { id: "kerupuk-air", name: "Kerupuk Udang + Air 330ml", note: "Paket praktis rapat", price: 5000 },
+            { id: "buah-air", name: "Buah Potong Cup + Air 330ml", note: "Semangka & melon segar", price: 8500 },
+            { id: "pudding-teh", name: "Pudding Vla + Teh Melati", note: "Penutup manis eksklusif", price: 9500 },
+            { id: "kopi-susu", name: "Kopi Susu Gula Aren 250ml", note: "Cocok seminar pagi", price: 11000 }
           ]
         }
       ];
 
-      const ADDONS = [
-        { id: "water", label: "Air Mineral Botol 330ml", price: 4000, perPortion: true },
-        { id: "fruit", label: "Buah Potong Segar Cup", price: 6000, perPortion: true },
-        { id: "pudding", label: "Pudding Cokelat Vla Cup", price: 5500, perPortion: true },
-        { id: "setup", label: "Peralatan Prasmanan & 2 Waiter", price: 350000, perPortion: false }
-      ];
-
+      let mode = "packages"; // "packages" | "builder"
       let activeCat = "Semua";
       let selectedPkgId = "nasi-kotak";
       let portions = 50;
-      const selectedAddons = new Set();
+      const customPick = {
+        carbs: "nasi-liwet",
+        main: "ayam-bakar",
+        side: "sambal-kentang",
+        extra: "buah-air"
+      };
       let toastTimer = null;
 
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -661,7 +845,32 @@
         el.textContent = msg;
         el.classList.add("is-open");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("is-open"), 2500);
+        toastTimer = setTimeout(() => el.classList.remove("is-open"), 2400);
+      }
+
+      function computeQuote() {
+        let title, sub, unitPrice, minOrder, detailItems;
+        if (mode === "packages") {
+          const pkg = PACKAGES.find((x) => x.id === selectedPkgId) || PACKAGES[0];
+          title = pkg.name;
+          sub = "Paket Siap Pilih · Min. " + pkg.minOrder + " porsi";
+          unitPrice = pkg.price;
+          minOrder = pkg.minOrder;
+          detailItems = pkg.items;
+        } else {
+          const picked = BUILDER_STEPS.map((st) => st.options.find((o) => o.id === customPick[st.key]) || st.options[0]);
+          unitPrice = picked.reduce((s, o) => s + o.price, 0);
+          title = "Custom Nasi Box Racikan Sendiri";
+          sub = "4 komponen pilihan · Min. 20 porsi";
+          minOrder = 20;
+          detailItems = picked.map((o) => o.name + " (" + rp(o.price) + ")");
+        }
+        const qty = Math.max(minOrder, portions);
+        const subtotal = unitPrice * qty;
+        const discountRate = qty >= 250 ? 0.1 : qty >= 100 ? 0.05 : 0;
+        const discount = Math.round(subtotal * discountRate);
+        const grandTotal = subtotal - discount;
+        return { title, sub, unitPrice, minOrder, detailItems, qty, subtotal, discountRate, discount, grandTotal };
       }
 
       function renderFilters() {
@@ -683,17 +892,17 @@
           btn.addEventListener("click", () => {
             activeCat = btn.getAttribute("data-cat");
             renderFilters();
-            renderMenu();
+            renderPackages();
           });
         });
       }
 
-      function renderMenu() {
+      function renderPackages() {
         const grid = document.getElementById("menu-grid");
         const list = activeCat === "Semua" ? PACKAGES : PACKAGES.filter((p) => p.cat === activeCat);
         grid.innerHTML = list
           .map((p, idx) => {
-            const isSel = p.id === selectedPkgId;
+            const isSel = mode === "packages" && p.id === selectedPkgId;
             const imgAttr = idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
             return (
               '<article class="pkg-card' +
@@ -731,8 +940,8 @@
               " porsi</span>" +
               "      </div>" +
               '      <button type="button" class="btn ' +
-              (isSel ? "btn-dark" : "btn-outline") +
-              '" data-select-pkg="' +
+              (isSel ? "btn-pandan" : "btn-outline-dark") +
+              '" data-pkg="' +
               p.id +
               '">' +
               (isSel ? "Dipilih &#10003;" : "Pilih Paket") +
@@ -744,163 +953,179 @@
           })
           .join("");
 
-        grid.querySelectorAll("[data-select-pkg]").forEach((btn) => {
+        grid.querySelectorAll("[data-pkg]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            selectedPkgId = btn.getAttribute("data-select-pkg");
+            selectedPkgId = btn.getAttribute("data-pkg");
             const pkg = PACKAGES.find((x) => x.id === selectedPkgId);
-            if (pkg && portions < pkg.minOrder) {
-              portions = pkg.minOrder;
-              document.getElementById("portion-range").value = String(portions);
-            }
-            renderMenu();
-            renderCalc();
+            if (pkg && portions < pkg.minOrder) portions = pkg.minOrder;
+            renderPackages();
+            renderQuote();
           });
         });
       }
 
-      function renderAddons() {
-        const mount = document.getElementById("addons-list");
-        mount.innerHTML = ADDONS.map((ad) => {
-          const checked = selectedAddons.has(ad.id) ? "checked" : "";
-          const unit = ad.perPortion ? "/porsi" : " flat";
+      function renderBuilder() {
+        const mount = document.getElementById("builder-steps-mount");
+        mount.innerHTML = BUILDER_STEPS.map((st) => {
+          const optsHtml = st.options
+            .map((o) => {
+              const active = customPick[st.key] === o.id;
+              return (
+                '<button type="button" class="choice-btn" data-step="' +
+                st.key +
+                '" data-opt="' +
+                o.id +
+                '" aria-pressed="' +
+                String(active) +
+                '">' +
+                "  <span>" +
+                '    <span class="choice-name">' +
+                o.name +
+                "</span>" +
+                '    <span class="choice-note">' +
+                o.note +
+                "</span>" +
+                "  </span>" +
+                '  <span class="choice-price tabular">+' +
+                rp(o.price) +
+                "</span>" +
+                "</button>"
+              );
+            })
+            .join("");
           return (
-            '<label class="addon-item">' +
-            '  <span class="addon-left">' +
-            '    <input type="checkbox" data-addon="' +
-            ad.id +
-            '" ' +
-            checked +
-            ">" +
-            "    <span>" +
-            ad.label +
-            "</span>" +
-            "  </span>" +
-            '  <span class="addon-price tabular">+' +
-            rp(ad.price) +
-            unit +
-            "</span>" +
-            "</label>"
+            '<div class="step-group">' +
+            '  <div class="step-group-head"><h3>' +
+            st.title +
+            "</h3><span>" +
+            st.hint +
+            "</span></div>" +
+            '  <div class="choice-grid">' +
+            optsHtml +
+            "</div>" +
+            "</div>"
           );
         }).join("");
 
-        mount.querySelectorAll("[data-addon]").forEach((cb) => {
-          cb.addEventListener("change", () => {
-            const id = cb.getAttribute("data-addon");
-            if (cb.checked) selectedAddons.add(id);
-            else selectedAddons.delete(id);
-            renderCalc();
+        mount.querySelectorAll("[data-step]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            customPick[btn.getAttribute("data-step")] = btn.getAttribute("data-opt");
+            renderBuilder();
+            renderQuote();
           });
         });
       }
 
-      function buildQuoteData() {
-        const pkg = PACKAGES.find((x) => x.id === selectedPkgId) || PACKAGES[0];
-        const qty = Math.max(pkg.minOrder, portions);
-        const baseTotal = pkg.price * qty;
-        let addonTotal = 0;
-        const addonLabels = [];
-        ADDONS.forEach((ad) => {
-          if (selectedAddons.has(ad.id)) {
-            addonTotal += ad.perPortion ? ad.price * qty : ad.price;
-            addonLabels.push(ad.label);
-          }
-        });
-        const discountRate = qty >= 250 ? 0.1 : qty >= 100 ? 0.05 : 0;
-        const discountAmount = Math.round(baseTotal * discountRate);
-        const grandTotal = baseTotal + addonTotal - discountAmount;
-        return { pkg, qty, baseTotal, addonTotal, addonLabels, discountRate, discountAmount, grandTotal };
-      }
-
-      function renderCalc() {
-        const q = buildQuoteData();
-        document.getElementById("calc-pkg-name").textContent = q.pkg.name;
-        document.getElementById("calc-pkg-price").textContent = rp(q.pkg.price) + "/porsi";
+      function renderQuote() {
+        const q = computeQuote();
+        document.getElementById("q-title").textContent = q.title;
+        document.getElementById("q-sub").textContent = q.sub;
+        document.getElementById("q-unit").textContent = rp(q.unitPrice) + " / porsi";
         document.getElementById("portion-display").textContent = q.qty + " porsi";
-        document.getElementById("portion-range").min = String(q.pkg.minOrder);
+        document.getElementById("portion-range").min = String(q.minOrder);
         document.getElementById("portion-range").value = String(q.qty);
 
         document.querySelectorAll("#portion-presets [data-qty]").forEach((btn) => {
-          const val = Number(btn.getAttribute("data-qty"));
-          btn.setAttribute("aria-pressed", String(val === q.qty));
+          btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-qty")) === q.qty));
         });
 
-        const tierEl = document.getElementById("tier-badge");
+        const tierEl = document.getElementById("tier-pill");
         if (q.discountRate > 0) {
           tierEl.classList.add("is-active");
           tierEl.textContent =
-            "Potongan porsi besar " +
-            Math.round(q.discountRate * 100) +
-            "% aktif — Anda hemat " +
-            rp(q.discountAmount) +
-            "!";
+            "Diskon grosir " + Math.round(q.discountRate * 100) + "% aktif — Hemat " + rp(q.discount) + "!";
         } else {
           tierEl.classList.remove("is-active");
           tierEl.textContent = "Pesan 100+ porsi hemat 5% · 250+ porsi hemat 10% otomatis.";
         }
 
         const rows = [
-          '<div class="quote-row"><span>Paket (' + q.qty + ' porsi)</span><span class="tabular">' + rp(q.baseTotal) + "</span></div>"
+          '<div class="quote-row"><span>Subtotal (' + q.qty + ' porsi)</span><span class="tabular">' + rp(q.subtotal) + "</span></div>"
         ];
-        if (q.addonTotal > 0) {
+        if (q.discount > 0) {
           rows.push(
-            '<div class="quote-row"><span>Tambahan (' + q.addonLabels.length + ' item)</span><span class="tabular">+' + rp(q.addonTotal) + "</span></div>"
-          );
-        }
-        if (q.discountAmount > 0) {
-          rows.push(
-            '<div class="quote-row is-discount"><span>Diskon Grosir (' + Math.round(q.discountRate * 100) + '%)</span><span class="tabular">-' + rp(q.discountAmount) + "</span></div>"
+            '<div class="quote-row is-discount"><span>Diskon Porsi Besar (' + Math.round(q.discountRate * 100) + '%)</span><span class="tabular">-' + rp(q.discount) + "</span></div>"
           );
         }
         document.getElementById("quote-rows").innerHTML = rows.join("");
         document.getElementById("quote-total").textContent = rp(q.grandTotal);
 
-        const dateVal = document.getElementById("event-date").value || "(belum ditentukan)";
-        const areaVal = document.getElementById("event-area").value.trim() || "Purwokerto";
+        const evName = document.getElementById("event-name").value.trim() || "Acara Kantor / Keluarga";
+        const evDate = document.getElementById("event-date").value || "(belum ditentukan)";
         const msg =
-          "Halo Dapur Nusa Catering, saya ingin konsultasi pesanan:\n" +
-          "- Paket: " + q.pkg.name + "\n" +
-          "- Jumlah: " + q.qty + " porsi\n" +
-          (q.addonLabels.length ? "- Tambahan: " + q.addonLabels.join(", ") + "\n" : "") +
-          "- Tanggal acara: " + dateVal + "\n" +
-          "- Area kirim: " + areaVal + "\n" +
-          "- Estimasi total: " + rp(q.grandTotal);
-
+          "Halo Dapur Nusa Catering, mohon konfirmasi proposal penawaran:\n" +
+          "- Acara: " + evName + "\n" +
+          "- Tanggal: " + evDate + "\n" +
+          "- Menu: " + q.title + "\n" +
+          "- Rincian: " + q.detailItems.join(", ") + "\n" +
+          "- Jumlah: " + q.qty + " porsi (" + rp(q.unitPrice) + "/porsi)\n" +
+          "- Total Estimasi: " + rp(q.grandTotal);
         document.getElementById("btn-order-wa").href =
           "https://wa.me/62895416598090?text=" + encodeURIComponent(msg);
       }
 
+      function switchMode(next) {
+        mode = next;
+        const isPkg = mode === "packages";
+        document.getElementById("panel-packages").hidden = !isPkg;
+        document.getElementById("panel-builder").hidden = isPkg;
+        document.getElementById("tab-packages").setAttribute("aria-pressed", String(isPkg));
+        document.getElementById("tab-builder").setAttribute("aria-pressed", String(!isPkg));
+        renderQuote();
+      }
+
+      document.getElementById("tab-packages").addEventListener("click", () => switchMode("packages"));
+      document.getElementById("tab-builder").addEventListener("click", () => switchMode("builder"));
+
       document.getElementById("portion-range").addEventListener("input", (e) => {
         portions = Number(e.target.value) || 50;
-        renderCalc();
+        renderQuote();
       });
-
       document.querySelectorAll("#portion-presets [data-qty]").forEach((btn) => {
         btn.addEventListener("click", () => {
           portions = Number(btn.getAttribute("data-qty")) || 50;
-          renderCalc();
+          renderQuote();
         });
       });
+      document.getElementById("event-name").addEventListener("input", renderQuote);
+      document.getElementById("event-date").addEventListener("change", renderQuote);
 
-      document.getElementById("event-date").addEventListener("change", renderCalc);
-      document.getElementById("event-area").addEventListener("input", renderCalc);
+      document.getElementById("btn-open-proposal").addEventListener("click", () => {
+        const q = computeQuote();
+        const evName = document.getElementById("event-name").value.trim() || "Acara Kantor / Keluarga";
+        const evDate = document.getElementById("event-date").value || "Akan dikonfirmasi";
+        document.getElementById("proposal-body").innerHTML =
+          '<p style="margin:0 0 0.35rem;"><strong>Acara / Instansi:</strong> ' + evName + "</p>" +
+          '<p style="margin:0 0 0.85rem;"><strong>Tanggal Acara:</strong> ' + evDate + "</p>" +
+          '<table class="proposal-table">' +
+          "  <thead><tr><th>Deskripsi Menu</th><th>Qty</th><th>Jumlah</th></tr></thead>" +
+          "  <tbody>" +
+          "    <tr><td><strong>" + q.title + '</strong><br><span style="font-size:0.84rem;color:var(--muted);">' + q.detailItems.join(" · ") + '</span></td><td class="tabular">' + q.qty + ' porsi</td><td class="tabular">' + rp(q.subtotal) + "</td></tr>" +
+          (q.discount > 0
+            ? '<tr><td colspan="2" style="color:var(--pandan);font-weight:600;">Diskon Grosir (' + Math.round(q.discountRate * 100) + '%)</td><td class="tabular" style="color:var(--pandan);font-weight:600;">-' + rp(q.discount) + "</td></tr>"
+            : "") +
+          '    <tr><td colspan="2"><strong>Total Estimasi Penawaran</strong></td><td class="tabular"><strong style="font-size:1.15rem;color:var(--spice);">' + rp(q.grandTotal) + "</strong></td></tr>" +
+          "  </tbody>" +
+          "</table>" +
+          '<p style="margin:0;font-size:0.84rem;color:var(--muted);">Catatan: Sudah termasuk kemasan ramah lingkungan &amp; pengiriman area Purwokerto. Berlaku 14 hari sejak diterbitkan.</p>';
+        document.getElementById("proposal-modal").hidden = false;
+      });
 
-      document.getElementById("btn-copy-quote").addEventListener("click", () => {
-        const q = buildQuoteData();
-        const text =
-          "Estimasi Dapur Nusa Catering — " +
-          q.pkg.name +
-          " (" +
-          q.qty +
-          " porsi): " +
-          rp(q.grandTotal);
+      document.getElementById("btn-close-proposal").addEventListener("click", () => {
+        document.getElementById("proposal-modal").hidden = true;
+      });
+      document.getElementById("btn-print-proposal").addEventListener("click", () => window.print());
+      document.getElementById("btn-copy-proposal").addEventListener("click", () => {
+        const q = computeQuote();
+        const text = "Proposal Dapur Nusa Catering (QT-DN-2026-089) — " + q.title + " (" + q.qty + " porsi): " + rp(q.grandTotal);
         if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-        showToast("Ringkasan penawaran disalin!");
+        showToast("Ringkasan proposal disalin!");
       });
 
       renderFilters();
-      renderMenu();
-      renderAddons();
-      renderCalc();
+      renderPackages();
+      renderBuilder();
+      renderQuote();
     })();
   </script>
 </body>

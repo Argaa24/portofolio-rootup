@@ -12,21 +12,23 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F5F5F4;
+      --bg: #EEF1F4;
       --surface: #FFFFFF;
-      --surface-soft: #ECECE9;
-      --ink: #18181B;
-      --muted: #52525B;
-      --accent: #B45309;
-      --accent-hover: #92400E;
-      --accent-soft: #FEF3C7;
-      --ok: #047857;
+      --surface-soft: #E2E8F0;
+      --dark-panel: #0F172A;
+      --dark-card: #182234;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --accent-soft: #FFEDD5;
+      --ok: #059669;
       --ok-soft: #D1FAE5;
-      --info: #1D4ED8;
+      --info: #2563EB;
       --info-soft: #DBEAFE;
-      --border: rgba(24, 24, 27, 0.11);
-      --border-strong: rgba(24, 24, 27, 0.24);
-      --radius: 12px;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.25);
+      --radius: 6px;
       --font-display: 'Space Grotesk', -apple-system, sans-serif;
       --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -74,14 +76,14 @@
       text-align: center;
     }
 
-    /* Sticky App Header */
+    /* Sticky App Header — Dark Slate Industrial Telemetry */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: var(--dark-panel);
+      color: #F8FAFC;
+      border-bottom: 3px solid var(--accent);
       padding: 0.85rem 1.25rem;
     }
     .header-inner {
@@ -97,9 +99,9 @@
     .brand-mark {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
-      background: var(--ink);
-      color: #FCD34D;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -108,29 +110,29 @@
       font-size: 1rem;
       letter-spacing: -0.02em;
     }
-    .brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 0; line-height: 1.15; }
-    .brand-sub { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+    .brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 0; line-height: 1.15; color: #FFFFFF; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.78rem; color: #94A3B8; }
 
     .mode-switch {
       display: inline-flex;
-      background: var(--surface-soft);
+      background: var(--dark-card);
       padding: 4px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      border-radius: 8px;
+      border: 1px solid rgba(248, 250, 252, 0.14);
     }
     .mode-btn {
       min-height: 44px;
       padding: 0.45rem 1.05rem;
       border: none;
-      border-radius: 999px;
+      border-radius: 6px;
       background: transparent;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--muted);
+      color: #CBD5E1;
       transition: background 180ms ease, color 180ms ease;
     }
     .mode-btn[aria-pressed="true"] {
-      background: var(--ink);
+      background: var(--accent);
       color: #FFFFFF;
     }
 
@@ -141,13 +143,34 @@
       padding: 1.75rem 1.25rem 3.5rem;
     }
 
-    /* Search & Ticket Picker Band */
+    /* Search & Ticket Picker Band — Dark Telemetry Command Box */
     .lookup-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      border: 1px solid rgba(248, 250, 252, 0.14);
       border-radius: var(--radius);
       padding: 1.5rem;
       margin-bottom: 1.5rem;
+    }
+    .lookup-card .lookup-desc { color: #CBD5E1; }
+    .lookup-card .lookup-input {
+      background: rgba(15, 23, 42, 0.75);
+      border-color: rgba(248, 250, 252, 0.25);
+      color: #FFFFFF;
+    }
+    .lookup-card .lookup-input:focus { border-color: var(--accent); background: #0F172A; }
+    .lookup-card .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .lookup-card .btn-primary:hover { background: var(--accent-hover); }
+    .lookup-card .sample-row { color: #94A3B8; }
+    .lookup-card .sample-chip {
+      background: rgba(248, 250, 252, 0.08);
+      border-color: rgba(248, 250, 252, 0.22);
+      color: #F8FAFC;
+    }
+    .lookup-card .sample-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
     .lookup-head {
       display: flex;
@@ -293,38 +316,40 @@
     .status-pill.is-qc { background: var(--info-soft); color: #1E40AF; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
-    /* 5-Step Progress Timeline */
+    /* 5-Step Progress Timeline — Horizontal Industrial Rail on Desktop */
     .stepper {
       list-style: none;
       margin: 1.5rem 0 0;
       padding: 0;
       display: grid;
-      gap: 0.95rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
     }
     .step-item {
-      display: grid;
-      grid-template-columns: 32px minmax(0, 1fr);
-      gap: 0.9rem;
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg);
       position: relative;
     }
-    .step-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      left: 15px;
-      top: 34px;
-      bottom: -14px;
-      width: 2px;
-      background: var(--border);
+    .step-item.is-completed {
+      background: #F0FDF4;
+      border-color: rgba(5, 150, 105, 0.35);
     }
-    .step-item.is-completed:not(:last-child)::after { background: var(--ok); }
-    .step-item.is-current:not(:last-child)::after { background: var(--accent); }
+    .step-item.is-current {
+      background: #FFF7ED;
+      border-color: var(--accent);
+      box-shadow: inset 0 3px 0 var(--accent);
+    }
 
     .step-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid var(--border-strong);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
       background: var(--surface);
       display: flex;
       align-items: center;
@@ -333,8 +358,6 @@
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
-      position: relative;
-      z-index: 1;
     }
     .step-item.is-completed .step-badge {
       background: var(--ok);
@@ -345,11 +368,27 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #FFFFFF;
-      box-shadow: 0 0 0 4px var(--accent-soft);
     }
-    .step-title { font-weight: 700; font-size: 0.98rem; margin: 0; }
-    .step-meta { font-size: 0.88rem; color: var(--muted); margin: 0.15rem 0 0; }
+    .step-title { font-weight: 700; font-size: 0.9rem; margin: 0; line-height: 1.25; }
+    .step-meta { font-size: 0.8rem; color: var(--muted); margin: 0.15rem 0 0; line-height: 1.4; }
     .step-item.is-pending .step-title { color: var(--muted); font-weight: 600; }
+
+    /* Dark Industrial Cost Summary Aside */
+    .track-grid aside.panel {
+      background: var(--dark-panel);
+      color: #F8FAFC;
+      border-color: rgba(248, 250, 252, 0.12);
+    }
+    .track-grid aside.panel .info-pairs { border-bottom-color: rgba(248, 250, 252, 0.14); }
+    .track-grid aside.panel .info-row span:first-child { color: #94A3B8; }
+    .track-grid aside.panel .cost-total { border-top-color: rgba(248, 250, 252, 0.32); }
+    .track-grid aside.panel .cost-total strong { color: #FDBA74; }
+    .track-grid aside.panel .btn-outline {
+      background: rgba(248, 250, 252, 0.08);
+      border-color: rgba(248, 250, 252, 0.25);
+      color: #F8FAFC;
+    }
+    .track-grid aside.panel .btn-outline:hover { background: rgba(248, 250, 252, 0.16); }
 
     /* Cost & Mechanic Summary */
     .summary-title {
@@ -505,6 +544,7 @@
 
     @media (max-width: 920px) {
       .track-grid, .admin-grid { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
