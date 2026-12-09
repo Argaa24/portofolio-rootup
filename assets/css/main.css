@@ -3008,18 +3008,26 @@ body.drawer-open .site-header {
    ========================================================================== */
 .page-hero {
   background: var(--bg-secondary);
-  padding-block: clamp(3.25rem, 5.5vw, 5.25rem) clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-block: clamp(2.5rem, 4vw, 3.5rem) clamp(2rem, 3.2vw, 2.65rem);
   border-bottom: 1px solid var(--border);
 }
 
 .page-hero h1 {
   font-size: var(--text-display);
-  max-width: 22ch;
-  margin-bottom: 1rem;
+  max-width: 24ch;
+  margin-bottom: 0.9rem;
 }
 
 .page-hero .lead-text {
   max-width: 60ch;
+}
+
+.sub-column-heading {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 1rem;
 }
 
 .service-detail-grid {

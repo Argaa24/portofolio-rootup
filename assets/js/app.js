@@ -633,10 +633,10 @@
 
     if (type === "pos") {
       return (
-        '<div class="ui-frame ui-theme-pos" aria-label="Kopi Sanna POS interface preview">' +
+        '<div class="ui-frame ui-theme-pos" aria-label="Kedai Morva POS interface preview">' +
         '  <div class="ui-bar">' +
         '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
-        '    <span class="ui-url">kasir.kopisanna.id</span>' +
+        '    <span class="ui-url">kasir.kedaimorva.demo</span>' +
         '    <span class="ui-pill">POS · QRIS</span>' +
         "  </div>" +
         '  <div class="ui-canvas">' +
@@ -673,16 +673,16 @@
 
     if (type === "company-profile") {
       return (
-        '<div class="ui-frame ui-theme-interior" aria-label="Ruang Karya Interior interface preview">' +
+        '<div class="ui-frame ui-theme-interior" aria-label="Teras Vora Interior interface preview">' +
         '  <div class="ui-bar">' +
         '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
-        '    <span class="ui-url">ruangkarya.id</span>' +
+        '    <span class="ui-url">terasvora.demo</span>' +
         '    <span class="ui-pill">' + (isId ? "Profil & Booking" : "Profile & Booking") + "</span>" +
         "  </div>" +
         '  <div class="ui-canvas">' +
         '    <div class="cp-banner">' +
         "      <div>" +
-        '        <div class="cp-banner-kicker">Ruang Karya Interior · Custom Furniture</div>' +
+        '        <div class="cp-banner-kicker">Teras Vora Interior · Custom Furniture</div>' +
         '        <div class="cp-banner-title">' + (isId ? "Desain Interior & Kitchen Set Rapi, Transparan dari Survei hingga Pasang." : "Custom Interior & Cabinetry with Transparent Milestones.") + "</div>" +
         "      </div>" +
         '      <span class="cp-cta-mini">' + (isId ? "Jadwalkan Survei" : "Book Survey") + "</span>" +
@@ -703,16 +703,16 @@
 
     if (type === "custom-system") {
       return (
-        '<div class="ui-frame ui-theme-custom" aria-label="Selaras Booking & Queue custom system preview">' +
+        '<div class="ui-frame ui-theme-custom" aria-label="Veralis Booking & Queue custom system preview">' +
         '  <div class="ui-bar">' +
         '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
-        '    <span class="ui-url">booking.selaras.id</span>' +
+        '    <span class="ui-url">booking.veralis.demo</span>' +
         '    <span class="ui-pill">' + (isId ? "Sistem Custom" : "Custom System") + "</span>" +
         "  </div>" +
         '  <div class="ui-canvas">' +
         '    <div class="cs-head">' +
-        '      <span class="cs-title">Selaras Booking &amp; Antrean</span>' +
-        '      <span class="cs-live">' + (isId ? "Aktif: #SLR-012" : "Serving: #SLR-012") + "</span>" +
+        '      <span class="cs-title">Veralis Booking &amp; Antrean</span>' +
+        '      <span class="cs-live">' + (isId ? "Aktif: #VRL-012" : "Serving: #VRL-012") + "</span>" +
         "    </div>" +
         '    <div class="cs-slots">' +
         '      <div class="cs-slot is-full">09:00 · ' + (isId ? "Penuh" : "Full") + "</div>" +
@@ -721,8 +721,8 @@
         '      <div class="cs-slot">13:00 · ' + (isId ? "Kosong" : "Open") + "</div>" +
         "    </div>" +
         '    <div class="cs-queue-list">' +
-        '      <div class="cs-qrow"><span><span class="cs-qcode">#SLR-012</span> · Rizky F. (Scaling)</span><span class="cs-qst">' + (isId ? "Dilayani" : "Serving") + "</span></div>" +
-        '      <div class="cs-qrow"><span><span class="cs-qcode">#SLR-013</span> · Dewi L. (Konsultasi)</span><span class="cs-qst is-wait">' + (isId ? "Menunggu" : "Waiting") + "</span></div>" +
+        '      <div class="cs-qrow"><span><span class="cs-qcode">#VRL-012</span> · Rizky F. (Scaling)</span><span class="cs-qst">' + (isId ? "Dilayani" : "Serving") + "</span></div>" +
+        '      <div class="cs-qrow"><span><span class="cs-qcode">#VRL-013</span> · Dewi L. (Konsultasi)</span><span class="cs-qst is-wait">' + (isId ? "Menunggu" : "Waiting") + "</span></div>" +
         "    </div>" +
         '    <div class="cs-foot">' +
         "      <span>" + (isId ? "Slot anti-bentrok + pengingat WA otomatis" : "Conflict-free slots + automated WA reminders") + "</span>" +
@@ -734,15 +734,15 @@
     }
 
     return (
-      '<div class="ui-frame ui-theme-ecom" aria-label="Karsa Goods online store interface preview">' +
+      '<div class="ui-frame ui-theme-ecom" aria-label="Nuvra Goods online store interface preview">' +
       '  <div class="ui-bar">' +
       '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
-      '    <span class="ui-url">shop.karsagoods.id</span>' +
+      '    <span class="ui-url">shop.nuvragoods.demo</span>' +
       '    <span class="ui-pill">E-Commerce</span>' +
       "  </div>" +
       '  <div class="ui-canvas">' +
       '    <div class="ec-head">' +
-      '      <span class="ec-brand">KARSA GOODS</span>' +
+      '      <span class="ec-brand">NUVRA GOODS</span>' +
       '      <div class="ec-chips">' +
       '        <span class="ec-chip is-on">' + (isId ? "Semua" : "All") + "</span>" +
       '        <span class="ec-chip">Hampers</span>' +
@@ -1461,9 +1461,9 @@
           escapeHtml(srv.id) +
           '">' +
           '  <div class="solution-top">' +
-          '    <span class="meta-label" style="margin-bottom:0;">' +
+          '    <span class="solution-num">' +
           escapeHtml(srv.num) +
-          " / " +
+          " · " +
           escapeHtml(srv.stage[currentLang]) +
           "</span>" +
           '    <span class="solution-stage">' +

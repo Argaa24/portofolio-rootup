@@ -37,7 +37,7 @@ window.ROOTUP_DATA = {
         homeTitle: "RootUp.dev | Website, Sistem Kasir & Toko Online Custom untuk UMKM",
         homeDesc: "Tim pengembang website company profile, sistem kasir (POS), dan toko online e-commerce custom untuk membantu UMKM dan toko tampil terpercaya serta rapi secara operasional.",
         aboutTitle: "Tentang Tim | RootUp.dev",
-        aboutDesc: "Kenali tim 3-5 orang di balik RootUp yang fokus membangun website dan sistem bisnis custom untuk UMKM Indonesia.",
+        aboutDesc: "Kenali tim siswa SMK Telkom Purwokerto di balik RootUp yang fokus membangun website dan sistem bisnis custom untuk UMKM Indonesia.",
         servicesTitle: "Solusi & Layanan | RootUp.dev",
         servicesDesc: "Company Profile, Sistem Kasir (POS) & Stok, hingga Toko Online E-Commerce custom yang menyesuaikan alur kerja usaha Anda.",
         projectsTitle: "Demo & Karya | RootUp.dev",
@@ -201,7 +201,7 @@ window.ROOTUP_DATA = {
       teamSection: {
         kicker: "05 / Tim Asli di Balik Layar",
         title: "Dikerjakan langsung oleh tim kecil yang mudah dihubungi.",
-        lead: "Anda tidak akan dilempar ke banyak admin. Tim berisi 3-5 orang kami menangani langsung mulai dari diskusi kebutuhan, desain, sampai dukungan setelah tayang.",
+        lead: "Anda tidak akan dilempar ke banyak admin. Tim berisi 5 siswa SMK Telkom Purwokerto kami menangani langsung mulai dari diskusi kebutuhan, desain, sampai dukungan setelah tayang.",
         trustLocationLabel: "Domisili & Pertemuan:",
         trustCta: "Kenalan via WhatsApp",
         photoPlaceholder: "[Foto Asli Tim]"
@@ -249,7 +249,7 @@ window.ROOTUP_DATA = {
       aboutPage: {
         kicker: "Tentang Tim Kami",
         title: "Tim teknologi kecil yang hadir untuk membantu UMKM naik kelas secara praktis.",
-        lead: "RootUp dibangun oleh tim 3-5 orang dengan latar belakang desain antarmuka, pengembangan web, dan sistem bisnis yang ingin memudahkan pemilik toko memiliki website serta sistem kerja yang rapi.",
+        lead: "RootUp dibangun oleh tim 5 siswa SMK Telkom Purwokerto dengan latar belakang desain antarmuka, pengembangan web, dan sistem bisnis untuk membantu pemilik toko memiliki website serta sistem kerja yang rapi.",
         visionKicker: "Cara Pandang Kami",
         visionTitle: "Teknologi untuk UMKM harus mudah dipakai setiap hari, bukan sekadar keren di presentasi.",
         visionBody: "Banyak usaha lokal sebenarnya punya produk dan pelayanan yang bagus, tetapi kalah percaya diri saat bersaing online atau kewalahan mencatat transaksi harian. Fokus kami sederhana: menerjemahkan kebutuhan usaha Anda menjadi website dan sistem custom yang langsung terasa manfaatnya.",
@@ -343,7 +343,7 @@ window.ROOTUP_DATA = {
         },
         placeholders: {
           fullName: "Contoh: Rina Wijaya",
-          businessName: "Contoh: Kedai Kopi Sanna / Toko Karsa",
+          businessName: "Contoh: Kedai Morva / Nuvra Goods",
           email: "nama@usahaanda.com",
           serviceDefault: "Pilih kebutuhan utama",
           budgetDefault: "Pilih skala proyek (opsional)",
@@ -385,7 +385,7 @@ window.ROOTUP_DATA = {
         homeTitle: "RootUp.dev | Custom Websites, POS Systems & Online Stores for SMEs",
         homeDesc: "A focused team of 3-5 builders crafting custom company profiles, POS cashier systems, and e-commerce stores tailored for local businesses and shops.",
         aboutTitle: "Our Team | RootUp.dev",
-        aboutDesc: "Meet the 3-5 person team behind RootUp building practical custom digital systems for SMEs.",
+        aboutDesc: "Meet the 5-student team from SMK Telkom Purwokerto behind RootUp building practical custom digital systems for SMEs.",
         servicesTitle: "Solutions | RootUp.dev",
         servicesDesc: "Custom Company Profiles, POS Cashier & Inventory Systems, and E-Commerce Online Stores scoped around your daily workflow.",
         projectsTitle: "Demos & Work | RootUp.dev",
@@ -549,7 +549,7 @@ window.ROOTUP_DATA = {
       teamSection: {
         kicker: "05 / The Real Team",
         title: "Built directly by a small, accountable team you can actually reach.",
-        lead: "No endless account managers. Our 3-5 person core team works with you directly from discovery through launch and after-care.",
+        lead: "No endless account managers. Our 5-student team from SMK Telkom Purwokerto works with you directly from discovery through launch and after-care.",
         trustLocationLabel: "Base & Meetings:",
         trustCta: "Say Hello on WhatsApp",
         photoPlaceholder: "[Real Team Photo]"
@@ -597,7 +597,7 @@ window.ROOTUP_DATA = {
       aboutPage: {
         kicker: "About Our Team",
         title: "A dedicated small tech team helping local businesses modernize practically.",
-        lead: "RootUp is a 3-5 person team combining product design, web engineering, and business workflow thinking to help SMEs build credible digital systems.",
+        lead: "RootUp is built by a 5-student team from SMK Telkom Purwokerto combining product design, web engineering, and business workflow thinking to help SMEs build credible digital systems.",
         visionKicker: "Our Perspective",
         visionTitle: "SME technology should feel effortless every day, not just impressive in a pitch.",
         visionBody: "Many great local businesses lose customers online or struggle with manual daily bookkeeping simply because existing tools feel rigid or intimidating. Our job is turning your real shop workflow into clean software you can rely on.",
@@ -691,7 +691,7 @@ window.ROOTUP_DATA = {
         },
         placeholders: {
           fullName: "Example: Rina Wijaya",
-          businessName: "Example: Kopi Sanna / Karsa Goods",
+          businessName: "Example: Kedai Morva / Nuvra Goods",
           email: "name@yourbusiness.com",
           serviceDefault: "Select your primary need",
           budgetDefault: "Select project scope (optional)",
