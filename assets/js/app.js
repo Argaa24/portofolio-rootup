@@ -934,6 +934,16 @@
           "</a></div>"
         : detailLink;
 
+    const metricsHtml = project.metrics
+      ? '<div class="project-metrics" aria-label="Google Lighthouse metrics">' +
+        '  <span class="project-metric-item">PageSpeed <strong>' + escapeHtml(String(project.metrics.performance)) + "</strong></span>" +
+        '  <span class="project-metric-sep" aria-hidden="true">&middot;</span>' +
+        '  <span class="project-metric-item">SEO <strong>' + escapeHtml(String(project.metrics.seo)) + "</strong></span>" +
+        '  <span class="project-metric-sep" aria-hidden="true">&middot;</span>' +
+        '  <span class="project-metric-item">LCP <strong>' + escapeHtml(project.metrics.loadTime) + "</strong></span>" +
+        "</div>"
+      : "";
+
     return (
       '<article class="project-card stagger-item' +
       (isFeatured ? " is-featured" : "") +
@@ -961,6 +971,7 @@
       '      <p class="project-summary">' +
       escapeHtml(project.summary[currentLang]) +
       "</p>" +
+      metricsHtml +
       '      <div class="project-tech">' +
       techHtml +
       "</div>" +
@@ -1073,33 +1084,44 @@
     const tabs = t("hero.tabs") || [];
     if (!tabs.length) return;
 
-    // Mount all 4 backdrop layers once to guarantee zero layout shift & instant crossfade
+    // Mount remaining backdrop layers lazily while preserving the pre-rendered LCP first slide
     if (!backdropEl.hasAttribute("data-slides-mounted")) {
       backdropEl.setAttribute("data-slides-mounted", "true");
-      backdropEl.innerHTML = tabs
-        .map(function (tab, idx) {
-          const isActive = tab.id === activeHeroTab;
-          return (
-            '<div class="hero-slide' +
-            (isActive ? " is-active" : "") +
-            '" data-hero-slide="' +
-            escapeHtml(tab.id) +
-            '">' +
-            '<img src="' +
-            escapeHtml(tab.image) +
-            '" alt="" decoding="async"' +
-            (idx === 0 ? ' fetchpriority="high"' : "") +
-            ' style="object-position:' +
-            escapeHtml(tab.pos || "center center") +
-            ';">' +
-            "</div>"
-          );
-        })
-        .join("");
+      tabs.forEach(function (tab, idx) {
+        const existing = backdropEl.querySelector('[data-hero-slide="' + tab.id + '"]');
+        const isActive = tab.id === activeHeroTab;
+        if (existing) {
+          existing.classList.toggle("is-active", isActive);
+          return;
+        }
+        const slide = document.createElement("div");
+        slide.className = "hero-slide" + (isActive ? " is-active" : "");
+        slide.setAttribute("data-hero-slide", tab.id);
+        const img = document.createElement("img");
+        img.src = tab.image;
+        img.alt = "";
+        img.width = 1376;
+        img.height = 768;
+        img.decoding = "async";
+        if (idx === 0 || isActive) {
+          img.setAttribute("fetchpriority", "high");
+        } else {
+          img.loading = "lazy";
+        }
+        img.style.objectPosition = tab.pos || "center center";
+        slide.appendChild(img);
+        backdropEl.appendChild(slide);
+      });
     } else {
       backdropEl.querySelectorAll("[data-hero-slide]").forEach(function (slide) {
         const match = slide.getAttribute("data-hero-slide") === activeHeroTab;
         slide.classList.toggle("is-active", match);
+        if (match) {
+          const slideImg = slide.querySelector("img");
+          if (slideImg && slideImg.loading === "lazy") {
+            slideImg.loading = "eager";
+          }
+        }
       });
     }
 
@@ -1653,7 +1675,7 @@
     const detailDesc = rawDesc.length > 160 ? rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "..." : rawDesc;
     const detailCanonical = siteUrl + "/project-detail.html?slug=" + encodeURIComponent(project.slug);
     const detailImage = project.poster
-      ? siteUrl + "/" + project.poster.replace(/^\/+/, "")
+      ? siteUrl + "/" + project.poster.replace(/^\/+/, "").replace(/\.webp$/i, ".jpg")
       : siteUrl + "/assets/images/og-rootup.jpg";
 
     updateSeoMeta({
@@ -1772,6 +1794,26 @@
           "</a></p>"
         : '<p class="muted-text">' + escapeHtml(t("detailPage.demoUnavailable")) + "</p>";
 
+      const metricsCardHtml =
+        project.metrics && project.liveUrl
+          ? '<div class="case-metrics-card">' +
+            '  <div class="case-metrics-head">' +
+            '    <h3 class="case-metrics-title">' + escapeHtml(t("detailPage.metricsTitle")) + "</h3>" +
+            '    <span class="case-metrics-source">' + escapeHtml(t("detailPage.metricsSource")) + "</span>" +
+            "  </div>" +
+            '  <div class="case-metrics-grid">' +
+            '    <div class="case-metric-cell"><span class="case-metric-value">' + escapeHtml(String(project.metrics.performance)) + '<span class="case-metric-unit">/100</span></span><span class="case-metric-label">' + escapeHtml(t("detailPage.metricsPerf")) + "</span></div>" +
+            '    <div class="case-metric-cell"><span class="case-metric-value">' + escapeHtml(String(project.metrics.accessibility)) + '<span class="case-metric-unit">/100</span></span><span class="case-metric-label">' + escapeHtml(t("detailPage.metricsA11y")) + "</span></div>" +
+            '    <div class="case-metric-cell"><span class="case-metric-value">' + escapeHtml(String(project.metrics.bestPractices)) + '<span class="case-metric-unit">/100</span></span><span class="case-metric-label">' + escapeHtml(t("detailPage.metricsBp")) + "</span></div>" +
+            '    <div class="case-metric-cell"><span class="case-metric-value">' + escapeHtml(String(project.metrics.seo)) + '<span class="case-metric-unit">/100</span></span><span class="case-metric-label">' + escapeHtml(t("detailPage.metricsSeo")) + "</span></div>" +
+            "  </div>" +
+            '  <div class="case-metrics-foot">' +
+            '    <span>LCP: <strong>' + escapeHtml(project.metrics.loadTime) + '</strong> &middot; CLS: <strong>' + escapeHtml(project.metrics.cls) + "</strong></span>" +
+            '    <a class="case-metrics-verify" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(siteUrl + "/" + project.liveUrl.replace(/^\/+/, "")) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("detailPage.metricsVerify")) + " &nearr;</a>" +
+            "  </div>" +
+            "</div>"
+          : "";
+
       bodyMount.innerHTML =
         '<section class="case-block" id="sec-overview">' +
         "  <h2>" + escapeHtml(secLabels.overview) + "</h2>" +
@@ -1804,6 +1846,7 @@
         "</section>" +
         '<section class="case-block" id="sec-demo">' +
         "  <h2>" + escapeHtml(secLabels.demo) + "</h2>" +
+        metricsCardHtml +
         '  <p class="hero-fact-label" style="margin-bottom:0.6rem;">' +
         escapeHtml(t("detailPage.techLabel")) +
         "</p>" +
@@ -2081,7 +2124,14 @@
       if (hero) hero.classList.add("hero-ready");
     };
 
-    if (!preloader || prefersReducedMotion) {
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("rootup_preloader_seen") === "1";
+    } catch (_) {
+      alreadySeen = false;
+    }
+
+    if (!preloader || prefersReducedMotion || alreadySeen) {
       if (preloader) preloader.classList.add("is-done");
       window.requestAnimationFrame(revealHero);
       return;
@@ -2089,21 +2139,24 @@
 
     const barFill = document.getElementById("preloader-bar-fill");
     const countEl = document.getElementById("preloader-count");
-    const duration = 560; // ~0.56s count + ~0.48s curtain wipe = ~1.0s total
+    const duration = 420; // ~0.42s count + ~0.44s curtain wipe for faster LCP
     const start = performance.now();
     let finished = false;
 
     const finishPreloader = function () {
       if (finished) return;
       finished = true;
+      try {
+        window.sessionStorage.setItem("rootup_preloader_seen", "1");
+      } catch (_) {}
       if (barFill) barFill.style.transform = "scaleX(1)";
       if (countEl) countEl.textContent = "100";
       preloader.classList.add("is-exiting");
       // Trigger staggered Hero text reveal just as the curtain clears the viewport
-      window.setTimeout(revealHero, 220);
+      window.setTimeout(revealHero, 160);
       window.setTimeout(function () {
         preloader.classList.add("is-done");
-      }, 600);
+      }, 480);
     };
 
     const tick = function (now) {
@@ -2120,13 +2173,13 @@
       if (raw < 1) {
         window.requestAnimationFrame(tick);
       } else {
-        window.setTimeout(finishPreloader, 70);
+        window.setTimeout(finishPreloader, 45);
       }
     };
 
     window.requestAnimationFrame(tick);
     // Hard failsafe so preloader can never block page in backgrounded tabs
-    window.setTimeout(finishPreloader, 1100);
+    window.setTimeout(finishPreloader, 850);
   }
 
   /* ========================================================================

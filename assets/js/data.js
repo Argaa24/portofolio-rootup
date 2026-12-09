@@ -79,7 +79,7 @@ window.ROOTUP_DATA = {
             num: "01",
             label: "Sistem Booking",
             caption: "Sistem Booking & Antrean Live",
-            image: "assets/images/hero/hero-selaras-booking.jpg",
+            image: "assets/images/hero/hero-selaras-booking.webp",
             pos: "center center",
             liveUrl: "demos/selaras-booking/index.html"
           },
@@ -88,7 +88,7 @@ window.ROOTUP_DATA = {
             num: "02",
             label: "Sistem Kasir",
             caption: "Sistem Kasir (POS) & Stok",
-            image: "assets/images/hero/hero-kopi-sanna.jpg",
+            image: "assets/images/hero/hero-kopi-sanna.webp",
             pos: "32% center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
@@ -97,7 +97,7 @@ window.ROOTUP_DATA = {
             num: "03",
             label: "E-Commerce",
             caption: "Toko Online / E-Commerce",
-            image: "assets/images/hero/hero-karsa-goods.jpg",
+            image: "assets/images/hero/hero-karsa-goods.webp",
             pos: "center center",
             liveUrl: "demos/karsa-goods/index.html"
           }
@@ -312,6 +312,13 @@ window.ROOTUP_DATA = {
         },
         contributionLabel: "Transparansi Status Showcase",
         techLabel: "Fondasi Teknis",
+        metricsTitle: "Performa & Kualitas Teknis (Google Lighthouse)",
+        metricsSource: "Hasil uji Google Lighthouse Desktop",
+        metricsPerf: "PageSpeed",
+        metricsA11y: "Accessibility",
+        metricsBp: "Best Practices",
+        metricsSeo: "SEO",
+        metricsVerify: "Verifikasi di PageSpeed Insights",
         liveBtn: "Buka Demo Interaktif",
         demoUnavailable: "Demo interaktif penuh sedang disiapkan pada Tahap B. Pratinjau antarmuka di atas menampilkan struktur tampilan nyata, dan kami siap melakukan walkthrough langsung via video call atau WhatsApp.",
         nextProject: "Lihat Showcase Berikutnya",
@@ -427,7 +434,7 @@ window.ROOTUP_DATA = {
             num: "01",
             label: "Booking System",
             caption: "Live Booking & Queue System",
-            image: "assets/images/hero/hero-selaras-booking.jpg",
+            image: "assets/images/hero/hero-selaras-booking.webp",
             pos: "center center",
             liveUrl: "demos/selaras-booking/index.html"
           },
@@ -436,7 +443,7 @@ window.ROOTUP_DATA = {
             num: "02",
             label: "POS Cashier",
             caption: "POS Cashier & Inventory",
-            image: "assets/images/hero/hero-kopi-sanna.jpg",
+            image: "assets/images/hero/hero-kopi-sanna.webp",
             pos: "32% center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
@@ -445,7 +452,7 @@ window.ROOTUP_DATA = {
             num: "03",
             label: "E-Commerce",
             caption: "Online Store / E-Commerce",
-            image: "assets/images/hero/hero-karsa-goods.jpg",
+            image: "assets/images/hero/hero-karsa-goods.webp",
             pos: "center center",
             liveUrl: "demos/karsa-goods/index.html"
           }
@@ -660,6 +667,13 @@ window.ROOTUP_DATA = {
         },
         contributionLabel: "Showcase Status Transparency",
         techLabel: "Technical Stack",
+        metricsTitle: "Performance & Technical Quality (Google Lighthouse)",
+        metricsSource: "Verified via Google Lighthouse Desktop",
+        metricsPerf: "PageSpeed",
+        metricsA11y: "Accessibility",
+        metricsBp: "Best Practices",
+        metricsSeo: "SEO",
+        metricsVerify: "Verify on PageSpeed Insights",
         liveBtn: "Open Interactive Demo",
         demoUnavailable: "The standalone interactive live demo is scheduled next in Phase B. The interface preview above shows the planned structure, and we are happy to walk you through it live via WhatsApp or video call.",
         nextProject: "View Next Showcase",
@@ -952,7 +966,7 @@ window.ROOTUP_DATA = {
   ],
 
   teamPhoto: {
-    src: "assets/images/team-creathon.jpg",
+    src: "assets/images/team-creathon.webp",
     width: 576,
     height: 1024,
     badge: {
@@ -1030,9 +1044,17 @@ window.ROOTUP_DATA = {
       teamRole: { id: "Sistem Kasir Custom, Stok & Dashboard Omzet", en: "Custom POS Cashier, Stock & Revenue Dashboard" },
       techStack: ["Web POS", "Hitung Kembalian & QRIS", "Struk Digital", "Alert Stok Menipis"],
       liveUrl: "demos/kopi-sanna-pos/index.html",
+      metrics: {
+        performance: 98,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "2.3s",
+        cls: "0.00"
+      },
       video: "assets/videos/demo-kopi-sanna-pos.mp4",
       videoWebm: "assets/videos/demo-kopi-sanna-pos.webm",
-      poster: "assets/videos/poster-kopi-sanna-pos.jpg",
+      poster: "assets/videos/poster-kopi-sanna-pos.webp",
       summary: {
         id: "Rancangan sistem kasir (POS) berbasis web untuk kafe dan toko ritel agar pencatatan penjualan, pembayaran tunai/QRIS, struk digital, dan pemantauan stok harian berjalan cepat tanpa selisih.",
         en: "A web-based POS cashier system blueprint for cafes and retail shops designed to speed up checkout, cash/QRIS payments, digital receipts, and daily inventory control."
@@ -1099,9 +1121,17 @@ window.ROOTUP_DATA = {
       teamRole: { id: "Company Profile, Galeri Proyek & Booking WA", en: "Company Profile, Work Gallery & WhatsApp Booking" },
       techStack: ["Company Profile", "Galeri Proyek", "Google Maps", "Form Booking WA"],
       liveUrl: "demos/ruang-karya-interior/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 96,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.5s",
+        cls: "0.04"
+      },
       video: "assets/videos/demo-ruang-karya-interior.mp4",
       videoWebm: "assets/videos/demo-ruang-karya-interior.webm",
-      poster: "assets/videos/poster-ruang-karya-interior.jpg",
+      poster: "assets/videos/poster-ruang-karya-interior.webp",
       summary: {
         id: "Rancangan website company profile untuk bisnis jasa lokal agar portofolio pengerjaan, daftar layanan, dan jadwal survei/booking tampil meyakinkan dan langsung masuk ke WhatsApp.",
         en: "A company profile website blueprint for local service businesses pairing a curated work gallery and transparent process with structured WhatsApp consultation booking."
@@ -1168,9 +1198,17 @@ window.ROOTUP_DATA = {
       teamRole: { id: "Toko Online Custom, Varian & Checkout Fleksibel", en: "Custom Online Store, Variants & Flexible Checkout" },
       techStack: ["Katalog Produk", "Filter & Varian", "Keranjang & Voucher", "Checkout WA / Online"],
       liveUrl: "demos/karsa-goods/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 94,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.6s",
+        cls: "0.01"
+      },
       video: "assets/videos/demo-karsa-goods.mp4",
       videoWebm: "assets/videos/demo-karsa-goods.webm",
-      poster: "assets/videos/poster-karsa-goods.jpg",
+      poster: "assets/videos/poster-karsa-goods.webp",
       summary: {
         id: "Rancangan toko online e-commerce untuk brand produk lokal lengkap dengan filter kategori, pilihan varian ukuran/warna, keranjang otomatis, voucher promo, dan checkout cepat via WhatsApp.",
         en: "An e-commerce storefront blueprint for local product brands featuring category filtering, size/color variants, live cart totals, promo codes, and flexible online or WhatsApp checkout."
@@ -1237,9 +1275,17 @@ window.ROOTUP_DATA = {
       teamRole: { id: "Sistem Custom Booking Anti-Bentrok & Panel Antrean Live", en: "Custom Conflict-Free Booking & Live Queue System" },
       techStack: ["Booking Slot Anti-Bentrok", "Panel Resepsionis Live", "Nomor Antrean Otomatis", "Pengingat WA"],
       liveUrl: "demos/selaras-booking/index.html",
+      metrics: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.5s",
+        cls: "0.00"
+      },
       video: "assets/videos/demo-selaras-booking.mp4",
       videoWebm: "assets/videos/demo-selaras-booking.webm",
-      poster: "assets/videos/poster-selaras-booking.jpg",
+      poster: "assets/videos/poster-selaras-booking.webp",
       summary: {
         id: "Contoh sistem custom reservasi jadwal dan antrean live (cocok untuk klinik, salon, bengkel, maupun jasa servis) agar jadwal tidak bentrok dan resepsionis mudah memantau giliran pelanggan.",
         en: "A custom online scheduling and live queue system demo (ideal for clinics, salons, workshops, and repair services) that prevents double-booking and streamlines front-desk operations."
