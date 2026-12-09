@@ -166,11 +166,22 @@
     const headerMount = document.getElementById("site-header-mount");
     const footerMount = document.getElementById("site-footer-mount");
 
+    const useCleanUrls =
+      window.location.protocol !== "file:" &&
+      window.location.hostname !== "127.0.0.1" &&
+      window.location.hostname !== "localhost";
+
+    const pageHref = function (file) {
+      if (!useCleanUrls) return file;
+      if (file === "index.html") return "/";
+      return "/" + file.replace(/\.html$/i, "");
+    };
+
     const navItems = [
-      { key: "services", href: "services.html" },
-      { key: "projects", href: "projects.html" },
-      { key: "about", href: "about.html" },
-      { key: "contact", href: "contact.html" }
+      { key: "services", href: pageHref("services.html") },
+      { key: "projects", href: pageHref("projects.html") },
+      { key: "about", href: pageHref("about.html") },
+      { key: "contact", href: pageHref("contact.html") }
     ];
 
     const monogramSvg =
@@ -226,7 +237,7 @@
         '<a class="skip-link" href="#main-content" data-i18n="nav.skip"></a>' +
         '<header class="site-header" id="site-header">' +
         '  <div class="wrap nav-inner">' +
-        '    <a class="brand-mark" href="index.html" aria-label="RootUp.dev Home">' +
+        '    <a class="brand-mark" href="' + pageHref("index.html") + '" aria-label="RootUp.dev Home">' +
         monogramSvg +
         '      <span class="brand-text">' +
         '        <span class="brand-name">' +
@@ -265,7 +276,7 @@
         "  </nav>" +
         '  <div class="mobile-drawer-footer">' +
         '    <a class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn"></a>' +
-        '    <a class="btn btn-secondary" href="contact.html" data-i18n="ctaBand.contactBtn"></a>' +
+        '    <a class="btn btn-secondary" href="' + pageHref("contact.html") + '" data-i18n="ctaBand.contactBtn"></a>' +
         "  </div>" +
         "</div>";
     }
@@ -1083,6 +1094,7 @@
     } else if (pageKey === "contact") {
       renderContactOptions();
     }
+    normalizeTopLevelLinks();
   }
 
   function renderHeroPreview(animateStage) {
@@ -1682,7 +1694,7 @@
       (cs && cs.overview && cs.overview[currentLang]) ||
       t("meta.detailDesc");
     const detailDesc = rawDesc.length > 160 ? rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "..." : rawDesc;
-    const detailCanonical = siteUrl + "/project-detail.html?slug=" + encodeURIComponent(project.slug);
+    const detailCanonical = siteUrl + "/project-detail?slug=" + encodeURIComponent(project.slug);
     const detailImage = project.poster
       ? siteUrl + "/" + project.poster.replace(/^\/+/, "").replace(/\.webp$/i, ".jpg")
       : siteUrl + "/assets/images/og-rootup.jpg";
@@ -2191,6 +2203,31 @@
     window.setTimeout(finishPreloader, 850);
   }
 
+  function normalizeTopLevelLinks() {
+    const useClean =
+      window.location.protocol !== "file:" &&
+      window.location.hostname !== "127.0.0.1" &&
+      window.location.hostname !== "localhost";
+    if (!useClean) return;
+    const map = {
+      "index.html": "/",
+      "services.html": "/services",
+      "projects.html": "/projects",
+      "about.html": "/about",
+      "contact.html": "/contact",
+      "project-detail.html": "/project-detail"
+    };
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      const raw = a.getAttribute("href");
+      if (!raw || raw.indexOf("demos/") === 0 || raw.indexOf("http") === 0 || raw.indexOf("#") === 0) return;
+      const match = raw.match(/^(index\.html|services\.html|projects\.html|about\.html|contact\.html|project-detail\.html)([?#].*)?$/i);
+      if (match) {
+        const cleanBase = map[match[1].toLowerCase()];
+        if (cleanBase) a.setAttribute("href", cleanBase + (match[2] || ""));
+      }
+    });
+  }
+
   /* ========================================================================
      Bootstrap
      ======================================================================== */
@@ -2199,6 +2236,7 @@
     renderChrome();
     applyTranslations();
     renderDynamicPageSections();
+    normalizeTopLevelLinks();
     updateLangButtons();
     updateWhatsAppLinks();
     initContactForm();
