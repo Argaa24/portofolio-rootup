@@ -20,6 +20,7 @@ window.ROOTUP_DATA = {
     whatsappNumber: "62895416598090",
     whatsappDisplay: "0895-4165-98090",
     email: "rootup.dev@gmail.com",
+    siteUrl: "https://www.rootup.click",
     location: "Purwokerto, Jawa Tengah, Indonesia",
     serviceArea: {
       id: "Melayani tatap muka di area Purwokerto & konsultasi online seluruh Indonesia",
@@ -34,18 +35,18 @@ window.ROOTUP_DATA = {
   i18n: {
     id: {
       meta: {
-        homeTitle: "RootUp.dev | Website, Sistem Kasir & Toko Online Custom untuk UMKM",
-        homeDesc: "Tim pengembang website company profile, sistem kasir (POS), dan toko online e-commerce custom untuk membantu UMKM dan toko tampil terpercaya serta rapi secara operasional.",
-        aboutTitle: "Tentang Tim | RootUp.dev",
-        aboutDesc: "Kenali tim siswa SMK Telkom Purwokerto di balik RootUp yang fokus membangun website dan sistem bisnis custom untuk UMKM Indonesia.",
-        servicesTitle: "Solusi & Layanan | RootUp.dev",
-        servicesDesc: "Company Profile, Sistem Kasir (POS) & Stok, hingga Toko Online E-Commerce custom yang menyesuaikan alur kerja usaha Anda.",
-        projectsTitle: "Demo & Karya | RootUp.dev",
-        projectsDesc: "Lihat contoh rancangan dan live showcase Company Profile, Sistem Kasir (POS), dan Toko Online E-Commerce buatan tim kami.",
-        detailTitle: "Detail Showcase | RootUp.dev",
-        detailDesc: "Detail studi kasus dan fitur utama sistem custom untuk UMKM.",
-        contactTitle: "Konsultasi Gratis | RootUp.dev",
-        contactDesc: "Diskusikan kebutuhan website, kasir, atau toko online usaha Anda secara gratis via WhatsApp atau formulir singkat."
+        homeTitle: "RootUp — Jasa Website, Kasir POS & Sistem Custom UMKM",
+        homeDesc: "Tim RootUp Purwokerto membangun website company profile, sistem kasir POS, booking, dan toko online custom yang rapi untuk UMKM serta toko lokal Indonesia.",
+        aboutTitle: "Tentang Tim RootUp Purwokerto — Partner Digital UMKM",
+        aboutDesc: "Kenali tim 5 siswa SMK Telkom Purwokerto di balik RootUp yang merancang website company profile, kasir POS, dan sistem bisnis custom praktis untuk UMKM.",
+        servicesTitle: "Solusi Website, Kasir POS & Toko Online Custom | RootUp",
+        servicesDesc: "Layanan pembuatan company profile, sistem kasir POS & stok, toko online e-commerce, serta sistem booking custom yang menyesuaikan alur nyata usaha UMKM Anda.",
+        projectsTitle: "Demo & Showcase Sistem Website UMKM Custom | RootUp",
+        projectsDesc: "Jelajahi live demo interaktif sistem kasir POS, company profile, toko online lokal, booking antrean, dan layanan website custom sesuai kebutuhan usaha Anda.",
+        detailTitle: "Detail Studi Kasus & Fitur Sistem Custom UMKM | RootUp",
+        detailDesc: "Pelajari rincian fitur, alur operasional, tantangan bisnis, dan pratinjau antarmuka sistem website custom rancangan RootUp untuk mendukung pertumbuhan UMKM.",
+        contactTitle: "Konsultasi Gratis Website & Sistem Bisnis UMKM | RootUp",
+        contactDesc: "Diskusikan kebutuhan website company profile, kasir POS, booking, atau toko online usaha Anda gratis via WhatsApp atau formulir singkat bersama tim RootUp."
       },
       nav: {
         skip: "Lewati ke konten utama",
@@ -382,18 +383,18 @@ window.ROOTUP_DATA = {
 
     en: {
       meta: {
-        homeTitle: "RootUp.dev | Custom Websites, POS Systems & Online Stores for SMEs",
-        homeDesc: "A focused team of 3-5 builders crafting custom company profiles, POS cashier systems, and e-commerce stores tailored for local businesses and shops.",
-        aboutTitle: "Our Team | RootUp.dev",
-        aboutDesc: "Meet the 5-student team from SMK Telkom Purwokerto behind RootUp building practical custom digital systems for SMEs.",
-        servicesTitle: "Solutions | RootUp.dev",
-        servicesDesc: "Custom Company Profiles, POS Cashier & Inventory Systems, and E-Commerce Online Stores scoped around your daily workflow.",
-        projectsTitle: "Demos & Work | RootUp.dev",
-        projectsDesc: "Explore realistic interactive showcases for POS Cashier, Service Company Profile, and Local Brand E-Commerce.",
-        detailTitle: "Showcase Detail | RootUp.dev",
-        detailDesc: "Structured showcase breakdown covering business problems, workflow solutions, and core features.",
-        contactTitle: "Free Consultation | RootUp.dev",
-        contactDesc: "Discuss your business website, cashier system, or online store needs via WhatsApp or a short inquiry form."
+        homeTitle: "RootUp — Custom Websites, POS & Business Systems for SMEs",
+        homeDesc: "RootUp in Purwokerto builds custom company profiles, web POS cashiers, booking systems, and local online stores tailored to daily Indonesian SME workflows.",
+        aboutTitle: "About the RootUp Team Purwokerto — SME Digital Partner",
+        aboutDesc: "Meet the 5-student team from SMK Telkom Purwokerto behind RootUp building practical custom company profiles, POS cashiers, and business software for SMEs.",
+        servicesTitle: "Custom Website, POS Cashier & Online Store Solutions | RootUp",
+        servicesDesc: "Custom company profiles, web POS cashier & inventory systems, local e-commerce stores, and tailored booking software built around your real shop workflow.",
+        projectsTitle: "Interactive SME Website & System Demos Showcase | RootUp",
+        projectsDesc: "Explore interactive live demos of web POS cashier systems, service company profiles, local online stores, queue booking, and custom business web builds.",
+        detailTitle: "Custom SME System Case Study & Feature Breakdown | RootUp",
+        detailDesc: "Inspect core features, real operational workflows, business challenges, and interface previews of custom SME websites and systems designed by RootUp.",
+        contactTitle: "Free Website & Custom Business System Consultation | RootUp",
+        contactDesc: "Discuss your business website, web POS cashier, booking workflow, or online store for free via WhatsApp or a short inquiry form with the RootUp team."
       },
       nav: {
         skip: "Skip to main content",

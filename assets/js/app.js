@@ -90,13 +90,40 @@
     });
   }
 
+  function updateSeoMeta(opts) {
+    if (!opts) return;
+    if (opts.title) document.title = opts.title;
+
+    var setMeta = function (selector, value) {
+      if (!value) return;
+      var el = document.querySelector(selector);
+      if (el) el.setAttribute("content", value);
+    };
+
+    setMeta('meta[name="description"]', opts.description);
+    setMeta('meta[property="og:title"]', opts.title);
+    setMeta('meta[property="og:description"]', opts.description);
+    setMeta('meta[name="twitter:title"]', opts.title);
+    setMeta('meta[name="twitter:description"]', opts.description);
+    setMeta('meta[property="og:locale"]', currentLang === "en" ? "en_US" : "id_ID");
+
+    if (opts.canonical) {
+      var canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) canonicalEl.setAttribute("href", opts.canonical);
+      setMeta('meta[property="og:url"]', opts.canonical);
+    }
+
+    if (opts.image) {
+      setMeta('meta[property="og:image"]', opts.image);
+      setMeta('meta[name="twitter:image"]', opts.image);
+    }
+  }
+
   function applyTranslations() {
     const pageKey = document.body.getAttribute("data-page") || "home";
     const metaTitle = t("meta." + pageKey + "Title");
     const metaDesc = t("meta." + pageKey + "Desc");
-    if (metaTitle) document.title = metaTitle;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl && metaDesc) descEl.setAttribute("content", metaDesc);
+    updateSeoMeta({ title: metaTitle, description: metaDesc });
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const key = el.getAttribute("data-i18n");
@@ -1614,7 +1641,27 @@
 
     const pName = getProjectName(project);
     const nextName = getProjectName(nextProject);
-    document.title = pName + " | " + DATA.config.brandName + (DATA.config.brandSuffix || "");
+    const siteUrl = (DATA.config.siteUrl || "https://www.rootup.click").replace(/\/$/, "");
+    const rawDetailTitle =
+      pName +
+      (currentLang === "id" ? " — Studi Kasus Sistem | RootUp" : " — System Case Study | RootUp");
+    const detailTitle = rawDetailTitle.length > 62 ? pName + " | RootUp" : rawDetailTitle;
+    const rawDesc =
+      (project.summary && project.summary[currentLang]) ||
+      (cs && cs.overview && cs.overview[currentLang]) ||
+      t("meta.detailDesc");
+    const detailDesc = rawDesc.length > 160 ? rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "..." : rawDesc;
+    const detailCanonical = siteUrl + "/project-detail.html?slug=" + encodeURIComponent(project.slug);
+    const detailImage = project.poster
+      ? siteUrl + "/" + project.poster.replace(/^\/+/, "")
+      : siteUrl + "/assets/images/og-rootup.jpg";
+
+    updateSeoMeta({
+      title: detailTitle,
+      description: detailDesc,
+      canonical: detailCanonical,
+      image: detailImage
+    });
 
     const headMount = document.getElementById("case-header-mount");
     if (headMount) {
