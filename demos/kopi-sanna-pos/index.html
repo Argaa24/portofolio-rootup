@@ -206,6 +206,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.9rem;
+      min-height: 620px;
     }
     .menu-card {
       background: var(--surface);
@@ -221,6 +222,7 @@
     .menu-thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
+      flex-shrink: 0;
       border-radius: 8px;
       overflow: hidden;
       background: var(--sand);
@@ -789,15 +791,15 @@
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
       const products = [
-        { id: "kopi-aren", name: "Es Kopi Susu Gula Aren", cat: "Kopi", img: "images/kopi-aren.jpg", note: "Best seller · 250ml", price: 24000, stock: 18, sold: 26 },
-        { id: "americano", name: "Iced Americano House Blend", cat: "Kopi", img: "images/kopi-aren.jpg", note: "Arabika Gayo + Toraja", price: 22000, stock: 14, sold: 15 },
-        { id: "cappuccino", name: "Hot Cappuccino", cat: "Kopi", img: "images/coffee-hot.jpg", note: "Double shot · Oat / Fresh", price: 28000, stock: 11, sold: 12 },
-        { id: "matcha", name: "Matcha Oat Latte", cat: "Non-Kopi", img: "images/matcha-latte.jpg", note: "Uji Matcha · Less sugar", price: 32000, stock: 4, sold: 14 },
-        { id: "coklat", name: "Artisan Dark Chocolate", cat: "Non-Kopi", img: "images/coffee-hot.jpg", note: "Single origin Bali", price: 29000, stock: 9, sold: 8 },
-        { id: "croissant", name: "Butter Croissant", cat: "Pastry", img: "images/pastry-bakery.jpg", note: "Fresh bake pagi", price: 28000, stock: 3, sold: 19 },
-        { id: "banana", name: "Banana Walnut Cake", cat: "Pastry", img: "images/pastry-bakery.jpg", note: "Slice · Homemade", price: 26000, stock: 7, sold: 10 },
-        { id: "beans-gayo", name: "Biji Kopi Gayo 250g", cat: "Biji Kopi", img: "images/coffee-beans.jpg", note: "Whole bean / Giling halus", price: 95000, stock: 6, sold: 6 },
-        { id: "beans-house", name: "Sanna House Blend 500g", cat: "Biji Kopi", img: "images/coffee-beans.jpg", note: "Cocok untuk espresso", price: 155000, stock: 4, sold: 4 }
+        { id: "kopi-aren", name: "Es Kopi Susu Gula Aren", cat: "Kopi", img: "images/kopi-aren.webp", note: "Best seller · 250ml", price: 24000, stock: 18, sold: 26 },
+        { id: "americano", name: "Iced Americano House Blend", cat: "Kopi", img: "images/kopi-aren.webp", note: "Arabika Gayo + Toraja", price: 22000, stock: 14, sold: 15 },
+        { id: "cappuccino", name: "Hot Cappuccino", cat: "Kopi", img: "images/coffee-hot.webp", note: "Double shot · Oat / Fresh", price: 28000, stock: 11, sold: 12 },
+        { id: "matcha", name: "Matcha Oat Latte", cat: "Non-Kopi", img: "images/matcha-latte.webp", note: "Uji Matcha · Less sugar", price: 32000, stock: 4, sold: 14 },
+        { id: "coklat", name: "Artisan Dark Chocolate", cat: "Non-Kopi", img: "images/coffee-hot.webp", note: "Single origin Bali", price: 29000, stock: 9, sold: 8 },
+        { id: "croissant", name: "Butter Croissant", cat: "Pastry", img: "images/pastry-bakery.webp", note: "Fresh bake pagi", price: 28000, stock: 3, sold: 19 },
+        { id: "banana", name: "Banana Walnut Cake", cat: "Pastry", img: "images/pastry-bakery.webp", note: "Slice · Homemade", price: 26000, stock: 7, sold: 10 },
+        { id: "beans-gayo", name: "Biji Kopi Gayo 250g", cat: "Biji Kopi", img: "images/coffee-beans.webp", note: "Whole bean / Giling halus", price: 95000, stock: 6, sold: 6 },
+        { id: "beans-house", name: "Sanna House Blend 500g", cat: "Biji Kopi", img: "images/coffee-beans.webp", note: "Cocok untuk espresso", price: 155000, stock: 4, sold: 4 }
       ];
 
       const transactions = [
@@ -872,15 +874,16 @@
         }
 
         menuGrid.innerHTML = filtered
-          .map((p) => {
+          .map((p, idx) => {
             const qty = cart.get(p.id) || 0;
             const remaining = p.stock - qty;
             const stockClass = remaining <= 0 ? "is-out" : remaining <= 5 ? "is-low" : "";
             const stockLabel = remaining <= 0 ? "Habis" : remaining <= 5 ? `Menipis: ${remaining}` : `Stok: ${remaining}`;
+            const imgPriority = idx === 0 ? 'fetchpriority="high"' : idx >= 6 ? 'loading="lazy"' : '';
             return `
               <button type="button" class="menu-card ${qty > 0 ? "in-cart" : ""}" data-add="${p.id}" ${remaining <= 0 ? "disabled" : ""}>
                 <div class="menu-thumb">
-                  <img src="${p.img}" alt="Ilustrasi ${p.name}" width="400" height="250" loading="lazy">
+                  <img src="${p.img}" alt="Ilustrasi ${p.name}" width="640" height="478" decoding="async" ${imgPriority}>
                 </div>
                 <div class="menu-top">
                   <span class="menu-cat">${p.cat}</span>

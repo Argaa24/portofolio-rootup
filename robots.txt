@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rootup.dev/sitemap.xml
+Sitemap: https://www.rootup.click/sitemap.xml
