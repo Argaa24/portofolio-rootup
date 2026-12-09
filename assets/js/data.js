@@ -89,7 +89,7 @@ window.ROOTUP_DATA = {
             label: "Sistem Kasir",
             caption: "Sistem Kasir (POS) & Stok",
             image: "assets/images/hero/hero-kopi-sanna.webp",
-            pos: "32% center",
+            pos: "center center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
           {
@@ -444,7 +444,7 @@ window.ROOTUP_DATA = {
             label: "POS Cashier",
             caption: "POS Cashier & Inventory",
             image: "assets/images/hero/hero-kopi-sanna.webp",
-            pos: "32% center",
+            pos: "center center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
           {
@@ -1336,6 +1336,156 @@ window.ROOTUP_DATA = {
         result: {
           id: "Membuktikan kemampuan tim RootUp membangun sistem operasional bisnis custom yang rapi, cepat dipelajari staf, dan bisa disesuaikan untuk berbagai industri jasa maupun operasional UMKM.",
           en: "Demonstrates RootUp's ability to engineer custom operational software that staff learn quickly and that adapts cleanly to diverse service and SME workflows."
+        }
+      }
+    },
+    {
+      slug: "garasi-raka-tracking",
+      featured: false,
+      previewType: "custom-system",
+      name: "Garasi Raka — Tracking Servis",
+      category: "custom-system",
+      filterKeys: ["custom-system"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Bengkel, Servis HP/Laptop, Laundry & Jasa Perbaikan", en: "Workshops, Device Repair, Laundry & Service Centers" },
+      teamRole: { id: "Sistem Tracking Nota Realtime & Panel Mekanik Live", en: "Real-Time Service Ticket Tracking & Workshop Panel" },
+      techStack: ["Cek Nota Realtime", "Timeline 5 Tahap", "Panel Mekanik Live", "Update Status WA"],
+      liveUrl: "demos/garasi-raka-tracking/index.html",
+      metrics: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.5s",
+        cls: "0.01"
+      },
+      poster: "assets/videos/poster-garasi-raka.webp",
+      summary: {
+        id: "Sistem pelacakan status servis realtime untuk bengkel, servis gadget, atau laundry: pelanggan cukup masukkan kode nota untuk melihat tahapan pengerjaan & rincian biaya, sementara admin mengupdate progres live.",
+        en: "A real-time service tracking system for workshops, gadget repair, and laundry shops: customers enter a ticket code to see live progress and itemized costs while staff update stages in one tap."
+      },
+      contributionNote: {
+        id: "Status: Live Demo Showcase. Coba lacak nota aktif (SRV-2041 s/d SRV-2043), lalu pindah ke Panel Bengkel untuk membuat nota baru dan menggeser tahapan pengerjaan secara live.",
+        en: "Status: Live Demo Showcase. Track active tickets (SRV-2041 to SRV-2043), then switch to the Workshop Panel to create new service tickets and advance stages live."
+      },
+      caseStudy: {
+        overview: {
+          id: "Garasi Raka memperlihatkan bagaimana usaha jasa perbaikan (bengkel motor/mobil, servis HP/laptop, percetakan, atau laundry) memangkas ratusan chat 'sudah selesai belum?' dengan halaman cek nota realtime yang transparan.",
+          en: "Garasi Raka demonstrates how repair shops, print houses, and laundries eliminate repetitive status-check chats by giving customers a transparent live ticket tracker."
+        },
+        background: {
+          id: "Admin bengkel dan jasa servis sering kewalahan membalas chat pelanggan yang menanyakan progres pengerjaan atau total biaya, sementara pencatatan kertas mudah terselip saat antrean padat.",
+          en: "Repair shop admins spend hours answering repetitive status messages while paper job tickets easily go missing during busy periods."
+        },
+        challenges: {
+          id: [
+            "Pelanggan sering bertanya berulang lewat WhatsApp karena tidak tahu unitnya sudah sampai tahap apa.",
+            "Rincian biaya jasa dan suku cadang baru terlihat saat pengambilan sehingga kadang memicu kesalahpahaman.",
+            "Pemilik usaha sulit memantau jumlah unit aktif dan estimasi omzet harian secara cepat."
+          ],
+          en: [
+            "Customers repeatedly message WhatsApp because they have no visibility into repair progress.",
+            "Itemized service and parts costs are only shared at pickup, causing occasional surprises.",
+            "Owners lack a real-time overview of active jobs and daily estimated revenue."
+          ]
+        },
+        solutions: {
+          id: "Kami merancang dua layar terpadu: Layar Pelanggan dengan pencarian kode nota + timeline 5 tahap pengerjaan + rincian biaya transparan, dan Panel Bengkel untuk mencatat nota baru, menggeser status secara live, serta mengirim update WA dalam 1 klik.",
+          en: "We built two synchronized modes: a Customer Tracker with ticket lookup, 5-stage progress timeline, and transparent cost breakdown, paired with a Workshop Panel to log jobs, advance statuses live, and send one-click WhatsApp updates."
+        },
+        features: {
+          id: [
+            "Pelacakan kode nota servis instan lengkap dengan timeline 5 tahap dan nama mekanik bertugas",
+            "Rincian estimasi biaya jasa & suku cadang yang transparan sebelum unit diambil",
+            "Panel Bengkel live dengan KPI harian, form tambah nota baru, dan tombol geser tahap 1 klik",
+            "Tautan kirim update progres otomatis ke WhatsApp pelanggan"
+          ],
+          en: [
+            "Instant service ticket lookup with a 5-stage progress timeline and assigned technician",
+            "Transparent itemized labor and parts estimate prior to pickup",
+            "Live Workshop Panel with daily KPIs, new ticket intake form, and one-click stage advancement",
+            "One-tap WhatsApp progress notification generator"
+          ]
+        },
+        result: {
+          id: "Menghemat waktu admin dari chat berulang sekaligus menaikkan rasa percaya pelanggan karena proses servis dan biayanya terbuka sejak awal.",
+          en: "Frees staff from repetitive status inquiries while elevating customer trust through open progress and pricing visibility."
+        }
+      }
+    },
+    {
+      slug: "dapur-nusa-catering",
+      featured: false,
+      previewType: "ecommerce",
+      name: "Dapur Nusa Catering",
+      category: "ecommerce",
+      filterKeys: ["ecommerce", "company-profile"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Katering Harian, Nasi Kotak, Tumpeng & Kuliner Acara", en: "Catering, Meal Boxes, Event Buffets & Food Brands" },
+      teamRole: { id: "Katalog Katering Editorial & Kalkulator Paket Acara", en: "Editorial Catering Catalog & Event Quote Calculator" },
+      techStack: ["Katalog Paket Menu", "Kalkulator Porsi Live", "Diskon Grosir Otomatis", "Order Rinci ke WA"],
+      liveUrl: "demos/dapur-nusa-catering/index.html",
+      metrics: {
+        performance: 98,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "2.1s",
+        cls: "0.01"
+      },
+      poster: "assets/videos/poster-dapur-nusa.webp",
+      summary: {
+        id: "Website katalog katering Nusantara dengan filter kategori acara, kalkulator estimasi porsi otomatis lengkap dengan potongan grosir (100+ dan 250+ porsi), tambahan lauk/peralatan, dan kirim rincian ke WhatsApp.",
+        en: "An Indonesian catering catalog website featuring event category filters, a live portion calculator with automatic bulk-tier discounts, add-on options, and structured WhatsApp order handoff."
+      },
+      contributionNote: {
+        id: "Status: Live Demo Showcase. Buka demo untuk mencoba filter kategori paket, geser slider jumlah porsi untuk melihat diskon grosir otomatis 5%–10%, pilih tambahan, dan uji tombol order WhatsApp.",
+        en: "Status: Live Demo Showcase. Open the demo to filter menu packages, slide portion counts to trigger automatic 5%–10% bulk discounts, toggle add-ons, and test WhatsApp quote handoff."
+      },
+      caseStudy: {
+        overview: {
+          id: "Dapur Nusa Catering memperlihatkan bagaimana usaha katering dan kuliner acara dapat mengganti brosur PDF/foto WhatsApp yang berantakan menjadi katalog interaktif di mana panitia acara bisa langsung menghitung budget sendiri.",
+          en: "Dapur Nusa Catering shows how catering businesses replace scattered PDF menus with an interactive catalog where event organizers calculate budgets instantly."
+        },
+        background: {
+          id: "Calon pemesan katering kantor atau syukuran sering membandingkan beberapa vendor sekaligus. Jika harus menunggu admin menghitung manual estimasi 120 porsi plus buah dan air mineral, pelanggan sering berpindah ke vendor lain yang lebih cepat.",
+          en: "Corporate and family event buyers often compare multiple caterers at once—waiting hours for a manual quote for 120 portions plus add-ons causes lost bookings."
+        },
+        challenges: {
+          id: [
+            "Menu brosur gambar sulit dibaca di HP dan harganya sering tidak diperbarui.",
+            "Admin menghabiskan banyak waktu menghitung ulang estimasi saat klien mengganti jumlah porsi atau menu tambahan.",
+            "Format pesanan di chat sering kurang lengkap (lupa tanggal acara, area kirim, atau jumlah porsi)."
+          ],
+          en: [
+            "Static brochure images are hard to read on mobile and go out of date quickly.",
+            "Admins spend hours recalculating quotes whenever buyers tweak portion counts or add-ons.",
+            "Chat inquiries frequently miss essential details like event date, delivery area, or headcount."
+          ]
+        },
+        solutions: {
+          id: "Kami menggabungkan katalog paket visual yang menggugah selera dengan Kalkulator Paket Acara interaktif: pembeli pilih paket, geser jumlah porsi (diskon 5% dan 10% aktif otomatis), centang tambahan opsional, lalu kirim ringkasan pesanan terstruktur ke WhatsApp.",
+          en: "We paired appetizing visual package cards with an interactive Event Package Calculator: buyers pick a package, adjust portions with automatic 5% and 10% bulk tiers, select add-ons, and send a complete order summary to WhatsApp."
+        },
+        features: {
+          id: [
+            "Katalog paket katering dengan filter kategori (Nasi Kotak, Prasmanan, Tumpeng, Coffee Break)",
+            "Kalkulator porsi live dengan batas minimum order per paket dan diskon grosir otomatis (100+ & 250+ porsi)",
+            "Pilihan tambahan per porsi maupun biaya flat (air mineral, buah, pudding, peralatan prasmanan)",
+            "Ringkasan penawaran siap salin dan format pesan WhatsApp otomatis lengkap dengan tanggal & lokasi"
+          ],
+          en: [
+            "Catering catalog with category filters (Meal Boxes, Buffets, Tumpeng, Coffee Breaks)",
+            "Live portion calculator respecting per-package minimums with automatic bulk discounts (100+ & 250+)",
+            "Per-portion and flat-fee add-on checkboxes (bottled water, fresh fruit, pudding, buffet setup)",
+            "Copyable quote summary and structured WhatsApp booking handoff with event date and area"
+          ]
+        },
+        result: {
+          id: "Mempercepat proses penawaran dari hitungan jam menjadi hitungan detik sehingga calon pemesan acara lebih mantap langsung booking.",
+          en: "Turns quoting from hours of back-and-forth into seconds of self-service clarity, helping event buyers commit faster."
         }
       }
     },
