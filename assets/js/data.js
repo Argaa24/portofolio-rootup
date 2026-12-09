@@ -88,7 +88,7 @@ window.ROOTUP_DATA = {
             num: "02",
             label: "Sistem Kasir",
             caption: "Sistem Kasir (POS) & Stok",
-            image: "assets/images/hero/hero-kopi-sanna.webp",
+            image: "assets/images/hero/hero-kopi-sanna.webp?v=2",
             pos: "center center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
@@ -443,7 +443,7 @@ window.ROOTUP_DATA = {
             num: "02",
             label: "POS Cashier",
             caption: "POS Cashier & Inventory",
-            image: "assets/images/hero/hero-kopi-sanna.webp",
+            image: "assets/images/hero/hero-kopi-sanna.webp?v=2",
             pos: "center center",
             liveUrl: "demos/kopi-sanna-pos/index.html"
           },
