@@ -28,7 +28,7 @@ window.ROOTUP_DATA = {
     },
     formEndpoint: "",
     socials: [
-      { label: "Instagram (Coming Soon)", href: "" }
+      { label: "Instagram (@rootup.dev)", href: "https://www.instagram.com/rootup.dev/" }
     ]
   },
 
