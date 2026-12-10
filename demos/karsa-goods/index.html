@@ -88,9 +88,46 @@
       gap: 1rem;
     }
     .store-brand { font-family: var(--font-sans); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.08em; }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--stone);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .mode-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.9rem;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .mode-btn[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
+    .admin-pill {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
     .search-bar {
       flex: 1;
-      max-width: 380px;
+      max-width: 320px;
       min-height: 42px;
       padding: 0.5rem 0.9rem;
       border-radius: 999px;
@@ -386,13 +423,190 @@
       font-size: 0.86rem;
     }
 
+    /* Payment Method Radio Cards */
+    .pay-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .pay-opt {
+      padding: 0.75rem 0.8rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .pay-opt strong { font-size: 0.86rem; color: var(--ink); }
+    .pay-opt span { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+    .pay-opt[aria-pressed="true"] { border-color: var(--clay); background: var(--clay-soft); }
+    .pay-opt[data-pay="Tunai"][aria-pressed="true"] { border-color: var(--sage); background: var(--sage-soft); }
+    .pay-hint {
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      background: var(--stone);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .pay-hint.is-qris { background: var(--clay-soft); color: #8A2C16; border-color: rgba(217, 70, 38, 0.25); }
+    .pay-hint.is-cash { background: var(--sage-soft); color: #14532D; border-color: rgba(21, 128, 61, 0.28); }
+    .btn-primary.is-wa { background: var(--sage); }
+    .btn-primary.is-wa:hover:not(:disabled) { background: #166534; }
+
+    /* QRIS Simulation Modal */
+    .qris-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(17, 17, 17, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+    .qris-modal {
+      width: min(420px, 100%);
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      display: grid;
+      gap: 1rem;
+      text-align: center;
+    }
+    .qris-head { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+    .qris-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: var(--clay-soft);
+      color: var(--clay);
+    }
+    .qris-box {
+      background: var(--stone);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.6rem;
+    }
+    .qris-svg { width: 176px; height: 176px; background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .qris-amount { font-family: var(--font-sans); font-size: 1.55rem; font-weight: 800; color: var(--ink); }
+    .qris-meta { font-size: 0.8rem; color: var(--muted); }
+    .qris-actions { display: grid; gap: 0.55rem; }
+    .btn-ghost {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Admin Dashboard Section */
+    .admin-shell { padding: 2rem 0 3.5rem; display: grid; gap: 1.5rem; }
+    .admin-banner {
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage);
+      color: #14532D;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+    .kpi-card span { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .kpi-card strong { display: block; font-family: var(--font-sans); font-size: 1.45rem; margin-top: 0.25rem; color: var(--ink); }
+    .admin-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .admin-panel h2 { margin: 0; font-family: var(--font-sans); font-size: 1.15rem; }
+    .table-wrap { overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 680px; }
+    .admin-table th, .admin-table td { padding: 0.75rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .admin-table th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); background: var(--stone); }
+    .admin-table tr.is-new td { background: #F0FDF4; }
+    .badge-qris {
+      display: inline-flex;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-new {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      background: var(--clay);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .st-btn {
+      min-height: 32px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .st-btn.is-accent { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .stock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .stock-item {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--stone);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+    }
+
     @media (max-width: 900px) {
       .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-banner { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
-      .prod-grid { grid-template-columns: 1fr; }
+      .prod-grid, .stock-grid { grid-template-columns: 1fr; }
       .header-row { flex-wrap: wrap; padding-block: 0.65rem; }
+      .mode-switch { order: 2; width: 100%; justify-content: stretch; }
+      .mode-btn { flex: 1; justify-content: center; }
       .search-bar { order: 3; flex: 1 0 100%; max-width: 100%; font-size: 16px; }
     }
   </style>
@@ -415,7 +629,11 @@
 
   <header class="store-header">
     <div class="wrap header-row">
-      <a href="#" class="store-brand">NUVRA GOODS</a>
+      <a href="#" class="store-brand" id="brand-home-link">NUVRA GOODS</a>
+      <div class="mode-switch" role="group" aria-label="Pilih tampilan demo">
+        <button type="button" class="mode-btn" id="btn-view-shop" aria-pressed="true">Etalase Toko</button>
+        <button type="button" class="mode-btn" id="btn-view-admin" aria-pressed="false">Dashboard Admin <span class="admin-pill tabular" id="admin-order-count">2</span></button>
+      </div>
       <input type="search" id="store-search" class="search-bar" placeholder="Cari kemeja linen, hampers, tote bag..." aria-label="Cari produk">
       <button type="button" class="cart-trigger" id="btn-open-cart">
         <span>Keranjang</span>
@@ -424,13 +642,13 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="view-shop">
     <section class="store-hero">
       <div class="hero-banner">
         <div>
           <span class="hero-tag">Koleksi Produk Lokal · Direct-to-Consumer</span>
-          <h1>Belanja langsung dari toko resmi, pilih varian &amp; checkout tanpa antre chat.</h1>
-          <p>Contoh toko online custom untuk brand lokal: stok varian jelas, voucher promo otomatis, dan pembeli bebas pilih checkout lengkap atau order cepat via WhatsApp.</p>
+          <h1>Pilih produk dulu, lalu bayar QRIS (masuk Dashboard Admin) atau Tunai via WhatsApp.</h1>
+          <p>Simulasi toko online custom: pelanggan memilih produk &amp; varian terlebih dahulu. Pembayaran <strong>QRIS</strong> langsung masuk ke Dashboard Admin secara realtime, sedangkan <strong>Tunai</strong> langsung mengarah ke halaman konfirmasi WhatsApp admin.</p>
         </div>
         <button type="button" class="btn-add" id="hero-open-cart" style="min-height:46px;padding:0.7rem 1.3rem;">Lihat Keranjang Anda</button>
       </div>
@@ -449,6 +667,51 @@
       <a href="../../index.html" style="color:var(--clay);font-weight:600;">Kembali ke Beranda RootUp.dev</a>
     </footer>
   </main>
+
+  <!-- DASHBOARD ADMIN VIEW -->
+  <section class="wrap admin-shell" id="view-admin" hidden aria-label="Dashboard Admin Nuvra Goods">
+    <div class="admin-banner" id="admin-new-banner" hidden role="status">
+      <span id="admin-new-msg">Pesanan QRIS baru berhasil masuk ke Dashboard Admin!</span>
+      <button type="button" class="st-btn is-accent" id="btn-back-shop-banner">+ Buat Order Baru</button>
+    </div>
+
+    <div class="kpi-grid tabular">
+      <div class="kpi-card"><span>Omzet Lunas (QRIS)</span><strong id="kpi-omzet">Rp 0</strong></div>
+      <div class="kpi-card"><span>Total Pesanan Masuk</span><strong id="kpi-total-orders">0</strong></div>
+      <div class="kpi-card"><span>Perlu Diproses</span><strong id="kpi-pending" style="color:var(--clay);">0</strong></div>
+      <div class="kpi-card"><span>Selesai Dikirim</span><strong id="kpi-done" style="color:var(--sage);">0</strong></div>
+    </div>
+
+    <div class="admin-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+        <div>
+          <h2>Pesanan Masuk Otomatis (Pembayaran QRIS)</h2>
+          <p style="margin:0.2rem 0 0;font-size:0.82rem;color:var(--muted);">Setiap transaksi QRIS dari etalase langsung tercatat di sini tanpa perlu chat WhatsApp, dan stok produk otomatis berkurang.</p>
+        </div>
+        <button type="button" class="st-btn" id="btn-go-shop">← Kembali ke Etalase</button>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>No. Order</th>
+              <th>Pelanggan &amp; Pengiriman</th>
+              <th>Produk</th>
+              <th>Pembayaran</th>
+              <th>Total</th>
+              <th>Status &amp; Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-panel">
+      <h2>Pantauan Stok Produk Realtime</h2>
+      <div class="stock-grid" id="admin-stock-grid"></div>
+    </div>
+  </section>
 
   <!-- Slide-Over Cart & Checkout Drawer -->
   <div class="drawer-bg" id="cart-drawer-bg" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
@@ -485,22 +748,31 @@
           <button type="button" id="btn-back-cart" style="justify-self:start;background:none;border:none;font-size:0.82rem;font-weight:600;color:var(--clay);padding:0;">← Kembali ke Keranjang</button>
           <div class="field"><label for="co-name">Nama Penerima</label><input type="text" id="co-name" required placeholder="Contoh: Nadia Putri"></div>
           <div class="field"><label for="co-phone">Nomor WhatsApp</label><input type="tel" id="co-phone" required placeholder="0812xxxxxxxx"></div>
-          <div class="field"><label for="co-addr">Alamat Lengkap</label><input type="text" id="co-addr" required placeholder="Jl. Contoh No. 10, Kec. ..., Kota"></div>
+          <div class="field"><label for="co-addr">Alamat Lengkap</label><input type="text" id="co-addr" required placeholder="Jl. Contoh No. 10, Purwokerto"></div>
           <div class="field">
-            <label for="co-pay">Metode Pembayaran</label>
-            <select id="co-pay">
-              <option value="QRIS Instan">QRIS Instan</option>
-              <option value="Virtual Account BCA / Mandiri">Virtual Account BCA / Mandiri</option>
-              <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
-            </select>
+            <label>Pilih Metode Pembayaran</label>
+            <div class="pay-options" role="group" aria-label="Metode pembayaran">
+              <button type="button" class="pay-opt" data-pay="QRIS" aria-pressed="true">
+                <strong>QRIS</strong>
+                <span>Langsung masuk Dashboard Admin</span>
+              </button>
+              <button type="button" class="pay-opt" data-pay="Tunai" aria-pressed="false">
+                <strong>Tunai</strong>
+                <span>Konfirmasi ke Admin via WA</span>
+              </button>
+            </div>
           </div>
-          <button type="submit" class="btn-primary">Buat Pesanan Sekarang</button>
+          <div class="pay-hint is-qris" id="co-pay-hint">
+            Pembayaran <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (tanpa pindah ke WhatsApp).
+          </div>
+          <button type="submit" class="btn-primary" id="btn-submit-checkout">Bayar via QRIS</button>
         </form>
 
         <div id="order-done-view" class="order-done" hidden>
-          <strong>Pesanan Simulasi Berhasil Dibuat!</strong>
+          <strong id="order-done-title">Konfirmasi Tunai Siap di WhatsApp</strong>
           <div id="order-done-detail"></div>
-          <button type="button" class="btn-primary" id="btn-shop-again" style="background:var(--sage);">Lanjut Belanja</button>
+          <a class="btn-wa" id="btn-open-wa-fallback" href="#" target="_blank" rel="noopener noreferrer">Buka Halaman WhatsApp Admin</a>
+          <button type="button" class="btn-primary" id="btn-shop-again" style="background:var(--ink);">Lanjut Belanja</button>
         </div>
       </div>
 
@@ -509,8 +781,40 @@
         <div class="sum-line tabular"><span>Diskon Voucher</span><span id="sum-disc">Rp 0</span></div>
         <div class="sum-line tabular"><span>Ongkos Kirim</span><span id="sum-ship">Rp 0</span></div>
         <div class="sum-grand tabular"><span>Total Pembayaran</span><span id="sum-grand">Rp 0</span></div>
-        <button type="button" class="btn-primary" id="btn-go-checkout" disabled>Lanjut Checkout Lengkap</button>
-        <a class="btn-wa" id="btn-wa-checkout" href="#" target="_blank" rel="noopener noreferrer">Order Cepat via WhatsApp</a>
+        <button type="button" class="btn-primary" id="btn-go-checkout" disabled>Lanjut Pilih Pembayaran (QRIS / Tunai)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QRIS Simulation Popup Modal -->
+  <div class="qris-backdrop" id="qris-modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="qris-modal-title">
+    <div class="qris-modal">
+      <div class="qris-head">
+        <div>
+          <span class="qris-badge">QRIS INSTAN · SIMULASI</span>
+          <h3 id="qris-modal-title" style="margin:0.35rem 0 0;font-family:var(--font-sans);font-size:1.15rem;">Scan QRIS Nuvra Goods</h3>
+        </div>
+        <button type="button" class="btn-close" id="btn-close-qris" aria-label="Tutup popup QRIS">×</button>
+      </div>
+      <div class="qris-box">
+        <svg class="qris-svg" viewBox="0 0 120 120" fill="none" aria-label="Simulasi Kode QRIS">
+          <rect width="120" height="120" fill="#FFFFFF"/>
+          <rect x="8" y="8" width="28" height="28" stroke="#111111" stroke-width="6"/><rect x="16" y="16" width="12" height="12" fill="#111111"/>
+          <rect x="84" y="8" width="28" height="28" stroke="#111111" stroke-width="6"/><rect x="92" y="16" width="12" height="12" fill="#111111"/>
+          <rect x="8" y="84" width="28" height="28" stroke="#111111" stroke-width="6"/><rect x="16" y="92" width="12" height="12" fill="#111111"/>
+          <rect x="46" y="10" width="8" height="8" fill="#111111"/><rect x="62" y="10" width="8" height="8" fill="#111111"/><rect x="54" y="22" width="12" height="8" fill="#111111"/>
+          <rect x="10" y="46" width="8" height="12" fill="#111111"/><rect x="24" y="52" width="12" height="8" fill="#111111"/><rect x="44" y="44" width="32" height="32" rx="6" fill="#D94626"/>
+          <text x="60" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="sans-serif" font-weight="700">QRIS</text>
+          <rect x="84" y="46" width="10" height="8" fill="#111111"/><rect x="100" y="46" width="10" height="16" fill="#111111"/><rect x="84" y="62" width="12" height="10" fill="#111111"/>
+          <rect x="46" y="84" width="12" height="8" fill="#111111"/><rect x="66" y="84" width="10" height="12" fill="#111111"/><rect x="84" y="84" width="10" height="10" fill="#111111"/>
+          <rect x="100" y="84" width="10" height="26" fill="#111111"/><rect x="46" y="98" width="16" height="12" fill="#111111"/><rect x="70" y="102" width="22" height="8" fill="#111111"/>
+        </svg>
+        <div class="qris-amount tabular" id="qris-amount">Rp 0</div>
+        <div class="qris-meta" id="qris-summary">Menunggu konfirmasi pembayaran...</div>
+      </div>
+      <div class="qris-actions">
+        <button type="button" class="btn-primary" id="btn-confirm-qris" style="background:var(--sage);">Konfirmasi Bayar QRIS → Masuk Dashboard Admin</button>
+        <button type="button" class="btn-ghost" id="btn-cancel-qris">Batal</button>
       </div>
     </div>
   </div>
@@ -518,6 +822,7 @@
   <script>
     (function () {
       "use strict";
+      const WA_ADMIN = "62895416598090";
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
       const catalog = [
@@ -527,23 +832,52 @@
         { id: "outer-tenun", name: "Outer Tenun Minimalis", cat: "Apparel", img: "images/outer-tenun.webp", badge: "Edisi Terbatas", price: 315000, stock: 5, variants: ["M", "L", "XL"], desc: "Aksen tenun lokal modern dengan jahitan rapi buatan penjahit UMKM." }
       ];
 
+      const adminOrders = [
+        { id: "NV-2026-1041", time: "09:15", customer: "Rani Kartika", phone: "08129901122", address: "Jl. Jenderal Sudirman No. 45, Purwokerto", ship: "Reguler 2-3 Hari", itemsText: "1x Kemeja Linen Sage (L)", total: 267000, payment: "Lunas · QRIS", status: "diproses", isNew: false },
+        { id: "NV-2026-1042", time: "10:02", customer: "Bima Pratama", phone: "08571122334", address: "Perum Griya Satria Blok B4, Purwokerto", ship: "Ambil di Toko", itemsText: "2x Paket Hampers Kopi & Cookies (Box + Kartu Ucapan)", total: 370000, payment: "Lunas · QRIS", status: "selesai", isNew: false }
+      ];
+      let nextOrderSeq = 1043;
+
       const selectedVariant = {};
       catalog.forEach((p) => { selectedVariant[p.id] = p.variants[0]; });
 
-      const cart = []; // { id, variant, qty }
+      const cart = []; // Customer must choose product(s) first
       let activeCat = "Semua";
       let searchQ = "";
       let activeVoucher = "";
+      let selectedPay = "QRIS";
+      let pendingQrisOrder = null;
 
       const cats = ["Semua", "Apparel", "Hampers", "Tas & Aksesori"];
+      const viewShop = document.getElementById("view-shop");
+      const viewAdmin = document.getElementById("view-admin");
+      const btnViewShop = document.getElementById("btn-view-shop");
+      const btnViewAdmin = document.getElementById("btn-view-admin");
       const drawerBg = document.getElementById("cart-drawer-bg");
       const cartItemsView = document.getElementById("cart-items-view");
       const checkoutView = document.getElementById("checkout-form-view");
       const doneView = document.getElementById("order-done-view");
       const drawerFoot = document.getElementById("drawer-foot");
+      const qrisModalBg = document.getElementById("qris-modal-bg");
+
+      function switchMainView(target) {
+        const isAdmin = target === "admin";
+        viewShop.hidden = isAdmin;
+        viewAdmin.hidden = !isAdmin;
+        btnViewShop.setAttribute("aria-pressed", String(!isAdmin));
+        btnViewAdmin.setAttribute("aria-pressed", String(isAdmin));
+        if (isAdmin) {
+          renderAdmin();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
 
       function addToCart(id, variant) {
+        const prod = catalog.find((x) => x.id === id);
+        if (!prod || prod.stock <= 0) return;
         const found = cart.find((c) => c.id === id && c.variant === variant);
+        const totalInCart = cart.filter((c) => c.id === id).reduce((s, c) => s + c.qty, 0);
+        if (totalInCart >= prod.stock) return;
         if (found) found.qty += 1;
         else cart.push({ id, variant, qty: 1 });
         renderCart();
@@ -592,7 +926,7 @@
                   <div class="variant-row">${vHtml}</div>
                   <div class="prod-foot">
                     <span class="prod-price tabular">${rp(p.price)}</span>
-                    <button type="button" class="btn-add" data-add="${p.id}">+ Keranjang</button>
+                    <button type="button" class="btn-add" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${p.stock <= 0 ? "Stok Habis" : "+ Pilih Produk"}</button>
                   </div>
                 </div>
               </article>
@@ -635,13 +969,32 @@
         return { subtotal, discount, ship, grand, count };
       }
 
+      function updatePaymentUi() {
+        document.querySelectorAll("[data-pay]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-pay") === selectedPay));
+        });
+        const hintEl = document.getElementById("co-pay-hint");
+        const submitBtn = document.getElementById("btn-submit-checkout");
+        if (selectedPay === "QRIS") {
+          hintEl.className = "pay-hint is-qris";
+          hintEl.innerHTML = "Pembayaran <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WhatsApp).";
+          submitBtn.textContent = "Bayar via QRIS";
+          submitBtn.classList.remove("is-wa");
+        } else {
+          hintEl.className = "pay-hint is-cash";
+          hintEl.innerHTML = "Pembayaran <strong>Tunai</strong> akan langsung mengarahkan Anda ke <strong>halaman WhatsApp Admin</strong> untuk konfirmasi pesanan.";
+          submitBtn.textContent = "Konfirmasi Tunai via WhatsApp";
+          submitBtn.classList.add("is-wa");
+        }
+      }
+
       function renderCart() {
         const { subtotal, discount, ship, grand, count } = getSummary();
         document.getElementById("cart-badge").textContent = count;
 
         const listEl = document.getElementById("cart-items-list");
         if (!cart.length) {
-          listEl.innerHTML = '<div style="padding:1.5rem;text-align:center;background:var(--bg);border-radius:10px;color:var(--muted);font-size:0.86rem;">Keranjang masih kosong. Pilih produk di katalog untuk mencoba alur belanja.</div>';
+          listEl.innerHTML = '<div style="padding:1.5rem;text-align:center;background:var(--stone);border-radius:10px;color:var(--muted);font-size:0.86rem;">Belum ada produk dipilih. Pilih produk di katalog terlebih dahulu sebelum melanjutkan pembayaran.</div>';
         } else {
           listEl.innerHTML = cart
             .map((c, idx) => {
@@ -683,28 +1036,62 @@
         document.getElementById("sum-disc").textContent = discount ? "-" + rp(discount) : "Rp 0";
         document.getElementById("sum-ship").textContent = ship === 0 && count > 0 ? "Gratis" : rp(ship);
         document.getElementById("sum-grand").textContent = rp(grand);
-
         document.getElementById("btn-go-checkout").disabled = count === 0;
-        const waBtn = document.getElementById("btn-wa-checkout");
-        if (count === 0) {
-          waBtn.style.pointerEvents = "none";
-          waBtn.style.opacity = "0.5";
-          waBtn.href = "#";
-        } else {
-          waBtn.style.pointerEvents = "";
-          waBtn.style.opacity = "1";
-          const shipTxt = document.getElementById("shipping-select").options[document.getElementById("shipping-select").selectedIndex].text;
-          const lines = cart
-            .map((c) => {
-              const p = catalog.find((x) => x.id === c.id);
-              return `- ${c.qty}x ${p.name} (${c.variant}): ${rp(p.price * c.qty)}`;
-            })
-            .join("\n");
-          const msg =
-            `Halo Nuvra Goods, saya ingin order:\n${lines}\n` +
-            `Pengiriman: ${shipTxt}\nVoucher: ${activeVoucher || "-"}\nTotal: ${rp(grand)}`;
-          waBtn.href = "https://wa.me/?text=" + encodeURIComponent(msg);
-        }
+      }
+
+      function renderAdmin() {
+        document.getElementById("admin-order-count").textContent = adminOrders.length;
+        const totalOmzet = adminOrders.reduce((s, o) => s + o.total, 0);
+        const pending = adminOrders.filter((o) => o.status !== "selesai").length;
+        const done = adminOrders.filter((o) => o.status === "selesai").length;
+
+        document.getElementById("kpi-omzet").textContent = rp(totalOmzet);
+        document.getElementById("kpi-total-orders").textContent = adminOrders.length;
+        document.getElementById("kpi-pending").textContent = pending;
+        document.getElementById("kpi-done").textContent = done;
+
+        const tbody = document.getElementById("admin-orders-body");
+        tbody.innerHTML = adminOrders
+          .map((o, idx) => {
+            const stLabel = o.status === "baru" ? "Pesanan Baru" : o.status === "diproses" ? "Diproses" : "Selesai";
+            const nextAction =
+              o.status === "baru"
+                ? `<button type="button" class="st-btn is-accent" data-st="${idx}:diproses">Proses Order</button>`
+                : o.status === "diproses"
+                ? `<button type="button" class="st-btn" data-st="${idx}:selesai">Tandai Selesai</button>`
+                : `<span style="font-size:0.78rem;color:var(--sage);font-weight:700;">✓ Selesai</span>`;
+            return `
+              <tr class="${o.isNew ? "is-new" : ""}">
+                <td><strong style="font-family:var(--font-mono);">${o.id}</strong>${o.isNew ? '<span class="badge-new">BARU</span>' : ""}<div style="font-size:0.74rem;color:var(--muted);">${o.time} WIB</div></td>
+                <td><strong>${o.customer}</strong><div style="font-size:0.76rem;color:var(--muted);">${o.phone} · ${o.ship}<br>${o.address}</div></td>
+                <td>${o.itemsText}</td>
+                <td><span class="badge-qris">${o.payment}</span></td>
+                <td class="tabular" style="font-family:var(--font-mono);font-weight:700;">${rp(o.total)}</td>
+                <td><div style="display:grid;gap:0.35rem;justify-items:start;"><span style="font-size:0.76rem;color:var(--muted);">${stLabel}</span>${nextAction}</div></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tbody.querySelectorAll("[data-st]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [i, nextSt] = btn.getAttribute("data-st").split(":");
+            adminOrders[Number(i)].status = nextSt;
+            adminOrders[Number(i)].isNew = false;
+            renderAdmin();
+          });
+        });
+
+        document.getElementById("admin-stock-grid").innerHTML = catalog
+          .map(
+            (p) => `
+              <div class="stock-item">
+                <div><strong>${p.name}</strong><div style="font-size:0.76rem;color:var(--muted);">${p.cat} · ${rp(p.price)}</div></div>
+                <strong class="tabular" style="font-family:var(--font-mono);color:${p.stock <= 5 ? "var(--clay)" : "var(--sage)"};">Stok: ${p.stock}</strong>
+              </div>
+            `
+          )
+          .join("");
       }
 
       function openDrawer() {
@@ -716,12 +1103,28 @@
         document.getElementById("btn-close-cart").focus();
       }
       function closeDrawer() { drawerBg.hidden = true; }
+      function closeQrisModal() { qrisModalBg.hidden = true; pendingQrisOrder = null; }
+
+      btnViewShop.addEventListener("click", () => switchMainView("shop"));
+      btnViewAdmin.addEventListener("click", () => switchMainView("admin"));
+      document.getElementById("brand-home-link").addEventListener("click", (e) => { e.preventDefault(); switchMainView("shop"); });
+      document.getElementById("btn-go-shop").addEventListener("click", () => switchMainView("shop"));
+      document.getElementById("btn-back-shop-banner").addEventListener("click", () => switchMainView("shop"));
 
       document.getElementById("btn-open-cart").addEventListener("click", openDrawer);
       document.getElementById("hero-open-cart").addEventListener("click", openDrawer);
       document.getElementById("btn-close-cart").addEventListener("click", closeDrawer);
       drawerBg.addEventListener("click", (e) => { if (e.target === drawerBg) closeDrawer(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !drawerBg.hidden) closeDrawer(); });
+
+      document.getElementById("btn-close-qris").addEventListener("click", closeQrisModal);
+      document.getElementById("btn-cancel-qris").addEventListener("click", closeQrisModal);
+      qrisModalBg.addEventListener("click", (e) => { if (e.target === qrisModalBg) closeQrisModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!qrisModalBg.hidden) closeQrisModal();
+          else if (!drawerBg.hidden) closeDrawer();
+        }
+      });
 
       document.getElementById("store-search").addEventListener("input", (e) => {
         searchQ = e.target.value.trim().toLowerCase();
@@ -749,10 +1152,19 @@
         renderCart();
       });
 
+      document.querySelectorAll("[data-pay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPay = btn.getAttribute("data-pay");
+          updatePaymentUi();
+        });
+      });
+
       document.getElementById("btn-go-checkout").addEventListener("click", () => {
+        if (!cart.length) return;
         cartItemsView.hidden = true;
         checkoutView.hidden = false;
         drawerFoot.hidden = true;
+        updatePaymentUi();
       });
       document.getElementById("btn-back-cart").addEventListener("click", () => {
         checkoutView.hidden = true;
@@ -762,26 +1174,106 @@
 
       checkoutView.addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!cart.length) return;
         const { grand } = getSummary();
-        const orderId = "KG-2026-" + Math.floor(1000 + Math.random() * 9000);
         const name = document.getElementById("co-name").value.trim();
-        const pay = document.getElementById("co-pay").value;
-        document.getElementById("order-done-detail").textContent =
-          `No. Pesanan #${orderId} atas nama ${name} sebesar ${rp(grand)} (${pay}). Pada sistem produksi nyata, pesanan langsung tercatat di dashboard toko dan mengirim notifikasi otomatis.`;
+        const phone = document.getElementById("co-phone").value.trim();
+        const addr = document.getElementById("co-addr").value.trim();
+        const shipTxt = document.getElementById("shipping-select").options[document.getElementById("shipping-select").selectedIndex].text;
+        const itemsArr = cart.map((c) => {
+          const p = catalog.find((x) => x.id === c.id);
+          return { id: c.id, qty: c.qty, line: `${c.qty}x ${p.name} (${c.variant})` };
+        });
+        const itemsSummary = itemsArr.map((x) => x.line).join(", ");
+        const orderId = "NV-2026-" + nextOrderSeq++;
+
+        if (selectedPay === "Tunai") {
+          const waLines = cart.map((c) => {
+            const p = catalog.find((x) => x.id === c.id);
+            return `- ${c.qty}x ${p.name} (${c.variant}): ${rp(p.price * c.qty)}`;
+          }).join("\n");
+          const waMsg =
+            `Halo Admin Nuvra Goods, saya ingin konfirmasi pesanan *TUNAI* (#${orderId}):\n` +
+            `Nama: ${name}\nNo. WA: ${phone}\nAlamat: ${addr}\n` +
+            `Pesanan:\n${waLines}\nPengiriman: ${shipTxt}\nVoucher: ${activeVoucher || "-"}\nTotal: ${rp(grand)}\nMetode: Tunai (Konfirmasi Admin)`;
+          const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(waMsg)}`;
+
+          document.getElementById("btn-open-wa-fallback").href = waUrl;
+          document.getElementById("order-done-detail").textContent =
+            `Pesanan #${orderId} (${rp(grand)}) dengan metode Tunai diarahkan langsung ke halaman WhatsApp Admin untuk konfirmasi.`;
+          cart.length = 0;
+          activeVoucher = "";
+          checkoutView.reset();
+          checkoutView.hidden = true;
+          doneView.hidden = false;
+          renderCart();
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+
+        // QRIS Flow -> Show QRIS simulation popup first, then jump directly to Dashboard Admin (NOT WhatsApp)
+        pendingQrisOrder = {
+          id: orderId,
+          customer: name,
+          phone,
+          address: addr,
+          ship: shipTxt,
+          itemsArr,
+          itemsText: itemsSummary,
+          total: grand
+        };
+        document.getElementById("qris-amount").textContent = rp(grand);
+        document.getElementById("qris-summary").textContent = `#${orderId} · ${name} · ${itemsSummary}`;
+        qrisModalBg.hidden = false;
+        document.getElementById("btn-confirm-qris").focus();
+      });
+
+      document.getElementById("btn-confirm-qris").addEventListener("click", () => {
+        if (!pendingQrisOrder) return;
+        const now = new Date();
+        const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+
+        pendingQrisOrder.itemsArr.forEach((it) => {
+          const prod = catalog.find((x) => x.id === it.id);
+          if (prod) prod.stock = Math.max(0, prod.stock - it.qty);
+        });
+
+        adminOrders.forEach((o) => { o.isNew = false; });
+        adminOrders.unshift({
+          id: pendingQrisOrder.id,
+          time: timeStr,
+          customer: pendingQrisOrder.customer,
+          phone: pendingQrisOrder.phone,
+          address: pendingQrisOrder.address,
+          ship: pendingQrisOrder.ship,
+          itemsText: pendingQrisOrder.itemsText,
+          total: pendingQrisOrder.total,
+          payment: "Lunas · QRIS",
+          status: "baru",
+          isNew: true
+        });
+
+        const banner = document.getElementById("admin-new-banner");
+        document.getElementById("admin-new-msg").textContent =
+          `Pembayaran QRIS #${pendingQrisOrder.id} (${rp(pendingQrisOrder.total)}) dari ${pendingQrisOrder.customer} berhasil masuk ke Dashboard Admin!`;
+        banner.hidden = false;
+
         cart.length = 0;
         activeVoucher = "";
         checkoutView.reset();
-        checkoutView.hidden = true;
-        doneView.hidden = false;
+        closeQrisModal();
+        closeDrawer();
+        renderCatalog();
         renderCart();
+        switchMainView("admin");
       });
 
       document.getElementById("btn-shop-again").addEventListener("click", closeDrawer);
 
-      // Seed 1 item so visitors immediately see a working cart
-      addToCart("linen-sage", "L");
       renderCats();
       renderCatalog();
+      renderCart();
+      renderAdmin();
     })();
   </script>
 </body>

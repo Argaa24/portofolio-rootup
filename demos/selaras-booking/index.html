@@ -288,6 +288,101 @@
       font-size: 0.92rem;
     }
     .btn-primary:hover:not(:disabled) { background: var(--indigo-hover); }
+    .btn-primary.is-wa { background: var(--ok); }
+    .btn-primary.is-wa:hover:not(:disabled) { background: #0B5D56; }
+
+    .pay-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .pay-opt {
+      padding: 0.65rem 0.7rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #F6F8FC;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .pay-opt strong { font-size: 0.85rem; }
+    .pay-opt span { font-size: 0.71rem; color: #B8C4DC; line-height: 1.3; }
+    .pay-opt[aria-pressed="true"] { border-color: #9BB2FA; background: rgba(47, 73, 200, 0.32); }
+    .pay-opt[data-pay="Tunai"][aria-pressed="true"] { border-color: #5EEAD4; background: rgba(15, 118, 110, 0.34); }
+    .pay-hint {
+      font-size: 0.77rem;
+      line-height: 1.45;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #D7E0F2;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* QRIS Modal */
+    .qris-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(16, 23, 41, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+    .qris-modal {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      display: grid;
+      gap: 1rem;
+      text-align: center;
+    }
+    .qris-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.55rem;
+    }
+    .qris-svg { width: 176px; height: 176px; background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .qris-amount { font-family: var(--font-sans); font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+    .admin-new-banner {
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok);
+      color: #0D4B46;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .q-item.is-new { background: #ECFDF5; border-color: var(--ok); }
+    .badge-qris {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .badge-new {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.14rem 0.42rem;
+      border-radius: 4px;
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
 
     .ticket-ok {
       padding: 1rem;
@@ -410,7 +505,7 @@
 
       <div class="mode-switch" role="group" aria-label="Pilih mode sistem">
         <button type="button" class="mode-btn" id="btn-mode-guest" aria-pressed="true">Booking Pelanggan</button>
-        <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Panel Resepsionis</button>
+        <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Dashboard Admin</button>
       </div>
 
       <span class="live-queue-pill" id="live-queue-pill">Antrean Aktif: #VRL-012</span>
@@ -456,48 +551,106 @@
       </div>
 
       <aside class="summary-card" aria-label="Ringkasan reservasi">
-        <h2>Ringkasan Booking</h2>
+        <h2>Ringkasan &amp; Pembayaran</h2>
         <div class="sum-list tabular">
-          <div class="sum-row"><span>Layanan</span><strong id="sum-srv">-</strong></div>
+          <div class="sum-row"><span>Paket Layanan</span><strong id="sum-srv">Pilih layanan dulu</strong></div>
           <div class="sum-row"><span>Durasi</span><strong id="sum-dur">-</strong></div>
           <div class="sum-row"><span>Praktisi</span><strong id="sum-staff">-</strong></div>
-          <div class="sum-row"><span>Jadwal</span><strong id="sum-slot">Pilih jam</strong></div>
-          <div class="sum-row"><span>Estimasi Biaya</span><strong id="sum-price">Rp 0</strong></div>
+          <div class="sum-row"><span>Jadwal</span><strong id="sum-slot">Pilih jam dulu</strong></div>
+          <div class="sum-row"><span>Total Biaya</span><strong id="sum-price">Rp 0</strong></div>
         </div>
 
-        <button type="button" class="btn-primary" id="btn-confirm">Konfirmasi &amp; Ambil Nomor Antrean</button>
+        <div style="display:grid;gap:0.45rem;">
+          <span style="font-size:0.8rem;font-weight:600;color:#D7E0F2;">Metode Pembayaran</span>
+          <div class="pay-options" role="group" aria-label="Pilih metode pembayaran">
+            <button type="button" class="pay-opt" data-pay="QRIS" aria-pressed="true">
+              <strong>QRIS</strong>
+              <span>Langsung ke Dashboard Admin</span>
+            </button>
+            <button type="button" class="pay-opt" data-pay="Tunai" aria-pressed="false">
+              <strong>Tunai</strong>
+              <span>Konfirmasi via WhatsApp</span>
+            </button>
+          </div>
+          <div class="pay-hint" id="pay-hint">
+            Bayar <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-confirm" disabled>Pilih Layanan &amp; Jam Dulu</button>
 
         <div class="ticket-ok" id="ticket-ok" hidden role="status">
-          <strong id="ticket-code">Booking Berhasil!</strong>
+          <strong id="ticket-code">Konfirmasi Tunai Siap di WhatsApp</strong>
           <span id="ticket-desc"></span>
-          <a class="btn-wa" id="ticket-wa" href="#" target="_blank" rel="noopener noreferrer">Simpan Bukti Booking ke WhatsApp</a>
-          <button type="button" class="btn-sm" id="btn-jump-admin" style="width:100%;">Lihat Masuk di Panel Resepsionis →</button>
+          <a class="btn-wa" id="ticket-wa" href="#" target="_blank" rel="noopener noreferrer">Buka Halaman WhatsApp Admin</a>
         </div>
       </aside>
     </section>
 
-    <!-- MODE 2: RECEPTIONIST LIVE QUEUE -->
-    <section id="view-admin" hidden aria-label="Panel resepsionis dan antrean live">
+    <!-- MODE 2: ADMIN DASHBOARD LIVE QUEUE -->
+    <section id="view-admin" hidden aria-label="Dashboard admin dan antrean live">
+      <div class="admin-new-banner" id="admin-new-banner" hidden role="status">
+        <span id="admin-new-msg">Booking QRIS baru berhasil masuk ke Dashboard Admin!</span>
+        <button type="button" class="btn-sm is-accent" id="btn-back-guest">+ Buat Booking Baru</button>
+      </div>
+
       <div class="kpi-row tabular">
-        <div class="kpi"><span>Total Booking Hari Ini</span><strong id="kpi-total">0</strong></div>
-        <div class="kpi"><span>Sedang Dilayani</span><strong id="kpi-active" style="color:var(--indigo);">0</strong></div>
+        <div class="kpi"><span>Total Booking</span><strong id="kpi-total">0</strong></div>
+        <div class="kpi"><span>Omzet Lunas (QRIS)</span><strong id="kpi-omzet" style="color:var(--ok);font-size:1.35rem;">Rp 0</strong></div>
         <div class="kpi"><span>Menunggu</span><strong id="kpi-wait" style="color:var(--warn);">0</strong></div>
-        <div class="kpi"><span>Selesai</span><strong id="kpi-done" style="color:var(--ok);">0</strong></div>
+        <div class="kpi"><span>Selesai</span><strong id="kpi-done" style="color:var(--indigo);">0</strong></div>
       </div>
 
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;">
-          <h2 style="font-family:var(--font-sans);font-size:1.15rem;margin:0;">Daftar Antrean Live Hari Ini</h2>
-          <span style="font-size:0.8rem;color:var(--muted);">Klik tombol status untuk simulasi alur kerja resepsionis</span>
+          <div>
+            <h2 style="font-family:var(--font-sans);font-size:1.15rem;margin:0;">Daftar Antrean Live Masuk (Dashboard Admin)</h2>
+            <span style="font-size:0.8rem;color:var(--muted);">Pembayaran QRIS otomatis mengunci slot &amp; muncul langsung di sini tanpa perlu konfirmasi WhatsApp.</span>
+          </div>
+          <button type="button" class="btn-sm" id="btn-admin-to-guest">← Kembali ke Form Booking</button>
         </div>
         <div class="queue-list" id="queue-list"></div>
       </div>
     </section>
   </main>
 
+  <!-- QRIS Simulation Modal -->
+  <div class="qris-backdrop" id="qris-modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="qris-modal-title">
+    <div class="qris-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
+        <div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--indigo);text-transform:uppercase;">QRIS INSTAN · SIMULASI</span>
+          <h3 id="qris-modal-title" style="font-family:var(--font-sans);font-size:1.15rem;margin:0.15rem 0 0;">Scan QRIS Veralis Booking</h3>
+        </div>
+        <button type="button" class="btn-sm" id="btn-close-qris" aria-label="Tutup">×</button>
+      </div>
+      <div class="qris-box">
+        <svg class="qris-svg" viewBox="0 0 120 120" fill="none" aria-label="Simulasi Kode QRIS">
+          <rect width="120" height="120" fill="#FFFFFF"/>
+          <rect x="8" y="8" width="28" height="28" stroke="#17213A" stroke-width="6"/><rect x="16" y="16" width="12" height="12" fill="#17213A"/>
+          <rect x="84" y="8" width="28" height="28" stroke="#17213A" stroke-width="6"/><rect x="92" y="16" width="12" height="12" fill="#17213A"/>
+          <rect x="8" y="84" width="28" height="28" stroke="#17213A" stroke-width="6"/><rect x="16" y="92" width="12" height="12" fill="#17213A"/>
+          <rect x="46" y="10" width="8" height="8" fill="#17213A"/><rect x="62" y="10" width="8" height="8" fill="#17213A"/><rect x="54" y="22" width="12" height="8" fill="#17213A"/>
+          <rect x="10" y="46" width="8" height="12" fill="#17213A"/><rect x="24" y="52" width="12" height="8" fill="#17213A"/><rect x="44" y="44" width="32" height="32" rx="6" fill="#2F49C8"/>
+          <text x="60" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="sans-serif" font-weight="700">QRIS</text>
+          <rect x="84" y="46" width="10" height="8" fill="#17213A"/><rect x="100" y="46" width="10" height="16" fill="#17213A"/><rect x="84" y="62" width="12" height="10" fill="#17213A"/>
+          <rect x="46" y="84" width="12" height="8" fill="#17213A"/><rect x="66" y="84" width="10" height="12" fill="#17213A"/><rect x="84" y="84" width="10" height="10" fill="#17213A"/>
+          <rect x="100" y="84" width="10" height="26" fill="#17213A"/><rect x="46" y="98" width="16" height="12" fill="#17213A"/><rect x="70" y="102" width="22" height="8" fill="#17213A"/>
+        </svg>
+        <div class="qris-amount tabular" id="qris-amount">Rp 0</div>
+        <div style="font-size:0.8rem;color:var(--muted);" id="qris-summary">Ringkasan booking</div>
+      </div>
+      <div style="display:grid;gap:0.5rem;">
+        <button type="button" class="btn-primary" id="btn-confirm-qris" style="background:var(--ok);">Konfirmasi Bayar QRIS → Masuk Dashboard Admin</button>
+        <button type="button" class="btn-sm" id="btn-cancel-qris" style="width:100%;min-height:42px;">Batal</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
+      const WA_ADMIN = "62895416598090";
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
       const services = [
@@ -519,13 +672,15 @@
       ];
 
       const queue = [
-        { code: "VRL-011", name: "Anita Kusuma", phone: "08123450011", service: "Kontrol Rutin / Behel", staff: "drg. Rania Putri (Ruang 1)", time: "09:00", status: "done" },
-        { code: "VRL-012", name: "Rizky Fadillah", phone: "08123450012", service: "Scaling & Pembersihan Karang", staff: "drg. Rania Putri (Ruang 1)", time: "10:00", status: "active" },
-        { code: "VRL-013", name: "Dewi Lestari", phone: "08123450013", service: "Konsultasi & Tambal Estetis", staff: "drg. Bagas Mahendra (Ruang 2)", time: "14:00", status: "wait" }
+        { code: "VRL-011", name: "Anita Kusuma", phone: "08123450011", service: "Kontrol Rutin / Behel", staff: "drg. Rania Putri (Ruang 1)", time: "09:00", price: 175000, payment: "Lunas · QRIS", status: "done", isNew: false },
+        { code: "VRL-012", name: "Rizky Fadillah", phone: "08123450012", service: "Scaling & Pembersihan Karang", staff: "drg. Rania Putri (Ruang 1)", time: "10:00", price: 250000, payment: "Lunas · QRIS", status: "active", isNew: false },
+        { code: "VRL-013", name: "Dewi Lestari", phone: "08123450013", service: "Konsultasi & Tambal Estetis", staff: "drg. Bagas Mahendra (Ruang 2)", time: "14:00", price: 320000, payment: "Lunas · QRIS", status: "wait", isNew: false }
       ];
       let nextNum = 14;
-      let selectedService = services[0];
-      let selectedSlot = "11:00";
+      let selectedService = null; // Customer must choose service package first
+      let selectedSlot = "";      // Customer must choose time slot first
+      let payMethod = "QRIS";
+      let pendingBooking = null;
 
       const dateInput = document.getElementById("f-date");
       dateInput.value = new Date().toISOString().split("T")[0];
@@ -533,13 +688,14 @@
       const staffSelect = document.getElementById("f-staff");
       const nameInput = document.getElementById("f-name");
       const phoneInput = document.getElementById("f-phone");
+      const qrisModalBg = document.getElementById("qris-modal-bg");
 
       function renderServices() {
         const el = document.getElementById("service-grid");
         el.innerHTML = services
           .map(
             (s) => `
-            <button type="button" class="srv-card" data-sid="${s.id}" aria-pressed="${selectedService.id === s.id}">
+            <button type="button" class="srv-card" data-sid="${s.id}" aria-pressed="${Boolean(selectedService && selectedService.id === s.id)}">
               <span class="srv-name">${s.name}</span>
               <span class="srv-meta"><span>${s.dur}</span><strong class="tabular" style="color:var(--indigo);">${rp(s.price)}</strong></span>
             </button>
@@ -548,7 +704,7 @@
           .join("");
         el.querySelectorAll("[data-sid]").forEach((b) => {
           b.addEventListener("click", () => {
-            selectedService = services.find((x) => x.id === b.getAttribute("data-sid")) || services[0];
+            selectedService = services.find((x) => x.id === b.getAttribute("data-sid")) || null;
             renderServices();
             renderSummary();
           });
@@ -577,21 +733,39 @@
       }
 
       function renderSummary() {
-        document.getElementById("sum-srv").textContent = selectedService.name;
-        document.getElementById("sum-dur").textContent = selectedService.dur;
+        document.getElementById("sum-srv").textContent = selectedService ? selectedService.name : "Pilih paket layanan dulu";
+        document.getElementById("sum-dur").textContent = selectedService ? selectedService.dur : "-";
         document.getElementById("sum-staff").textContent = staffSelect.value;
         document.getElementById("sum-slot").textContent = selectedSlot ? `${dateInput.value} · ${selectedSlot} WIB` : "Pilih jam tersedia";
-        document.getElementById("sum-price").textContent = rp(selectedService.price);
-        document.getElementById("btn-confirm").disabled = !selectedSlot;
+        document.getElementById("sum-price").textContent = selectedService ? rp(selectedService.price) : "Rp 0";
+
+        document.querySelectorAll("[data-pay]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-pay") === payMethod));
+        });
+        const ready = Boolean(selectedService && selectedSlot);
+        const confirmBtn = document.getElementById("btn-confirm");
+        const hintEl = document.getElementById("pay-hint");
+        confirmBtn.disabled = !ready;
+
+        if (payMethod === "QRIS") {
+          hintEl.innerHTML = "Bayar <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).";
+          confirmBtn.classList.remove("is-wa");
+          confirmBtn.textContent = ready ? "Bayar via QRIS" : "Pilih Paket Layanan & Jam Dulu";
+        } else {
+          hintEl.innerHTML = "Bayar <strong>Tunai</strong> akan langsung mengarahkan Anda ke <strong>halaman WhatsApp Admin</strong> untuk konfirmasi booking.";
+          confirmBtn.classList.add("is-wa");
+          confirmBtn.textContent = ready ? "Konfirmasi Tunai via WhatsApp" : "Pilih Paket Layanan & Jam Dulu";
+        }
       }
 
       function renderAdmin() {
         const active = queue.filter((q) => q.status === "active");
         const wait = queue.filter((q) => q.status === "wait");
         const done = queue.filter((q) => q.status === "done");
+        const omzet = queue.reduce((s, q) => s + (q.price || 0), 0);
 
         document.getElementById("kpi-total").textContent = queue.length;
-        document.getElementById("kpi-active").textContent = active.length;
+        document.getElementById("kpi-omzet").textContent = rp(omzet);
         document.getElementById("kpi-wait").textContent = wait.length;
         document.getElementById("kpi-done").textContent = done.length;
         document.getElementById("live-queue-pill").textContent =
@@ -606,21 +780,21 @@
         document.getElementById("queue-list").innerHTML = queue
           .map((q, idx) => {
             const st = stMap[q.status];
-            const waText = `Halo Kak ${q.name}, pengingat jadwal reservasi Veralis (#${q.code}) pukul ${q.time} WIB untuk ${q.service} bersama ${q.staff}.`;
             return `
-              <div class="q-item">
+              <div class="q-item ${q.isNew ? "is-new" : ""}">
                 <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
                   <span class="q-code">#${q.code}</span>
+                  ${q.isNew ? '<span class="badge-new">BARU</span>' : ""}
                   <div>
                     <div style="font-weight:700;">${q.name} · <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--indigo);">${q.time} WIB</span></div>
-                    <div style="font-size:0.8rem;color:var(--muted);">${q.service} · ${q.staff}</div>
+                    <div style="font-size:0.8rem;color:var(--muted);">${q.service} · ${q.staff} · <strong class="tabular">${rp(q.price)}</strong></div>
                   </div>
+                  <span class="badge-qris">${q.payment}</span>
                   <span class="status-pill ${st.cls}">${st.txt}</span>
                 </div>
                 <div class="q-actions">
                   ${q.status === "wait" ? `<button type="button" class="btn-sm is-accent" data-set="${idx}:active">Panggil / Layani</button>` : ""}
                   ${q.status === "active" ? `<button type="button" class="btn-sm is-ok" data-set="${idx}:done">Tandai Selesai</button>` : ""}
-                  <a class="btn-sm" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer">Pengingat WA</a>
                 </div>
               </div>
             `;
@@ -631,14 +805,31 @@
           btn.addEventListener("click", () => {
             const [i, nextSt] = btn.getAttribute("data-set").split(":");
             queue[Number(i)].status = nextSt;
+            queue[Number(i)].isNew = false;
             renderAdmin();
           });
         });
       }
 
       [staffSelect, dateInput].forEach((el) => el.addEventListener("change", renderSummary));
+      document.querySelectorAll("[data-pay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          payMethod = btn.getAttribute("data-pay");
+          renderSummary();
+        });
+      });
+
+      const closeQris = () => {
+        qrisModalBg.hidden = true;
+        pendingBooking = null;
+      };
+      document.getElementById("btn-close-qris").addEventListener("click", closeQris);
+      document.getElementById("btn-cancel-qris").addEventListener("click", closeQris);
+      qrisModalBg.addEventListener("click", (e) => { if (e.target === qrisModalBg) closeQris(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !qrisModalBg.hidden) closeQris(); });
 
       document.getElementById("btn-confirm").addEventListener("click", () => {
+        if (!selectedService || !selectedSlot) return;
         const name = nameInput.value.trim();
         const phone = phoneInput.value.trim();
         if (!name || !phone) {
@@ -648,36 +839,77 @@
         }
         const slotObj = slots.find((s) => s.time === selectedSlot);
         if (!slotObj || slotObj.booked) return;
+        const code = "VRL-0" + nextNum;
 
-        slotObj.booked = true;
-        const code = "VRL-0" + nextNum++;
-        queue.push({
+        if (payMethod === "Tunai") {
+          const msg =
+            `Halo Admin Veralis Booking, saya ingin konfirmasi booking *TUNAI* (#${code}):\n` +
+            `Nama: ${name}\nNo. WA: ${phone}\nPaket Layanan: ${selectedService.name}\n` +
+            `Praktisi: ${staffSelect.value}\nJadwal: ${dateInput.value} pukul ${selectedSlot} WIB\n` +
+            `Biaya: ${rp(selectedService.price)}\nMetode: Tunai (Konfirmasi Admin)`;
+          const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}`;
+          nextNum++;
+          document.getElementById("ticket-code").textContent = `Konfirmasi Tunai #${code} Dialihkan ke WhatsApp`;
+          document.getElementById("ticket-desc").textContent =
+            `${name} · ${selectedService.name} (${selectedSlot} WIB, ${rp(selectedService.price)}). Klik tombol di bawah jika tab WhatsApp belum terbuka otomatis.`;
+          document.getElementById("ticket-wa").href = waUrl;
+          document.getElementById("ticket-ok").hidden = false;
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+
+        // QRIS Flow -> Popup simulation -> Confirm -> Straight to Dashboard Admin (NO WhatsApp)
+        pendingBooking = {
           code,
           name,
           phone,
           service: selectedService.name,
+          price: selectedService.price,
           staff: staffSelect.value,
           time: selectedSlot,
-          status: "wait"
+          date: dateInput.value
+        };
+        document.getElementById("qris-amount").textContent = rp(selectedService.price);
+        document.getElementById("qris-summary").textContent =
+          `#${code} · ${name} · ${selectedService.name} (${selectedSlot} WIB)`;
+        qrisModalBg.hidden = false;
+        document.getElementById("btn-confirm-qris").focus();
+      });
+
+      document.getElementById("btn-confirm-qris").addEventListener("click", () => {
+        if (!pendingBooking) return;
+        const slotObj = slots.find((s) => s.time === pendingBooking.time);
+        if (slotObj) slotObj.booked = true;
+        nextNum++;
+
+        queue.forEach((q) => { q.isNew = false; });
+        queue.unshift({
+          code: pendingBooking.code,
+          name: pendingBooking.name,
+          phone: pendingBooking.phone,
+          service: pendingBooking.service,
+          staff: pendingBooking.staff,
+          time: pendingBooking.time,
+          price: pendingBooking.price,
+          payment: "Lunas · QRIS",
+          status: "wait",
+          isNew: true
         });
 
-        const msg =
-          `Konfirmasi Booking Veralis (#${code})\n` +
-          `Nama: ${name}\nLayanan: ${selectedService.name}\nPraktisi: ${staffSelect.value}\nJadwal: ${dateInput.value} pukul ${selectedSlot} WIB`;
+        document.getElementById("admin-new-msg").textContent =
+          `Pembayaran QRIS #${pendingBooking.code} (${rp(pendingBooking.price)}) dari ${pendingBooking.name} berhasil masuk ke Dashboard Admin!`;
+        document.getElementById("admin-new-banner").hidden = false;
+        document.getElementById("ticket-ok").hidden = true;
 
-        document.getElementById("ticket-code").textContent = `Nomor Antrean #${code} Terdaftar!`;
-        document.getElementById("ticket-desc").textContent =
-          `${name} · ${selectedService.name} pukul ${selectedSlot} WIB. Slot jam ${selectedSlot} otomatis terkunci agar tidak bentrok.`;
-        document.getElementById("ticket-wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
-        document.getElementById("ticket-ok").hidden = false;
-
-        const nextFree = slots.find((s) => !s.booked);
-        selectedSlot = nextFree ? nextFree.time : "";
+        selectedService = null;
+        selectedSlot = "";
         nameInput.value = "";
         phoneInput.value = "";
+        closeQris();
+        renderServices();
         renderSlots();
         renderSummary();
-        renderAdmin();
+        showAdmin();
       });
 
       const btnGuest = document.getElementById("btn-mode-guest");
@@ -685,22 +917,26 @@
       const viewGuest = document.getElementById("view-guest");
       const viewAdmin = document.getElementById("view-admin");
 
+      const showGuest = () => {
+        btnGuest.setAttribute("aria-pressed", "true");
+        btnAdmin.setAttribute("aria-pressed", "false");
+        viewGuest.hidden = false;
+        viewAdmin.hidden = true;
+      };
+
       const showAdmin = () => {
         btnGuest.setAttribute("aria-pressed", "false");
         btnAdmin.setAttribute("aria-pressed", "true");
         viewGuest.hidden = true;
         viewAdmin.hidden = false;
         renderAdmin();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
 
-      btnGuest.addEventListener("click", () => {
-        btnGuest.setAttribute("aria-pressed", "true");
-        btnAdmin.setAttribute("aria-pressed", "false");
-        viewGuest.hidden = false;
-        viewAdmin.hidden = true;
-      });
+      btnGuest.addEventListener("click", showGuest);
       btnAdmin.addEventListener("click", showAdmin);
-      document.getElementById("btn-jump-admin").addEventListener("click", showAdmin);
+      document.getElementById("btn-back-guest").addEventListener("click", showGuest);
+      document.getElementById("btn-admin-to-guest").addEventListener("click", showGuest);
 
       renderServices();
       renderSlots();
