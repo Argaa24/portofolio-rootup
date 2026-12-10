@@ -504,6 +504,139 @@
     .btn-pandan { background: var(--pandan); color: #FAF5EC; }
 
     .panel-actions { display: grid; gap: 0.6rem; }
+    .pay-block { display: grid; gap: 0.45rem; }
+    .pay-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .pay-opt {
+      padding: 0.65rem 0.7rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(250, 245, 236, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FAF5EC;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .pay-opt strong { font-size: 0.86rem; }
+    .pay-opt span { font-size: 0.72rem; color: rgba(250, 245, 236, 0.72); line-height: 1.3; }
+    .pay-opt[aria-pressed="true"] { border-color: #E2B86B; background: rgba(226, 184, 107, 0.18); }
+    .pay-hint {
+      font-size: 0.77rem;
+      line-height: 1.45;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(250, 245, 236, 0.86);
+      border: 1px solid rgba(250, 245, 236, 0.14);
+    }
+    .btn-wa-solid { background: #16A34A; color: #FFFFFF; }
+    .btn-wa-solid:hover:not(:disabled) { background: #15803D; }
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: #E2B86B;
+      color: #162E20;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 0.35rem;
+    }
+
+    /* Admin Dashboard Panel */
+    .admin-wrap { display: grid; gap: 1.35rem; }
+    .admin-alert {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius);
+      background: #E6F4EC;
+      border: 1px solid var(--pandan);
+      color: #143925;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .admin-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .admin-kpi {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+    .admin-kpi span { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .admin-kpi strong { display: block; font-family: var(--font-display); font-size: 1.55rem; margin-top: 0.25rem; color: var(--ink); }
+    .admin-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 680px; }
+    .admin-table th, .admin-table td { padding: 0.75rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .admin-table th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); background: #F7F2E8; }
+    .admin-table tr.is-new td { background: #EEF8F1; }
+    .badge-qris {
+      display: inline-flex;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #E6F4EC;
+      color: #166534;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-new {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      background: var(--spice);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+    .st-btn {
+      min-height: 32px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .st-btn.is-pandan { background: var(--pandan); border-color: var(--pandan); color: #FAF5EC; }
+
+    /* QRIS Modal */
+    .qris-sheet { width: min(420px, 100%); text-align: center; display: grid; gap: 1rem; }
+    .qris-box {
+      background: #F7F2E8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.55rem;
+    }
+    .qris-svg { width: 176px; height: 176px; background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .qris-amount { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+
+    @media (max-width: 980px) {
+      .admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     /* Printable Quotation Modal */
     .modal-backdrop {
@@ -614,18 +747,19 @@
 
         <div class="system-tabs" role="group" aria-label="Pilih mode pemesanan katering">
           <button type="button" class="system-tab" id="tab-packages" aria-pressed="true">Paket Siap Pilih</button>
-          <button type="button" class="system-tab" id="tab-builder" aria-pressed="false">Susun Menu Box Sendiri</button>
+          <button type="button" class="system-tab" id="tab-builder" aria-pressed="false">Susun Menu Box</button>
+          <button type="button" class="system-tab" id="tab-admin" aria-pressed="false">Dashboard Admin <span class="admin-pill tabular" id="admin-count-pill">2</span></button>
         </div>
       </div>
 
       <div class="hero-copy-row">
-        <h1>Rancang menu acara, hitung porsi grosir, dan cetak proposal resmi.</h1>
+        <h1>Pilih paket katering dulu, lalu bayar QRIS (masuk Dashboard Admin) atau Tunai via WA.</h1>
         <div>
-          <p class="hero-lead">Berbeda dari toko online ritel biasa—panitia kantor atau keluarga bisa memilih paket siap saji atau meracik sendiri lauk per box, lalu langsung mengunduh lembar penawaran resmi untuk persetujuan panitia.</p>
+          <p class="hero-lead">Panitia kantor atau keluarga memilih paket siap saji atau meracik sendiri lauk per box terlebih dahulu. Bayar <strong>QRIS</strong> langsung masuk ke Dashboard Admin dapur, sedangkan <strong>Tunai</strong> langsung mengarah ke halaman WhatsApp konfirmasi.</p>
           <div class="hero-highlights">
             <span class="hero-chip">100% Halal &amp; Fresh Hari-H</span>
-            <span class="hero-chip">Diskon Porsi 5%–10%</span>
-            <span class="hero-chip">Proposal Siap Cetak PDF</span>
+            <span class="hero-chip">QRIS → Dashboard Admin</span>
+            <span class="hero-chip">Tunai → Konfirmasi WA</span>
           </div>
         </div>
       </div>
@@ -637,7 +771,7 @@
   </div>
 
   <main class="shell">
-    <div class="planner-layout">
+    <div class="planner-layout" id="planner-view">
       <!-- LEFT COLUMN: 2 Distinct Modes -->
       <div>
         <!-- MODE A: PAKET SIAP PILIH -->
@@ -656,17 +790,17 @@
         </section>
       </div>
 
-      <!-- RIGHT COLUMN: DARK PANDAN PROPOSAL & QUOTATION PANEL -->
+      <!-- RIGHT COLUMN: DARK PANDAN PROPOSAL & PAYMENT PANEL -->
       <aside class="quote-panel" aria-labelledby="quote-heading">
         <div class="quote-head">
-          <h2 class="quote-title" id="quote-heading">Proposal &amp; Estimasi Acara</h2>
-          <span class="quote-no">QT-DN-2026-089</span>
+          <h2 class="quote-title" id="quote-heading">Ringkasan &amp; Pembayaran</h2>
+          <span class="quote-no" id="quote-no">DN-2026-091</span>
         </div>
 
         <div class="selected-summary">
-          <strong id="q-title">Nasi Kotak Nusantara Premium</strong>
-          <span class="selected-sub" id="q-sub">Paket Siap Pilih &middot; Min. 20 porsi</span>
-          <span class="selected-unit-price tabular" id="q-unit">Rp 34.000 / porsi</span>
+          <strong id="q-title">Belum ada paket dipilih</strong>
+          <span class="selected-sub" id="q-sub">Silakan klik "Pilih Paket" atau susun menu box terlebih dahulu</span>
+          <span class="selected-unit-price tabular" id="q-unit">Rp 0 / porsi</span>
         </div>
 
         <div>
@@ -689,8 +823,8 @@
 
         <div class="input-pair">
           <div>
-            <label class="field-label" for="event-name">Nama Acara / Instansi</label>
-            <input type="text" id="event-name" class="dark-input" value="Rapat Kerja Tahunan" placeholder="Nama acara">
+            <label class="field-label" for="event-name">Nama Pemesan / Acara</label>
+            <input type="text" id="event-name" class="dark-input" placeholder="Contoh: Rapat Kerja PT Sinar">
           </div>
           <div>
             <label class="field-label" for="event-date">Tanggal &amp; Jam Antar</label>
@@ -698,19 +832,76 @@
           </div>
         </div>
 
+        <div class="pay-block">
+          <span class="field-label" style="margin-bottom:0;">Metode Pembayaran</span>
+          <div class="pay-options" role="group" aria-label="Pilih metode pembayaran">
+            <button type="button" class="pay-opt" data-pay="QRIS" aria-pressed="true">
+              <strong>QRIS</strong>
+              <span>Langsung ke Dashboard Admin</span>
+            </button>
+            <button type="button" class="pay-opt" data-pay="Tunai" aria-pressed="false">
+              <strong>Tunai</strong>
+              <span>Konfirmasi via WhatsApp</span>
+            </button>
+          </div>
+          <div class="pay-hint" id="pay-hint">
+            Bayar <strong>QRIS</strong> akan menampilkan kode QR simulasi lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).
+          </div>
+        </div>
+
         <div class="quote-rows" id="quote-rows"></div>
 
         <div class="quote-total">
-          <span>Total Penawaran</span>
-          <strong id="quote-total" class="tabular">Rp 1.700.000</strong>
+          <span>Total Pembayaran</span>
+          <strong id="quote-total" class="tabular">Rp 0</strong>
         </div>
 
         <div class="panel-actions">
-          <button type="button" class="btn btn-gold" id="btn-open-proposal">Lihat &amp; Cetak Proposal Penawaran (PDF)</button>
-          <a class="btn btn-ghost-light" id="btn-order-wa" href="#" target="_blank" rel="noopener noreferrer">Kirim Proposal via WhatsApp</a>
+          <button type="button" class="btn btn-gold" id="btn-pay-now" disabled>Pilih Paket / Menu Terlebih Dahulu</button>
+          <button type="button" class="btn btn-ghost-light" id="btn-open-proposal" disabled>Lihat &amp; Cetak Proposal Penawaran (PDF)</button>
         </div>
       </aside>
     </div>
+
+    <!-- MODE C: DASHBOARD ADMIN DAPUR -->
+    <section id="admin-view" class="admin-wrap" hidden aria-label="Dashboard Admin Dapur Nusa Catering">
+      <div class="admin-alert" id="admin-new-alert" hidden role="status">
+        <span id="admin-new-text">Pesanan QRIS baru berhasil masuk ke Dashboard Admin!</span>
+        <button type="button" class="st-btn is-pandan" id="btn-admin-new-order">+ Buat Pesanan Baru</button>
+      </div>
+
+      <div class="admin-kpis tabular">
+        <div class="admin-kpi"><span>Omzet Lunas (QRIS)</span><strong id="kpi-omzet">Rp 0</strong></div>
+        <div class="admin-kpi"><span>Pesanan Masuk</span><strong id="kpi-orders">0</strong></div>
+        <div class="admin-kpi"><span>Total Porsi Dapur</span><strong id="kpi-portions">0</strong></div>
+        <div class="admin-kpi"><span>Selesai Diantar</span><strong id="kpi-done" style="color:var(--pandan);">0</strong></div>
+      </div>
+
+      <div class="admin-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <h2 style="font-family:var(--font-display);margin:0;font-size:1.35rem;">Daftar Pesanan Katering Masuk (QRIS)</h2>
+            <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--muted);">Pembayaran QRIS dari pelanggan langsung masuk ke jadwal produksi dapur secara otomatis tanpa lewat chat WhatsApp.</p>
+          </div>
+          <button type="button" class="st-btn" id="btn-back-packages">← Kembali ke Pilihan Paket</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>No. Order</th>
+                <th>Acara &amp; Tanggal</th>
+                <th>Paket &amp; Porsi</th>
+                <th>Pembayaran</th>
+                <th>Total</th>
+                <th>Status Produksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Printable Formal Quotation Modal -->
@@ -721,13 +912,46 @@
           <h3 id="proposal-title">Surat Penawaran Katering Resmi</h3>
           <span style="font-size:0.86rem;color:var(--muted);">Dapur Nusa Catering &middot; Purwokerto &middot; Halal &amp; Fresh Hari-H</span>
         </div>
-        <span style="font-family:var(--font-mono);font-size:0.85rem;font-weight:600;color:var(--pandan);">No. QT-DN-2026-089</span>
+        <span style="font-family:var(--font-mono);font-size:0.85rem;font-weight:600;color:var(--pandan);" id="proposal-no-badge">No. DN-2026-091</span>
       </div>
       <div id="proposal-body"></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-outline-dark" id="btn-close-proposal">Tutup</button>
         <button type="button" class="btn btn-outline-dark" id="btn-copy-proposal">Salin Teks</button>
         <button type="button" class="btn btn-pandan" id="btn-print-proposal">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QRIS Simulation Modal -->
+  <div class="modal-backdrop" id="qris-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qris-title">
+    <div class="modal-sheet qris-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
+        <div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--pandan);text-transform:uppercase;">QRIS INSTAN · SIMULASI</span>
+          <h3 id="qris-title" style="font-family:var(--font-display);font-size:1.35rem;margin:0.15rem 0 0;">Scan QRIS Dapur Nusa</h3>
+        </div>
+        <button type="button" class="btn btn-outline-dark" id="btn-close-qris" style="min-height:36px;padding:0.25rem 0.7rem;">×</button>
+      </div>
+      <div class="qris-box">
+        <svg class="qris-svg" viewBox="0 0 120 120" fill="none" aria-label="Simulasi Kode QRIS">
+          <rect width="120" height="120" fill="#FFFFFF"/>
+          <rect x="8" y="8" width="28" height="28" stroke="#162E20" stroke-width="6"/><rect x="16" y="16" width="12" height="12" fill="#162E20"/>
+          <rect x="84" y="8" width="28" height="28" stroke="#162E20" stroke-width="6"/><rect x="92" y="16" width="12" height="12" fill="#162E20"/>
+          <rect x="8" y="84" width="28" height="28" stroke="#162E20" stroke-width="6"/><rect x="16" y="92" width="12" height="12" fill="#162E20"/>
+          <rect x="46" y="10" width="8" height="8" fill="#162E20"/><rect x="62" y="10" width="8" height="8" fill="#162E20"/><rect x="54" y="22" width="12" height="8" fill="#162E20"/>
+          <rect x="10" y="46" width="8" height="12" fill="#162E20"/><rect x="24" y="52" width="12" height="8" fill="#162E20"/><rect x="44" y="44" width="32" height="32" rx="6" fill="#214E34"/>
+          <text x="60" y="64" text-anchor="middle" fill="#FAF5EC" font-size="11" font-family="sans-serif" font-weight="700">QRIS</text>
+          <rect x="84" y="46" width="10" height="8" fill="#162E20"/><rect x="100" y="46" width="10" height="16" fill="#162E20"/><rect x="84" y="62" width="12" height="10" fill="#162E20"/>
+          <rect x="46" y="84" width="12" height="8" fill="#162E20"/><rect x="66" y="84" width="10" height="12" fill="#162E20"/><rect x="84" y="84" width="10" height="10" fill="#162E20"/>
+          <rect x="100" y="84" width="10" height="26" fill="#162E20"/><rect x="46" y="98" width="16" height="12" fill="#162E20"/><rect x="70" y="102" width="22" height="8" fill="#162E20"/>
+        </svg>
+        <div class="qris-amount tabular" id="qris-amount">Rp 0</div>
+        <div style="font-size:0.82rem;color:var(--muted);" id="qris-summary">Ringkasan pesanan</div>
+      </div>
+      <div style="display:grid;gap:0.5rem;">
+        <button type="button" class="btn btn-pandan" id="btn-confirm-qris">Konfirmasi Bayar QRIS → Masuk Dashboard Admin</button>
+        <button type="button" class="btn btn-outline-dark" id="btn-cancel-qris">Batal</button>
       </div>
     </div>
   </div>
@@ -826,18 +1050,27 @@
         }
       ];
 
-      let mode = "packages"; // "packages" | "builder"
+      let mode = "packages"; // "packages" | "builder" | "admin"
       let activeCat = "Semua";
-      let selectedPkgId = "nasi-kotak";
+      let selectedPkgId = null; // Customer must choose a package or build custom menu first
+      let builderPicked = false;
       let portions = 50;
+      let payMethod = "QRIS";
+      let nextOrderNum = 91;
+      let pendingQris = null;
       const customPick = {
         carbs: "nasi-liwet",
         main: "ayam-bakar",
         side: "sambal-kentang",
         extra: "buah-air"
       };
+      const adminOrders = [
+        { id: "DN-2026-089", eventName: "Rapat Evaluasi Dinas Pendidikan", eventDate: "2026-12-12", title: "Nasi Kotak Nusantara Premium", qty: 100, total: 3230000, payment: "Lunas · QRIS", status: "produksi", isNew: false },
+        { id: "DN-2026-090", eventName: "Syukuran Rumah Baru Kel. Hendra", eventDate: "2026-12-11", title: "Tumpeng Mini & Hampers Syukuran", qty: 40, total: 1680000, payment: "Lunas · QRIS", status: "selesai", isNew: false }
+      ];
       let toastTimer = null;
 
+      const WA_ADMIN = "62895416598090";
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
       function showToast(msg) {
@@ -845,10 +1078,29 @@
         el.textContent = msg;
         el.classList.add("is-open");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("is-open"), 2400);
+        toastTimer = setTimeout(() => el.classList.remove("is-open"), 2600);
+      }
+
+      function hasSelection() {
+        return mode === "packages" ? Boolean(selectedPkgId) : builderPicked;
       }
 
       function computeQuote() {
+        if (!hasSelection()) {
+          return {
+            selected: false,
+            title: "Belum ada paket dipilih",
+            sub: mode === "packages" ? 'Klik "Pilih Paket" pada kartu di sebelah kiri terlebih dahulu' : "Pilih komposisi menu pada langkah 1–4 terlebih dahulu",
+            unitPrice: 0,
+            minOrder: 20,
+            detailItems: [],
+            qty: portions,
+            subtotal: 0,
+            discountRate: 0,
+            discount: 0,
+            grandTotal: 0
+          };
+        }
         let title, sub, unitPrice, minOrder, detailItems;
         if (mode === "packages") {
           const pkg = PACKAGES.find((x) => x.id === selectedPkgId) || PACKAGES[0];
@@ -870,7 +1122,7 @@
         const discountRate = qty >= 250 ? 0.1 : qty >= 100 ? 0.05 : 0;
         const discount = Math.round(subtotal * discountRate);
         const grandTotal = subtotal - discount;
-        return { title, sub, unitPrice, minOrder, detailItems, qty, subtotal, discountRate, discount, grandTotal };
+        return { selected: true, title, sub, unitPrice, minOrder, detailItems, qty, subtotal, discountRate, discount, grandTotal };
       }
 
       function renderFilters() {
@@ -969,7 +1221,7 @@
         mount.innerHTML = BUILDER_STEPS.map((st) => {
           const optsHtml = st.options
             .map((o) => {
-              const active = customPick[st.key] === o.id;
+              const active = builderPicked && customPick[st.key] === o.id;
               return (
                 '<button type="button" class="choice-btn" data-step="' +
                 st.key +
@@ -1009,6 +1261,7 @@
 
         mount.querySelectorAll("[data-step]").forEach((btn) => {
           btn.addEventListener("click", () => {
+            builderPicked = true;
             customPick[btn.getAttribute("data-step")] = btn.getAttribute("data-opt");
             renderBuilder();
             renderQuote();
@@ -1018,6 +1271,9 @@
 
       function renderQuote() {
         const q = computeQuote();
+        const curCode = "DN-2026-" + String(nextOrderNum).padStart(3, "0");
+        document.getElementById("quote-no").textContent = curCode;
+        document.getElementById("proposal-no-badge").textContent = "No. " + curCode;
         document.getElementById("q-title").textContent = q.title;
         document.getElementById("q-sub").textContent = q.sub;
         document.getElementById("q-unit").textContent = rp(q.unitPrice) + " / porsi";
@@ -1030,7 +1286,7 @@
         });
 
         const tierEl = document.getElementById("tier-pill");
-        if (q.discountRate > 0) {
+        if (q.selected && q.discountRate > 0) {
           tierEl.classList.add("is-active");
           tierEl.textContent =
             "Diskon grosir " + Math.round(q.discountRate * 100) + "% aktif — Hemat " + rp(q.discount) + "!";
@@ -1039,10 +1295,10 @@
           tierEl.textContent = "Pesan 100+ porsi hemat 5% · 250+ porsi hemat 10% otomatis.";
         }
 
-        const rows = [
-          '<div class="quote-row"><span>Subtotal (' + q.qty + ' porsi)</span><span class="tabular">' + rp(q.subtotal) + "</span></div>"
-        ];
-        if (q.discount > 0) {
+        const rows = q.selected
+          ? ['<div class="quote-row"><span>Subtotal (' + q.qty + ' porsi)</span><span class="tabular">' + rp(q.subtotal) + "</span></div>"]
+          : ['<div class="quote-row"><span>Status Pilihan</span><span>Belum ada paket</span></div>'];
+        if (q.selected && q.discount > 0) {
           rows.push(
             '<div class="quote-row is-discount"><span>Diskon Porsi Besar (' + Math.round(q.discountRate * 100) + '%)</span><span class="tabular">-' + rp(q.discount) + "</span></div>"
           );
@@ -1050,32 +1306,104 @@
         document.getElementById("quote-rows").innerHTML = rows.join("");
         document.getElementById("quote-total").textContent = rp(q.grandTotal);
 
-        const evName = document.getElementById("event-name").value.trim() || "Acara Kantor / Keluarga";
-        const evDate = document.getElementById("event-date").value || "(belum ditentukan)";
-        const msg =
-          "Halo Dapur Nusa Catering, mohon konfirmasi proposal penawaran:\n" +
-          "- Acara: " + evName + "\n" +
-          "- Tanggal: " + evDate + "\n" +
-          "- Menu: " + q.title + "\n" +
-          "- Rincian: " + q.detailItems.join(", ") + "\n" +
-          "- Jumlah: " + q.qty + " porsi (" + rp(q.unitPrice) + "/porsi)\n" +
-          "- Total Estimasi: " + rp(q.grandTotal);
-        document.getElementById("btn-order-wa").href =
-          "https://wa.me/62895416598090?text=" + encodeURIComponent(msg);
+        document.querySelectorAll("[data-pay]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-pay") === payMethod));
+        });
+        const hintEl = document.getElementById("pay-hint");
+        const payBtn = document.getElementById("btn-pay-now");
+        const propBtn = document.getElementById("btn-open-proposal");
+        payBtn.disabled = !q.selected;
+        propBtn.disabled = !q.selected;
+
+        if (payMethod === "QRIS") {
+          hintEl.innerHTML = "Bayar <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).";
+          payBtn.className = "btn btn-gold";
+          payBtn.textContent = q.selected ? "Bayar via QRIS" : "Pilih Paket / Menu Terlebih Dahulu";
+        } else {
+          hintEl.innerHTML = "Bayar <strong>Tunai</strong> akan langsung mengarahkan Anda ke <strong>halaman WhatsApp Admin</strong> untuk konfirmasi pesanan.";
+          payBtn.className = "btn btn-wa-solid";
+          payBtn.textContent = q.selected ? "Konfirmasi Tunai via WhatsApp" : "Pilih Paket / Menu Terlebih Dahulu";
+        }
+      }
+
+      function renderAdmin() {
+        document.getElementById("admin-count-pill").textContent = adminOrders.length;
+        const omzet = adminOrders.reduce((s, o) => s + o.total, 0);
+        const totalPortions = adminOrders.reduce((s, o) => s + o.qty, 0);
+        const doneCount = adminOrders.filter((o) => o.status === "selesai").length;
+
+        document.getElementById("kpi-omzet").textContent = rp(omzet);
+        document.getElementById("kpi-orders").textContent = adminOrders.length;
+        document.getElementById("kpi-portions").textContent = totalPortions + " porsi";
+        document.getElementById("kpi-done").textContent = doneCount;
+
+        const tbody = document.getElementById("admin-orders-body");
+        tbody.innerHTML = adminOrders
+          .map((o, idx) => {
+            const stTxt = o.status === "baru" ? "Pesanan Baru" : o.status === "produksi" ? "Proses Dapur" : "Selesai Diantar";
+            const actionHtml =
+              o.status === "baru"
+                ? '<button type="button" class="st-btn is-pandan" data-st="' + idx + ':produksi">Mulai Masak</button>'
+                : o.status === "produksi"
+                ? '<button type="button" class="st-btn" data-st="' + idx + ':selesai">Tandai Selesai</button>'
+                : '<span style="font-size:0.78rem;color:var(--pandan);font-weight:700;">✓ Selesai</span>';
+            return (
+              '<tr class="' + (o.isNew ? "is-new" : "") + '">' +
+              '  <td><strong style="font-family:var(--font-mono);">' + o.id + "</strong>" + (o.isNew ? '<span class="badge-new">BARU</span>' : "") + "</td>" +
+              "  <td><strong>" + o.eventName + '</strong><div style="font-size:0.78rem;color:var(--muted);">Jadwal: ' + o.eventDate + "</div></td>" +
+              "  <td><strong>" + o.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + o.qty + " porsi</div></td>" +
+              '  <td><span class="badge-qris">' + o.payment + "</span></td>" +
+              '  <td class="tabular" style="font-family:var(--font-mono);font-weight:700;">' + rp(o.total) + "</td>" +
+              '  <td><div style="display:grid;gap:0.35rem;justify-items:start;"><span style="font-size:0.76rem;color:var(--muted);">' + stTxt + "</span>" + actionHtml + "</div></td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        tbody.querySelectorAll("[data-st]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [i, nextSt] = btn.getAttribute("data-st").split(":");
+            adminOrders[Number(i)].status = nextSt;
+            adminOrders[Number(i)].isNew = false;
+            renderAdmin();
+          });
+        });
       }
 
       function switchMode(next) {
         mode = next;
-        const isPkg = mode === "packages";
-        document.getElementById("panel-packages").hidden = !isPkg;
-        document.getElementById("panel-builder").hidden = isPkg;
-        document.getElementById("tab-packages").setAttribute("aria-pressed", String(isPkg));
-        document.getElementById("tab-builder").setAttribute("aria-pressed", String(!isPkg));
-        renderQuote();
+        const isAdmin = mode === "admin";
+        document.getElementById("planner-view").hidden = isAdmin;
+        document.getElementById("admin-view").hidden = !isAdmin;
+        if (!isAdmin) {
+          document.getElementById("panel-packages").hidden = mode !== "packages";
+          document.getElementById("panel-builder").hidden = mode !== "builder";
+        }
+        document.getElementById("tab-packages").setAttribute("aria-pressed", String(mode === "packages"));
+        document.getElementById("tab-builder").setAttribute("aria-pressed", String(mode === "builder"));
+        document.getElementById("tab-admin").setAttribute("aria-pressed", String(isAdmin));
+        if (isAdmin) {
+          renderAdmin();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          renderPackages();
+          renderBuilder();
+          renderQuote();
+        }
       }
 
       document.getElementById("tab-packages").addEventListener("click", () => switchMode("packages"));
       document.getElementById("tab-builder").addEventListener("click", () => switchMode("builder"));
+      document.getElementById("tab-admin").addEventListener("click", () => switchMode("admin"));
+      document.getElementById("btn-back-packages").addEventListener("click", () => switchMode("packages"));
+      document.getElementById("btn-admin-new-order").addEventListener("click", () => switchMode("packages"));
+
+      document.querySelectorAll("[data-pay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          payMethod = btn.getAttribute("data-pay");
+          renderQuote();
+        });
+      });
 
       document.getElementById("portion-range").addEventListener("input", (e) => {
         portions = Number(e.target.value) || 50;
@@ -1090,8 +1418,90 @@
       document.getElementById("event-name").addEventListener("input", renderQuote);
       document.getElementById("event-date").addEventListener("change", renderQuote);
 
+      document.getElementById("btn-pay-now").addEventListener("click", () => {
+        const q = computeQuote();
+        if (!q.selected) {
+          showToast("Silakan pilih paket atau susun menu terlebih dahulu.");
+          return;
+        }
+        const evInput = document.getElementById("event-name");
+        const evName = evInput.value.trim();
+        if (!evName) {
+          showToast("Mohon isi Nama Pemesan / Acara terlebih dahulu.");
+          evInput.focus();
+          return;
+        }
+        const evDate = document.getElementById("event-date").value || new Date().toISOString().split("T")[0];
+        const orderId = "DN-2026-" + String(nextOrderNum).padStart(3, "0");
+
+        if (payMethod === "Tunai") {
+          const msg =
+            "Halo Admin Dapur Nusa Catering, saya ingin konfirmasi pesanan *TUNAI* (#" + orderId + "):\n" +
+            "- Acara / Pemesan: " + evName + "\n" +
+            "- Tanggal Antar: " + evDate + "\n" +
+            "- Paket / Menu: " + q.title + "\n" +
+            "- Rincian: " + q.detailItems.join(", ") + "\n" +
+            "- Jumlah: " + q.qty + " porsi (" + rp(q.unitPrice) + "/porsi)\n" +
+            "- Total: " + rp(q.grandTotal) + "\n" +
+            "- Metode: Tunai (Konfirmasi Admin)";
+          const waUrl = "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(msg);
+          nextOrderNum++;
+          renderQuote();
+          showToast("Mengarahkan ke halaman WhatsApp Admin...");
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+
+        // QRIS Flow -> Popup simulation -> Confirm -> Straight to Dashboard Admin (NO WhatsApp)
+        pendingQris = {
+          id: orderId,
+          eventName: evName,
+          eventDate: evDate,
+          title: q.title,
+          qty: q.qty,
+          total: q.grandTotal
+        };
+        document.getElementById("qris-amount").textContent = rp(q.grandTotal);
+        document.getElementById("qris-summary").textContent = "#" + orderId + " · " + evName + " · " + q.title + " (" + q.qty + " porsi)";
+        document.getElementById("qris-modal").hidden = false;
+        document.getElementById("btn-confirm-qris").focus();
+      });
+
+      const closeQris = () => {
+        document.getElementById("qris-modal").hidden = true;
+        pendingQris = null;
+      };
+      document.getElementById("btn-close-qris").addEventListener("click", closeQris);
+      document.getElementById("btn-cancel-qris").addEventListener("click", closeQris);
+
+      document.getElementById("btn-confirm-qris").addEventListener("click", () => {
+        if (!pendingQris) return;
+        nextOrderNum++;
+        adminOrders.forEach((o) => { o.isNew = false; });
+        adminOrders.unshift({
+          id: pendingQris.id,
+          eventName: pendingQris.eventName,
+          eventDate: pendingQris.eventDate,
+          title: pendingQris.title,
+          qty: pendingQris.qty,
+          total: pendingQris.total,
+          payment: "Lunas · QRIS",
+          status: "baru",
+          isNew: true
+        });
+        document.getElementById("admin-new-text").textContent =
+          "Pembayaran QRIS #" + pendingQris.id + " (" + rp(pendingQris.total) + ") dari " + pendingQris.eventName + " langsung masuk ke Dashboard Admin!";
+        document.getElementById("admin-new-alert").hidden = false;
+        selectedPkgId = null;
+        builderPicked = false;
+        document.getElementById("event-name").value = "";
+        closeQris();
+        switchMode("admin");
+      });
+
       document.getElementById("btn-open-proposal").addEventListener("click", () => {
         const q = computeQuote();
+        if (!q.selected) return;
         const evName = document.getElementById("event-name").value.trim() || "Acara Kantor / Keluarga";
         const evDate = document.getElementById("event-date").value || "Akan dikonfirmasi";
         document.getElementById("proposal-body").innerHTML =
@@ -1117,15 +1527,17 @@
       document.getElementById("btn-print-proposal").addEventListener("click", () => window.print());
       document.getElementById("btn-copy-proposal").addEventListener("click", () => {
         const q = computeQuote();
-        const text = "Proposal Dapur Nusa Catering (QT-DN-2026-089) — " + q.title + " (" + q.qty + " porsi): " + rp(q.grandTotal);
+        const text = "Proposal Dapur Nusa Catering — " + q.title + " (" + q.qty + " porsi): " + rp(q.grandTotal);
         if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         showToast("Ringkasan proposal disalin!");
       });
 
+      document.getElementById("event-date").value = new Date().toISOString().split("T")[0];
       renderFilters();
       renderPackages();
       renderBuilder();
       renderQuote();
+      renderAdmin();
     })();
   </script>
 </body>
