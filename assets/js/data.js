@@ -201,8 +201,8 @@ window.ROOTUP_DATA = {
       },
       teamSection: {
         kicker: "05 / Tim Asli di Balik Layar",
-        title: "Dikerjakan langsung oleh tim kecil yang mudah dihubungi.",
-        lead: "Anda tidak akan dilempar ke banyak admin. Tim berisi 5 siswa SMK Telkom Purwokerto kami menangani langsung mulai dari diskusi kebutuhan, desain, sampai dukungan setelah tayang.",
+        title: "Dikerjakan langsung oleh tim solid yang fokus & responsif.",
+        lead: "Anda berdiskusi langsung dengan tim pengembangnya, tanpa perantara. Lima developer & desainer dari SMK Telkom Purwokerto menangani proyek mulai dari riset kebutuhan, perancangan, sampai pendampingan setelah tayang.",
         trustLocationLabel: "Domisili & Pertemuan:",
         trustCta: "Kenalan via WhatsApp",
         photoPlaceholder: "[Foto Asli Tim]"
@@ -249,8 +249,8 @@ window.ROOTUP_DATA = {
       },
       aboutPage: {
         kicker: "Tentang Tim Kami",
-        title: "Tim teknologi kecil yang hadir untuk membantu UMKM naik kelas secara praktis.",
-        lead: "RootUp dibangun oleh tim 5 siswa SMK Telkom Purwokerto dengan latar belakang desain antarmuka, pengembangan web, dan sistem bisnis untuk membantu pemilik toko memiliki website serta sistem kerja yang rapi.",
+        title: "Tim developer & desainer yang membangun sistem digital siap pakai untuk pertumbuhan bisnis Anda.",
+        lead: "RootUp digerakkan oleh 5 developer & desainer dari SMK Telkom Purwokerto dengan keahlian desain antarmuka, pengembangan web, dan arsitektur sistem bisnis untuk membantu usaha lokal tampil profesional dan beroperasi lebih rapi.",
         visionKicker: "Cara Pandang Kami",
         visionTitle: "Teknologi untuk UMKM harus mudah dipakai setiap hari, bukan sekadar keren di presentasi.",
         visionBody: "Banyak usaha lokal sebenarnya punya produk dan pelayanan yang bagus, tetapi kalah percaya diri saat bersaing online atau kewalahan mencatat transaksi harian. Fokus kami sederhana: menerjemahkan kebutuhan usaha Anda menjadi website dan sistem custom yang langsung terasa manfaatnya.",
@@ -556,8 +556,8 @@ window.ROOTUP_DATA = {
       },
       teamSection: {
         kicker: "05 / The Real Team",
-        title: "Built directly by a small, accountable team you can actually reach.",
-        lead: "No endless account managers. Our 5-student team from SMK Telkom Purwokerto works with you directly from discovery through launch and after-care.",
+        title: "Built directly by a focused, dedicated team you can count on.",
+        lead: "You work directly with the builders—no middlemen. Our 5 developers and designers from SMK Telkom Purwokerto handle everything from discovery and design to launch and ongoing support.",
         trustLocationLabel: "Base & Meetings:",
         trustCta: "Say Hello on WhatsApp",
         photoPlaceholder: "[Real Team Photo]"
@@ -604,8 +604,8 @@ window.ROOTUP_DATA = {
       },
       aboutPage: {
         kicker: "About Our Team",
-        title: "A dedicated small tech team helping local businesses modernize practically.",
-        lead: "RootUp is built by a 5-student team from SMK Telkom Purwokerto combining product design, web engineering, and business workflow thinking to help SMEs build credible digital systems.",
+        title: "A focused team of developers & designers building reliable digital systems for growing businesses.",
+        lead: "RootUp is driven by 5 developers and designers from SMK Telkom Purwokerto combining product design, web engineering, and business workflow architecture to help local brands operate sharper.",
         visionKicker: "Our Perspective",
         visionTitle: "SME technology should feel effortless every day, not just impressive in a pitch.",
         visionBody: "Many great local businesses lose customers online or struggle with manual daily bookkeeping simply because existing tools feel rigid or intimidating. Our job is turning your real shop workflow into clean software you can rely on.",
@@ -962,6 +962,49 @@ window.ROOTUP_DATA = {
           "Usage documentation, team training, and optional ongoing maintenance"
         ]
       }
+    }
+  ],
+
+  teamMembers: [
+    {
+      name: "Vin Emerald Khalif",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/vin-emerald.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Rafif Arga Pratama",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/rafif-arga.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Muhammad Rafa Alraiza",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/muhammad-rafa.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Ikraam Alwahid Setyowibowo",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/ikraam-alwahid.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Alfien Satria Arya Putra",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/alfien-satria.webp?v=20261211",
+      width: 480,
+      height: 640
     }
   ],
 

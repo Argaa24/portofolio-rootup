@@ -1009,7 +1009,37 @@
 
   function renderTeamCards(container) {
     if (!container) return;
-    const tp = DATA.teamPhoto;
+    const members = DATA.teamMembers || [];
+
+    const portraitsHtml = members
+      .map(function (person, idx) {
+        return (
+          '<figure class="team-member-card stagger-item" style="--stagger:' +
+          idx +
+          ';margin:0;">' +
+          '  <div class="team-member-frame">' +
+          '    <img src="' +
+          escapeHtml(person.photo) +
+          '" alt="' +
+          escapeHtml(person.name + " — " + person.role[currentLang] + " RootUp") +
+          '" width="' +
+          person.width +
+          '" height="' +
+          person.height +
+          '" loading="eager" decoding="async">' +
+          "  </div>" +
+          '  <figcaption class="team-member-meta">' +
+          '    <h3 class="team-member-name">' +
+          escapeHtml(person.name) +
+          "</h3>" +
+          '    <span class="team-member-role">' +
+          escapeHtml(person.role[currentLang]) +
+          "</span>" +
+          "  </figcaption>" +
+          "</figure>"
+        );
+      })
+      .join("");
 
     const rolesHtml = DATA.team
       .map(function (member, idx) {
@@ -1048,28 +1078,9 @@
 
     container.className = "team-showcase";
     container.innerHTML =
-      '<figure class="team-photo-card stagger-item" style="--stagger:0;margin:0;">' +
-      '  <div class="team-group-frame">' +
-      '    <img src="' +
-      escapeHtml(tp.src) +
-      '" alt="' +
-      escapeHtml(tp.alt[currentLang]) +
-      '" width="' +
-      tp.width +
-      '" height="' +
-      tp.height +
-      '" loading="lazy">' +
-      '    <span class="team-award-pill">' +
-      escapeHtml(tp.badge[currentLang]) +
-      "</span>" +
-      "  </div>" +
-      '  <figcaption class="team-photo-caption">' +
-      "    <strong>" +
-      escapeHtml(tp.captionTitle[currentLang]) +
-      "</strong><br>" +
-      escapeHtml(tp.captionBody[currentLang]) +
-      "  </figcaption>" +
-      "</figure>" +
+      '<div class="team-members-grid">' +
+      portraitsHtml +
+      "</div>" +
       '<div class="team-roles-grid">' +
       rolesHtml +
       "</div>";
