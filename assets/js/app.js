@@ -178,6 +178,7 @@
     };
 
     const navItems = [
+      { key: "home", href: pageHref("index.html") },
       { key: "services", href: pageHref("services.html") },
       { key: "projects", href: pageHref("projects.html") },
       { key: "about", href: pageHref("about.html") },
@@ -1009,7 +1010,37 @@
 
   function renderTeamCards(container) {
     if (!container) return;
-    const tp = DATA.teamPhoto;
+    const members = DATA.teamMembers || [];
+
+    const portraitsHtml = members
+      .map(function (person, idx) {
+        return (
+          '<figure class="team-member-card stagger-item" style="--stagger:' +
+          idx +
+          ';margin:0;">' +
+          '  <div class="team-member-frame">' +
+          '    <img src="' +
+          escapeHtml(person.photo) +
+          '" alt="' +
+          escapeHtml(person.name + " — " + person.role[currentLang] + " RootUp") +
+          '" width="' +
+          person.width +
+          '" height="' +
+          person.height +
+          '" loading="eager" decoding="async">' +
+          "  </div>" +
+          '  <figcaption class="team-member-meta">' +
+          '    <h3 class="team-member-name">' +
+          escapeHtml(person.name) +
+          "</h3>" +
+          '    <span class="team-member-role">' +
+          escapeHtml(person.role[currentLang]) +
+          "</span>" +
+          "  </figcaption>" +
+          "</figure>"
+        );
+      })
+      .join("");
 
     const rolesHtml = DATA.team
       .map(function (member, idx) {
@@ -1048,28 +1079,9 @@
 
     container.className = "team-showcase";
     container.innerHTML =
-      '<figure class="team-photo-card stagger-item" style="--stagger:0;margin:0;">' +
-      '  <div class="team-group-frame">' +
-      '    <img src="' +
-      escapeHtml(tp.src) +
-      '" alt="' +
-      escapeHtml(tp.alt[currentLang]) +
-      '" width="' +
-      tp.width +
-      '" height="' +
-      tp.height +
-      '" loading="lazy">' +
-      '    <span class="team-award-pill">' +
-      escapeHtml(tp.badge[currentLang]) +
-      "</span>" +
-      "  </div>" +
-      '  <figcaption class="team-photo-caption">' +
-      "    <strong>" +
-      escapeHtml(tp.captionTitle[currentLang]) +
-      "</strong><br>" +
-      escapeHtml(tp.captionBody[currentLang]) +
-      "  </figcaption>" +
-      "</figure>" +
+      '<div class="team-members-grid">' +
+      portraitsHtml +
+      "</div>" +
       '<div class="team-roles-grid">' +
       rolesHtml +
       "</div>";
@@ -1508,7 +1520,554 @@
     renderTeamCards(document.getElementById("about-team-grid"));
   }
 
+  let activePricingSystemId = "company-profile";
+
+  function renderPricingSection() {
+    const mount = document.getElementById("services-pricelist-mount");
+    const aiMount = document.getElementById("services-ai-mount");
+    if (!mount || !DATA.pricing) return;
+
+    const p = DATA.pricing;
+    const copy = p.copy[currentLang] || p.copy.id;
+    const policies = p.policies ? p.policies[currentLang] || p.policies.id : null;
+    const tierStandards = p.tierStandards || {};
+    const promoOn = Boolean(p.promoActive);
+
+    const activeSystem =
+      p.systems.find(function (s) {
+        return s.id === activePricingSystemId;
+      }) || p.systems[0];
+    activePricingSystemId = activeSystem.id;
+
+    const tabsHtml = p.systems
+      .map(function (sys, idx) {
+        const isActive = sys.id === activeSystem.id;
+        return (
+          '<button type="button" role="tab" class="pricing-tab' +
+          (isActive ? " is-active" : "") +
+          '" aria-selected="' +
+          (isActive ? "true" : "false") +
+          '" data-pricing-tab="' +
+          escapeHtml(sys.id) +
+          '">' +
+          '<span class="pricing-tab-num">0' +
+          (idx + 1) +
+          "</span> " +
+          escapeHtml(sys.tabLabel[currentLang]) +
+          "</button>"
+        );
+      })
+      .join("");
+
+    const cardsHtml = activeSystem.tiers
+      .map(function (tier, idx) {
+        const isFeatured = Boolean(tier.featured);
+        const colClass =
+          idx === 0
+            ? " pricing-col--ridge"
+            : isFeatured
+            ? " pricing-col--summit"
+            : " pricing-col--zenith";
+        const std = tierStandards[tier.id] || null;
+        const colIndex = std ? std.index : "0" + (idx + 1);
+        const colTag =
+          std && std.tag
+            ? std.tag[currentLang]
+            : idx === 0
+            ? currentLang === "id"
+              ? "Standar"
+              : "Standard"
+            : isFeatured
+            ? copy.featuredBadge
+            : currentLang === "id"
+            ? "Skala Penuh"
+            : "Full Scale";
+        const ctaBtnClass = isFeatured
+          ? "pricing-btn--summit"
+          : idx === 2
+          ? "pricing-btn--zenith"
+          : "pricing-btn--ridge";
+
+        const waMsg =
+          currentLang === "id"
+            ? "Halo tim RootUp, saya tertarik dengan sistem " +
+              activeSystem.tabLabel.id +
+              " paket " +
+              tier.name +
+              " (" +
+              (promoOn ? "Promo " + tier.promoPrice : tier.normalPrice) +
+              "). Boleh diskusi dulu soal penyesuaian fitur & domainnya?"
+            : "Hi RootUp team, I'm interested in the " +
+              activeSystem.tabLabel.en +
+              " (" +
+              tier.name +
+              " tier, " +
+              (promoOn ? "Promo " + tier.promoPrice : tier.normalPrice) +
+              "). Can we discuss scope & domain options?";
+
+        const specsList = std && std.specs ? std.specs[currentLang] || [] : [];
+        const specsHtml = specsList
+          .map(function (s) {
+            return "<li>" + escapeHtml(s) + "</li>";
+          })
+          .join("");
+
+        const featuresHtml = (tier.features[currentLang] || [])
+          .map(function (f) {
+            return "<li>" + escapeHtml(f) + "</li>";
+          })
+          .join("");
+
+        const benefitsHtml = (tier.benefits[currentLang] || [])
+          .map(function (b) {
+            return "<li>" + escapeHtml(b) + "</li>";
+          })
+          .join("");
+
+        const limitsHtml = (tier.limitations[currentLang] || [])
+          .map(function (l) {
+            return "<li>" + escapeHtml(l) + "</li>";
+          })
+          .join("");
+
+        const priceBlock = promoOn
+          ? '<div class="pricing-price-meta">' +
+            '  <span class="pricing-price-normal">' +
+            escapeHtml(tier.normalPrice) +
+            "</span>" +
+            '  <span class="pricing-price-sep" aria-hidden="true">/</span>' +
+            '  <span class="pricing-save-text">' +
+            escapeHtml(tier.savings[currentLang]) +
+            "</span>" +
+            "</div>" +
+            '<div class="pricing-price-main">' +
+            escapeHtml(tier.promoPrice) +
+            "</div>"
+          : '<div class="pricing-price-main">' +
+            escapeHtml(tier.normalPrice) +
+            "</div>";
+
+        return (
+          '<article class="pricing-col' +
+          colClass +
+          ' stagger-item" style="--stagger:' +
+          idx +
+          '">' +
+          '  <header class="pricing-col-head">' +
+          '    <div class="pricing-col-index">' +
+          '      <span class="pricing-index-num">' +
+          escapeHtml(colIndex) +
+          "</span>" +
+          '      <span class="pricing-index-slash" aria-hidden="true">/</span>' +
+          '      <span class="pricing-index-tag">' +
+          escapeHtml(colTag) +
+          "</span>" +
+          "    </div>" +
+          '    <h3 class="pricing-tier-name">' +
+          escapeHtml(tier.name) +
+          "</h3>" +
+          '    <p class="pricing-tier-level">' +
+          escapeHtml(tier.level[currentLang]) +
+          "</p>" +
+          '    <div class="pricing-price-box">' +
+          priceBlock +
+          '      <span class="pricing-estimate">' +
+          escapeHtml(copy.estimateLabel) +
+          ": " +
+          escapeHtml(tier.estimate[currentLang]) +
+          "</span>" +
+          "    </div>" +
+          "  </header>" +
+          (specsHtml
+            ? '  <div class="pricing-section pricing-section--standards">' +
+              '    <p class="pricing-section-label">' +
+              escapeHtml(copy.standardsLabel) +
+              "</p>" +
+              '    <ul class="pricing-list pricing-list--specs">' +
+              specsHtml +
+              "    </ul>" +
+              "  </div>"
+            : "") +
+          '  <div class="pricing-section">' +
+          '    <p class="pricing-section-label">' +
+          escapeHtml(copy.featuresLabel) +
+          "</p>" +
+          '    <ul class="pricing-list pricing-list--features">' +
+          featuresHtml +
+          "    </ul>" +
+          "  </div>" +
+          '  <div class="pricing-section">' +
+          '    <p class="pricing-section-label">' +
+          escapeHtml(copy.benefitsLabel) +
+          "</p>" +
+          '    <ul class="pricing-list pricing-list--benefits">' +
+          benefitsHtml +
+          "    </ul>" +
+          "  </div>" +
+          '  <div class="pricing-section pricing-section--limits">' +
+          '    <p class="pricing-section-label">' +
+          escapeHtml(copy.limitationsLabel) +
+          "</p>" +
+          '    <ul class="pricing-list pricing-list--limits">' +
+          limitsHtml +
+          "    </ul>" +
+          "  </div>" +
+          '  <footer class="pricing-col-foot">' +
+          '    <a class="pricing-btn ' +
+          ctaBtnClass +
+          '" href="' +
+          escapeHtml(buildWhatsAppUrl(waMsg)) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(isFeatured ? copy.ctaFeaturedLabel : copy.ctaLabel) +
+          "</a>" +
+          "  </footer>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    const demoPrompt =
+      currentLang === "id"
+        ? "Coba Live Demo: " + activeSystem.demoName
+        : "Try Live Demo: " + activeSystem.demoName;
+
+    let policiesHtml = "";
+    if (policies) {
+      const extraRevRows = (policies.extraRevRates || [])
+        .map(function (row) {
+          return (
+            '<div class="policy-rate-row">' +
+            '  <div class="policy-rate-head">' +
+            '    <span class="policy-rate-tier">' +
+            escapeHtml(row.tier) +
+            "</span>" +
+            '    <span class="policy-rate-price">' +
+            escapeHtml(row.price) +
+            "</span>" +
+            "  </div>" +
+            '  <p class="policy-rate-desc">' +
+            escapeHtml(row.desc) +
+            "</p>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      const maintRows = (policies.maintRates || [])
+        .map(function (row) {
+          return (
+            '<div class="policy-rate-row">' +
+            '  <div class="policy-rate-head">' +
+            '    <span class="policy-rate-tier">' +
+            escapeHtml(row.tier) +
+            "</span>" +
+            '    <span class="policy-rate-price">' +
+            escapeHtml(row.price) +
+            "</span>" +
+            "  </div>" +
+            '  <p class="policy-rate-desc">' +
+            escapeHtml(row.desc) +
+            "</p>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      const payItems = (policies.paymentPoints || [])
+        .map(function (pt) {
+          return "<li>" + escapeHtml(pt) + "</li>";
+        })
+        .join("");
+
+      policiesHtml =
+        '<div class="pricing-policies">' +
+        '  <div class="pricing-policies-head">' +
+        '    <h3 class="pricing-policies-title">' +
+        escapeHtml(policies.title) +
+        "</h3>" +
+        '    <p class="pricing-policies-lead">' +
+        escapeHtml(policies.lead) +
+        "</p>" +
+        "  </div>" +
+        '  <div class="pricing-policies-grid">' +
+        '    <section class="policy-cell">' +
+        '      <p class="policy-cell-index">01 / ' +
+        escapeHtml(policies.extraRevTitle) +
+        "</p>" +
+        '      <p class="policy-cell-note">' +
+        escapeHtml(policies.extraRevNote) +
+        "</p>" +
+        '      <div class="policy-rate-list">' +
+        extraRevRows +
+        "      </div>" +
+        "    </section>" +
+        '    <section class="policy-cell">' +
+        '      <p class="policy-cell-index">02 / ' +
+        escapeHtml(policies.maintTitle) +
+        "</p>" +
+        '      <p class="policy-cell-note">' +
+        escapeHtml(policies.maintNote) +
+        "</p>" +
+        '      <div class="policy-rate-list">' +
+        maintRows +
+        "      </div>" +
+        "    </section>" +
+        '    <section class="policy-cell policy-cell--payment">' +
+        '      <p class="policy-cell-index">03 / ' +
+        escapeHtml(policies.paymentTitle) +
+        "</p>" +
+        '      <ul class="policy-points">' +
+        payItems +
+        "      </ul>" +
+        '      <div class="policy-flex-box">' +
+        '        <p class="policy-flex-title">' +
+        escapeHtml(copy.flexTitle) +
+        "</p>" +
+        '        <p class="policy-flex-body">' +
+        escapeHtml(copy.flexBody) +
+        "</p>" +
+        '        <div class="policy-flex-actions">' +
+        '          <a class="pricing-btn pricing-btn--dark" href="' +
+        escapeHtml(buildWhatsAppUrl()) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(copy.flexBtn) +
+        "</a>" +
+        '          <a class="pricing-btn pricing-btn--ridge" href="' +
+        escapeHtml(p.pdfUrl) +
+        '" download="RootUp-Pricelist-2026.pdf" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(copy.pdfBtn) +
+        "</a>" +
+        "        </div>" +
+        "      </div>" +
+        "    </section>" +
+        "  </div>" +
+        "</div>";
+    }
+
+    mount.innerHTML =
+      '<div class="pricing-head">' +
+      '  <div class="pricing-head-copy">' +
+      '    <h2 class="section-title" id="pricelist-heading">' +
+      escapeHtml(copy.title) +
+      "</h2>" +
+      '    <p class="lead-text" style="margin-top:0.85rem;">' +
+      escapeHtml(copy.lead) +
+      "</p>" +
+      "  </div>" +
+      '  <div class="pricing-head-actions">' +
+      '    <a class="pricing-btn pricing-btn--dark" href="' +
+      escapeHtml(p.pdfUrl) +
+      '" download="RootUp-Pricelist-2026.pdf" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(copy.pdfBtn) +
+      "</a>" +
+      "  </div>" +
+      "</div>" +
+      (promoOn
+        ? '<div class="pricing-promo-bar" role="status">' +
+          '  <strong class="pricing-promo-label">' +
+          escapeHtml(copy.promoBadge) +
+          "</strong>" +
+          '  <span class="pricing-promo-note">' +
+          escapeHtml(copy.promoNote) +
+          "</span>" +
+          "</div>"
+        : "") +
+      '<div class="pricing-tabs" role="tablist" aria-label="' +
+      escapeHtml(copy.title) +
+      '">' +
+      tabsHtml +
+      "</div>" +
+      '<div class="pricing-system-bar">' +
+      '  <p class="pricing-system-summary">' +
+      escapeHtml(activeSystem.summary[currentLang]) +
+      "</p>" +
+      '  <a class="text-link" href="' +
+      escapeHtml(activeSystem.demoUrl) +
+      '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(demoPrompt) +
+      "</a>" +
+      "</div>" +
+      '<div class="pricing-ledger" role="tabpanel">' +
+      cardsHtml +
+      "</div>" +
+      policiesHtml;
+
+    mount.querySelectorAll("[data-pricing-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activePricingSystemId = btn.getAttribute("data-pricing-tab");
+        renderPricingSection();
+      });
+    });
+
+    if (aiMount && Array.isArray(p.aiAddons)) {
+      const aiCardsHtml = p.aiAddons
+        .map(function (ai, idx) {
+          const isFeatured = Boolean(ai.featured);
+          const colClass =
+            idx === 0
+              ? " pricing-col--ridge"
+              : isFeatured
+              ? " pricing-col--summit"
+              : " pricing-col--zenith";
+          const colIndex = "0" + (idx + 1);
+          const colTag =
+            idx === 0
+              ? currentLang === "id"
+                ? "Standar"
+                : "Standard"
+              : isFeatured
+              ? copy.featuredBadge
+              : currentLang === "id"
+              ? "Skala Penuh"
+              : "Full Scale";
+          const ctaBtnClass = isFeatured
+            ? "pricing-btn--summit"
+            : idx === 2
+            ? "pricing-btn--zenith"
+            : "pricing-btn--ridge";
+          const waMsg =
+            currentLang === "id"
+              ? "Halo tim RootUp, saya tertarik menambahkan Topping AI paket " +
+                ai.name +
+                " (" +
+                (promoOn ? "Promo " + ai.promoPrice : ai.normalPrice) +
+                ") ke sistem website usaha saya. Boleh diskusi?"
+              : "Hi RootUp team, I'm interested in adding the " +
+                ai.name +
+                " AI Topping (" +
+                (promoOn ? "Promo " + ai.promoPrice : ai.normalPrice) +
+                ") to our system. Can we discuss?";
+
+          const featuresHtml = (ai.features[currentLang] || [])
+            .map(function (f) {
+              return "<li>" + escapeHtml(f) + "</li>";
+            })
+            .join("");
+
+          const benefitsHtml = (ai.benefits[currentLang] || [])
+            .map(function (b) {
+              return "<li>" + escapeHtml(b) + "</li>";
+            })
+            .join("");
+
+          const limitsHtml = (ai.limitations[currentLang] || [])
+            .map(function (l) {
+              return "<li>" + escapeHtml(l) + "</li>";
+            })
+            .join("");
+
+          const priceBlock = promoOn
+            ? '<div class="pricing-price-meta">' +
+              '  <span class="pricing-price-normal">' +
+              escapeHtml(ai.normalPrice) +
+              "</span>" +
+              '  <span class="pricing-price-sep" aria-hidden="true">/</span>' +
+              '  <span class="pricing-save-text">' +
+              escapeHtml(ai.savings[currentLang]) +
+              "</span>" +
+              "</div>" +
+              '<div class="pricing-price-main">' +
+              escapeHtml(ai.promoPrice) +
+              "</div>"
+            : '<div class="pricing-price-main">' +
+              escapeHtml(ai.normalPrice) +
+              "</div>";
+
+          return (
+            '<article class="pricing-col' +
+            colClass +
+            ' stagger-item" style="--stagger:' +
+            idx +
+            '">' +
+            '  <header class="pricing-col-head">' +
+            '    <div class="pricing-col-index">' +
+            '      <span class="pricing-index-num">' +
+            escapeHtml(colIndex) +
+            "</span>" +
+            '      <span class="pricing-index-slash" aria-hidden="true">/</span>' +
+            '      <span class="pricing-index-tag">' +
+            escapeHtml(colTag) +
+            "</span>" +
+            "    </div>" +
+            '    <h3 class="pricing-tier-name">' +
+            escapeHtml(ai.name) +
+            "</h3>" +
+            '    <p class="pricing-tier-level">' +
+            escapeHtml(ai.level[currentLang]) +
+            "</p>" +
+            '    <div class="pricing-price-box">' +
+            priceBlock +
+            "    </div>" +
+            "  </header>" +
+            '  <div class="pricing-section">' +
+            '    <p class="pricing-section-label">' +
+            escapeHtml(copy.featuresLabel) +
+            "</p>" +
+            '    <ul class="pricing-list pricing-list--features">' +
+            featuresHtml +
+            "    </ul>" +
+            "  </div>" +
+            '  <div class="pricing-section">' +
+            '    <p class="pricing-section-label">' +
+            escapeHtml(copy.benefitsLabel) +
+            "</p>" +
+            '    <ul class="pricing-list pricing-list--benefits">' +
+            benefitsHtml +
+            "    </ul>" +
+            "  </div>" +
+            '  <div class="pricing-section pricing-section--limits">' +
+            '    <p class="pricing-section-label">' +
+            escapeHtml(copy.limitationsLabel) +
+            "</p>" +
+            '    <ul class="pricing-list pricing-list--limits">' +
+            limitsHtml +
+            "    </ul>" +
+            "  </div>" +
+            '  <footer class="pricing-col-foot">' +
+            '    <a class="pricing-btn ' +
+            ctaBtnClass +
+            '" href="' +
+            escapeHtml(buildWhatsAppUrl(waMsg)) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(copy.aiCtaLabel) +
+            "</a>" +
+            "  </footer>" +
+            "</article>"
+          );
+        })
+        .join("");
+
+      aiMount.innerHTML =
+        '<div class="pricing-head">' +
+        '  <div class="pricing-head-copy">' +
+        '    <h2 class="section-title" id="ai-topping-heading">' +
+        escapeHtml(copy.aiTitle) +
+        "</h2>" +
+        '    <p class="lead-text" style="margin-top:0.85rem;">' +
+        escapeHtml(copy.aiLead) +
+        "</p>" +
+        "  </div>" +
+        '  <div class="pricing-head-actions">' +
+        '    <span class="pricing-ai-meta">' +
+        escapeHtml(copy.aiBadge) +
+        "</span>" +
+        "  </div>" +
+        "</div>" +
+        '<div class="pricing-ledger">' +
+        aiCardsHtml +
+        "</div>" +
+        '<div class="pricing-api-note">' +
+        "  <strong>" +
+        escapeHtml(copy.aiApiNoteTitle) +
+        "</strong> " +
+        escapeHtml(copy.aiApiNoteBody) +
+        "</div>";
+    }
+  }
+
   function renderServicesPage() {
+    renderPricingSection();
+
     const grid = document.getElementById("services-detail-grid");
     if (!grid) return;
 

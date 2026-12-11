@@ -119,7 +119,7 @@ window.ROOTUP_DATA = {
         kicker: "01 / Solusi Sesuai Tahap Usaha",
         title: "Pilih sistem yang paling mendesak untuk usaha Anda saat ini.",
         lead: "Tidak perlu langsung membeli semua fitur sekaligus. Setiap solusi dirancang untuk menyelesaikan masalah nyata pemilik toko dan UMKM.",
-        cta: "Lihat rincian layanan",
+        cta: "Lihat solusi & pricelist",
         calloutTitle: "Harga menyesuaikan kebutuhan, bukan paket kaku.",
         calloutDesc: "Anda bisa mulai dari satu sistem inti dulu (misalnya Company Profile atau Kasir), lalu tambah fitur kapan saja saat usaha makin berkembang.",
         calloutBtn: "Tanya Estimasi via WA",
@@ -201,8 +201,8 @@ window.ROOTUP_DATA = {
       },
       teamSection: {
         kicker: "05 / Tim Asli di Balik Layar",
-        title: "Dikerjakan langsung oleh tim kecil yang mudah dihubungi.",
-        lead: "Anda tidak akan dilempar ke banyak admin. Tim berisi 5 siswa SMK Telkom Purwokerto kami menangani langsung mulai dari diskusi kebutuhan, desain, sampai dukungan setelah tayang.",
+        title: "Dikerjakan langsung oleh tim solid yang fokus & responsif.",
+        lead: "Anda berdiskusi langsung dengan tim pengembangnya, tanpa perantara. Lima developer & desainer dari SMK Telkom Purwokerto menangani proyek mulai dari riset kebutuhan, perancangan, sampai pendampingan setelah tayang.",
         trustLocationLabel: "Domisili & Pertemuan:",
         trustCta: "Kenalan via WhatsApp",
         photoPlaceholder: "[Foto Asli Tim]"
@@ -215,8 +215,8 @@ window.ROOTUP_DATA = {
         ctaBtn: "Tanya Langsung di WhatsApp",
         items: [
           {
-            q: "Kenapa tidak ada daftar harga tetap di website ini?",
-            a: "Karena setiap toko dan UMKM punya kebutuhan fitur yang berbeda. Website profil sederhana tentu berbeda biayanya dengan sistem kasir yang terhubung ke stok dan toko online. Setelah diskusi singkat 10-15 menit, kami berikan rincian fitur dan estimasi biaya yang transparan tanpa biaya tersembunyi."
+            q: "Apakah harga di daftar paket bersifat mengikat atau bisa disesuaikan?",
+            a: "Harga di halaman Pricelist adalah patokan transparan untuk tiap level fitur (Ridge, Summit, Zenith) plus add-on Topping AI. Jika usaha Anda ingin menambah atau mengurangi fitur tertentu, rincian biaya langsung kami sesuaikan secara terbuka sebelum pengerjaan dimulai."
           },
           {
             q: "Saya kurang paham teknologi (gaptek), apakah nanti susah dipakai atau di-update?",
@@ -249,8 +249,8 @@ window.ROOTUP_DATA = {
       },
       aboutPage: {
         kicker: "Tentang Tim Kami",
-        title: "Tim teknologi kecil yang hadir untuk membantu UMKM naik kelas secara praktis.",
-        lead: "RootUp dibangun oleh tim 5 siswa SMK Telkom Purwokerto dengan latar belakang desain antarmuka, pengembangan web, dan sistem bisnis untuk membantu pemilik toko memiliki website serta sistem kerja yang rapi.",
+        title: "Tim developer & desainer yang membangun sistem digital siap pakai untuk pertumbuhan bisnis Anda.",
+        lead: "RootUp digerakkan oleh 5 developer & desainer dari SMK Telkom Purwokerto dengan keahlian desain antarmuka, pengembangan web, dan arsitektur sistem bisnis untuk membantu usaha lokal tampil profesional dan beroperasi lebih rapi.",
         visionKicker: "Cara Pandang Kami",
         visionTitle: "Teknologi untuk UMKM harus mudah dipakai setiap hari, bukan sekadar keren di presentasi.",
         visionBody: "Banyak usaha lokal sebenarnya punya produk dan pelayanan yang bagus, tetapi kalah percaya diri saat bersaing online atau kewalahan mencatat transaksi harian. Fokus kami sederhana: menerjemahkan kebutuhan usaha Anda menjadi website dan sistem custom yang langsung terasa manfaatnya.",
@@ -276,7 +276,8 @@ window.ROOTUP_DATA = {
       servicesPage: {
         kicker: "Solusi & Layanan Custom",
         title: "Sistem dan website yang dibangun mengikuti kebutuhan nyata usaha Anda.",
-        lead: "Semua layanan dirancang custom dan dapat dimulai secara bertahap. Harga ditentukan transparan setelah kita memetakan fitur yang benar-benar Anda perlukan.",
+        lead: "Pilih sistem dan level paket elevasi yang pas dengan tahap usaha Anda—lengkap dengan estimasi harga promo transparan, benefit nyata, keterbatasan jujur, dan opsi Topping AI.",
+        detailHeading: "Rincian 4 Pilar Solusi Utama",
         deliverablesLabel: "Yang Termasuk dalam Pengerjaan",
         targetLabel: "Cocok Untuk",
         estimateLabel: "Estimasi Pengerjaan",
@@ -474,7 +475,7 @@ window.ROOTUP_DATA = {
         kicker: "01 / Solutions by Business Stage",
         title: "Start with the exact system your business needs most today.",
         lead: "You do not have to buy everything at once. Each pillar solves a concrete credibility, operational, or sales bottleneck.",
-        cta: "See full solution details",
+        cta: "View solutions & pricelist",
         calloutTitle: "Custom pricing matched to your scope, never rigid bloat.",
         calloutDesc: "Start with one core system (such as a Company Profile or POS Cashier) and expand seamlessly as your business grows.",
         calloutBtn: "Ask for an Estimate",
@@ -556,8 +557,8 @@ window.ROOTUP_DATA = {
       },
       teamSection: {
         kicker: "05 / The Real Team",
-        title: "Built directly by a small, accountable team you can actually reach.",
-        lead: "No endless account managers. Our 5-student team from SMK Telkom Purwokerto works with you directly from discovery through launch and after-care.",
+        title: "Built directly by a focused, dedicated team you can count on.",
+        lead: "You work directly with the builders—no middlemen. Our 5 developers and designers from SMK Telkom Purwokerto handle everything from discovery and design to launch and ongoing support.",
         trustLocationLabel: "Base & Meetings:",
         trustCta: "Say Hello on WhatsApp",
         photoPlaceholder: "[Real Team Photo]"
@@ -570,8 +571,8 @@ window.ROOTUP_DATA = {
         ctaBtn: "Ask Directly on WhatsApp",
         items: [
           {
-            q: "Why are there no fixed price tables on this site?",
-            a: "Because every SME has different scope needs. A streamlined company profile costs very differently from a custom POS connected to inventory and an online store. After a quick 10-15 minute chat, we send a clear feature list and transparent quote with no hidden fees."
+            q: "Are the package prices fixed, or can features be adjusted to our budget?",
+            a: "Our Pricelist provides transparent baseline pricing across Ridge, Summit, and Zenith tiers plus optional AI Toppings. If your shop wants to add or trim specific features, we adjust the final quote openly before any build starts."
           },
           {
             q: "I am not technical. Will it be hard to update products or operate the cashier?",
@@ -604,8 +605,8 @@ window.ROOTUP_DATA = {
       },
       aboutPage: {
         kicker: "About Our Team",
-        title: "A dedicated small tech team helping local businesses modernize practically.",
-        lead: "RootUp is built by a 5-student team from SMK Telkom Purwokerto combining product design, web engineering, and business workflow thinking to help SMEs build credible digital systems.",
+        title: "A focused team of developers & designers building reliable digital systems for growing businesses.",
+        lead: "RootUp is driven by 5 developers and designers from SMK Telkom Purwokerto combining product design, web engineering, and business workflow architecture to help local brands operate sharper.",
         visionKicker: "Our Perspective",
         visionTitle: "SME technology should feel effortless every day, not just impressive in a pitch.",
         visionBody: "Many great local businesses lose customers online or struggle with manual daily bookkeeping simply because existing tools feel rigid or intimidating. Our job is turning your real shop workflow into clean software you can rely on.",
@@ -631,7 +632,8 @@ window.ROOTUP_DATA = {
       servicesPage: {
         kicker: "Custom Solutions",
         title: "Websites and business systems shaped around how your business actually works.",
-        lead: "Every solution is custom-scoped and modular. Pricing is tailored transparently after mapping your essential features.",
+        lead: "Choose the system and elevation package that matches your stage—with transparent promo pricing, real benefits, honest trade-offs, and optional AI Toppings.",
+        detailHeading: "4 Core Solution Pillars",
         deliverablesLabel: "What Is Included",
         targetLabel: "Ideal For",
         estimateLabel: "Estimated Timeline",
@@ -962,6 +964,1221 @@ window.ROOTUP_DATA = {
           "Usage documentation, team training, and optional ongoing maintenance"
         ]
       }
+    }
+  ],
+
+  pricing: {
+    promoActive: true,
+    pdfUrl: "assets/docs/RootUp-Pricelist-2026.pdf",
+    tierStandards: {
+      ridge: {
+        index: "01",
+        tag: { id: "Standar", en: "Standard" },
+        specs: {
+          id: [
+            "1× sesi analisis kebutuhan",
+            "3× revisi gratis (tahap pengerjaan)",
+            "Domain sesuai kebutuhan klien (.com / .id / .my.id)",
+            "Garansi bug awal (durasi menyesuaikan kompleksitas)"
+          ],
+          en: [
+            "1× discovery & scope session",
+            "3× free revisions during build",
+            "Domain tailored to client needs (.com / .id / .my.id)",
+            "Initial bug warranty (scaled to project complexity)"
+          ]
+        }
+      },
+      summit: {
+        index: "02",
+        tag: { id: "Pilihan Utama", en: "Recommended" },
+        specs: {
+          id: [
+            "2× sesi analisis & review alur operasional",
+            "5× revisi gratis (tahap pengerjaan)",
+            "Domain sesuai kebutuhan klien + setup hosting awal",
+            "Pelatihan tim & garansi maintenance awal"
+          ],
+          en: [
+            "2× workflow analysis & review sessions",
+            "5× free revisions during build",
+            "Domain tailored to client needs + initial hosting setup",
+            "Team onboarding & initial maintenance warranty"
+          ]
+        }
+      },
+      zenith: {
+        index: "03",
+        tag: { id: "Skala Penuh", en: "Full Scale" },
+        specs: {
+          id: [
+            "Analisis penuh & perancangan arsitektur custom",
+            "Revisi sampai klien setuju (sesuai lingkup disepakati)",
+            "Domain sesuai kebutuhan klien + setup server penuh",
+            "Handover akses penuh & pendampingan prioritas"
+          ],
+          en: [
+            "Full discovery & custom system architecture",
+            "Revisions until client sign-off (within agreed scope)",
+            "Domain tailored to client needs + full server setup",
+            "Full access handover & priority support"
+          ]
+        }
+      }
+    },
+    policies: {
+      id: {
+        title: "Ketentuan Revisi Tambahan, Maintenance & Pembayaran",
+        lead: "Semua biaya di luar paket awal disampaikan di muka agar tidak ada tagihan mendadak setelah website tayang.",
+        extraRevTitle: "Revisi di Luar Kuota Gratis",
+        extraRevNote: "Berlaku jika klien meminta perubahan tambahan di luar kuota gratis (3× di Ridge / 5× di Summit) atau modifikasi fitur baru setelah proyek resmi tayang.",
+        extraRevRates: [
+          { tier: "Ridge", price: "Mulai Rp 75.000", desc: "Per revisi teks, gambar, atau penyesuaian tata letak minor." },
+          { tier: "Summit", price: "Mulai Rp 150.000", desc: "Per revisi penyesuaian tampilan, alur modul, atau tambah seksi baru." },
+          { tier: "Zenith", price: "Mulai Rp 250.000", desc: "Gratis sampai setuju saat pengerjaan; modifikasi fitur baru pasca-rilis menyesuaikan kompleksitas." }
+        ],
+        maintTitle: "Maintenance & Perawatan Berkala",
+        maintNote: "Durasi garansi awal & biaya perawatan lanjutan menyesuaikan tingkat kompleksitas proyek klien (mencakup backup data, monitoring server, update keamanan, dan perbaikan kendala).",
+        maintRates: [
+          { tier: "Ridge", price: "Mulai Rp 150.000 / bln", desc: "Untuk website profil/katalog ringan (backup & cek performa berkala)." },
+          { tier: "Summit", price: "Mulai Rp 300.000 / bln", desc: "Untuk sistem dengan database, dashboard admin, & transaksi aktif." },
+          { tier: "Zenith", price: "Mulai Rp 550.000 / bln", desc: "Untuk sistem kompleks, integrasi API/gateway, multi-cabang, & respon prioritas." }
+        ],
+        paymentTitle: "Skema Pembayaran & Domain",
+        paymentPoints: [
+          "Pembayaran bertahap: DP 50% setelah rancangan disetujui, pelunasan 50% setelah sistem diuji coba dan siap tayang.",
+          "Domain dipilih sesuai kebutuhan klien (.com, .id, .co.id, atau .my.id) dan didaftarkan transparan atas nama usaha Anda.",
+          "Tersedia opsi Surat Penawaran Resmi (PDF) untuk kebutuhan persetujuan manajemen atau atasan."
+        ]
+      },
+      en: {
+        title: "Extra Revisions, Maintenance & Payment Terms",
+        lead: "Every post-scope cost is stated upfront so there are zero surprise invoices after launch.",
+        extraRevTitle: "Additional Revisions Beyond Included Quota",
+        extraRevNote: "Applies when requesting extra edits beyond the free quota (3× Ridge / 5× Summit) or new feature changes after live launch.",
+        extraRevRates: [
+          { tier: "Ridge", price: "From IDR 75,000", desc: "Per minor copy, image, or layout revision." },
+          { tier: "Summit", price: "From IDR 150,000", desc: "Per UI/module workflow update or added section." },
+          { tier: "Zenith", price: "From IDR 250,000", desc: "Free until sign-off during build; post-launch new features scoped by complexity." }
+        ],
+        maintTitle: "Ongoing Maintenance & Care",
+        maintNote: "Warranty duration and optional ongoing maintenance scale with project complexity (backups, uptime monitoring, security updates, troubleshooting).",
+        maintRates: [
+          { tier: "Ridge", price: "From IDR 150,000 / mo", desc: "For lightweight company profiles & static catalogs." },
+          { tier: "Summit", price: "From IDR 300,000 / mo", desc: "For database-backed systems, admin dashboards & active orders." },
+          { tier: "Zenith", price: "From IDR 550,000 / mo", desc: "For complex integrations, payment gateways, multi-branch & priority SLA." }
+        ],
+        paymentTitle: "Payment Milestones & Domain",
+        paymentPoints: [
+          "Staged payment: 50% deposit upon scope approval, 50% balance after testing and launch sign-off.",
+          "Domains are chosen per client needs (.com, .id, .co.id, or .my.id) and registered transparently under your business.",
+          "Official PDF proposal letters are available for management approval."
+        ]
+      }
+    },
+    copy: {
+      id: {
+        title: "Paket & Pricelist Transparan",
+        lead: "Pilih sistem dan level elevasi yang pas dengan tahap usaha Anda—dari pijakan awal (Ridge), operasional utuh (Summit), hingga skala penuh (Zenith). Fitur fleksibel: bisa ditambah atau dikurangi sesuai alur usaha, harga menyesuaikan.",
+        promoBadge: "Promo Early Partner · Khusus 5 Klien Pertama",
+        promoNote: "Harga normal tetap tercantum sebagai acuan nilai sistem. Kuota promo terbatas untuk 5 proyek pertama.",
+        pdfBtn: "Unduh Pricelist (PDF)",
+        featuredBadge: "Pilihan Utama",
+        standardsLabel: "Sudah Termasuk di Paket Ini",
+        featuresLabel: "Fitur Utama",
+        benefitsLabel: "Benefit untuk Usaha",
+        limitationsLabel: "Catatan & Keterbatasan",
+        estimateLabel: "Estimasi pengerjaan",
+        ctaLabel: "Pilih Paket Ini",
+        ctaFeaturedLabel: "Pilih Paket Summit",
+        flexTitle: "Ingin ubah susunan fitur agar pas dengan budget?",
+        flexBody: "Semua tier bersifat modular. Anda dapat mulai dari Ridge lalu naik ke Summit kapan saja, atau menyesuaikan daftar fitur sebelum proyek dimulai.",
+        flexBtn: "Diskusi Custom via WA",
+        aiTitle: "Topping AI untuk Website & Sistem Anda",
+        aiLead: "Tambahkan kecerdasan AI ke salah satu dari 6 sistem di atas—mulai dari CS otomatis 24 jam, asisten rekomendasi paket, hingga analitik omzet langsung dari database.",
+        aiBadge: "Opsional · Bisa Dipasang di Semua Sistem",
+        aiCtaLabel: "Tambah Topping AI",
+        aiApiNoteTitle: "Transparansi Biaya API AI:",
+        aiApiNoteBody: "Biaya di atas adalah setup & integrasi sekali bayar. Untuk trafik ringan tersedia kuota gratis terbatas; untuk trafik chat tinggi, biaya token API bulanan mulai ~Rp 75rb–250rb/bulan sesuai pemakaian (atau memakai akun API milik bisnis Anda)."
+      },
+      en: {
+        title: "Transparent Packages & Pricelist",
+        lead: "Choose the system and elevation that match your business stage—from clean launch (Ridge), complete daily ops (Summit), to full scale (Zenith). Features are modular and price adjusts openly.",
+        promoBadge: "Early Partner Promo · First 5 Clients",
+        promoNote: "Standard pricing stays visible as our scope benchmark. Promo pricing applies to our first 5 projects.",
+        pdfBtn: "Download Pricelist (PDF)",
+        featuredBadge: "Recommended",
+        standardsLabel: "Included in This Tier",
+        featuresLabel: "Core Features",
+        benefitsLabel: "Business Benefits",
+        limitationsLabel: "Honest Trade-Offs",
+        estimateLabel: "Estimated timeline",
+        ctaLabel: "Select This Tier",
+        ctaFeaturedLabel: "Select Summit Tier",
+        flexTitle: "Want to tailor features to your budget?",
+        flexBody: "Every tier is modular. Start on Ridge and upgrade anytime, or add/remove features before kickoff.",
+        flexBtn: "Discuss Custom Scope",
+        aiTitle: "AI Toppings for Your Website & System",
+        aiLead: "Layer AI capabilities onto any of the 6 systems above—from 24/7 Q&A and smart product recommendations to live revenue analytics.",
+        aiBadge: "Optional · Compatible With All 6 Systems",
+        aiCtaLabel: "Add AI Topping",
+        aiApiNoteTitle: "AI API Cost Transparency:",
+        aiApiNoteBody: "Prices above cover one-time setup & integration. Light traffic can run on free quotas; higher chat volume carries pay-as-you-go LLM API usage (~IDR 75k–250k/mo) or connects to your own API key."
+      }
+    },
+    systems: [
+      {
+        id: "company-profile",
+        tabLabel: { id: "Company Profile", en: "Company Profile" },
+        demoName: "Teras Vora Interior",
+        demoUrl: "demos/ruang-karya-interior/index.html",
+        summary: {
+          id: "Untuk usaha jasa, kontraktor, interior, agensi, atau brand lokal yang butuh tampil meyakinkan di Google & WhatsApp.",
+          en: "For service businesses, interior studios, contractors, and local brands that need instant credibility on Google & WhatsApp."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Pijakan Awal", en: "Clean Launch" },
+            normalPrice: "Rp 1.350.000",
+            promoPrice: "Rp 899.000",
+            savings: { id: "Hemat 33%", en: "Save 33%" },
+            estimate: { id: "5–7 hari kerja", en: "5–7 business days" },
+            features: {
+              id: [
+                "Landing page 1–3 bagian utama (Profil, Layanan, Kontak)",
+                "Desain responsif ringan di HP & desktop",
+                "Tombol konsultasi WhatsApp otomatis",
+                "Struktur SEO dasar & preview link sosial media"
+              ],
+              en: [
+                "Clean 1–3 section landing page (About, Services, Contact)",
+                "Fast mobile-first & desktop responsive layout",
+                "Direct WhatsApp inquiry button",
+                "Foundational SEO & social link preview"
+              ]
+            },
+            benefits: {
+              id: [
+                "Link resmi rapi untuk bio IG, Google Maps, dan proposal WA",
+                "Langsung tayang cepat tanpa proses panjang"
+              ],
+              en: [
+                "Credible official link for IG bio, Google Maps & WA quotes",
+                "Fast launch without lengthy production cycles"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum termasuk panel admin edit konten mandiri & galeri multi-halaman",
+                "Perubahan foto/teks di luar 3× revisi dikenakan tarif revisi tambahan"
+              ],
+              en: [
+                "Excludes self-service CMS panel & multi-page portfolio filters",
+                "Edits beyond 3× free revisions follow additional revision rates"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Operasional Utuh", en: "Complete Presence" },
+            normalPrice: "Rp 2.750.000",
+            promoPrice: "Rp 1.890.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            features: {
+              id: [
+                "Website multi-halaman (Beranda, Layanan, Portofolio, Tentang, Kontak)",
+                "Galeri karya/katalog dengan filter kategori rapi",
+                "Formulir leads terstruktur langsung ke WhatsApp & email",
+                "SEO penuh (Sitemap, JSON-LD LocalBusiness, Open Graph)",
+                "Integrasi Google Maps & Google Analytics"
+              ],
+              en: [
+                "Multi-page site (Home, Services, Portfolio, About, Contact)",
+                "Filterable project gallery & service showcase",
+                "Structured inquiry form routed to WhatsApp & email",
+                "Full technical SEO (Sitemap, JSON-LD, Open Graph)",
+                "Google Maps & Google Analytics setup"
+              ]
+            },
+            benefits: {
+              id: [
+                "Menyaring calon klien serius sebelum masuk ke chat WhatsApp",
+                "Lebih mudah ditemukan di pencarian Google area lokal"
+              ],
+              en: [
+                "Pre-qualifies serious clients before they message WhatsApp",
+                "Stronger local Google Search visibility from day one"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum termasuk fitur 2 bahasa (ID/EN) dan kalkulator estimasi interaktif",
+                "Perpanjangan domain & hosting tahun ke-2 mengikuti tarif resmi penyedia"
+              ],
+              en: [
+                "Excludes bilingual ID/EN toggle and interactive price calculator",
+                "Year 2+ domain & hosting renewals follow official registrar rates"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Full Editorial & CMS", en: "Full Editorial & CMS" },
+            normalPrice: "Rp 5.200.000",
+            promoPrice: "Rp 3.650.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Panel Admin (CMS) edit artikel/portofolio sendiri",
+                "Dukungan 2 bahasa (Indonesia & Inggris) penuh",
+                "Kalkulator estimasi biaya / form survei interaktif custom",
+                "Animasi editorial halus & optimasi PageSpeed 95+",
+                "Revisi sampai klien setuju & pendampingan prioritas"
+              ],
+              en: [
+                "Everything in Summit + Admin CMS to edit projects & articles",
+                "Full bilingual support (Indonesian & English)",
+                "Custom interactive quote estimator / booking form",
+                "Editorial motion craft & 95+ PageSpeed tuning",
+                "Revisions until sign-off & priority care"
+              ]
+            },
+            benefits: {
+              id: [
+                "Tim internal bisa update portofolio & promo kapan saja tanpa coding",
+                "Tampil setara agensi/perusahaan besar untuk tender & klien korporat"
+              ],
+              en: [
+                "Your team updates case studies and promos anytime without code",
+                "Agency-grade credibility ready for corporate & tender pitches"
+              ]
+            },
+            limitations: {
+              id: [
+                "Butuh waktu pemetaan konten & aset foto lebih detail di awal",
+                "Kurang efisien jika usaha hanya butuh 1 halaman profil singkat"
+              ],
+              en: [
+                "Requires deeper upfront content & photo prep",
+                "Overkill if your business only needs a quick one-page profile"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: "pos-kasir",
+        tabLabel: { id: "Kasir POS & Stok", en: "POS & Inventory" },
+        demoName: "Kedai Morva POS",
+        demoUrl: "demos/kopi-sanna-pos/index.html",
+        summary: {
+          id: "Aplikasi kasir berbasis web untuk kedai kopi, restoran, bakery, dan toko ritel agar transaksi & stok tercatat otomatis.",
+          en: "Lightweight web POS for coffee shops, bakeries, and retail stores to automate checkout, stock tracking, and daily sales."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Kasir Cepat", en: "Fast Cashier" },
+            normalPrice: "Rp 3.100.000",
+            promoPrice: "Rp 2.150.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            features: {
+              id: [
+                "Layar kasir ringan di HP, tablet, & laptop",
+                "Kategori menu/produk & pencarian cepat",
+                "Hitung total + kembalian otomatis (Tunai & QRIS)",
+                "Rekap riwayat transaksi & total omzet harian"
+              ],
+              en: [
+                "Fast cashier screen on phones, tablets & laptops",
+                "Product categories & instant search",
+                "Automatic change calculation (Cash & QRIS)",
+                "Daily sales summary & transaction log"
+              ]
+            },
+            benefits: {
+              id: [
+                "Antrean kasir jauh lebih cepat tanpa salah hitung manual",
+                "Omzet harian langsung ketahuan rapi di akhir shift"
+              ],
+              en: [
+                "Faster checkout lines with zero manual math errors",
+                "Instant daily revenue totals at closing time"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum termasuk pengurangan stok otomatis & alert stok menipis",
+                "Hanya 1 akun kasir/outlet dan belum ada laporan laba-rugi"
+              ],
+              en: [
+                "No automatic stock deduction or low-stock alerts yet",
+                "Single cashier account/outlet without profit-loss breakdown"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Kasir + Stok Realtime", en: "POS + Live Stock" },
+            normalPrice: "Rp 5.300.000",
+            promoPrice: "Rp 3.650.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            features: {
+              id: [
+                "Semua fitur Ridge + Manajemen stok berkurang otomatis tiap transaksi",
+                "Notifikasi visual stok menipis & menu habis",
+                "Alur QRIS masuk Dashboard Admin realtime + Tunai siap konfirmasi",
+                "Struk digital siap kirim WhatsApp / cetak thermal 58mm",
+                "Dashboard pemilik (omzet, menu terlaris, diskon & pajak)"
+              ],
+              en: [
+                "Everything in Ridge + Auto inventory deduction per sale",
+                "Low-stock & sold-out alerts on cashier screen",
+                "QRIS orders sync live to Owner Dashboard + Cash confirmation",
+                "Digital WhatsApp receipt / 58mm thermal print support",
+                "Owner analytics dashboard (top items, discounts, tax)"
+              ]
+            },
+            benefits: {
+              id: [
+                "Meminimalkan kebocoran stok & selisih kas harian secara nyata",
+                "Pemilik bisa pantau omzet dan sisa stok kapan saja langsung dari HP"
+              ],
+              en: [
+                "Cuts stock leakage and daily register discrepancies drastically",
+                "Monitor live revenue and remaining stock anytime from your phone"
+              ]
+            },
+            limitations: {
+              id: [
+                "Dirancang untuk 1 cabang aktif (belum sinkronisasi multi-cabang)",
+                "Belum mencakup perhitungan resep bahan baku/HPP otomatis"
+              ],
+              en: [
+                "Built for a single active outlet (no multi-branch sync yet)",
+                "Does not include automated raw-ingredient COGS recipes"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Multi-Shift & Skala Bisnis", en: "Multi-Shift & Scale" },
+            normalPrice: "Rp 9.600.000",
+            promoPrice: "Rp 6.750.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "4–6 minggu", en: "4–6 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Multi-kasir, manajemen shift & hak akses peran",
+                "Tracking bahan baku / HPP & laporan laba-rugi bersih",
+                "Export laporan otomatis ke Excel & PDF siap pembukuan",
+                "Dukungan multi-cabang atau integrasi langsung ke Toko Online",
+                "Revisi sampai klien setuju & pendampingan operasional penuh"
+              ],
+              en: [
+                "Everything in Summit + Multi-cashier shifts & role permissions",
+                "Raw material / COGS tracking & net profit-loss reporting",
+                "One-click Excel & PDF financial exports",
+                "Multi-branch support or live Online Store stock sync",
+                "Revisions until sign-off & full operational care"
+              ]
+            },
+            benefits: {
+              id: [
+                "Kontrol penuh keuangan, margin bersih, dan performa tiap shift/cabang",
+                "Siap dipakai ekspansi cabang tanpa ganti aplikasi lagi"
+              ],
+              en: [
+                "Full visibility into net margins and staff/branch performance",
+                "Scale to new branches without migrating software later"
+              ]
+            },
+            limitations: {
+              id: [
+                "Estimasi pengerjaan lebih panjang (4–6 minggu) karena arsitektur kompleks",
+                "Membutuhkan koneksi internet stabil & sesi onboarding karyawan"
+              ],
+              en: [
+                "Longer 4–6 week delivery due to multi-role architecture",
+                "Requires stable shop internet & structured staff onboarding"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: "toko-online",
+        tabLabel: { id: "Toko Online", en: "Online Store" },
+        demoName: "Nuvra Goods",
+        demoUrl: "demos/karsa-goods/index.html",
+        summary: {
+          id: "Etalase e-commerce atas nama brand sendiri agar pembeli dari IG/TikTok checkout langsung tanpa potongan marketplace.",
+          en: "Your own branded online storefront turning IG/TikTok followers into direct buyers without marketplace fees."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Katalog ke WA", en: "Catalog to WA" },
+            normalPrice: "Rp 2.750.000",
+            promoPrice: "Rp 1.890.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            features: {
+              id: [
+                "Etalase produk bersih dengan foto & filter kategori",
+                "Pilihan varian (ukuran, warna, paket) & keranjang belanja",
+                "Checkout otomatis merangkum pesanan ke chat WhatsApp admin",
+                "Tampilan ringan cepat dibuka dari link bio IG/TikTok"
+              ],
+              en: [
+                "Clean product catalog with category filtering",
+                "Variant picker (size, color, bundles) & shopping cart",
+                "Checkout compiles clean order summary straight to WhatsApp",
+                "Ultra-lightweight inside IG/TikTok in-app browsers"
+              ]
+            },
+            benefits: {
+              id: [
+                "Pelanggan tidak perlu tanya harga & varian berulang kali di chat",
+                "Bebas biaya admin marketplace untuk setiap transaksi"
+              ],
+              en: [
+                "Stops repetitive price & variant DMs from buyers",
+                "Keep 100% margin without marketplace commissions"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum ada Dashboard Admin untuk pantau pesanan QRIS & stok otomatis",
+                "Perhitungan ongkir masih dikonfirmasi manual lewat WA"
+              ],
+              en: [
+                "No real-time Admin Dashboard or automated stock updates yet",
+                "Shipping fees are confirmed manually over WhatsApp"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Toko + Dashboard Admin", en: "Store + Admin Hub" },
+            normalPrice: "Rp 5.200.000",
+            promoPrice: "Rp 3.590.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "2–4 minggu", en: "2–4 weeks" },
+            features: {
+              id: [
+                "Semua fitur Ridge + Panel Admin tambah/edit produk, harga & stok mandiri",
+                "Pembayaran QRIS langsung masuk Dashboard Admin realtime (Tunai tetap ke WA)",
+                "Stok berkurang otomatis & kode voucher/diskon promo",
+                "Status pesanan (Diproses, Dikirim, Selesai) + riwayat omzet",
+                "SEO produk & integrasi Meta Pixel / Google Analytics"
+              ],
+              en: [
+                "Everything in Ridge + Admin panel to manage products, pricing & stock",
+                "QRIS orders flow straight to live Admin Dashboard (Cash routes to WA)",
+                "Auto stock updates & promo voucher codes",
+                "Order status tracking (Processing, Shipped, Done) + sales log",
+                "Product SEO & Meta Pixel / Google Analytics ready"
+              ]
+            },
+            benefits: {
+              id: [
+                "Orderan masuk 24 jam tercatat rapi tanpa tenggelam di chat WA",
+                "Mudah dijalankan bersama iklan IG/TikTok karena data produk lengkap"
+              ],
+              en: [
+                "Captures 24/7 orders cleanly without losing track in DMs",
+                "Ad-ready landing experience for IG/TikTok campaigns"
+              ]
+            },
+            limitations: {
+              id: [
+                "Verifikasi bukti QRIS masih dicek di dashboard (belum auto-verifikasi bank)",
+                "Belum termasuk akun login member & hitung ongkir otomatis API ekspedisi"
+              ],
+              en: [
+                "QRIS payments verified inside dashboard (no automatic bank webhook)",
+                "Excludes customer accounts & automated courier shipping API"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Full E-Commerce Otomatis", en: "Full Automated Store" },
+            normalPrice: "Rp 9.600.000",
+            promoPrice: "Rp 6.750.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "4–6 minggu", en: "4–6 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Integrasi Payment Gateway (Midtrans/Xendit: VA, QRIS, E-Wallet)",
+                "Hitung ongkir otomatis multi-ekspedisi (JNE, J&T, SiCepat, dll)",
+                "Akun pelanggan (riwayat belanja, alamat tersimpan, poin/member)",
+                "Notifikasi status pesanan otomatis & laporan penjualan export Excel",
+                "Revisi sampai klien setuju & optimasi performa penuh"
+              ],
+              en: [
+                "Everything in Summit + Payment Gateway (Midtrans/Xendit auto-verify)",
+                "Automated shipping rates (JNE, J&T, SiCepat & more)",
+                "Customer accounts (order history, saved addresses, loyalty)",
+                "Automated order status alerts & Excel sales reports",
+                "Revisions until sign-off & full performance tuning"
+              ]
+            },
+            benefits: {
+              id: [
+                "Transaksi berjalan otomatis dari bayar sampai konfirmasi tanpa klik manual admin",
+                "Mendorong pembelian berulang lewat pengalaman belanja setara brand nasional"
+              ],
+              en: [
+                "Hands-free automated checkout from payment to confirmation",
+                "Boosts repeat orders with a national-brand shopping flow"
+              ]
+            },
+            limitations: {
+              id: [
+                "Biaya transaksi payment gateway (~0,7%–Rp 4rb) mengikuti tarif penyedia resmi",
+                "Butuh legalitas/verifikasi rekening usaha untuk aktivasi payment gateway"
+              ],
+              en: [
+                "Third-party gateway transaction fees apply per payment provider",
+                "Requires business bank/ID verification to activate live gateway"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: "booking",
+        tabLabel: { id: "Booking & Antrean", en: "Booking & Queue" },
+        demoName: "Veralis Booking",
+        demoUrl: "demos/selaras-booking/index.html",
+        summary: {
+          id: "Sistem reservasi jadwal & antrean untuk klinik, salon, barbershop, studio foto, maupun jasa konsultasi.",
+          en: "Online appointment scheduling & queue control for clinics, salons, barbershops, studios, and services."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Reservasi Cepat", en: "Quick Booking" },
+            normalPrice: "Rp 2.650.000",
+            promoPrice: "Rp 1.850.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            features: {
+              id: [
+                "Daftar layanan lengkap dengan durasi & estimasi harga",
+                "Form pilih tanggal, jam, & catatan pelanggan",
+                "Data reservasi langsung tersusun rapi ke WhatsApp resepsionis",
+                "Halaman profil usaha, jam buka, & peta lokasi"
+              ],
+              en: [
+                "Service menu with durations & transparent pricing",
+                "Date, time & customer notes picker",
+                "Formatted booking request routed directly to receptionist WA",
+                "Business profile, hours & map location"
+              ]
+            },
+            benefits: {
+              id: [
+                "Pelanggan langsung kirim format booking lengkap tanpa bolak-balik tanya",
+                "Mengurangi waktu admin membalas chat reservasi dasar"
+              ],
+              en: [
+                "Clients submit complete booking details in one tap",
+                "Cuts front-desk back-and-forth chat time"
+              ]
+            },
+            limitations: {
+              id: [
+                "Slot jam belum terkunci otomatis (admin tetap cek jadwal manual)",
+                "Belum ada pembayaran DP QRIS masuk ke dashboard"
+              ],
+              en: [
+                "Time slots do not auto-lock yet (manual schedule check required)",
+                "No built-in QRIS deposit tracking inside an admin panel"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Anti-Bentrok + Antrean", en: "Conflict-Free Queue" },
+            normalPrice: "Rp 4.700.000",
+            promoPrice: "Rp 3.290.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            features: {
+              id: [
+                "Semua fitur Ridge + Kalender slot anti-bentrok realtime",
+                "Pilihan terapis / dokter / kapster / ruangan spesifik",
+                "Pembayaran DP via QRIS langsung masuk Dashboard Admin (Tunai ke WA)",
+                "Panel antrean live (Menunggu, Dilayani, Selesai) & blokir jam libur",
+                "Rekap kunjungan & pendapatan harian otomatis"
+              ],
+              en: [
+                "Everything in Ridge + Real-time conflict-free slot locking",
+                "Choose specific staff, therapist, stylist, or room",
+                "QRIS deposit flows straight to Admin Dashboard (Cash to WA)",
+                "Live queue board (Waiting, In-Service, Done) + holiday blocking",
+                "Automated daily visit & revenue summary"
+              ]
+            },
+            benefits: {
+              id: [
+                "Menghilangkan jadwal ganda dan menekan angka pelanggan batal mendadak (no-show)",
+                "Tampilan kalender harian membuat kerja tim resepsionis jauh lebih tenang"
+              ],
+              en: [
+                "Eliminates double-bookings and reduces last-minute no-shows via deposits",
+                "Clean daily schedule board keeps front-desk staff stress-free"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum termasuk pengingat otomatis WA (blast/reminder) H-1",
+                "Dirancang untuk 1 lokasi/cabang utama"
+              ],
+              en: [
+                "Excludes automated H-1 WhatsApp reminder blasts",
+                "Scoped for 1 primary clinic/salon location"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Klinik & Multi-Cabang", en: "Clinic & Multi-Branch" },
+            normalPrice: "Rp 8.700.000",
+            promoPrice: "Rp 6.150.000",
+            savings: { id: "Hemat 29%", en: "Save 29%" },
+            estimate: { id: "4–5 minggu", en: "4–5 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Pengingat jadwal otomatis via WhatsApp/Email",
+                "Portal riwayat kunjungan pelanggan & paket membership/sesi",
+                "Fitur reschedule mandiri sesuai aturan batas waktu",
+                "Laporan performa tiap staf, jam tersibuk & multi-cabang",
+                "Revisi sampai klien setuju & pendampingan prioritas"
+              ],
+              en: [
+                "Everything in Summit + Automated WhatsApp/Email reminders",
+                "Client visit history portal & multi-session packages",
+                "Self-service rescheduling with configurable cutoff rules",
+                "Staff utilization analytics, peak-hour reports & multi-branch",
+                "Revisions until sign-off & priority care"
+              ]
+            },
+            benefits: {
+              id: [
+                "Pelanggan lama lebih sering datang kembali berkat pengingat & riwayat rapi",
+                "Pemilik mudah menilai jam ramai dan performa masing-masing staf"
+              ],
+              en: [
+                "Higher repeat visits through automated reminders & history",
+                "Clear analytics on peak demand and individual staff output"
+              ]
+            },
+            limitations: {
+              id: [
+                "Layanan kirim WA otomatis pihak ketiga memerlukan biaya langganan gateway terpisah",
+                "Membutuhkan pemetaan aturan jadwal staf yang rinci di awal"
+              ],
+              en: [
+                "Automated WhatsApp gateway requires a separate provider plan",
+                "Needs detailed upfront mapping of staff shifts & cutoff policies"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: "live-tracking",
+        tabLabel: { id: "Live Tracking Servis", en: "Live Service Tracking" },
+        demoName: "Garasi Raka",
+        demoUrl: "demos/garasi-raka-tracking/index.html",
+        summary: {
+          id: "Halaman cek status nota realtime untuk bengkel, servis HP/laptop, laundry, percetakan, maupun konveksi.",
+          en: "Real-time job & ticket status tracker for repair workshops, laundries, print shops, and garment makers."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Cek Nota Mandiri", en: "Ticket Lookup" },
+            normalPrice: "Rp 2.500.000",
+            promoPrice: "Rp 1.750.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            features: {
+              id: [
+                "Halaman cek status menggunakan kode nota / plat nomor",
+                "Progress bar tahapan pengerjaan (Diterima → Dikerjakan → Siap Ambil)",
+                "Panel admin sederhana untuk input & update status nota",
+                "Tombol hubungi teknisi/admin via WhatsApp"
+              ],
+              en: [
+                "Public status lookup via ticket code or plate number",
+                "Visual stage tracker (Received → In Progress → Ready)",
+                "Simple admin screen to create & update ticket stages",
+                "Direct WhatsApp contact button per ticket"
+              ]
+            },
+            benefits: {
+              id: [
+                "Mengurangi puluhan chat 'udah jadi belum?' dari pelanggan setiap hari",
+                "Usaha servis/produksi langsung terlihat modern dan terpercaya"
+              ],
+              en: [
+                "Cuts repetitive 'is it ready yet?' messages every single day",
+                "Elevates workshop or print-shop trust immediately"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum ada upload foto bukti pengerjaan & rincian biaya tambahan (sparepart)",
+                "Pelanggan perlu mengecek link sendiri (belum auto-notif)"
+              ],
+              en: [
+                "No progress photo uploads or itemized extra-part billing yet",
+                "Customers check status manually via link (no auto alerts)"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Nota QR + Foto Progres", en: "QR Ticket + Photos" },
+            normalPrice: "Rp 4.400.000",
+            promoPrice: "Rp 3.090.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            features: {
+              id: [
+                "Semua fitur Ridge + Upload foto kondisi awal & progres pengerjaan",
+                "Rincian estimasi biaya jasa/sparepart + persetujuan pelanggan",
+                "Cetak nota QR Code (pelanggan tinggal scan untuk cek progres)",
+                "Pembayaran QRIS tercatat di Dashboard Admin + rekap pendapatan",
+                "Tombol kirim link update ke WhatsApp pelanggan dalam 1 klik"
+              ],
+              en: [
+                "Everything in Ridge + Before/during progress photo uploads",
+                "Itemized parts/labor estimate + customer approval step",
+                "Printable QR ticket so customers scan to track progress",
+                "QRIS payment logging inside Admin Dashboard + revenue log",
+                "One-click WhatsApp status-link sender for staff"
+              ]
+            },
+            benefits: {
+              id: [
+                "Menghindari salah paham soal biaya tambahan & kondisi barang saat masuk",
+                "Mempercepat pengambilan barang jadi sehingga gudang tidak menumpuk"
+              ],
+              en: [
+                "Prevents disputes over extra parts or pre-existing damage",
+                "Speeds up customer pickups so finished items don't pile up"
+              ]
+            },
+            limitations: {
+              id: [
+                "Kirim update WA dilakukan 1 klik oleh admin (belum otomatis penuh oleh bot)",
+                "Belum mencakup manajemen stok gudang sparepart otomatis"
+              ],
+              en: [
+                "WA updates are 1-click staff-triggered (not fully automated bot)",
+                "Does not include automated spare-part warehouse stock"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Workshop & Produksi Penuh", en: "Full Workshop Ops" },
+            normalPrice: "Rp 8.200.000",
+            promoPrice: "Rp 5.750.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "4–5 minggu", en: "4–5 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Multi-teknisi & penugasan kerja (job assignment)",
+                "Sinkronisasi stok sparepart/bahan baku otomatis saat dipakai",
+                "Notifikasi otomatis ke WA pelanggan tiap status berubah",
+                "Riwayat servis per pelanggan/kendaraan + klaim garansi digital",
+                "Laporan performa teknisi, SLA waktu kerja & export Excel/PDF"
+              ],
+              en: [
+                "Everything in Summit + Multi-technician job assignments",
+                "Auto spare-part/material stock deduction per ticket",
+                "Automated WhatsApp alerts on every stage change",
+                "Customer/vehicle service history + digital warranty log",
+                "Technician SLA reports & Excel/PDF exports"
+              ]
+            },
+            benefits: {
+              id: [
+                "Operasional bengkel/konveksi skala besar terpantau end-to-end tanpa kertas",
+                "Meningkatkan retensi lewat riwayat garansi & servis berkala"
+              ],
+              en: [
+                "End-to-end paperless control for high-volume workshops",
+                "Boosts retention with digital warranty & service records"
+              ]
+            },
+            limitations: {
+              id: [
+                "Membutuhkan langganan gateway WA pihak ketiga untuk notifikasi otomatis",
+                "Estimasi pengerjaan 4–5 minggu termasuk pelatihan teknisi & admin"
+              ],
+              en: [
+                "Automated WhatsApp alerts require a third-party WA gateway",
+                "4–5 week build window including technician & admin training"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: "katering-proposal",
+        tabLabel: { id: "Katering & Proposal PDF", en: "Catering & PDF Quote" },
+        demoName: "Dapur Nusa Catering",
+        demoUrl: "demos/dapur-nusa-catering/index.html",
+        summary: {
+          id: "Sistem susun paket, hitung harga otomatis sesuai jumlah porsi/tamu, hingga cetak proposal penawaran PDF.",
+          en: "Interactive package builder with live guest-count pricing and instant downloadable PDF proposals."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Kalkulator Paket", en: "Quote Builder" },
+            normalPrice: "Rp 2.650.000",
+            promoPrice: "Rp 1.850.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            features: {
+              id: [
+                "Katalog paket katering / event lengkap dengan foto menu",
+                "Kalkulator estimasi harga otomatis berdasarkan jumlah porsi",
+                "Pilihan tanggal acara & ringkasan order langsung ke WhatsApp",
+                "Desain rapi mudah dibuka oleh panitia acara/kantor di HP"
+              ],
+              en: [
+                "Visual catering/event menu packages with real food photos",
+                "Automatic total estimator based on portion/guest count",
+                "Event date picker & formatted quote sent to WhatsApp",
+                "Mobile-ready layout for corporate & event committees"
+              ]
+            },
+            benefits: {
+              id: [
+                "Calon klien bisa simulasi budget sendiri sebelum menghubungi admin",
+                "Menghemat waktu admin menghitung ulang penawaran berulang kali"
+              ],
+              en: [
+                "Clients self-calculate event budgets before messaging",
+                "Saves hours of repetitive manual quote math"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum ada fitur unduh Proposal Penawaran PDF bermerek otomatis",
+                "Belum ada Dashboard Admin untuk pantau DP & jadwal masak"
+              ],
+              en: [
+                "No branded auto-generated PDF proposal download yet",
+                "No Admin Dashboard for deposit & kitchen-date tracking"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Proposal PDF + Diskon Grosir", en: "PDF Quote + Volume Tiers" },
+            normalPrice: "Rp 4.700.000",
+            promoPrice: "Rp 3.290.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            features: {
+              id: [
+                "Semua fitur Ridge + Generator Proposal Penawaran PDF bermerek 1 klik",
+                "Diskon grosir otomatis (misal 100+ porsi hemat 5%, 250+ hemat 10%)",
+                "Pembayaran DP via QRIS masuk Dashboard Admin realtime (Tunai ke WA)",
+                "Panel Admin kelola menu, harga porsi, & kalender jadwal acara",
+                "Cocok untuk pengajuan ke HRD kantor, kampus, maupun wedding"
+              ],
+              en: [
+                "Everything in Ridge + 1-click branded PDF Proposal generator",
+                "Automatic volume tier discounts (100+ / 250+ portions)",
+                "QRIS deposit flows to live Admin Dashboard (Cash to WA)",
+                "Admin panel for menus, per-portion pricing & event dates",
+                "Tailored for corporate HR, campus & wedding approvals"
+              ]
+            },
+            benefits: {
+              id: [
+                "Panitia kantor/acara langsung punya file PDF rapi untuk diajukan ke atasan",
+                "Menutup deal katering besar jauh lebih cepat dibanding kirim teks WA biasa"
+              ],
+              en: [
+                "Event organizers get an instant formal PDF for boss approval",
+                "Closes larger catering deals far faster than plain text chats"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum mencakup pembagian tugas dapur (kitchen sheet) & surat jalan kurir",
+                "Pembayaran pelunasan akhir tetap dicatat manual oleh admin"
+              ],
+              en: [
+                "Excludes automated kitchen prep sheets & delivery manifests",
+                "Final balance settlements are updated manually by admin"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Katering & EO Skala Besar", en: "Full Catering Ops" },
+            normalPrice: "Rp 8.600.000",
+            promoPrice: "Rp 6.050.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "4–5 minggu", en: "4–5 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Kustomisasi susun menu bebas (custom prasmanan/box)",
+                "Invoice resmi + kwitansi DP/pelunasan otomatis & payment gateway",
+                "Kalender kapasitas harian dapur (auto-tutup tanggal jika kuota penuh)",
+                "Rekap belanja bahan, jadwal pengiriman & laporan margin per acara",
+                "Revisi sampai klien setuju & pendampingan operasional penuh"
+              ],
+              en: [
+                "Everything in Summit + Build-your-own custom buffet/box menus",
+                "Automated invoices, deposit/balance receipts & payment gateway",
+                "Daily kitchen capacity calendar (auto-closes full dates)",
+                "Prep sheets, delivery schedules & per-event margin analytics",
+                "Revisions until sign-off & full operational care"
+              ]
+            },
+            benefits: {
+              id: [
+                "Mencegah overbooking di musim ramai & menjaga profit setiap event",
+                "Seluruh dokumen penawaran, invoice, hingga jadwal dapur satu pintu"
+              ],
+              en: [
+                "Prevents peak-season overbooking and protects event margins",
+                "Unifies quotes, invoices, and kitchen schedules in one hub"
+              ]
+            },
+            limitations: {
+              id: [
+                "Butuh penyusunan daftar komponen menu & kapasitas dapur detail di awal",
+                "Estimasi pengerjaan 4–5 minggu agar kalkulasi & PDF teruji penuh"
+              ],
+              en: [
+                "Requires detailed upfront menu components & kitchen limits",
+                "4–5 week build timeline to test all pricing & PDF edge cases"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    aiAddons: [
+      {
+        id: "horizon",
+        name: "Horizon",
+        featured: false,
+        level: { id: "CS Otomatis 24 Jam", en: "24/7 Automated Q&A" },
+        normalPrice: "+ Rp 600.000",
+        promoPrice: "+ Rp 450.000",
+        savings: { id: "Hemat 25%", en: "Save 25%" },
+        features: {
+          id: [
+            "Widget chat AI 24 jam tertanam langsung di website Anda",
+            "Dilatih dari info usaha, daftar harga, jam buka & FAQ Anda",
+            "Otomatis mengarahkan ke WhatsApp admin jika butuh bantuan manusia"
+          ],
+          en: [
+            "24/7 AI chat widget embedded cleanly inside your website",
+            "Trained on your services, pricing, hours & FAQ knowledge",
+            "Hands off seamlessly to WhatsApp when human help is needed"
+          ]
+        },
+        benefits: {
+          id: [
+            "Pengunjung tengah malam tetap langsung dilayani tanpa menunggu pagi",
+            "Mengurangi pertanyaan berulang yang menghabiskan waktu admin"
+          ],
+          en: [
+            "Late-night visitors get instant answers instead of bouncing",
+            "Eliminates repetitive basic questions for your admin"
+          ]
+        },
+        limitations: {
+          id: [
+            "Hanya menjawab informasi statis (belum bisa cek stok atau slot jadwal realtime)"
+          ],
+          en: [
+            "Answers static business info only (cannot check live stock or slots)"
+          ]
+        }
+      },
+      {
+        id: "orbit",
+        name: "Orbit",
+        featured: true,
+        level: { id: "Asisten Penjualan AI", en: "AI Sales Assistant" },
+        normalPrice: "+ Rp 1.500.000",
+        promoPrice: "+ Rp 1.150.000",
+        savings: { id: "Hemat 23%", en: "Save 23%" },
+        features: {
+          id: [
+            "Semua fitur Horizon + Asisten Penjualan AI interaktif",
+            "Bantu rekomendasikan produk/paket sesuai budget & kebutuhan pembeli",
+            "Mengumpulkan detail pesanan lalu otomatis mengisi keranjang/form WA"
+          ],
+          en: [
+            "Everything in Horizon + Interactive AI Sales Assistant",
+            "Recommends matching products or packages based on buyer budget",
+            "Captures order details and pre-fills the cart or WhatsApp summary"
+          ]
+        },
+        benefits: {
+          id: [
+            "Mempercepat pelanggan yang bingung memilih varian/paket agar segera checkout",
+            "Menaikkan nilai rata-rata order lewat rekomendasi paket yang tepat"
+          ],
+          en: [
+            "Guides undecided shoppers straight to checkout faster",
+            "Lifts average order size through tailored bundle suggestions"
+          ]
+        },
+        limitations: {
+          id: [
+            "Data katalog/menu perlu diperbarui jika ada perubahan harga besar",
+            "Memakai kuota API AI sesuai volume percakapan bulanan"
+          ],
+          en: [
+            "Catalog context needs syncing after major price/menu changes",
+            "Uses monthly AI API quota proportional to chat volume"
+          ]
+        }
+      },
+      {
+        id: "cosmos",
+        name: "Cosmos",
+        featured: false,
+        level: { id: "AI Agent & Analitik Bisnis", en: "AI Agent & Insights" },
+        normalPrice: "+ Rp 3.200.000",
+        promoPrice: "+ Rp 2.400.000",
+        savings: { id: "Hemat 25%", en: "Save 25%" },
+        features: {
+          id: [
+            "Semua fitur Orbit + Terhubung langsung ke database stok/jadwal realtime",
+            "Asisten pemilik di Dashboard Admin (tanya omzet, stok kritis, menu terlaris)",
+            "Opsi integrasi auto-reply cerdas ke WhatsApp bisnis"
+          ],
+          en: [
+            "Everything in Orbit + Live database connection for stock & slots",
+            "Owner AI Copilot inside Admin Dashboard (ask sales, stock & trends)",
+            "Optional smart WhatsApp Business auto-reply integration"
+          ]
+        },
+        benefits: {
+          id: [
+            "Pemilik bisnis langsung dapat ringkasan performa tanpa bongkar tabel Excel",
+            "Pelanggan bisa cek ketersediaan barang/slot langsung dari percakapan AI"
+          ],
+          en: [
+            "Instant business insights without digging through spreadsheets",
+            "Buyers verify live availability right inside the AI chat"
+          ]
+        },
+        limitations: {
+          id: [
+            "Membutuhkan biaya server & API bulanan sesuai trafik dan waktu integrasi +1–2 minggu"
+          ],
+          en: [
+            "Requires monthly server/API costs based on traffic plus 1–2 extra weeks"
+          ]
+        }
+      }
+    ]
+  },
+
+  teamMembers: [
+    {
+      name: "Vin Emerald Khalif",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/vin-emerald.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Rafif Arga Pratama",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/rafif-arga.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Muhammad Rafa Alraiza",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/muhammad-rafa.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Ikraam Alwahid Setyowibowo",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/ikraam-alwahid.webp?v=20261211",
+      width: 480,
+      height: 640
+    },
+    {
+      name: "Alfien Satria Arya Putra",
+      role: { id: "Tim Inti RootUp", en: "RootUp Core Team" },
+      school: "SMK Telkom Purwokerto",
+      photo: "assets/images/team/alfien-satria.webp?v=20261211",
+      width: 480,
+      height: 640
     }
   ],
 
