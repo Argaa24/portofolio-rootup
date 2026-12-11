@@ -4279,3 +4279,772 @@ body.drawer-open .site-header {
     padding: 1.15rem;
   }
 }
+
+/* ==========================================================================
+   Elevation Pricelist & AI Topping — Swiss Architectural Editorial Ledger
+   Option 1 Matte Elevation: Warm Stone (#EAE5DA) → Forest (#20362D) → Espresso (#1B1917)
+   ========================================================================== */
+.pricing-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.pricing-head-copy {
+  max-width: 68ch;
+}
+
+.pricing-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pricing-ai-meta {
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(28, 27, 25, 0.24);
+}
+
+.pricing-promo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.95rem 0;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid rgba(28, 27, 25, 0.22);
+  border-bottom: 1px solid rgba(28, 27, 25, 0.22);
+}
+
+.pricing-promo-label {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pricing-promo-note {
+  font-size: var(--text-small);
+  color: var(--ink-secondary);
+}
+
+.pricing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(28, 27, 25, 0.18);
+}
+
+.pricing-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.65rem 1.15rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.pricing-tab-num {
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-tab:hover {
+  color: var(--ink-primary);
+  background: rgba(28, 27, 25, 0.04);
+}
+
+.pricing-tab:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: -2px;
+}
+
+.pricing-tab.is-active {
+  color: var(--ink-primary);
+  border-bottom-color: var(--ink-primary);
+  background: rgba(28, 27, 25, 0.045);
+}
+
+.pricing-tab.is-active .pricing-tab-num {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.pricing-system-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.pricing-system-summary {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+/* Connected 3-Column Monolithic Ledger (Zero Glow, Zero Floating Shadow) */
+.pricing-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid rgba(28, 27, 25, 0.24);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #EAE5DA;
+}
+
+.pricing-col {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem 1.85rem;
+  min-width: 0;
+}
+
+.pricing-col + .pricing-col {
+  border-left: 1px solid rgba(28, 27, 25, 0.2);
+}
+
+/* 01 — Ridge / Horizon: Matte Warm Stone */
+.pricing-col--ridge {
+  background: #EAE5DA;
+  color: #1C1B19;
+}
+
+/* 02 — Summit / Orbit: Matte Deep Forest Green (Focal Column) */
+.pricing-col--summit {
+  background: #20362D;
+  color: #F8F7F4;
+  border-left-color: rgba(248, 247, 244, 0.14);
+}
+
+/* 03 — Zenith / Cosmos: Matte Deep Espresso + Flat Warm Sand Accent */
+.pricing-col--zenith {
+  background: #1B1917;
+  color: #F8F7F4;
+  border-left-color: rgba(248, 247, 244, 0.12);
+}
+
+.pricing-col-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 1.45rem;
+}
+
+.pricing-col-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-col--ridge .pricing-col-index {
+  color: #4D4942;
+}
+
+.pricing-col--summit .pricing-col-index {
+  color: #D7E7DF;
+}
+
+.pricing-col--summit .pricing-col-index::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #C9B58C;
+  flex-shrink: 0;
+}
+
+.pricing-col--zenith .pricing-col-index {
+  color: #C9B58C;
+}
+
+.pricing-index-slash {
+  opacity: 0.45;
+}
+
+.pricing-tier-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.pricing-tier-level {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.pricing-col--ridge .pricing-tier-level {
+  color: #20362D;
+}
+
+.pricing-col--summit .pricing-tier-level {
+  color: #C7D6CE;
+}
+
+.pricing-col--zenith .pricing-tier-level {
+  color: #C9B58C;
+}
+
+.pricing-price-box {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pricing-price-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-price-normal {
+  text-decoration: line-through;
+  opacity: 0.68;
+}
+
+.pricing-price-sep {
+  opacity: 0.4;
+}
+
+.pricing-save-text {
+  font-weight: 700;
+}
+
+.pricing-col--ridge .pricing-save-text {
+  color: #20362D;
+}
+
+.pricing-col--summit .pricing-save-text {
+  color: #D7E7DF;
+}
+
+.pricing-col--zenith .pricing-save-text {
+  color: #C9B58C;
+}
+
+.pricing-price-main {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: inherit;
+}
+
+.pricing-estimate {
+  margin-top: 0.25rem;
+  font-size: var(--text-small);
+}
+
+.pricing-col--ridge .pricing-estimate {
+  color: #4D4942;
+}
+
+.pricing-col--summit .pricing-estimate {
+  color: #B8CBC1;
+}
+
+.pricing-col--zenith .pricing-estimate {
+  color: #B5B1AA;
+}
+
+/* Hairline Ledger Sections inside each column (Zero Nested Boxes) */
+.pricing-section {
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(28, 27, 25, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pricing-col--summit .pricing-section {
+  border-top-color: rgba(248, 247, 244, 0.16);
+}
+
+.pricing-col--zenith .pricing-section {
+  border-top-color: rgba(248, 247, 244, 0.14);
+}
+
+.pricing-section-label {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pricing-col--ridge .pricing-section-label {
+  color: #1C1B19;
+}
+
+.pricing-col--summit .pricing-section-label {
+  color: #F8F7F4;
+}
+
+.pricing-col--zenith .pricing-section-label {
+  color: #C9B58C;
+}
+
+.pricing-section--limits .pricing-section-label {
+  opacity: 0.78;
+}
+
+.pricing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pricing-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.pricing-col--ridge .pricing-list li {
+  color: #36332E;
+}
+
+.pricing-col--summit .pricing-list li {
+  color: #E4ECE7;
+}
+
+.pricing-col--zenith .pricing-list li {
+  color: #E2E0DB;
+}
+
+.pricing-col--ridge .pricing-list--limits li {
+  color: #4D4942;
+}
+
+.pricing-col--summit .pricing-list--limits li {
+  color: #B8CBC1;
+}
+
+.pricing-col--zenith .pricing-list--limits li {
+  color: #B5B1AA;
+}
+
+.pricing-list--specs li::before {
+  content: "+";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+}
+
+.pricing-list--features li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.65;
+}
+
+.pricing-list--benefits li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.75;
+}
+
+.pricing-list--limits li::before {
+  content: "·";
+  position: absolute;
+  left: 0.25rem;
+  top: 0;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.pricing-col--ridge .pricing-list--specs li::before {
+  color: #20362D;
+}
+
+.pricing-col--summit .pricing-list--specs li::before {
+  color: #C9B58C;
+}
+
+.pricing-col--zenith .pricing-list--specs li::before {
+  color: #C9B58C;
+}
+
+.pricing-col-foot {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+/* Rectangular Architectural Buttons (4px radius, >= 48px touch target) */
+.pricing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+.pricing-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pricing-btn--ridge {
+  background: transparent;
+  color: #1C1B19;
+  border: 1px solid #1C1B19;
+}
+
+.pricing-btn--ridge:hover {
+  background: #1C1B19;
+  color: #F8F7F4;
+}
+
+.pricing-btn--summit {
+  background: #F8F7F4;
+  color: #1C1B19;
+  border: 1px solid #F8F7F4;
+}
+
+.pricing-btn--summit:hover {
+  background: #EAE5DA;
+  border-color: #EAE5DA;
+  color: #1C1B19;
+}
+
+.pricing-btn--zenith {
+  background: #C9B58C;
+  color: #1B1917;
+  border: 1px solid #C9B58C;
+}
+
+.pricing-btn--zenith:hover {
+  background: #D8C7A3;
+  border-color: #D8C7A3;
+  color: #1B1917;
+}
+
+.pricing-btn--dark {
+  width: auto;
+  background: #1C1B19;
+  color: #F8F7F4;
+  border: 1px solid #1C1B19;
+}
+
+.pricing-btn--dark:hover {
+  background: #20362D;
+  border-color: #20362D;
+  color: #F8F7F4;
+}
+
+/* Policies & Terms Architectural Ledger (Extra Revisions, Maintenance, Payment) */
+.pricing-policies {
+  margin-top: 2.25rem;
+  border: 1px solid rgba(28, 27, 25, 0.22);
+  border-radius: 6px;
+  background: #F8F7F4;
+  overflow: hidden;
+}
+
+.pricing-policies-head {
+  padding: 1.5rem 1.75rem 1.35rem;
+  border-bottom: 1px solid rgba(28, 27, 25, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.pricing-policies-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+}
+
+.pricing-policies-lead {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.pricing-policies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.policy-cell {
+  padding: 1.5rem 1.75rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.policy-cell + .policy-cell {
+  border-left: 1px solid rgba(28, 27, 25, 0.16);
+}
+
+.policy-cell-index {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.policy-cell-note {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.policy-rate-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+
+.policy-rate-row {
+  padding: 0.7rem 0;
+  border-top: 1px solid rgba(28, 27, 25, 0.12);
+}
+
+.policy-rate-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.policy-rate-tier {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.policy-rate-price {
+  font-size: var(--text-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.policy-rate-desc {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.policy-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.policy-points li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.policy-points li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+}
+
+.policy-flex-box {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(28, 27, 25, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.policy-flex-title {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.policy-flex-body {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.policy-flex-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+}
+
+.policy-flex-actions .pricing-btn {
+  width: 100%;
+}
+
+.pricing-api-note {
+  margin-top: 1.5rem;
+  padding: 1.05rem 1.35rem;
+  border-radius: 6px;
+  background: #F8F7F4;
+  border: 1px solid rgba(28, 27, 25, 0.18);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.pricing-api-note strong {
+  color: var(--ink-primary);
+}
+
+@media (max-width: 1024px) {
+  .pricing-ledger {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .pricing-col + .pricing-col {
+    border-left: 0;
+    border-top: 1px solid rgba(28, 27, 25, 0.22);
+  }
+
+  .pricing-policies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-cell + .policy-cell {
+    border-left: 0;
+    border-top: 1px solid rgba(28, 27, 25, 0.16);
+  }
+}
+
+@media (max-width: 640px) {
+  .pricing-head-actions {
+    width: 100%;
+  }
+
+  .pricing-head-actions .pricing-btn--dark {
+    width: 100%;
+  }
+
+  .pricing-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 0;
+    border-top: 1px solid rgba(28, 27, 25, 0.18);
+    border-left: 1px solid rgba(28, 27, 25, 0.18);
+  }
+
+  .pricing-tab {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0.65rem 0.65rem;
+    margin-bottom: 0;
+    border-right: 1px solid rgba(28, 27, 25, 0.18);
+    border-bottom: 1px solid rgba(28, 27, 25, 0.18);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .pricing-tab.is-active {
+    background: #1C1B19;
+    color: #F8F7F4;
+    border-bottom-color: #1C1B19;
+  }
+
+  .pricing-tab.is-active .pricing-tab-num {
+    color: #C9B58C;
+  }
+
+  .pricing-col {
+    padding: 1.55rem 1.25rem 1.45rem;
+  }
+
+  .pricing-policies-head,
+  .policy-cell {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-tab,
+  .pricing-btn {
+    transition: none;
+  }
+}
