@@ -35,18 +35,18 @@ window.ROOTUP_DATA = {
   i18n: {
     id: {
       meta: {
-        homeTitle: "RootUp — Jasa Website, Kasir POS & Sistem Custom UMKM",
-        homeDesc: "Tim RootUp Purwokerto membangun website company profile, sistem kasir POS, booking, dan toko online custom yang rapi untuk UMKM serta toko lokal Indonesia.",
-        aboutTitle: "Tentang Tim RootUp Purwokerto — Partner Digital UMKM",
-        aboutDesc: "Kenali tim 5 siswa SMK Telkom Purwokerto di balik RootUp yang merancang website company profile, kasir POS, dan sistem bisnis custom praktis untuk UMKM.",
-        servicesTitle: "Solusi Website, Kasir POS & Toko Online Custom | RootUp",
-        servicesDesc: "Layanan pembuatan company profile, sistem kasir POS & stok, toko online e-commerce, serta sistem booking custom yang menyesuaikan alur nyata usaha UMKM Anda.",
-        projectsTitle: "Demo & Showcase Sistem Website UMKM Custom | RootUp",
-        projectsDesc: "Jelajahi live demo interaktif sistem kasir POS, company profile, toko online lokal, booking antrean, dan layanan website custom sesuai kebutuhan usaha Anda.",
-        detailTitle: "Detail Studi Kasus & Fitur Sistem Custom UMKM | RootUp",
-        detailDesc: "Pelajari rincian fitur, alur operasional, tantangan bisnis, dan pratinjau antarmuka sistem website custom rancangan RootUp untuk mendukung pertumbuhan UMKM.",
+        homeTitle: "RootUp | Jasa Website, Kasir POS & Sistem Custom UMKM",
+        homeDesc: "Tim RootUp Purwokerto membuat website company profile, sistem kasir POS, booking, dan toko online custom untuk UMKM dan toko lokal.",
+        aboutTitle: "Tentang Tim RootUp Purwokerto | Pengembang Web UMKM",
+        aboutDesc: "Kenali 5 siswa SMK Telkom Purwokerto di balik RootUp yang membuat company profile, kasir POS, dan sistem operasional custom untuk UMKM.",
+        servicesTitle: "Layanan Website, Kasir POS & Toko Online Custom | RootUp",
+        servicesDesc: "Daftar layanan dan pricelist pembuatan company profile, sistem kasir POS & stok, toko online, dan sistem booking custom dari RootUp.",
+        projectsTitle: "Live Demo & Contoh Sistem Website UMKM | RootUp",
+        projectsDesc: "Coba langsung demo interaktif sistem kasir POS, company profile, toko online, booking antrean, tracking servis, dan kalkulator katering buatan RootUp.",
+        detailTitle: "Rincian Fitur & Alur Sistem Custom UMKM | RootUp",
+        detailDesc: "Lihat rincian fitur, alur kerja harian, dan pratinjau antarmuka sistem website custom buatan tim RootUp untuk kebutuhan UMKM.",
         contactTitle: "Konsultasi Gratis Website & Sistem Bisnis UMKM | RootUp",
-        contactDesc: "Diskusikan kebutuhan website company profile, kasir POS, booking, atau toko online usaha Anda gratis via WhatsApp atau formulir singkat bersama tim RootUp."
+        contactDesc: "Diskusikan kebutuhan company profile, kasir POS, booking, atau toko online usaha Anda gratis lewat WhatsApp atau formulir singkat bersama tim RootUp."
       },
       nav: {
         skip: "Lewati ke konten utama",
@@ -62,7 +62,7 @@ window.ROOTUP_DATA = {
       hero: {
         kicker: "Partner Digital Khusus UMKM & Toko",
         title: "Website & sistem custom untuk usaha lokal.",
-        desc: "Tim 5 siswa SMK Telkom Purwokerto — bangun company profile, kasir, toko online & sistem booking.",
+        desc: "Website company profile, kasir POS, toko online, dan sistem booking yang meringankan kerja admin harian. Berbasis di Purwokerto.",
         ctaPrimary: "Lihat Demo Sistem",
         ctaSecondary: "Konsultasi via WA",
         fact1Label: "Fokus Utama",
@@ -117,212 +117,212 @@ window.ROOTUP_DATA = {
       },
       solutionsSection: {
         kicker: "01 / Solusi Sesuai Tahap Usaha",
-        title: "Pilih sistem yang paling mendesak untuk usaha Anda saat ini.",
-        lead: "Tidak perlu langsung membeli semua fitur sekaligus. Setiap solusi dirancang untuk menyelesaikan masalah nyata pemilik toko dan UMKM.",
-        cta: "Lihat solusi & pricelist",
-        calloutTitle: "Harga menyesuaikan kebutuhan, bukan paket kaku.",
-        calloutDesc: "Anda bisa mulai dari satu sistem inti dulu (misalnya Company Profile atau Kasir), lalu tambah fitur kapan saja saat usaha makin berkembang.",
+        title: "Mulai dari sistem yang paling dibutuhkan usaha Anda hari ini.",
+        lead: "Anda bisa memilih satu sistem dulu sesuai kendala harian toko, lalu menambahkan modul lain saat usaha bertambah besar.",
+        cta: "Lihat layanan & pricelist",
+        calloutTitle: "Harga mengikuti fitur yang Anda pilih.",
+        calloutDesc: "Mulai dari satu sistem inti seperti Company Profile atau Kasir, lalu tambah fitur lain kapan saja sesuai kebutuhan.",
         calloutBtn: "Tanya Estimasi via WA",
         estimateLabel: "Estimasi:",
-        benefitLabel: "Dampak untuk Usaha"
+        benefitLabel: "Manfaat untuk Usaha"
       },
       projectsSection: {
-        kicker: "02 / Showcase & Demo Sistem",
-        title: "Lihat gambaran nyata sebelum Anda memutuskan bekerja sama.",
-        lead: "Empat contoh demo hidup dengan karakter desain berbeda sesuai industrinya, ditambah layanan custom website yang dirancang khusus mengikuti kebutuhan usaha Anda.",
-        cta: "Lihat semua showcase",
+        kicker: "02 / Contoh & Demo Sistem",
+        title: "Coba dulu contoh sistemnya sebelum Anda memutuskan.",
+        lead: "Enam demo interaktif untuk jenis usaha berbeda, ditambah layanan pembuatan website custom sesuai alur toko Anda.",
+        cta: "Lihat semua demo",
         readCase: "Lihat Detail Fitur",
         openDemo: "Buka Demo Live",
         discussCustom: "Diskusikan via WA",
-        photoDisclaimer: "*Disclaimer: Seluruh nama brand demo, foto menu, ruangan, dan produk pada showcase bersifat fiktif/ilustrasi untuk pratinjau sistem."
+        photoDisclaimer: "*Catatan: Seluruh nama brand demo, foto menu, ruangan, dan produk di halaman ini adalah contoh ilustrasi untuk uji coba sistem."
       },
       whySection: {
         kicker: "03 / Kenapa Sistem Custom?",
-        title: "Aplikasi yang menyesuaikan cara kerja toko Anda, bukan sebaliknya.",
-        statement: "Banyak pemilik toko kecewa dengan template atau aplikasi langganan karena fiturnya kaku, membingungkan kasir, atau banyak menu yang tidak terpakai.",
-        body: "Sebagai tim startup yang fokus di jasa custom untuk UMKM, kami duduk bersama Anda dulu untuk memetakan alur harian toko, baru merancang tampilan dan fitur yang benar-benar membantu.",
-        compareLabel: "Bedanya dengan Jasa Lepas Tangan",
-        compareText: "Setelah website atau sistem kasir selesai, kami tidak langsung menghilang. Tim kami mendampingi pelatihan cara pakai untuk Anda maupun karyawan serta memberi garansi perbaikan jika ada kendala teknis.",
-        cta: "Kenali cara kerja tim kami",
+        title: "Aplikasi yang mengikuti cara kerja toko Anda.",
+        statement: "Banyak pemilik toko berhenti memakai template atau aplikasi langganan karena alurnya kaku, membingungkan kasir, dan penuh menu yang tidak dipakai.",
+        body: "Sebelum mulai membuat kode, kami duduk bersama Anda untuk mencatat alur harian toko. Dari situ kami susun tampilan dan fitur yang langsung terpakai.",
+        compareLabel: "Pendampingan Setelah Rilis",
+        compareText: "Setelah website atau kasir tayang, tim kami tetap mendampingi pelatihan pemakaian untuk Anda dan karyawan, ditambah garansi perbaikan jika muncul kendala teknis.",
+        cta: "Kenali tim kami",
         items: [
           {
             num: "01",
             title: "Ikut Alur Usaha Anda",
-            desc: "Struktur katalog, alur pembayaran, hingga laporan omzet dibuat sesuai kebutuhan toko Anda tanpa fitur yang bikin bingung."
+            desc: "Susunan katalog, metode bayar, dan rekap omzet mengikuti kebiasaan operasional toko Anda."
           },
           {
             num: "02",
-            title: "Nyaman Dibuka dari HP",
-            desc: "Mayoritas pembeli UMKM dan pemilik toko memantau usaha lewat ponsel. Setiap halaman kami rancang ringan dan mudah dibaca di layar kecil."
+            title: "Ringan Dibuka dari HP",
+            desc: "Sebagian besar pembeli dan pemilik usaha membuka web lewat ponsel. Semua halaman kami uji agar cepat dan terbaca jelas di layar kecil."
           },
           {
             num: "03",
-            title: "Bisa Berkembang Bertahap",
-            desc: "Hari ini mulai dari Company Profile atau Kasir dulu; bulan depan ingin tambah toko online atau laporan cabang tinggal disambungkan."
+            title: "Bisa Ditambah Bertahap",
+            desc: "Bulan ini cukup mulai dari Company Profile atau Kasir. Saat butuh toko online atau laporan cabang, modul baru tinggal disambungkan."
           },
           {
             num: "04",
-            title: "Pelatihan & Garansi Pasca-Rilis",
-            desc: "Anda mendapat panduan sederhana yang ramah pemula, sesi pelatihan pemakaian, dan akses langsung ke WhatsApp tim saat butuh bantuan."
+            title: "Pelatihan & Garansi Teknis",
+            desc: "Anda mendapat panduan pakai singkat, sesi pelatihan bersama karyawan, dan kontak langsung WhatsApp tim saat ada kendala."
           }
         ]
       },
       workflowSection: {
-        kicker: "04 / Alur Kerja yang Aman",
-        title: "Lima tahap transparan agar Anda selalu tahu progres proyek.",
-        lead: "Tidak ada istilah teknis yang membingungkan. Setiap tahap disetujui bersama sebelum lanjut ke langkah berikutnya.",
+        kicker: "04 / Alur Kerja",
+        title: "Lima tahap pengerjaan agar progres selalu jelas.",
+        lead: "Setiap tahap kami laporkan dan disepakati bersama sebelum lanjut ke langkah berikutnya.",
         steps: [
           {
             num: "01",
             title: "Diskusi Gratis",
-            desc: "Ceritakan kondisi toko dan kendala utama Anda via WA atau meeting singkat 15 menit."
+            desc: "Ceritakan kondisi toko dan kendala utamanya lewat WhatsApp atau obrolan singkat 15 menit."
           },
           {
             num: "02",
             title: "Rancangan & Estimasi",
-            desc: "Kami kirimkan daftar fitur, sketsa tampilan awal, durasi kerja, dan estimasi biaya yang jelas."
+            desc: "Kami kirim daftar fitur, gambaran awal tampilan, lama pengerjaan, dan rincian biaya."
           },
           {
             num: "03",
             title: "Pengerjaan Bertahap",
-            desc: "Tim membangun desain dan sistem dengan laporan progres berkala agar Anda bisa memberi masukan."
+            desc: "Tim mengerjakan desain dan sistem sambil mengirim progres berkala agar Anda bisa memberi koreksi lebih awal."
           },
           {
             num: "04",
             title: "Uji Coba & Pelatihan",
-            desc: "Kita tes bareng di HP dan komputer, lalu kami ajarkan cara pakai ke Anda dan tim toko."
+            desc: "Kita tes bersama di HP dan komputer, lalu kami latih Anda serta karyawan sampai lancar memakainya."
           },
           {
             num: "05",
             title: "Rilis & Pendampingan",
-            desc: "Website atau sistem tayang resmi, disertai garansi perbaikan bug dan bantuan pasca-rilis."
+            desc: "Website atau sistem tayang resmi di domain usaha Anda dengan garansi perbaikan bug."
           }
         ]
       },
       teamSection: {
-        kicker: "05 / Tim Asli di Balik Layar",
-        title: "Dikerjakan langsung oleh tim solid yang fokus & responsif.",
-        lead: "Anda berdiskusi langsung dengan tim pengembangnya, tanpa perantara. Lima developer & desainer dari SMK Telkom Purwokerto menangani proyek mulai dari riset kebutuhan, perancangan, sampai pendampingan setelah tayang.",
+        kicker: "05 / Tim Kami",
+        title: "Dikerjakan langsung oleh tim pengembang di Purwokerto.",
+        lead: "Anda berbicara langsung dengan 5 siswa SMK Telkom Purwokerto (Juara Harapan 3 CREATHON Bank Indonesia 2026) yang merancang, membangun, dan mendampingi sistem Anda setelah tayang.",
         trustLocationLabel: "Domisili & Pertemuan:",
-        trustCta: "Kenalan via WhatsApp",
+        trustCta: "Hubungi via WhatsApp",
         photoPlaceholder: "[Foto Asli Tim]"
       },
       faqSection: {
-        kicker: "06 / Pertanyaan yang Sering Ditanyakan",
-        title: "Masih ragu memulai? Ini jawaban jujur dari kami.",
-        lead: "Beberapa pertanyaan yang paling sering disampaikan pemilik toko dan UMKM sebelum mulai membuat website atau sistem kasir.",
-        ctaPrompt: "Punya pertanyaan lain tentang kondisi usaha Anda?",
-        ctaBtn: "Tanya Langsung di WhatsApp",
+        kicker: "06 / Pertanyaan Umum",
+        title: "Pertanyaan yang paling sering ditanyakan pemilik usaha.",
+        lead: "Jawaban singkat soal harga, cara pakai, kesiapan foto, dan lama pengerjaan sebelum Anda mulai.",
+        ctaPrompt: "Masih ada pertanyaan soal kondisi usaha Anda?",
+        ctaBtn: "Tanya di WhatsApp",
         items: [
           {
             q: "Apakah harga di daftar paket bersifat mengikat atau bisa disesuaikan?",
-            a: "Harga di halaman Pricelist adalah patokan transparan untuk tiap level fitur (Ridge, Summit, Zenith) plus add-on Topping AI. Jika usaha Anda ingin menambah atau mengurangi fitur tertentu, rincian biaya langsung kami sesuaikan secara terbuka sebelum pengerjaan dimulai."
+            a: "Harga di halaman Pricelist adalah patokan untuk tiap level fitur (Ridge, Summit, Zenith) plus add-on Topping AI. Jika usaha Anda ingin menambah atau mengurangi fitur, biayanya langsung kami hitung ulang sebelum pengerjaan dimulai."
           },
           {
             q: "Saya kurang paham teknologi (gaptek), apakah nanti susah dipakai atau di-update?",
-            a: "Justru itu fokus utama kami. Tampilan admin dan kasir dirancang sesederhana mungkin untuk penggunaan harian di HP maupun komputer. Sebelum serah terima, kami juga berikan sesi pelatihan langsung serta panduan singkat agar Anda atau karyawan bisa ganti harga, tambah produk, dan cek laporan sendiri."
+            a: "Halaman admin dan kasir kami buat sederhana supaya mudah dipakai harian di HP maupun komputer. Sebelum serah terima, kami adakan pelatihan langsung dan panduan singkat agar Anda atau karyawan bisa ganti harga, tambah produk, dan cek laporan sendiri."
           },
           {
             q: "Bagaimana kalau saya belum punya foto produk bagus, logo, atau tulisan website?",
-            a: "Tidak masalah. Kami bantu menyusun struktur teks promosi agar enak dibaca calon pembeli, serta memberi panduan sederhana cara memotret produk dengan HP agar tampil rapi. Anda tidak harus menunggu semuanya sempurna untuk mulai."
+            a: "Kami bantu menyusun teks halaman agar jelas dibaca pembeli dan memberi panduan singkat memotret produk pakai HP. Anda bisa mulai dari materi yang sudah ada di Instagram usaha Anda dulu."
           },
           {
             q: "Apakah ada biaya rutin bulanan atau tahunan setelah website jadi?",
-            a: "Untuk pembuatan sistem custom, biaya jasa pengembangan dibayar sesuai kesepakatan proyek. Biaya rutin yang biasanya ada hanyalah perpanjangan domain (.com / .id) dan server/hosting tahunan sesuai kebutuhan trafik usaha Anda, dan semua akun bisa didaftarkan atas nama usaha Anda sendiri."
+            a: "Biaya pembuatan dibayar satu kali sesuai kesepakatan proyek. Biaya rutin yang perlu diperpanjang hanyalah domain (.com / .id) dan hosting/server tahunan sesuai trafik, dan semua akun didaftarkan atas nama usaha Anda."
           },
           {
             q: "Berapa lama proses pengerjaan dan bagaimana sistem pembayarannya?",
-            a: "Rata-rata Company Profile selesai dalam 1-2 minggu, sedangkan Sistem Kasir atau Toko Online custom sekitar 2-5 minggu tergantung jumlah fitur. Pembayaran dilakukan bertahap (misalnya DP saat rancangan disetujui, lalu pelunasan setelah sistem diuji coba dan siap tayang)."
+            a: "Company Profile rata-rata selesai 1-2 minggu, sedangkan Sistem Kasir atau Toko Online custom sekitar 2-5 minggu tergantung jumlah fitur. Pembayaran dibagi dua tahap: DP 50% saat rancangan disetujui dan pelunasan 50% setelah sistem diuji coba dan siap tayang."
           },
           {
             q: "Bisakah saya mulai dari Company Profile dulu, lalu nanti tambah Kasir atau Toko Online?",
-            a: "Bisa sekali. Justru kami menyarankan memulai dari fitur yang paling cepat berdampak ke omzet atau operasional Anda dulu. Arsitektur sistem kami susun modular supaya fitur baru bisa ditambahkan di kemudian hari tanpa harus bongkar dari nol."
+            a: "Bisa. Anda bisa mulai dari bagian yang paling mendesak dulu, lalu menambahkan modul Kasir atau Toko Online belakangan tanpa perlu membongkar website dari nol."
           }
         ]
       },
       ctaBand: {
-        kicker: "Mulai Tanpa Beban",
+        kicker: "Konsultasi Gratis",
         title: "Bingung mulai dari Company Profile, Kasir, atau Toko Online?",
-        desc: "Ceritakan kondisi toko atau usaha Anda 10 menit via WhatsApp. Kami bantu petakan fitur yang paling dibutuhkan secara gratis, tanpa wajib langsung order.",
+        desc: "Ceritakan kondisi toko Anda 10 menit lewat WhatsApp. Kami bantu pilihkan fitur yang paling mendesak secara gratis.",
         whatsappBtn: "Diskusi Gratis via WhatsApp",
         contactBtn: "Isi Formulir Singkat"
       },
       aboutPage: {
         kicker: "Tentang Tim Kami",
-        title: "Tim developer & desainer yang membangun sistem digital siap pakai untuk pertumbuhan bisnis Anda.",
-        lead: "RootUp digerakkan oleh 5 developer & desainer dari SMK Telkom Purwokerto dengan keahlian desain antarmuka, pengembangan web, dan arsitektur sistem bisnis untuk membantu usaha lokal tampil profesional dan beroperasi lebih rapi.",
+        title: "Lima pengembang web yang membangun sistem praktis untuk usaha lokal.",
+        lead: "RootUp beranggotakan 5 siswa SMK Telkom Purwokerto yang mengerjakan desain tampilan, pengembangan web, dan sistem operasional untuk UMKM.",
         visionKicker: "Cara Pandang Kami",
-        visionTitle: "Teknologi untuk UMKM harus mudah dipakai setiap hari, bukan sekadar keren di presentasi.",
-        visionBody: "Banyak usaha lokal sebenarnya punya produk dan pelayanan yang bagus, tetapi kalah percaya diri saat bersaing online atau kewalahan mencatat transaksi harian. Fokus kami sederhana: menerjemahkan kebutuhan usaha Anda menjadi website dan sistem custom yang langsung terasa manfaatnya.",
+        visionTitle: "Sistem untuk UMKM harus mudah dipakai setiap hari.",
+        visionBody: "Banyak usaha lokal punya produk dan pelayanan bagus, tetapi kesulitan merapikan katalog online atau pencatatan harian. Tugas kami membantu menyusun website dan sistem custom yang langsung meringankan pekerjaan harian tim Anda.",
         valuesTitle: "Prinsip Kerja Tim",
         values: [
           {
             num: "01",
-            title: "Jujur Soal Kemampuan & Status Proyek",
-            desc: "Kami membedakan secara terbuka antara showcase demo sistem dan proyek klien nyata, tanpa angka fiktif atau testimoni buatan."
+            title: "Jujur Soal Status Proyek",
+            desc: "Kami membedakan dengan jelas antara demo buatan tim dan proyek klien, tanpa angka buatan atau testimoni palsu."
           },
           {
             num: "02",
-            title: "Bahasa Manusia, Bukan Jargon Teknis",
-            desc: "Pemilik toko tidak perlu pusing dengan istilah pemrograman. Kami menjelaskan setiap pilihan fitur dari sisi manfaat bisnis dan efisiensi kerja."
+            title: "Komunikasi Tanpa Istilah Rumit",
+            desc: "Kami menjelaskan pilihan fitur dari sisi manfaat operasional dan biaya, supaya pemilik toko tidak perlu pusing dengan istilah teknis."
           },
           {
             num: "03",
-            title: "Tanggung Jawab Sampai Bisa Dipakai",
-            desc: "Proyek kami anggap selesai bukan saat kode beres, melainkan saat Anda dan tim toko benar-benar nyaman menggunakannya setiap hari."
+            title: "Dampingi Sampai Lancar Dipakai",
+            desc: "Proyek kami anggap selesai ketika Anda dan karyawan sudah lancar memakainya untuk operasional harian."
           }
         ]
       },
       servicesPage: {
-        kicker: "Solusi & Layanan Custom",
-        title: "Sistem dan website yang dibangun mengikuti kebutuhan nyata usaha Anda.",
-        lead: "Pilih sistem dan level paket elevasi yang pas dengan tahap usaha Anda—lengkap dengan estimasi harga promo transparan, benefit nyata, keterbatasan jujur, dan opsi Topping AI.",
-        detailHeading: "Rincian 4 Pilar Solusi Utama",
+        kicker: "Layanan & Pricelist",
+        title: "Website dan sistem yang dibuat mengikuti cara kerja usaha Anda.",
+        lead: "Pilih sistem dan level paket yang sesuai tahap usaha Anda, lengkap dengan harga promo, manfaat, keterbatasan, dan opsi Topping AI.",
+        detailHeading: "Rincian 4 Pilar Layanan Utama",
         deliverablesLabel: "Yang Termasuk dalam Pengerjaan",
         targetLabel: "Cocok Untuk",
         estimateLabel: "Estimasi Pengerjaan",
         consultCta: "Tanya Estimasi Layanan Ini",
         guideKicker: "Masih Membandingkan Pilihan?",
         guideTitle: "Ceritakan kendala harian toko Anda, kami bantu pilihkan prioritasnya.",
-        guideBody: "Tidak semua usaha langsung butuh toko online lengkap atau sistem kasir rumit. Kadang cukup mulai dari website profil dengan order WhatsApp dulu. Hubungi kami untuk saran paling efisien sesuai tahap usaha Anda."
+        guideBody: "Tidak semua usaha perlu langsung membuat toko online lengkap atau kasir rumit. Kadang cukup mulai dari halaman profil dengan order WhatsApp dulu. Hubungi kami jika ingin saran yang paling sesuai budget."
       },
       projectsPage: {
-        kicker: "Demo & Showcase Karya",
-        title: "Gambaran nyata kualitas desain dan alur sistem kami.",
-        lead: "Setiap showcase dirancang berdasarkan skenario nyata UMKM di Indonesia: mulai dari transaksi kasir Rupiah, booking jasa via WhatsApp, hingga toko online produk lokal.",
-        filterAll: "Semua Showcase",
+        kicker: "Demo & Contoh Karya",
+        title: "Contoh tampilan dan alur sistem yang bisa langsung Anda coba.",
+        lead: "Setiap demo dibuat mengikuti alur harian UMKM di Indonesia, mulai dari transaksi kasir Rupiah, booking jasa lewat WhatsApp, sampai toko online produk lokal.",
+        filterAll: "Semua Demo",
         legendTitle: "Keterangan Status:",
-        emptyTitle: "Belum ada showcase pada kategori ini.",
-        emptyDesc: "Silakan pilih kategori lain atau hubungi kami via WhatsApp untuk berdiskusi mengenai sistem khusus bagi usaha Anda."
+        emptyTitle: "Belum ada demo pada kategori ini.",
+        emptyDesc: "Pilih kategori lain atau hubungi kami lewat WhatsApp untuk mendiskusikan sistem khusus bagi usaha Anda."
       },
       detailPage: {
-        backToProjects: "Semua Showcase",
+        backToProjects: "Semua Demo",
         metaCategory: "Jenis Sistem",
         metaStatus: "Status",
         metaTarget: "Sektor Usaha",
         metaYear: "Tahun",
-        tocTitle: "Ringkasan Showcase",
+        tocTitle: "Ringkasan Sistem",
         sections: {
           overview: "01. Gambaran Sistem",
-          background: "02. Masalah Umum di Lapangan",
+          background: "02. Masalah di Lapangan",
           challenges: "03. Kendala Pemilik Usaha",
-          solutions: "04. Solusi yang Dirancang",
-          features: "05. Fitur Utama untuk Operasional",
-          result: "06. Dampak bagi Usaha",
-          demo: "07. Teknologi & Akses Demo"
+          solutions: "04. Solusi yang Dibuat",
+          features: "05. Fitur Operasional",
+          result: "06. Manfaat bagi Usaha",
+          demo: "07. Detail Teknis & Akses Demo"
         },
-        contributionLabel: "Transparansi Status Showcase",
-        techLabel: "Fondasi Teknis",
-        metricsTitle: "Performa & Kualitas Teknis (Google Lighthouse)",
+        contributionLabel: "Status Contoh Sistem",
+        techLabel: "Komponen Utama",
+        metricsTitle: "Skor Performa Teknis (Google Lighthouse)",
         metricsSource: "Hasil uji Google Lighthouse Desktop",
         metricsPerf: "PageSpeed",
         metricsA11y: "Accessibility",
         metricsBp: "Best Practices",
         metricsSeo: "SEO",
-        metricsVerify: "Verifikasi di PageSpeed Insights",
+        metricsVerify: "Cek di PageSpeed Insights",
         liveBtn: "Buka Demo Interaktif",
-        demoUnavailable: "Demo interaktif penuh sedang disiapkan pada Tahap B. Pratinjau antarmuka di atas menampilkan struktur tampilan nyata, dan kami siap melakukan walkthrough langsung via video call atau WhatsApp.",
-        nextProject: "Lihat Showcase Berikutnya",
+        demoUnavailable: "Demo interaktif sedang disiapkan. Pratinjau di atas menunjukkan susunan tampilannya, dan kami bisa menjelaskan alurnya langsung lewat WhatsApp atau panggilan video.",
+        nextProject: "Lihat Demo Berikutnya",
         discussProject: "Ingin Sistem Serupa untuk Usaha Anda?"
       },
       contactPage: {
@@ -391,18 +391,18 @@ window.ROOTUP_DATA = {
 
     en: {
       meta: {
-        homeTitle: "RootUp — Custom Websites, POS & Business Systems for SMEs",
-        homeDesc: "RootUp in Purwokerto builds custom company profiles, web POS cashiers, booking systems, and local online stores tailored to daily Indonesian SME workflows.",
-        aboutTitle: "About the RootUp Team Purwokerto — SME Digital Partner",
-        aboutDesc: "Meet the 5-student team from SMK Telkom Purwokerto behind RootUp building practical custom company profiles, POS cashiers, and business software for SMEs.",
+        homeTitle: "RootUp | Custom Websites, POS & Business Systems for SMEs",
+        homeDesc: "RootUp in Purwokerto builds custom company profiles, web POS cashiers, booking systems, and online stores for Indonesian SMEs and local shops.",
+        aboutTitle: "About the RootUp Team Purwokerto | SME Web Developers",
+        aboutDesc: "Meet the 5 SMK Telkom Purwokerto students behind RootUp building company profiles, POS cashiers, and custom business software for local SMEs.",
         servicesTitle: "Custom Website, POS Cashier & Online Store Solutions | RootUp",
-        servicesDesc: "Custom company profiles, web POS cashier & inventory systems, local e-commerce stores, and tailored booking software built around your real shop workflow.",
-        projectsTitle: "Interactive SME Website & System Demos Showcase | RootUp",
-        projectsDesc: "Explore interactive live demos of web POS cashier systems, service company profiles, local online stores, queue booking, and custom business web builds.",
-        detailTitle: "Custom SME System Case Study & Feature Breakdown | RootUp",
-        detailDesc: "Inspect core features, real operational workflows, business challenges, and interface previews of custom SME websites and systems designed by RootUp.",
-        contactTitle: "Free Website & Custom Business System Consultation | RootUp",
-        contactDesc: "Discuss your business website, web POS cashier, booking workflow, or online store for free via WhatsApp or a short inquiry form with the RootUp team."
+        servicesDesc: "Custom company profiles, web POS cashier and stock systems, online stores, and booking tools built around your daily shop workflow.",
+        projectsTitle: "Interactive SME Website & System Demos | RootUp",
+        projectsDesc: "Try live interactive demos of web POS cashiers, company profiles, local online stores, queue booking, service tracking, and catering quote builders.",
+        detailTitle: "Custom SME System Case Study & Features | RootUp",
+        detailDesc: "See core features, daily operational flows, and interface previews of custom SME websites and systems built by RootUp.",
+        contactTitle: "Free Website & Business System Consultation | RootUp",
+        contactDesc: "Discuss your company profile, web POS cashier, booking system, or online store for free via WhatsApp or a short form with the RootUp team."
       },
       nav: {
         skip: "Skip to main content",
@@ -418,7 +418,7 @@ window.ROOTUP_DATA = {
       hero: {
         kicker: "Custom Digital Partner for SMEs & Local Shops",
         title: "Custom websites & systems for local businesses.",
-        desc: "A 5-student team from SMK Telkom Purwokerto — company profiles, POS cashiers, online stores & booking.",
+        desc: "Company profiles, web POS cashiers, online stores, and booking systems that cut daily admin work. Based in Purwokerto.",
         ctaPrimary: "Explore System Demos",
         ctaSecondary: "Chat on WhatsApp",
         fact1Label: "Primary Focus",
@@ -473,33 +473,33 @@ window.ROOTUP_DATA = {
       },
       solutionsSection: {
         kicker: "01 / Solutions by Business Stage",
-        title: "Start with the exact system your business needs most today.",
-        lead: "You do not have to buy everything at once. Each pillar solves a concrete credibility, operational, or sales bottleneck.",
+        title: "Start with the system your business needs most today.",
+        lead: "You can start with one system that fixes a daily bottleneck, then add other modules when your business grows.",
         cta: "View solutions & pricelist",
-        calloutTitle: "Custom pricing matched to your scope, never rigid bloat.",
-        calloutDesc: "Start with one core system (such as a Company Profile or POS Cashier) and expand seamlessly as your business grows.",
+        calloutTitle: "Pricing matches the features you choose.",
+        calloutDesc: "Start with one core build like a Company Profile or POS Cashier, then expand later as needed.",
         calloutBtn: "Ask for an Estimate",
         estimateLabel: "Timeline:",
         benefitLabel: "Business Outcome"
       },
       projectsSection: {
-        kicker: "02 / System Demos & Showcase",
-        title: "See how our systems look and work before you commit.",
-        lead: "Four interactive live demos with original fictional themes tailored to each industry, plus a fully custom website track built around your exact business needs.",
-        cta: "View all showcases",
+        kicker: "02 / System Demos",
+        title: "Try how the systems work before you commit.",
+        lead: "Six interactive demos built for different business types, plus custom website development matched to your own workflow.",
+        cta: "View all demos",
         readCase: "Inspect Features",
         openDemo: "Open Live Demo",
         discussCustom: "Discuss on WA",
-        photoDisclaimer: "*Disclaimer: All demo brand names, menu items, interiors, and product photos shown across showcases are fictional illustrations."
+        photoDisclaimer: "*Note: All demo brand names, menu items, interiors, and product photos shown here are fictional examples for testing."
       },
       whySection: {
         kicker: "03 / Why Custom Software?",
-        title: "Software that fits your shop workflow, not the other way around.",
-        statement: "Many shop owners outgrow rigid templates and subscription apps that force clunky workarounds or charge monthly for features nobody uses.",
-        body: "As a dedicated custom-build team for SMEs, we map your daily shop operations first, then craft clean interfaces your owners and staff can actually enjoy using.",
-        compareLabel: "No Hand-Off and Disappear",
-        compareText: "After launch, we guide your owners and staff through hands-on training and remain reachable on WhatsApp with post-launch bug coverage.",
-        cta: "Meet the team behind the work",
+        title: "Software built around how your shop works.",
+        statement: "Many shop owners drop rigid templates and subscription apps because the workflow feels clunky, confuses cashiers, or charges for unused menus.",
+        body: "We map your daily shop operations with you first, then build screens and features your staff can use right away.",
+        compareLabel: "Support After Launch",
+        compareText: "After go-live, we run hands-on training for owners and staff and stay reachable on WhatsApp with post-launch bug coverage.",
+        cta: "Meet our team",
         items: [
           {
             num: "01",
@@ -509,7 +509,7 @@ window.ROOTUP_DATA = {
           {
             num: "02",
             title: "Fast & Clear on Mobile Phones",
-            desc: "Most SME buyers and owners check everything from smartphones, so every screen is engineered mobile-first."
+            desc: "Most SME buyers and owners open sites on smartphones, so every screen is tested for small displays first."
           },
           {
             num: "03",
@@ -519,14 +519,14 @@ window.ROOTUP_DATA = {
           {
             num: "04",
             title: "Staff Training & Post-Launch Care",
-            desc: "Plain-language user guides, live onboarding walkthroughs, and dependable technical support after go-live."
+            desc: "Plain-language user guides, live onboarding walkthroughs, and direct technical support after go-live."
           }
         ]
       },
       workflowSection: {
-        kicker: "04 / Safe, Transparent Workflow",
+        kicker: "04 / Clear Workflow",
         title: "Five clear checkpoints so you always know what comes next.",
-        lead: "Zero confusing tech jargon. Each milestone is reviewed and approved together before moving forward.",
+        lead: "We review and approve each milestone together before moving to the next step.",
         steps: [
           {
             num: "01",
@@ -536,7 +536,7 @@ window.ROOTUP_DATA = {
           {
             num: "02",
             title: "Scope & Estimate",
-            desc: "We outline the exact features, initial layout direction, timeline, and transparent custom quote."
+            desc: "We outline the exact features, initial layout direction, timeline, and custom quote."
           },
           {
             num: "03",
@@ -551,134 +551,134 @@ window.ROOTUP_DATA = {
           {
             num: "05",
             title: "Launch & Care",
-            desc: "Official deployment to your domain backed by bug-fix warranty and responsive WhatsApp support."
+            desc: "Official deployment to your domain backed by bug-fix warranty and WhatsApp support."
           }
         ]
       },
       teamSection: {
-        kicker: "05 / The Real Team",
-        title: "Built directly by a focused, dedicated team you can count on.",
-        lead: "You work directly with the builders—no middlemen. Our 5 developers and designers from SMK Telkom Purwokerto handle everything from discovery and design to launch and ongoing support.",
+        kicker: "05 / Our Team",
+        title: "Built directly by our 5-person team in Purwokerto.",
+        lead: "You work directly with 5 students from SMK Telkom Purwokerto (3rd Runner-Up, Bank Indonesia CREATHON 2026) who handle discovery, design, development, and support after launch.",
         trustLocationLabel: "Base & Meetings:",
         trustCta: "Say Hello on WhatsApp",
         photoPlaceholder: "[Real Team Photo]"
       },
       faqSection: {
         kicker: "06 / Frequently Asked Questions",
-        title: "Honest answers to the questions business owners ask most.",
-        lead: "Clear expectations around custom pricing, ease of use, content readiness, and ongoing support.",
+        title: "Common questions from business owners.",
+        lead: "Direct answers on pricing, ease of use, content readiness, and timelines before you start.",
         ctaPrompt: "Have a specific question about your shop or workflow?",
         ctaBtn: "Ask Directly on WhatsApp",
         items: [
           {
             q: "Are the package prices fixed, or can features be adjusted to our budget?",
-            a: "Our Pricelist provides transparent baseline pricing across Ridge, Summit, and Zenith tiers plus optional AI Toppings. If your shop wants to add or trim specific features, we adjust the final quote openly before any build starts."
+            a: "Our Pricelist gives baseline pricing across Ridge, Summit, and Zenith tiers plus optional AI Toppings. If your shop wants to add or trim specific features, we recalculate the quote openly before starting."
           },
           {
             q: "I am not technical. Will it be hard to update products or operate the cashier?",
-            a: "Ease of use is our top priority. Admin and cashier screens are intentionally clean and straightforward on both phones and computers. Before handover, we run live training and provide a simple guide so you and your staff can update prices, stock, and products independently."
+            a: "Admin and cashier screens are kept simple for daily use on phones and computers. Before handover, we run live training and leave a short guide so you and your staff can update prices, stock, and products independently."
           },
           {
             q: "What if I do not have professional product photos, a logo, or website copy yet?",
-            a: "We help you structure clear customer-facing copy and give practical smartphone photography guidelines so your catalog looks clean and credible without waiting months to launch."
+            a: "We help organize clear customer copy and give practical smartphone photography tips. You can start with the info already on your business Instagram."
           },
           {
             q: "Are there mandatory monthly software fees after launch?",
-            a: "Custom build fees are scoped per project. Typical recurring costs are only standard domain (.com / .id) and hosting/server renewals scaled to your traffic, registered transparently under your own business name."
+            a: "Build fees are paid once per project scope. The only recurring costs are standard yearly domain (.com / .id) and hosting/server renewals, registered under your own business name."
           },
           {
             q: "How long does a project take and how does payment work?",
-            a: "Company profiles typically take 1-2 weeks, while custom POS systems or e-commerce stores take 2-5 weeks depending on feature depth. Payments are milestone-based (deposit upon scope approval, final balance once tested and ready to launch)."
+            a: "Company profiles typically take 1-2 weeks, while custom POS systems or online stores take 2-5 weeks depending on feature depth. Payments run in two milestones: 50% deposit after scope approval, and 50% after testing and launch sign-off."
           },
           {
             q: "Can we start with a Company Profile now and add POS or E-Commerce later?",
-            a: "Yes. We often recommend starting with the highest-impact bottleneck first. Our architecture is modular so POS or online ordering can be layered in smoothly as your business scales."
+            a: "Yes. Starting with your biggest bottleneck first usually makes the most sense. Our modular setup lets you add POS or online ordering later without rebuilding from scratch."
           }
         ]
       },
       ctaBand: {
-        kicker: "Zero-Pressure Start",
+        kicker: "Free Consultation",
         title: "Not sure whether to start with a Profile, POS, or Online Store?",
-        desc: "Tell us about your shop in a quick 10-minute WhatsApp chat. We will map the most practical starting point for free with zero obligation.",
+        desc: "Tell us about your shop in a quick 10-minute WhatsApp chat. We will suggest a practical starting point for free.",
         whatsappBtn: "Free WhatsApp Consultation",
         contactBtn: "Fill Short Form"
       },
       aboutPage: {
         kicker: "About Our Team",
-        title: "A focused team of developers & designers building reliable digital systems for growing businesses.",
-        lead: "RootUp is driven by 5 developers and designers from SMK Telkom Purwokerto combining product design, web engineering, and business workflow architecture to help local brands operate sharper.",
+        title: "Five web developers building practical systems for local businesses.",
+        lead: "RootUp is a 5-person team from SMK Telkom Purwokerto working on interface design, web development, and daily business tools for SMEs.",
         visionKicker: "Our Perspective",
-        visionTitle: "SME technology should feel effortless every day, not just impressive in a pitch.",
-        visionBody: "Many great local businesses lose customers online or struggle with manual daily bookkeeping simply because existing tools feel rigid or intimidating. Our job is turning your real shop workflow into clean software you can rely on.",
+        visionTitle: "SME software should be easy to use every day.",
+        visionBody: "Many local businesses have strong products and service, yet struggle with scattered online catalogs or manual daily bookkeeping. We build clean websites and custom systems that simplify daily shop work.",
         valuesTitle: "How We Operate",
         values: [
           {
             num: "01",
             title: "Complete Portfolio Honesty",
-            desc: "We clearly distinguish interactive system demos from commissioned client work, with zero fabricated metrics or fake reviews."
+            desc: "We clearly separate interactive system demos from client builds, with zero fabricated metrics or fake reviews."
           },
           {
             num: "02",
             title: "Plain Business Language",
-            desc: "Owners should never have to decode developer jargon. Every recommendation is tied directly to trust, time saved, or sales clarity."
+            desc: "We explain every feature choice in terms of daily workflow and cost so owners never have to decode developer jargon."
           },
           {
             num: "03",
-            title: "Accountable Until Daily Adoption",
-            desc: "A project is only done when you and your shop staff feel confident operating it smoothly every day."
+            title: "Support Until Daily Adoption",
+            desc: "A project is finished when you and your shop staff feel comfortable using it every day."
           }
         ]
       },
       servicesPage: {
         kicker: "Custom Solutions",
-        title: "Websites and business systems shaped around how your business actually works.",
-        lead: "Choose the system and elevation package that matches your stage—with transparent promo pricing, real benefits, honest trade-offs, and optional AI Toppings.",
+        title: "Websites and business systems built around how your shop works.",
+        lead: "Choose the system and package tier that fit your stage, complete with promo pricing, benefits, limitations, and optional AI Toppings.",
         detailHeading: "4 Core Solution Pillars",
         deliverablesLabel: "What Is Included",
         targetLabel: "Ideal For",
         estimateLabel: "Estimated Timeline",
         consultCta: "Request Custom Estimate",
         guideKicker: "Comparing Options?",
-        guideTitle: "Share your daily shop bottleneck and we will recommend the leanest first step.",
-        guideBody: "Not every business needs a full e-commerce platform on day one. Sometimes a focused profile with structured WhatsApp ordering creates immediate momentum. Chat with us for honest guidance."
+        guideTitle: "Share your daily shop bottleneck and we will suggest the leanest first step.",
+        guideBody: "Not every business needs a full online store on day one. Sometimes a focused profile with structured WhatsApp ordering is enough to start. Message us if you want practical advice for your budget."
       },
       projectsPage: {
         kicker: "Demos & Work",
-        title: "Concrete blueprints of how we design and build SME systems.",
-        lead: "Each showcase is modeled on real Indonesian SME workflows: Rupiah POS checkout, structured WhatsApp booking, and frictionless local online stores.",
-        filterAll: "All Showcases",
+        title: "Working examples of how we design and build SME systems.",
+        lead: "Each demo models a real Indonesian SME workflow: Rupiah POS checkout, WhatsApp booking, and local online stores.",
+        filterAll: "All Demos",
         legendTitle: "Status Legend:",
-        emptyTitle: "No showcases match this category yet.",
+        emptyTitle: "No demos match this category yet.",
         emptyDesc: "Select another category or message us on WhatsApp to discuss a custom build for your business."
       },
       detailPage: {
-        backToProjects: "All Showcases",
+        backToProjects: "All Demos",
         metaCategory: "System Type",
         metaStatus: "Status",
         metaTarget: "Business Sector",
         metaYear: "Year",
-        tocTitle: "Showcase Outline",
+        tocTitle: "System Outline",
         sections: {
           overview: "01. System Overview",
           background: "02. Common Business Reality",
           challenges: "03. Owner Pain Points",
-          solutions: "04. Proposed Custom Solution",
+          solutions: "04. Custom Solution",
           features: "05. Key Operational Features",
           result: "06. Business Impact",
-          demo: "07. Technical Foundation & Demo"
+          demo: "07. Technical Stack & Demo"
         },
-        contributionLabel: "Showcase Status Transparency",
-        techLabel: "Technical Stack",
+        contributionLabel: "Demo Status",
+        techLabel: "Core Components",
         metricsTitle: "Performance & Technical Quality (Google Lighthouse)",
-        metricsSource: "Verified via Google Lighthouse Desktop",
+        metricsSource: "Tested via Google Lighthouse Desktop",
         metricsPerf: "PageSpeed",
         metricsA11y: "Accessibility",
         metricsBp: "Best Practices",
         metricsSeo: "SEO",
         metricsVerify: "Verify on PageSpeed Insights",
         liveBtn: "Open Interactive Demo",
-        demoUnavailable: "The standalone interactive live demo is scheduled next in Phase B. The interface preview above shows the planned structure, and we are happy to walk you through it live via WhatsApp or video call.",
-        nextProject: "View Next Showcase",
+        demoUnavailable: "The interactive live demo is being prepared. The preview above shows the planned structure, and we can walk you through it via WhatsApp or video call.",
+        nextProject: "View Next Demo",
         discussProject: "Want a Similar System for Your Business?"
       },
       contactPage: {
@@ -756,26 +756,26 @@ window.ROOTUP_DATA = {
   statusTypes: {
     demo: {
       className: "status-demo",
-      label: { id: "Live Demo Showcase", en: "Live Demo Showcase" },
+      label: { id: "Demo Interaktif", en: "Live Demo" },
       desc: {
-        id: "Contoh sistem & antarmuka buatan tim kami untuk mendemonstrasikan alur kerja nyata UMKM.",
-        en: "System blueprint & interface built by our team to demonstrate real SME workflows."
+        id: "Contoh sistem buatan tim kami yang bisa langsung Anda coba untuk melihat alur kerjanya.",
+        en: "Working system example built by our team so you can test the workflow directly."
       }
     },
     client: {
       className: "status-client",
-      label: { id: "Client Project", en: "Client Project" },
+      label: { id: "Proyek Klien", en: "Client Project" },
       desc: {
-        id: "Proyek komersial yang sudah dibangun dan digunakan langsung oleh usaha klien.",
+        id: "Sistem yang sudah dibangun dan dipakai langsung oleh usaha klien.",
         en: "Commercial system built for and used directly by a client business."
       }
     },
     custom: {
       className: "status-client",
-      label: { id: "Custom Sesuai Kebutuhan", en: "Tailored Custom Build" },
+      label: { id: "Custom Sesuai Kebutuhan", en: "Custom Build" },
       desc: {
-        id: "Sistem website dirancang dari nol mengikuti alur unik, fitur, dan budget usaha Anda.",
-        en: "Web system engineered from scratch around your unique workflow, features, and budget."
+        id: "Website dibangun dari awal mengikuti alur kerja, fitur, dan budget usaha Anda.",
+        en: "Web system built from scratch around your workflow, features, and budget."
       }
     }
   },
@@ -793,8 +793,8 @@ window.ROOTUP_DATA = {
         en: "A clean official website so buyers find you on Google, trust your brand instantly, and browse offerings without waiting for manual chat replies."
       },
       benefit: {
-        id: "Meningkatkan kepercayaan calon klien saat Anda mengirim penawaran lewat WA, IG, atau ikut tender lokal.",
-        en: "Elevates instant trust when sharing your link over WhatsApp, Instagram, or local business proposals."
+        id: "Calon klien lebih mudah percaya saat Anda mengirim link penawaran lewat WA, IG, atau ikut tender lokal.",
+        en: "Helps prospective clients trust your business when you send your link over WhatsApp, Instagram, or proposals."
       },
       target: {
         id: "UMKM jasa lokal (klinik, interior, bengkel, catering, kontraktor) dan brand yang belum punya website resmi.",
@@ -814,15 +814,15 @@ window.ROOTUP_DATA = {
       },
       deliverables: {
         id: [
-          "Desain custom sesuai karakter usaha (bukan template pasaran)",
+          "Desain khusus yang mengikuti identitas usaha Anda",
           "Halaman profil, galeri hasil kerja, daftar layanan, dan FAQ",
           "Form permintaan penawaran / booking jadwal terhubung ke WhatsApp",
           "Panduan singkat cara update konten + garansi perbaikan pasca-tayang"
         ],
         en: [
-          "Custom visual design tailored to your brand identity",
+          "Custom visual design matched to your business identity",
           "Profile, work gallery, service breakdown, and customer FAQ",
-          "Structured inquiry or booking intake routed to WhatsApp",
+          "Inquiry or booking form routed directly to WhatsApp",
           "Simple content update guide plus post-launch bug warranty"
         ]
       }
@@ -1079,51 +1079,51 @@ window.ROOTUP_DATA = {
     copy: {
       id: {
         title: "Paket & Pricelist Transparan",
-        lead: "Pilih sistem dan level elevasi yang pas dengan tahap usaha Anda—dari pijakan awal (Ridge), operasional utuh (Summit), hingga skala penuh (Zenith). Fitur fleksibel: bisa ditambah atau dikurangi sesuai alur usaha, harga menyesuaikan.",
+        lead: "Pilih sistem dan level paket yang sesuai tahap usaha Anda: mulai dari pijakan awal (Ridge), operasional harian (Summit), hingga skala penuh (Zenith). Fitur bisa ditambah atau dikurangi sesuai alur toko, dan harga langsung menyesuaikan.",
         promoBadge: "Promo Early Partner · Khusus 5 Klien Pertama",
-        promoNote: "Harga normal tetap tercantum sebagai acuan nilai sistem. Kuota promo terbatas untuk 5 proyek pertama.",
+        promoNote: "Harga normal tetap kami tampilkan sebagai acuan. Kuota promo berlaku untuk 5 proyek pertama.",
         pdfBtn: "Unduh Pricelist (PDF)",
         featuredBadge: "Pilihan Utama",
         standardsLabel: "Sudah Termasuk di Paket Ini",
         featuresLabel: "Fitur Utama",
-        benefitsLabel: "Benefit untuk Usaha",
+        benefitsLabel: "Manfaat untuk Usaha",
         limitationsLabel: "Catatan & Keterbatasan",
         estimateLabel: "Estimasi pengerjaan",
         ctaLabel: "Pilih Paket Ini",
         ctaFeaturedLabel: "Pilih Paket Summit",
         flexTitle: "Ingin ubah susunan fitur agar pas dengan budget?",
-        flexBody: "Semua tier bersifat modular. Anda dapat mulai dari Ridge lalu naik ke Summit kapan saja, atau menyesuaikan daftar fitur sebelum proyek dimulai.",
+        flexBody: "Anda bisa mulai dari Ridge lalu naik ke Summit kapan saja, atau mengubah daftar fitur sebelum pengerjaan dimulai.",
         flexBtn: "Diskusi Custom via WA",
         aiTitle: "Topping AI untuk Website & Sistem Anda",
-        aiLead: "Tambahkan kecerdasan AI ke salah satu dari 6 sistem di atas—mulai dari CS otomatis 24 jam, asisten rekomendasi paket, hingga analitik omzet langsung dari database.",
+        aiLead: "Tambahkan fitur AI ke salah satu dari 6 sistem di atas, mulai dari CS otomatis 24 jam, asisten rekomendasi paket, hingga cek laporan omzet dari database.",
         aiBadge: "Opsional · Bisa Dipasang di Semua Sistem",
         aiCtaLabel: "Tambah Topping AI",
-        aiApiNoteTitle: "Transparansi Biaya API AI:",
-        aiApiNoteBody: "Biaya di atas adalah setup & integrasi sekali bayar. Untuk trafik ringan tersedia kuota gratis terbatas; untuk trafik chat tinggi, biaya token API bulanan mulai ~Rp 75rb–250rb/bulan sesuai pemakaian (atau memakai akun API milik bisnis Anda)."
+        aiApiNoteTitle: "Catatan Biaya API AI:",
+        aiApiNoteBody: "Biaya di atas adalah biaya setup dan integrasi satu kali. Untuk trafik ringan tersedia kuota gratis terbatas; untuk trafik chat tinggi, biaya token API bulanan mulai sekitar Rp 75rb-250rb/bulan sesuai pemakaian (atau memakai akun API milik bisnis Anda)."
       },
       en: {
-        title: "Transparent Packages & Pricelist",
-        lead: "Choose the system and elevation that match your business stage—from clean launch (Ridge), complete daily ops (Summit), to full scale (Zenith). Features are modular and price adjusts openly.",
+        title: "Packages & Pricelist",
+        lead: "Pick the system and tier that match your stage: clean launch (Ridge), daily operations (Summit), or full scale (Zenith). Features can be added or trimmed to fit your workflow, and pricing adjusts accordingly.",
         promoBadge: "Early Partner Promo · First 5 Clients",
-        promoNote: "Standard pricing stays visible as our scope benchmark. Promo pricing applies to our first 5 projects.",
+        promoNote: "Standard pricing stays listed for reference. Promo pricing applies to our first 5 projects.",
         pdfBtn: "Download Pricelist (PDF)",
         featuredBadge: "Recommended",
         standardsLabel: "Included in This Tier",
         featuresLabel: "Core Features",
         benefitsLabel: "Business Benefits",
-        limitationsLabel: "Honest Trade-Offs",
+        limitationsLabel: "Limitations",
         estimateLabel: "Estimated timeline",
         ctaLabel: "Select This Tier",
         ctaFeaturedLabel: "Select Summit Tier",
-        flexTitle: "Want to tailor features to your budget?",
-        flexBody: "Every tier is modular. Start on Ridge and upgrade anytime, or add/remove features before kickoff.",
+        flexTitle: "Want to adjust features to match your budget?",
+        flexBody: "Start on Ridge and upgrade anytime, or add and remove features before the build begins.",
         flexBtn: "Discuss Custom Scope",
         aiTitle: "AI Toppings for Your Website & System",
-        aiLead: "Layer AI capabilities onto any of the 6 systems above—from 24/7 Q&A and smart product recommendations to live revenue analytics.",
-        aiBadge: "Optional · Compatible With All 6 Systems",
+        aiLead: "Add AI tools to any of the 6 systems above, from 24/7 Q&A and product recommendations to live revenue queries.",
+        aiBadge: "Optional · Works With All 6 Systems",
         aiCtaLabel: "Add AI Topping",
-        aiApiNoteTitle: "AI API Cost Transparency:",
-        aiApiNoteBody: "Prices above cover one-time setup & integration. Light traffic can run on free quotas; higher chat volume carries pay-as-you-go LLM API usage (~IDR 75k–250k/mo) or connects to your own API key."
+        aiApiNoteTitle: "AI API Cost Note:",
+        aiApiNoteBody: "Prices above cover one-time setup and integration. Light traffic can run on free quotas; heavier chat volume uses pay-as-you-go API billing (~IDR 75k-250k/mo) or connects to your own API key."
       }
     },
     systems: [
@@ -1145,16 +1145,16 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 1.350.000",
             promoPrice: "Rp 899.000",
             savings: { id: "Hemat 33%", en: "Save 33%" },
-            estimate: { id: "5–7 hari kerja", en: "5–7 business days" },
+            estimate: { id: "5-7 hari kerja", en: "5-7 business days" },
             features: {
               id: [
-                "Landing page 1–3 bagian utama (Profil, Layanan, Kontak)",
+                "Landing page 1-3 bagian utama (Profil, Layanan, Kontak)",
                 "Desain responsif ringan di HP & desktop",
                 "Tombol konsultasi WhatsApp otomatis",
                 "Struktur SEO dasar & preview link sosial media"
               ],
               en: [
-                "Clean 1–3 section landing page (About, Services, Contact)",
+                "Clean 1-3 section landing page (About, Services, Contact)",
                 "Fast mobile-first & desktop responsive layout",
                 "Direct WhatsApp inquiry button",
                 "Foundational SEO & social link preview"
@@ -1189,7 +1189,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 2.750.000",
             promoPrice: "Rp 1.890.000",
             savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
                 "Website multi-halaman (Beranda, Layanan, Portofolio, Tentang, Kontak)",
@@ -1200,7 +1200,7 @@ window.ROOTUP_DATA = {
               ],
               en: [
                 "Multi-page site (Home, Services, Portfolio, About, Contact)",
-                "Filterable project gallery & service showcase",
+                "Filterable project gallery & service list",
                 "Structured inquiry form routed to WhatsApp & email",
                 "Full technical SEO (Sitemap, JSON-LD, Open Graph)",
                 "Google Maps & Google Analytics setup"
@@ -1235,31 +1235,31 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 5.200.000",
             promoPrice: "Rp 3.650.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
             features: {
               id: [
                 "Semua fitur Summit + Panel Admin (CMS) edit artikel/portofolio sendiri",
                 "Dukungan 2 bahasa (Indonesia & Inggris) penuh",
                 "Kalkulator estimasi biaya / form survei interaktif custom",
-                "Animasi editorial halus & optimasi PageSpeed 95+",
+                "Animasi transisi halus & optimasi PageSpeed 95+",
                 "Revisi sampai klien setuju & pendampingan prioritas"
               ],
               en: [
                 "Everything in Summit + Admin CMS to edit projects & articles",
                 "Full bilingual support (Indonesian & English)",
                 "Custom interactive quote estimator / booking form",
-                "Editorial motion craft & 95+ PageSpeed tuning",
+                "Smooth page transitions & 95+ PageSpeed optimization",
                 "Revisions until sign-off & priority care"
               ]
             },
             benefits: {
               id: [
                 "Tim internal bisa update portofolio & promo kapan saja tanpa coding",
-                "Tampil setara agensi/perusahaan besar untuk tender & klien korporat"
+                "Siap dipakai untuk presentasi tender dan penawaran ke klien korporat"
               ],
               en: [
-                "Your team updates case studies and promos anytime without code",
-                "Agency-grade credibility ready for corporate & tender pitches"
+                "Your team updates projects and promos anytime without touching code",
+                "Ready for corporate proposals and tender submissions"
               ]
             },
             limitations: {
@@ -1293,7 +1293,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 3.100.000",
             promoPrice: "Rp 2.150.000",
             savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
                 "Layar kasir ringan di HP, tablet, & laptop",
@@ -1337,7 +1337,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 5.300.000",
             promoPrice: "Rp 3.650.000",
             savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
             features: {
               id: [
                 "Semua fitur Ridge + Manajemen stok berkurang otomatis tiap transaksi",
@@ -1356,11 +1356,11 @@ window.ROOTUP_DATA = {
             },
             benefits: {
               id: [
-                "Meminimalkan kebocoran stok & selisih kas harian secara nyata",
+                "Mengurangi kebocoran stok & selisih kas harian",
                 "Pemilik bisa pantau omzet dan sisa stok kapan saja langsung dari HP"
               ],
               en: [
-                "Cuts stock leakage and daily register discrepancies drastically",
+                "Cuts stock leakage and daily register discrepancies",
                 "Monitor live revenue and remaining stock anytime from your phone"
               ]
             },
@@ -1383,7 +1383,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 9.600.000",
             promoPrice: "Rp 6.750.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "4–6 minggu", en: "4–6 weeks" },
+            estimate: { id: "4-6 minggu", en: "4-6 weeks" },
             features: {
               id: [
                 "Semua fitur Summit + Multi-kasir, manajemen shift & hak akses peran",
@@ -1412,11 +1412,11 @@ window.ROOTUP_DATA = {
             },
             limitations: {
               id: [
-                "Estimasi pengerjaan lebih panjang (4–6 minggu) karena arsitektur kompleks",
+                "Estimasi pengerjaan lebih panjang (4-6 minggu) karena arsitektur kompleks",
                 "Membutuhkan koneksi internet stabil & sesi onboarding karyawan"
               ],
               en: [
-                "Longer 4–6 week delivery due to multi-role architecture",
+                "Longer 4-6 week delivery due to multi-role architecture",
                 "Requires stable shop internet & structured staff onboarding"
               ]
             }
@@ -1441,7 +1441,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 2.750.000",
             promoPrice: "Rp 1.890.000",
             savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
                 "Etalase produk bersih dengan foto & filter kategori",
@@ -1485,7 +1485,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 5.200.000",
             promoPrice: "Rp 3.590.000",
             savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "2–4 minggu", en: "2–4 weeks" },
+            estimate: { id: "2-4 minggu", en: "2-4 weeks" },
             features: {
               id: [
                 "Semua fitur Ridge + Panel Admin tambah/edit produk, harga & stok mandiri",
@@ -1531,7 +1531,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 9.600.000",
             promoPrice: "Rp 6.750.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "4–6 minggu", en: "4–6 weeks" },
+            estimate: { id: "4-6 minggu", en: "4-6 weeks" },
             features: {
               id: [
                 "Semua fitur Summit + Integrasi Payment Gateway (Midtrans/Xendit: VA, QRIS, E-Wallet)",
@@ -1550,17 +1550,17 @@ window.ROOTUP_DATA = {
             },
             benefits: {
               id: [
-                "Transaksi berjalan otomatis dari bayar sampai konfirmasi tanpa klik manual admin",
-                "Mendorong pembelian berulang lewat pengalaman belanja setara brand nasional"
+                "Transaksi berjalan otomatis dari bayar sampai konfirmasi tanpa cek manual admin",
+                "Akun member dan riwayat belanja memudahkan pelanggan order ulang"
               ],
               en: [
-                "Hands-free automated checkout from payment to confirmation",
-                "Boosts repeat orders with a national-brand shopping flow"
+                "Automated checkout from payment confirmation to order status",
+                "Customer accounts and order history make repeat buying easier"
               ]
             },
             limitations: {
               id: [
-                "Biaya transaksi payment gateway (~0,7%–Rp 4rb) mengikuti tarif penyedia resmi",
+                "Biaya transaksi payment gateway (~0,7% sampai Rp 4rb) mengikuti tarif penyedia resmi",
                 "Butuh legalitas/verifikasi rekening usaha untuk aktivasi payment gateway"
               ],
               en: [
@@ -1589,7 +1589,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 2.650.000",
             promoPrice: "Rp 1.850.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
                 "Daftar layanan lengkap dengan durasi & estimasi harga",
@@ -1633,7 +1633,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 4.700.000",
             promoPrice: "Rp 3.290.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
             features: {
               id: [
                 "Semua fitur Ridge + Kalender slot anti-bentrok realtime",
@@ -1679,7 +1679,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 8.700.000",
             promoPrice: "Rp 6.150.000",
             savings: { id: "Hemat 29%", en: "Save 29%" },
-            estimate: { id: "4–5 minggu", en: "4–5 weeks" },
+            estimate: { id: "4-5 minggu", en: "4-5 weeks" },
             features: {
               id: [
                 "Semua fitur Summit + Pengingat jadwal otomatis via WhatsApp/Email",
@@ -1737,7 +1737,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 2.500.000",
             promoPrice: "Rp 1.750.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
                 "Halaman cek status menggunakan kode nota / plat nomor",
@@ -1755,11 +1755,11 @@ window.ROOTUP_DATA = {
             benefits: {
               id: [
                 "Mengurangi puluhan chat 'udah jadi belum?' dari pelanggan setiap hari",
-                "Usaha servis/produksi langsung terlihat modern dan terpercaya"
+                "Pelanggan bisa memantau progres pengerjaan secara terbuka"
               ],
               en: [
                 "Cuts repetitive 'is it ready yet?' messages every single day",
-                "Elevates workshop or print-shop trust immediately"
+                "Customers see open repair or production progress anytime"
               ]
             },
             limitations: {
@@ -1781,7 +1781,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 4.400.000",
             promoPrice: "Rp 3.090.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
             features: {
               id: [
                 "Semua fitur Ridge + Upload foto kondisi awal & progres pengerjaan",
@@ -1827,7 +1827,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 8.200.000",
             promoPrice: "Rp 5.750.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "4–5 minggu", en: "4–5 weeks" },
+            estimate: { id: "4-5 minggu", en: "4-5 weeks" },
             features: {
               id: [
                 "Semua fitur Summit + Multi-teknisi & penugasan kerja (job assignment)",
@@ -1857,11 +1857,11 @@ window.ROOTUP_DATA = {
             limitations: {
               id: [
                 "Membutuhkan langganan gateway WA pihak ketiga untuk notifikasi otomatis",
-                "Estimasi pengerjaan 4–5 minggu termasuk pelatihan teknisi & admin"
+                "Estimasi pengerjaan 4-5 minggu termasuk pelatihan teknisi & admin"
               ],
               en: [
                 "Automated WhatsApp alerts require a third-party WA gateway",
-                "4–5 week build window including technician & admin training"
+                "4-5 week build window including technician & admin training"
               ]
             }
           }
@@ -1885,7 +1885,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 2.650.000",
             promoPrice: "Rp 1.850.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "1–2 minggu", en: "1–2 weeks" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
                 "Katalog paket katering / event lengkap dengan foto menu",
@@ -1929,7 +1929,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 4.700.000",
             promoPrice: "Rp 3.290.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "2–3 minggu", en: "2–3 weeks" },
+            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
             features: {
               id: [
                 "Semua fitur Ridge + Generator Proposal Penawaran PDF bermerek 1 klik",
@@ -1975,7 +1975,7 @@ window.ROOTUP_DATA = {
             normalPrice: "Rp 8.600.000",
             promoPrice: "Rp 6.050.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "4–5 minggu", en: "4–5 weeks" },
+            estimate: { id: "4-5 minggu", en: "4-5 weeks" },
             features: {
               id: [
                 "Semua fitur Summit + Kustomisasi susun menu bebas (custom prasmanan/box)",
@@ -2005,11 +2005,11 @@ window.ROOTUP_DATA = {
             limitations: {
               id: [
                 "Butuh penyusunan daftar komponen menu & kapasitas dapur detail di awal",
-                "Estimasi pengerjaan 4–5 minggu agar kalkulasi & PDF teruji penuh"
+                "Estimasi pengerjaan 4-5 minggu agar kalkulasi & PDF teruji penuh"
               ],
               en: [
                 "Requires detailed upfront menu components & kitchen limits",
-                "4–5 week build timeline to test all pricing & PDF edge cases"
+                "4-5 week build timeline to test all pricing & PDF edge cases"
               ]
             }
           }
@@ -2032,9 +2032,9 @@ window.ROOTUP_DATA = {
             "Otomatis mengarahkan ke WhatsApp admin jika butuh bantuan manusia"
           ],
           en: [
-            "24/7 AI chat widget embedded cleanly inside your website",
-            "Trained on your services, pricing, hours & FAQ knowledge",
-            "Hands off seamlessly to WhatsApp when human help is needed"
+            "24/7 AI chat widget embedded inside your website",
+            "Trained on your services, pricing, hours & FAQ",
+            "Hands off directly to WhatsApp when human help is needed"
           ]
         },
         benefits: {
@@ -2129,10 +2129,10 @@ window.ROOTUP_DATA = {
         },
         limitations: {
           id: [
-            "Membutuhkan biaya server & API bulanan sesuai trafik dan waktu integrasi +1–2 minggu"
+            "Membutuhkan biaya server & API bulanan sesuai trafik dan waktu integrasi +1-2 minggu"
           ],
           en: [
-            "Requires monthly server/API costs based on traffic plus 1–2 extra weeks"
+            "Requires monthly server/API costs based on traffic plus 1-2 extra weeks"
           ]
         }
       }
@@ -2277,13 +2277,13 @@ window.ROOTUP_DATA = {
         en: "A web-based POS cashier system blueprint for cafes and retail shops designed to speed up checkout, cash/QRIS payments, digital receipts, and daily inventory control."
       },
       contributionNote: {
-        id: "Status: Live Demo Showcase. Anda dapat langsung membuka demo interaktif untuk mencoba transaksi kasir, hitung kembalian, cetak struk digital, hingga restok di dashboard pemilik.",
-        en: "Status: Live Demo Showcase. Open the interactive demo directly to test cashier checkout, change calculation, digital receipts, and live owner stock management."
+        id: "Status: Demo Interaktif. Buka demo untuk mencoba transaksi kasir, hitung kembalian, cetak struk digital, hingga restok di dashboard pemilik.",
+        en: "Status: Live Demo. Open the demo directly to test cashier checkout, change calculation, digital receipts, and owner stock updates."
       },
       caseStudy: {
         overview: {
-          id: "Kedai Morva POS memperlihatkan bagaimana toko fisik dan kedai kopi dapat berpindah dari pencatatan nota kertas atau aplikasi kasir kaku menuju sistem kasir custom yang ringan dibuka di tablet maupun HP.",
-          en: "Kedai Morva POS demonstrates how physical shops and cafes can move away from paper notebooks or bloated subscription apps toward a fast custom web cashier usable on tablets and phones."
+          id: "Kedai Morva POS adalah contoh sistem kasir berbasis web yang ringan dibuka di tablet maupun HP untuk menggantikan nota kertas atau aplikasi kasir yang kaku.",
+          en: "Kedai Morva POS is a web-based cashier system built for tablets and phones, replacing paper receipts or bloated subscription apps."
         },
         background: {
           id: "Banyak pemilik kafe dan toko ritel kesulitan mencocokkan uang di laci dengan catatan buku di akhir hari. Di sisi lain, aplikasi kasir pasaran sering terlalu rumit bagi karyawan baru atau membebankan biaya langganan tinggi untuk fitur yang jarang dipakai.",
@@ -2351,16 +2351,16 @@ window.ROOTUP_DATA = {
       poster: "assets/videos/poster-ruang-karya-interior.webp",
       summary: {
         id: "Rancangan website company profile untuk bisnis jasa lokal agar portofolio pengerjaan, daftar layanan, dan jadwal survei/booking tampil meyakinkan dan langsung masuk ke WhatsApp.",
-        en: "A company profile website blueprint for local service businesses pairing a curated work gallery and transparent process with structured WhatsApp consultation booking."
+        en: "A company profile website example for local service businesses pairing a project gallery and clear steps with WhatsApp consultation booking."
       },
       contributionNote: {
-        id: "Status: Live Demo Showcase. Buka demo interaktif untuk mencoba filter galeri proyek, detail spesifikasi ruang, kalkulator estimasi biaya, dan jadwal survei ke WhatsApp.",
-        en: "Status: Live Demo Showcase. Open the live demo to test project filtering, spec modals, the instant cost estimator, and WhatsApp survey booking."
+        id: "Status: Demo Interaktif. Buka demo untuk mencoba filter galeri proyek, detail ruang, kalkulator estimasi biaya, dan jadwal survei ke WhatsApp.",
+        en: "Status: Live Demo. Open the demo to test project filtering, spec modals, the cost estimator, and WhatsApp survey booking."
       },
       caseStudy: {
         overview: {
-          id: "Teras Vora Interior menunjukkan cara UMKM jasa lokal (seperti interior, klinik, catering, atau kontraktor) menyatukan foto hasil kerja yang tersebar di Instagram menjadi satu website resmi yang rapi dan siap menyaring calon klien serius.",
-          en: "Teras Vora Interior shows how local service businesses (interiors, clinics, catering, contractors) turn scattered social posts into one structured official website that qualifies serious inquiries."
+          id: "Teras Vora Interior adalah contoh website company profile bagi usaha jasa lokal (seperti interior, klinik, katering, atau kontraktor) untuk mengumpulkan foto hasil kerja di satu situs resmi yang rapi.",
+          en: "Teras Vora Interior is a company profile example for local service businesses (interiors, clinics, catering, contractors) to organize finished projects in one official website."
         },
         background: {
           id: "Calon klien jasa sering ragu karena hanya melihat profil media sosial tanpa alamat jelas, tanpa rincian tahapan kerja, dan harus menunggu lama untuk sekadar tahu layanan apa saja yang tersedia.",
@@ -2390,7 +2390,7 @@ window.ROOTUP_DATA = {
             "Form booking jadwal survei/konsultasi otomatis terhubung ke WhatsApp admin"
           ],
           en: [
-            "Curated work gallery with service categories and project scope notes",
+            "Work gallery with service categories and project scope notes",
             "Clear step-by-step process section that builds pre-deposit confidence",
             "Google Maps location block, opening hours, and verified business channels",
             "Structured site-visit booking form routed directly to admin WhatsApp"
@@ -2431,13 +2431,13 @@ window.ROOTUP_DATA = {
         en: "An e-commerce storefront blueprint for local product brands featuring category filtering, size/color variants, live cart totals, promo codes, and flexible online or WhatsApp checkout."
       },
       contributionNote: {
-        id: "Status: Live Demo Showcase. Buka demo interaktif untuk mencoba pilih varian, keranjang belanja, kode voucher HEMAT10 / ONGKIRFREE, serta simulasi checkout lengkap dan order WhatsApp.",
-        en: "Status: Live Demo Showcase. Open the live demo to test variant selection, shopping cart, promo codes HEMAT10 / ONGKIRFREE, and full or WhatsApp checkout."
+        id: "Status: Demo Interaktif. Buka demo untuk mencoba pilih varian, keranjang belanja, kode voucher HEMAT10 / ONGKIRFREE, serta checkout QRIS dan WhatsApp.",
+        en: "Status: Live Demo. Open the demo to test variant selection, shopping cart, promo codes HEMAT10 / ONGKIRFREE, and QRIS or WhatsApp checkout."
       },
       caseStudy: {
         overview: {
-          id: "Nuvra Goods menggambarkan bagaimana UMKM fashion, kuliner kemasan, atau hampers dapat mengubah pengikut Instagram dan TikTok menjadi pembeli langsung di website toko sendiri tanpa tergerus biaya admin marketplace.",
-          en: "Nuvra Goods illustrates how local fashion, packaged food, or gift brands convert Instagram and TikTok traffic into direct website orders without steep marketplace fees."
+          id: "Nuvra Goods adalah contoh toko online untuk UMKM fashion, kuliner kemasan, atau hampers agar pembeli dari Instagram dan TikTok bisa memesan langsung tanpa potongan marketplace.",
+          en: "Nuvra Goods is an online store example for local fashion, packaged food, and gift brands selling directly to Instagram and TikTok buyers without marketplace commissions."
         },
         background: {
           id: "Pembeli dari media sosial sering batal beli karena harus menanyakan ketersediaan ukuran, warna, dan total harga plus ongkir lewat chat yang baru dibalas beberapa jam kemudian.",
@@ -2474,8 +2474,8 @@ window.ROOTUP_DATA = {
           ]
         },
         result: {
-          id: "Memungkinkan toko menerima pesanan mandiri 24 jam dengan margin lebih sehat serta pengalaman belanja yang terasa setara brand besar.",
-          en: "Enables 24/7 self-serve ordering with healthier margins and a shopping experience that elevates perceived brand quality."
+          id: "Toko bisa menerima pesanan mandiri 24 jam dengan margin penuh karena transaksi berlangsung di website sendiri.",
+          en: "Lets stores take self-serve orders 24/7 while keeping full margins on their own website."
         }
       }
     },
@@ -2509,13 +2509,13 @@ window.ROOTUP_DATA = {
         en: "A custom online scheduling and live queue system demo (ideal for clinics, salons, workshops, and repair services) that prevents double-booking and streamlines front-desk operations."
       },
       contributionNote: {
-        id: "Status: Live Demo Showcase. Buka demo interaktif untuk mencoba booking jam dari sisi pelanggan, mengunci slot anti-bentrok, lalu kelola antrean live dari Panel Resepsionis.",
-        en: "Status: Live Demo Showcase. Open the live demo to book a time slot as a customer, see automatic slot locking, and manage the live queue from the Receptionist Panel."
+        id: "Status: Demo Interaktif. Buka demo untuk mencoba booking jam dari sisi pelanggan, melihat slot terkunci otomatis, lalu kelola antrean dari Panel Resepsionis.",
+        en: "Status: Live Demo. Open the demo to book a time slot as a customer, see automatic slot locking, and manage the live queue from the Receptionist Panel."
       },
       caseStudy: {
         overview: {
-          id: "Veralis Booking & Antrean memperlihatkan bagaimana tim kami membangun sistem operasional custom yang tidak tersedia di template website biasa: menyatukan reservasi pelanggan di HP dengan papan antrean resepsionis secara langsung.",
-          en: "Veralis Booking & Queue demonstrates how our team builds tailored operational systems beyond standard websites, connecting mobile customer scheduling directly with a live front-desk queue board."
+          id: "Veralis Booking & Antrean menyatukan halaman reservasi pelanggan di HP dengan papan antrean resepsionis secara langsung dalam satu web ringan.",
+          en: "Veralis Booking & Queue connects mobile customer appointment booking directly with a live front-desk queue board in one lightweight web app."
         },
         background: {
           id: "Banyak klinik lokal, salon, barbershop, hingga bengkel masih mencatat janji temu di buku agenda atau chat WhatsApp. Akibatnya jadwal sering bentrok, pelanggan menunggu terlalu lama di ruang tunggu, dan admin kewalahan mengirim pengingat satu per satu.",
@@ -2552,8 +2552,8 @@ window.ROOTUP_DATA = {
           ]
         },
         result: {
-          id: "Membuktikan kemampuan tim RootUp membangun sistem operasional bisnis custom yang rapi, cepat dipelajari staf, dan bisa disesuaikan untuk berbagai industri jasa maupun operasional UMKM.",
-          en: "Demonstrates RootUp's ability to engineer custom operational software that staff learn quickly and that adapts cleanly to diverse service and SME workflows."
+          id: "Jadwal dan antrean harian jadi lebih tertib, mudah dipelajari staf baru, dan bisa disesuaikan dengan jenis layanan usaha Anda.",
+          en: "Keeps daily schedules and queues organized in an interface new staff learn quickly."
         }
       }
     },
@@ -2561,7 +2561,7 @@ window.ROOTUP_DATA = {
       slug: "garasi-raka-tracking",
       featured: false,
       previewType: "custom-system",
-      name: "Garasi Raka — Tracking Servis",
+      name: "Garasi Raka: Tracking Servis",
       category: "custom-system",
       categoryLabel: { id: "Sistem Live Tracking", en: "Live Tracking System" },
       filterKeys: ["custom-system"],
@@ -2585,13 +2585,13 @@ window.ROOTUP_DATA = {
         en: "A real-time service tracking system for workshops, gadget repair, and laundry shops: customers enter a ticket code to see live progress and itemized costs while staff update stages in one tap."
       },
       contributionNote: {
-        id: "Status: Live Demo Showcase. Coba lacak nota aktif (SRV-2041 s/d SRV-2043), lalu pindah ke Panel Bengkel untuk membuat nota baru dan menggeser tahapan pengerjaan secara live.",
-        en: "Status: Live Demo Showcase. Track active tickets (SRV-2041 to SRV-2043), then switch to the Workshop Panel to create new service tickets and advance stages live."
+        id: "Status: Demo Interaktif. Coba lacak nota aktif (SRV-2041 sampai SRV-2043), lalu pindah ke Panel Bengkel untuk membuat nota baru dan menggeser tahap pengerjaan.",
+        en: "Status: Live Demo. Track active tickets (SRV-2041 to SRV-2043), then switch to the Workshop Panel to create new service tickets and update stages live."
       },
       caseStudy: {
         overview: {
-          id: "Garasi Raka memperlihatkan bagaimana usaha jasa perbaikan (bengkel motor/mobil, servis HP/laptop, percetakan, atau laundry) memangkas ratusan chat 'sudah selesai belum?' dengan halaman cek nota realtime yang transparan.",
-          en: "Garasi Raka demonstrates how repair shops, print houses, and laundries eliminate repetitive status-check chats by giving customers a transparent live ticket tracker."
+          id: "Garasi Raka adalah contoh halaman cek nota realtime untuk bengkel, servis HP/laptop, percetakan, atau laundry agar pelanggan bisa mengecek progres tanpa terus bertanya di chat.",
+          en: "Garasi Raka is a live ticket tracker for repair shops, print houses, and laundries so customers can check progress on their own."
         },
         background: {
           id: "Admin bengkel dan jasa servis sering kewalahan membalas chat pelanggan yang menanyakan progres pengerjaan atau total biaya, sementara pencatatan kertas mudah terselip saat antrean padat.",
@@ -2628,8 +2628,8 @@ window.ROOTUP_DATA = {
           ]
         },
         result: {
-          id: "Menghemat waktu admin dari chat berulang sekaligus menaikkan rasa percaya pelanggan karena proses servis dan biayanya terbuka sejak awal.",
-          en: "Frees staff from repetitive status inquiries while elevating customer trust through open progress and pricing visibility."
+          id: "Menghemat waktu admin dari chat berulang dan membuat proses servis serta rincian biaya lebih jelas sejak awal.",
+          en: "Frees staff from repetitive status inquiries while keeping repair progress and pricing clear from the start."
         }
       }
     },
@@ -2645,7 +2645,7 @@ window.ROOTUP_DATA = {
       year: "2026",
       clientType: { id: "Katering Harian, Nasi Kotak, Tumpeng & Kuliner Acara", en: "Catering, Meal Boxes, Event Buffets & Food Brands" },
       teamRole: { id: "Custom Menu Box Builder & Proposal Penawaran PDF", en: "Custom Meal Box Builder & Printable PDF Quote System" },
-      techStack: ["Susun Menu Box Sendiri", "Kalkulator Grosir 5–10%", "Cetak Proposal PDF", "Order Rinci ke WA"],
+      techStack: ["Susun Menu Box Sendiri", "Kalkulator Grosir 5-10%", "Cetak Proposal PDF", "Order Rinci ke WA"],
       liveUrl: "demos/dapur-nusa-catering/index.html",
       metrics: {
         performance: 100,
@@ -2658,20 +2658,20 @@ window.ROOTUP_DATA = {
       poster: "assets/videos/poster-dapur-nusa.webp?v=2",
       summary: {
         id: "Sistem perencana menu katering acara (berbeda dari toko online ritel): panitia bisa memilih paket siap saji atau menyusun sendiri lauk per box, menghitung diskon grosir otomatis, lalu mencetak Proposal Penawaran Resmi (PDF).",
-        en: "An interactive event catering planner distinct from retail e-commerce: organizers either pick curated packages or build custom meal boxes step-by-step, compute bulk discounts, and print a formal PDF quotation."
+        en: "An interactive event catering planner distinct from retail e-commerce: organizers either pick ready-made packages or build custom meal boxes step-by-step, compute bulk discounts, and print a formal PDF quotation."
       },
       contributionNote: {
-        id: "Status: Live Demo Showcase. Coba pindah ke mode 'Susun Menu Box Sendiri' untuk meracik isi kotak acara, atur jumlah porsi (diskon 5%–10% otomatis), lalu klik 'Lihat & Cetak Proposal Penawaran (PDF)'.",
-        en: "Status: Live Demo Showcase. Switch to 'Susun Menu Box Sendiri' to build a custom meal box, adjust portion tiers (automatic 5%–10% bulk discount), and preview/print the formal PDF quotation."
+        id: "Status: Demo Interaktif. Coba pindah ke mode 'Susun Menu Box Sendiri' untuk meracik isi kotak acara, atur jumlah porsi (diskon 5%-10% otomatis), lalu klik 'Lihat & Cetak Proposal Penawaran (PDF)'.",
+        en: "Status: Live Demo. Switch to 'Susun Menu Box Sendiri' to build a custom meal box, adjust portion tiers (automatic 5%-10% bulk discount), and preview or print the PDF quotation."
       },
       caseStudy: {
         overview: {
-          id: "Dapur Nusa Catering memperlihatkan bagaimana usaha katering dan kuliner acara dapat mengganti brosur PDF/foto WhatsApp yang berantakan menjadi katalog interaktif di mana panitia acara bisa langsung menghitung budget sendiri.",
-          en: "Dapur Nusa Catering shows how catering businesses replace scattered PDF menus with an interactive catalog where event organizers calculate budgets instantly."
+          id: "Dapur Nusa Catering mengganti brosur gambar WhatsApp yang sulit dibaca dengan katalog interaktif, sehingga panitia acara bisa langsung menghitung budget dan mencetak proposal PDF sendiri.",
+          en: "Dapur Nusa Catering replaces scattered menu images with an interactive catalog where event organizers calculate budgets and print PDF quotes right away."
         },
         background: {
           id: "Calon pemesan katering kantor atau syukuran sering membandingkan beberapa vendor sekaligus. Jika harus menunggu admin menghitung manual estimasi 120 porsi plus buah dan air mineral, pelanggan sering berpindah ke vendor lain yang lebih cepat.",
-          en: "Corporate and family event buyers often compare multiple caterers at once—waiting hours for a manual quote for 120 portions plus add-ons causes lost bookings."
+          en: "Corporate and family event buyers often compare multiple caterers at once. Waiting hours for a manual quote on 120 portions plus add-ons often costs the booking."
         },
         challenges: {
           id: [
@@ -2686,8 +2686,8 @@ window.ROOTUP_DATA = {
           ]
         },
         solutions: {
-          id: "Kami menggabungkan katalog paket visual yang menggugah selera dengan Kalkulator Paket Acara interaktif: pembeli pilih paket, geser jumlah porsi (diskon 5% dan 10% aktif otomatis), centang tambahan opsional, lalu kirim ringkasan pesanan terstruktur ke WhatsApp.",
-          en: "We paired appetizing visual package cards with an interactive Event Package Calculator: buyers pick a package, adjust portions with automatic 5% and 10% bulk tiers, select add-ons, and send a complete order summary to WhatsApp."
+          id: "Kami menggabungkan katalog paket menu dengan Kalkulator Paket Acara interaktif: pembeli pilih paket, atur jumlah porsi (diskon 5% dan 10% aktif otomatis), centang tambahan opsional, lalu kirim ringkasan pesanan ke WhatsApp.",
+          en: "We paired clear menu cards with an interactive Event Package Calculator: buyers pick a package, adjust portions with automatic 5% and 10% bulk tiers, select add-ons, and send a complete order summary to WhatsApp."
         },
         features: {
           id: [
@@ -2704,8 +2704,8 @@ window.ROOTUP_DATA = {
           ]
         },
         result: {
-          id: "Mempercepat proses penawaran dari hitungan jam menjadi hitungan detik sehingga calon pemesan acara lebih mantap langsung booking.",
-          en: "Turns quoting from hours of back-and-forth into seconds of self-service clarity, helping event buyers commit faster."
+          id: "Mempercepat pembuatan penawaran dari hitungan jam menjadi hitungan detik agar panitia acara bisa langsung memutuskan.",
+          en: "Cuts quoting time from hours to seconds so event buyers can decide faster."
         }
       }
     },
@@ -2734,21 +2734,21 @@ window.ROOTUP_DATA = {
       liveUrl: "",
       poster: "",
       summary: {
-        id: "Punya kebutuhan khusus di luar Company Profile, Kasir, atau Toko Online? Mulai dari halaman cek status servis/produksi realtime, portal reseller, hingga sistem internal—kita diskusiin dulu kendalanya lalu wujudkan jadi website yang benar-benar kepakai.",
-        en: "Need something beyond a standard Company Profile, POS, or Online Store? From real-time repair/order status tracking and reseller portals to internal dashboards—we map your workflow first and engineer the exact website you need."
+        id: "Punya kebutuhan khusus di luar Company Profile, Kasir, atau Toko Online? Mulai dari halaman cek status servis/produksi realtime, portal reseller, hingga sistem internal, kita diskusikan dulu kendalanya lalu bangun jadi website yang sesuai alur kerja tim Anda.",
+        en: "Need something beyond a standard Company Profile, POS, or Online Store? From real-time repair or order tracking and reseller portals to internal dashboards, we map your workflow first and build the exact website you need."
       },
       contributionNote: {
-        id: "Status: Layanan Custom On-Demand. Ceritakan alur kerja dan budget usaha Anda via WhatsApp—kami bantu pecah pengerjaan per tahap agar ringan dan tepat guna.",
-        en: "Status: On-Demand Custom Build. Share your workflow and budget on WhatsApp—we scope development in practical phases tailored to your business."
+        id: "Status: Layanan Custom On-Demand. Ceritakan alur kerja dan budget usaha Anda lewat WhatsApp, lalu kami pecah pengerjaan per tahap agar sesuai anggaran.",
+        en: "Status: On-Demand Custom Build. Share your workflow and budget on WhatsApp, and we will scope the work in practical phases."
       },
       caseStudy: {
         overview: {
-          id: "Setiap usaha punya alur operasional yang berbeda. Showcase ini merangkum layanan pembuatan website custom RootUp di mana kami memulai dari mendengarkan kendala harian Anda, bukan memaksakan template jadi.",
-          en: "Every business runs differently. This track covers RootUp's bespoke web engineering service where we start from your daily operational bottlenecks rather than forcing a rigid template."
+          id: "Setiap usaha punya alur operasional yang berbeda. Untuk layanan custom ini, kami mulai dengan mendengarkan kendala harian Anda lalu menyusun fitur yang sesuai kebutuhan toko.",
+          en: "Every business runs differently. For custom builds, we start by mapping your daily operational bottlenecks and design the features around them."
         },
         background: {
-          id: "Banyak usaha lokal seperti bengkel, service HP/laptop, konveksi, percetakan, salon mobil, hingga bisnis distribusi membutuhkan fitur spesifik—seperti cek progres pesanan realtime oleh pelanggan atau panel admin khusus—yang tidak ada di template website biasa.",
-          en: "Local businesses like repair shops, detailing studios, garment workshops, print houses, and distributors often need specific tools—such as real-time order tracking or custom admin dashboards—that off-the-shelf templates simply cannot provide."
+          id: "Banyak usaha lokal seperti bengkel, servis HP/laptop, konveksi, percetakan, salon mobil, dan distributor membutuhkan fitur khusus, seperti cek progres pesanan realtime atau panel admin khusus, yang belum tersedia di template biasa.",
+          en: "Local businesses like repair shops, detailing studios, garment workshops, print houses, and distributors often need specific tools, such as real-time order tracking or custom admin dashboards, that standard templates do not cover."
         },
         challenges: {
           id: [
@@ -2781,8 +2781,8 @@ window.ROOTUP_DATA = {
           ]
         },
         result: {
-          id: "Usaha Anda memiliki sistem website sendiri yang 100% mengikuti cara kerja tim—lebih rapi, hemat waktu admin, dan siap dikembangkan kapan saja.",
-          en: "Your business gets a custom web system built 100% around how your team actually works—cleaner, faster, and ready to grow."
+          id: "Usaha Anda punya sistem website sendiri yang mengikuti cara kerja tim, menghemat waktu admin, dan siap ditambah fitur kapan saja.",
+          en: "Your business gets a custom web system built around how your team works, saving admin time and staying easy to expand."
         }
       }
     }
