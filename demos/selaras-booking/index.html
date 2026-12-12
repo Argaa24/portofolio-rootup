@@ -262,6 +262,45 @@
       font-size: 16px;
     }
 
+    .form-err {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: #FEF2F2;
+      border: 1px solid #DC2626;
+      color: #991B1B;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .pay-step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+    .pay-step-card {
+      min-height: 76px;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .pay-step-card strong { font-size: 0.92rem; color: var(--ink); }
+    .pay-step-card span { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+    .pay-step-card[aria-pressed="true"] {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] strong { color: #0D4B46; }
+
     .summary-card {
       position: sticky;
       top: 86px;
@@ -469,11 +508,50 @@
 
     @media (max-width: 960px) {
       .booking-layout { grid-template-columns: 1fr; }
-      .summary-card { position: static; }
+      .form-err {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: #FEF2F2;
+      border: 1px solid #DC2626;
+      color: #991B1B;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .pay-step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+    .pay-step-card {
+      min-height: 76px;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .pay-step-card strong { font-size: 0.92rem; color: var(--ink); }
+    .pay-step-card span { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+    .pay-step-card[aria-pressed="true"] {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] strong { color: #0D4B46; }
+
+    .summary-card { position: static; }
       .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
-      .service-grid, .form-grid, .kpi-row { grid-template-columns: 1fr; }
+      .service-grid, .form-grid, .kpi-row, .pay-step-grid { grid-template-columns: 1fr; }
       .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .card, .summary-card { padding: 1.15rem; }
       .shell { padding: 1rem 0.85rem 3rem; }
@@ -538,7 +616,7 @@
         <div class="slot-grid" id="slot-grid"></div>
 
         <h2 class="step-title"><span class="step-badge">3</span> Data Pelanggan</h2>
-        <form id="booking-form" class="form-grid">
+        <form id="booking-form" class="form-grid" style="margin-bottom:1.5rem;">
           <div class="field">
             <label for="f-name">Nama Lengkap</label>
             <input type="text" id="f-name" required placeholder="Contoh: Dimas Saputra">
@@ -548,6 +626,18 @@
             <input type="tel" id="f-phone" required placeholder="0812xxxxxxxx">
           </div>
         </form>
+
+        <h2 class="step-title"><span class="step-badge">4</span> Pilih Metode Pembayaran</h2>
+        <div class="pay-step-grid" role="group" aria-label="Pilih metode pembayaran utama">
+          <button type="button" class="pay-step-card" data-pay="QRIS" aria-pressed="true">
+            <strong>Bayar via QRIS</strong>
+            <span>Scan kode QRIS, slot langsung terkunci dan masuk Dashboard Admin.</span>
+          </button>
+          <button type="button" class="pay-step-card" data-pay="Tunai" aria-pressed="false">
+            <strong>Bayar Tunai di Lokasi</strong>
+            <span>Langsung diarahkan ke WhatsApp Admin untuk konfirmasi jadwal booking.</span>
+          </button>
+        </div>
       </div>
 
       <aside class="summary-card" aria-label="Ringkasan reservasi">
@@ -576,6 +666,8 @@
             Bayar <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).
           </div>
         </div>
+
+        <div class="form-err" id="booking-err" hidden role="alert"></div>
 
         <button type="button" class="btn-primary" id="btn-confirm" disabled>Pilih Layanan &amp; Jam Dulu</button>
 
@@ -688,7 +780,12 @@
       const staffSelect = document.getElementById("f-staff");
       const nameInput = document.getElementById("f-name");
       const phoneInput = document.getElementById("f-phone");
+      const errBox = document.getElementById("booking-err");
       const qrisModalBg = document.getElementById("qris-modal-bg");
+
+      const clearErr = () => { if (errBox) errBox.hidden = true; };
+      nameInput.addEventListener("input", clearErr);
+      phoneInput.addEventListener("input", clearErr);
 
       function renderServices() {
         const el = document.getElementById("service-grid");
@@ -829,16 +926,30 @@
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !qrisModalBg.hidden) closeQris(); });
 
       document.getElementById("btn-confirm").addEventListener("click", () => {
-        if (!selectedService || !selectedSlot) return;
+        clearErr();
+        if (!selectedService || !selectedSlot) {
+          errBox.textContent = "Pilih paket layanan dan jam kunjungan terlebih dahulu.";
+          errBox.hidden = false;
+          return;
+        }
         const name = nameInput.value.trim();
         const phone = phoneInput.value.trim();
         if (!name || !phone) {
-          if (!name) nameInput.focus();
-          else phoneInput.focus();
+          errBox.textContent = !name
+            ? "Isi Nama Lengkap Anda dulu sebelum melanjutkan pembayaran."
+            : "Isi Nomor WhatsApp Anda dulu untuk pengingat & konfirmasi.";
+          errBox.hidden = false;
+          const targetField = !name ? nameInput : phoneInput;
+          targetField.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetField.focus();
           return;
         }
         const slotObj = slots.find((s) => s.time === selectedSlot);
-        if (!slotObj || slotObj.booked) return;
+        if (!slotObj || slotObj.booked) {
+          errBox.textContent = "Jam yang dipilih sudah penuh. Silakan pilih jam lain.";
+          errBox.hidden = false;
+          return;
+        }
         const code = "VRL-0" + nextNum;
 
         if (payMethod === "Tunai") {
@@ -846,15 +957,18 @@
             `Halo Admin Veralis Booking, saya ingin konfirmasi booking *TUNAI* (#${code}):\n` +
             `Nama: ${name}\nNo. WA: ${phone}\nPaket Layanan: ${selectedService.name}\n` +
             `Praktisi: ${staffSelect.value}\nJadwal: ${dateInput.value} pukul ${selectedSlot} WIB\n` +
-            `Biaya: ${rp(selectedService.price)}\nMetode: Tunai (Konfirmasi Admin)`;
+            `Biaya: ${rp(selectedService.price)}\nMetode: Tunai di Lokasi (Mohon konfirmasi jadwal)`;
           const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}`;
           nextNum++;
-          document.getElementById("ticket-code").textContent = `Konfirmasi Tunai #${code} Dialihkan ke WhatsApp`;
+          document.getElementById("ticket-code").textContent = `Booking Tunai #${code} Siap Dikonfirmasi di WhatsApp`;
           document.getElementById("ticket-desc").textContent =
-            `${name} · ${selectedService.name} (${selectedSlot} WIB, ${rp(selectedService.price)}). Klik tombol di bawah jika tab WhatsApp belum terbuka otomatis.`;
+            `${name} · ${selectedService.name} (${dateInput.value} · ${selectedSlot} WIB · ${rp(selectedService.price)}). Jika halaman WhatsApp belum terbuka otomatis, klik tombol di bawah.`;
           document.getElementById("ticket-wa").href = waUrl;
           document.getElementById("ticket-ok").hidden = false;
-          window.open(waUrl, "_blank", "noopener,noreferrer");
+          const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+          if (!popup) {
+            window.location.href = waUrl;
+          }
           return;
         }
 

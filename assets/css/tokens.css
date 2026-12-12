@@ -12,7 +12,7 @@
   --ink-primary: #1C1B19;          /* Espresso Black primary text & dark bands (16:1 on Alabaster) */
   --ink-deep: #121110;             /* Deep Espresso for footer & nested dark frames */
   --ink-surface-dark: #23211E;     /* Elevated dark card surface */
-  --ink-secondary: #6E6A63;        /* Taupe Grey secondary text (5.05:1 on Alabaster, 4.58:1 on Sand) */
+  --ink-secondary: #524E47;        /* Deep Warm Charcoal secondary text (7.72:1 on Alabaster, 7.01:1 on Sand) */
 
   --ink-on-dark: #F8F7F4;          /* Primary text on Espresso Black (16:1) */
   --ink-on-dark-muted: #B8B3AA;    /* Secondary text on Espresso Black (8.1:1) */

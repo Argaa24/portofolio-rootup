@@ -1532,6 +1532,7 @@
     const policies = p.policies ? p.policies[currentLang] || p.policies.id : null;
     const tierStandards = p.tierStandards || {};
     const promoOn = Boolean(p.promoActive);
+    const detailsOpenAttr = window.innerWidth > 900 ? " open" : "";
 
     const activeSystem =
       p.systems.find(function (s) {
@@ -1694,22 +1695,32 @@
           featuresHtml +
           "    </ul>" +
           "  </div>" +
-          '  <div class="pricing-section">' +
-          '    <p class="pricing-section-label">' +
+          '  <details class="pricing-details"' +
+          detailsOpenAttr +
+          ">" +
+          '    <summary class="pricing-details-summary">' +
+          '      <span>' +
+          escapeHtml(copy.detailsToggleLabel || "Lihat manfaat & keterbatasan") +
+          "</span>" +
+          '      <span class="pricing-details-icon" aria-hidden="true"></span>' +
+          "    </summary>" +
+          '    <div class="pricing-section">' +
+          '      <p class="pricing-section-label">' +
           escapeHtml(copy.benefitsLabel) +
           "</p>" +
-          '    <ul class="pricing-list pricing-list--benefits">' +
+          '      <ul class="pricing-list pricing-list--benefits">' +
           benefitsHtml +
-          "    </ul>" +
-          "  </div>" +
-          '  <div class="pricing-section pricing-section--limits">' +
-          '    <p class="pricing-section-label">' +
+          "      </ul>" +
+          "    </div>" +
+          '    <div class="pricing-section pricing-section--limits">' +
+          '      <p class="pricing-section-label">' +
           escapeHtml(copy.limitationsLabel) +
           "</p>" +
-          '    <ul class="pricing-list pricing-list--limits">' +
+          '      <ul class="pricing-list pricing-list--limits">' +
           limitsHtml +
-          "    </ul>" +
-          "  </div>" +
+          "      </ul>" +
+          "    </div>" +
+          "  </details>" +
           '  <footer class="pricing-col-foot">' +
           '    <a class="pricing-btn ' +
           ctaBtnClass +
@@ -1779,15 +1790,23 @@
 
       policiesHtml =
         '<div class="pricing-policies">' +
-        '  <div class="pricing-policies-head">' +
-        '    <h3 class="pricing-policies-title">' +
+        '  <details class="pricing-policies-details"' +
+        detailsOpenAttr +
+        ">" +
+        '    <summary class="pricing-policies-head">' +
+        '      <div class="pricing-policies-head-text">' +
+        '        <h3 class="pricing-policies-title">' +
         escapeHtml(policies.title) +
         "</h3>" +
-        '    <p class="pricing-policies-lead">' +
+        '        <p class="pricing-policies-lead">' +
         escapeHtml(policies.lead) +
         "</p>" +
-        "  </div>" +
-        '  <div class="pricing-policies-grid">' +
+        "      </div>" +
+        '      <span class="pricing-policies-toggle" aria-hidden="true">' +
+        escapeHtml(copy.policiesToggleHint || "Lihat rincian tarif") +
+        "</span>" +
+        "    </summary>" +
+        '    <div class="pricing-policies-grid">' +
         '    <section class="policy-cell">' +
         '      <p class="policy-cell-index">01 / ' +
         escapeHtml(policies.extraRevTitle) +
@@ -1838,7 +1857,8 @@
         "        </div>" +
         "      </div>" +
         "    </section>" +
-        "  </div>" +
+        "    </div>" +
+        "  </details>" +
         "</div>";
     }
 
@@ -2005,22 +2025,32 @@
             featuresHtml +
             "    </ul>" +
             "  </div>" +
-            '  <div class="pricing-section">' +
-            '    <p class="pricing-section-label">' +
+            '  <details class="pricing-details"' +
+            detailsOpenAttr +
+            ">" +
+            '    <summary class="pricing-details-summary">' +
+            '      <span>' +
+            escapeHtml(copy.detailsToggleLabel || "Lihat manfaat & keterbatasan") +
+            "</span>" +
+            '      <span class="pricing-details-icon" aria-hidden="true"></span>' +
+            "    </summary>" +
+            '    <div class="pricing-section">' +
+            '      <p class="pricing-section-label">' +
             escapeHtml(copy.benefitsLabel) +
             "</p>" +
-            '    <ul class="pricing-list pricing-list--benefits">' +
+            '      <ul class="pricing-list pricing-list--benefits">' +
             benefitsHtml +
-            "    </ul>" +
-            "  </div>" +
-            '  <div class="pricing-section pricing-section--limits">' +
-            '    <p class="pricing-section-label">' +
+            "      </ul>" +
+            "    </div>" +
+            '    <div class="pricing-section pricing-section--limits">' +
+            '      <p class="pricing-section-label">' +
             escapeHtml(copy.limitationsLabel) +
             "</p>" +
-            '    <ul class="pricing-list pricing-list--limits">' +
+            '      <ul class="pricing-list pricing-list--limits">' +
             limitsHtml +
-            "    </ul>" +
-            "  </div>" +
+            "      </ul>" +
+            "    </div>" +
+            "  </details>" +
             '  <footer class="pricing-col-foot">' +
             '    <a class="pricing-btn ' +
             ctaBtnClass +

@@ -4053,11 +4053,23 @@ body.drawer-open .site-header {
   }
 
   .wa-float {
-    right: 0.85rem;
-    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
-    min-height: 44px;
-    padding: 0.5rem 0.92rem;
-    font-size: var(--text-small);
+    right: 0.9rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .wa-float span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
@@ -4879,9 +4891,112 @@ body.drawer-open .site-header {
   border-bottom: 1px solid rgba(28, 27, 25, 0.16);
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.75rem 2rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pricing-policies-head::-webkit-details-marker {
+  display: none;
+}
+
+.pricing-policies-details:not([open]) .pricing-policies-head {
+  border-bottom: 0;
+}
+
+.pricing-policies-head-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.75rem;
+  flex: 1 1 280px;
+}
+
+.pricing-policies-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.pricing-policies-toggle::after {
+  content: "+";
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.pricing-policies-details[open] .pricing-policies-toggle::after {
+  content: "−";
+}
+
+/* Collapsible Benefits & Limitations inside cards (expanded on desktop, compact on mobile) */
+.pricing-details {
+  display: block;
+}
+
+.pricing-details-summary {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.7rem 0;
+  border-top: 1px solid rgba(28, 27, 25, 0.15);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pricing-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.pricing-details-summary:focus-visible,
+.pricing-policies-head:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.pricing-col--ridge .pricing-details-summary {
+  color: #20362D;
+}
+
+.pricing-col--summit .pricing-details-summary {
+  color: #D7E7DF;
+  border-top-color: rgba(248, 247, 244, 0.16);
+}
+
+.pricing-col--zenith .pricing-details-summary {
+  color: #C9B58C;
+  border-top-color: rgba(248, 247, 244, 0.14);
+}
+
+.pricing-details-icon::before {
+  content: "+";
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.pricing-details[open] .pricing-details-icon::before {
+  content: "−";
+}
+
+@media (max-width: 900px) {
+  .pricing-details-summary {
+    display: flex;
+  }
+
+  .pricing-policies-toggle {
+    display: inline-flex;
+  }
 }
 
 .pricing-policies-title {

@@ -1042,12 +1042,12 @@ window.ROOTUP_DATA = {
         maintRates: [
           { tier: "Ridge", price: "Mulai Rp 150.000 / bln", desc: "Untuk website profil/katalog ringan (backup & cek performa berkala)." },
           { tier: "Summit", price: "Mulai Rp 300.000 / bln", desc: "Untuk sistem dengan database, dashboard admin, & transaksi aktif." },
-          { tier: "Zenith", price: "Mulai Rp 550.000 / bln", desc: "Untuk sistem kompleks, integrasi API/gateway, multi-cabang, & respon prioritas." }
+          { tier: "Zenith", price: "Mulai Rp 550.000 / bln", desc: "Untuk sistem kompleks, integrasi pembayaran otomatis, multi-cabang, & bantuan prioritas." }
         ],
         paymentTitle: "Skema Pembayaran & Domain",
         paymentPoints: [
           "Pembayaran bertahap: DP 50% setelah rancangan disetujui, pelunasan 50% setelah sistem diuji coba dan siap tayang.",
-          "Domain dipilih sesuai kebutuhan klien (.com, .id, .co.id, atau .my.id) dan didaftarkan transparan atas nama usaha Anda.",
+          "Domain dipilih sesuai kebutuhan klien (.com, .id, .co.id, atau .my.id) dan didaftarkan atas nama usaha Anda.",
           "Tersedia opsi Surat Penawaran Resmi (PDF) untuk kebutuhan persetujuan manajemen atau atasan."
         ]
       },
@@ -1066,28 +1066,30 @@ window.ROOTUP_DATA = {
         maintRates: [
           { tier: "Ridge", price: "From IDR 150,000 / mo", desc: "For lightweight company profiles & static catalogs." },
           { tier: "Summit", price: "From IDR 300,000 / mo", desc: "For database-backed systems, admin dashboards & active orders." },
-          { tier: "Zenith", price: "From IDR 550,000 / mo", desc: "For complex integrations, payment gateways, multi-branch & priority SLA." }
+          { tier: "Zenith", price: "From IDR 550,000 / mo", desc: "For complex integrations, payment gateways, multi-branch & priority support." }
         ],
         paymentTitle: "Payment Milestones & Domain",
         paymentPoints: [
           "Staged payment: 50% deposit upon scope approval, 50% balance after testing and launch sign-off.",
-          "Domains are chosen per client needs (.com, .id, .co.id, or .my.id) and registered transparently under your business.",
+          "Domains are chosen per client needs (.com, .id, .co.id, or .my.id) and registered under your business name.",
           "Official PDF proposal letters are available for management approval."
         ]
       }
     },
     copy: {
       id: {
-        title: "Paket & Pricelist Transparan",
+        title: "Paket & Daftar Harga",
         lead: "Pilih sistem dan level paket yang sesuai tahap usaha Anda: mulai dari pijakan awal (Ridge), operasional harian (Summit), hingga skala penuh (Zenith). Fitur bisa ditambah atau dikurangi sesuai alur toko, dan harga langsung menyesuaikan.",
         promoBadge: "Promo Early Partner · Khusus 5 Klien Pertama",
-        promoNote: "Harga normal tetap kami tampilkan sebagai acuan. Kuota promo berlaku untuk 5 proyek pertama.",
+        promoNote: "Biaya pembuatan dibayar sekali (DP 50% setelah rancangan disetujui, pelunasan 50% saat siap tayang). Tidak ada sewa aplikasi bulanan; biaya tahunan hanya perpanjangan domain dan hosting atas nama usaha Anda.",
         pdfBtn: "Unduh Pricelist (PDF)",
         featuredBadge: "Pilihan Utama",
         standardsLabel: "Sudah Termasuk di Paket Ini",
         featuresLabel: "Fitur Utama",
         benefitsLabel: "Manfaat untuk Usaha",
         limitationsLabel: "Catatan & Keterbatasan",
+        detailsToggleLabel: "Lihat manfaat & keterbatasan",
+        policiesToggleHint: "Lihat rincian tarif",
         estimateLabel: "Estimasi pengerjaan",
         ctaLabel: "Pilih Paket Ini",
         ctaFeaturedLabel: "Pilih Paket Summit",
@@ -1098,20 +1100,22 @@ window.ROOTUP_DATA = {
         aiLead: "Tambahkan fitur AI ke salah satu dari 6 sistem di atas, mulai dari CS otomatis 24 jam, asisten rekomendasi paket, hingga cek laporan omzet dari database.",
         aiBadge: "Opsional · Bisa Dipasang di Semua Sistem",
         aiCtaLabel: "Tambah Topping AI",
-        aiApiNoteTitle: "Catatan Biaya API AI:",
-        aiApiNoteBody: "Biaya di atas adalah biaya setup dan integrasi satu kali. Untuk trafik ringan tersedia kuota gratis terbatas; untuk trafik chat tinggi, biaya token API bulanan mulai sekitar Rp 75rb-250rb/bulan sesuai pemakaian (atau memakai akun API milik bisnis Anda)."
+        aiApiNoteTitle: "Catatan Biaya Pemakaian AI:",
+        aiApiNoteBody: "Biaya di atas adalah biaya pasang satu kali. Untuk trafik chat ringan tersedia kuota gratis terbatas; jika chat ramai, biaya pemakaian API AI bulanan mulai sekitar Rp 75rb-250rb/bulan sesuai pemakaian (atau memakai akun bisnis Anda sendiri)."
       },
       en: {
         title: "Packages & Pricelist",
         lead: "Pick the system and tier that match your stage: clean launch (Ridge), daily operations (Summit), or full scale (Zenith). Features can be added or trimmed to fit your workflow, and pricing adjusts accordingly.",
         promoBadge: "Early Partner Promo · First 5 Clients",
-        promoNote: "Standard pricing stays listed for reference. Promo pricing applies to our first 5 projects.",
+        promoNote: "One-time build fee (50% deposit after scope approval, 50% at launch). No monthly software subscription; yearly renewals only cover your own domain and hosting.",
         pdfBtn: "Download Pricelist (PDF)",
         featuredBadge: "Recommended",
         standardsLabel: "Included in This Tier",
         featuresLabel: "Core Features",
         benefitsLabel: "Business Benefits",
         limitationsLabel: "Limitations",
+        detailsToggleLabel: "View benefits & limitations",
+        policiesToggleHint: "View full rates",
         estimateLabel: "Estimated timeline",
         ctaLabel: "Select This Tier",
         ctaFeaturedLabel: "Select Summit Tier",
@@ -1133,8 +1137,8 @@ window.ROOTUP_DATA = {
         demoName: "Teras Vora Interior",
         demoUrl: "demos/ruang-karya-interior/index.html",
         summary: {
-          id: "Untuk usaha jasa, kontraktor, interior, agensi, atau brand lokal yang butuh tampil meyakinkan di Google & WhatsApp.",
-          en: "For service businesses, interior studios, contractors, and local brands that need instant credibility on Google & WhatsApp."
+          id: "Untuk usaha jasa, kontraktor, interior, agensi, atau brand lokal yang butuh profil resmi di Google dan link rapi untuk WhatsApp.",
+          en: "For service businesses, interior studios, contractors, and local brands that need an official site for Google Search and WhatsApp."
         },
         tiers: [
           {
@@ -1195,15 +1199,15 @@ window.ROOTUP_DATA = {
                 "Website multi-halaman (Beranda, Layanan, Portofolio, Tentang, Kontak)",
                 "Galeri karya/katalog dengan filter kategori rapi",
                 "Formulir leads terstruktur langsung ke WhatsApp & email",
-                "SEO penuh (Sitemap, JSON-LD LocalBusiness, Open Graph)",
-                "Integrasi Google Maps & Google Analytics"
+                "Optimasi pencarian Google lokal & tampilan rapi saat link dikirim ke WA",
+                "Integrasi Google Maps & statistik pengunjung"
               ],
               en: [
                 "Multi-page site (Home, Services, Portfolio, About, Contact)",
                 "Filterable project gallery & service list",
                 "Structured inquiry form routed to WhatsApp & email",
-                "Full technical SEO (Sitemap, JSON-LD, Open Graph)",
-                "Google Maps & Google Analytics setup"
+                "Local Google Search setup & clean link preview on WhatsApp",
+                "Google Maps & visitor analytics setup"
               ]
             },
             benefits: {
@@ -1238,17 +1242,17 @@ window.ROOTUP_DATA = {
             estimate: { id: "2-3 minggu", en: "2-3 weeks" },
             features: {
               id: [
-                "Semua fitur Summit + Panel Admin (CMS) edit artikel/portofolio sendiri",
+                "Semua fitur Summit + Panel Admin untuk ganti foto, teks & portofolio sendiri",
                 "Dukungan 2 bahasa (Indonesia & Inggris) penuh",
                 "Kalkulator estimasi biaya / form survei interaktif custom",
-                "Animasi transisi halus & optimasi PageSpeed 95+",
+                "Animasi transisi halus & website cepat dibuka di HP (skor kecepatan 95+)",
                 "Revisi sampai klien setuju & pendampingan prioritas"
               ],
               en: [
-                "Everything in Summit + Admin CMS to edit projects & articles",
+                "Everything in Summit + Admin Panel to edit photos, text & projects",
                 "Full bilingual support (Indonesian & English)",
                 "Custom interactive quote estimator / booking form",
-                "Smooth page transitions & 95+ PageSpeed optimization",
+                "Smooth page transitions & fast mobile load (95+ speed score)",
                 "Revisions until sign-off & priority care"
               ]
             },
@@ -1367,11 +1371,11 @@ window.ROOTUP_DATA = {
             limitations: {
               id: [
                 "Dirancang untuk 1 cabang aktif (belum sinkronisasi multi-cabang)",
-                "Belum mencakup perhitungan resep bahan baku/HPP otomatis"
+                "Belum mencakup hitung modal bahan baku otomatis per porsi"
               ],
               en: [
                 "Built for a single active outlet (no multi-branch sync yet)",
-                "Does not include automated raw-ingredient COGS recipes"
+                "Does not include automated ingredient cost calculation per menu"
               ]
             }
           },
@@ -1492,14 +1496,14 @@ window.ROOTUP_DATA = {
                 "Pembayaran QRIS langsung masuk Dashboard Admin realtime (Tunai tetap ke WA)",
                 "Stok berkurang otomatis & kode voucher/diskon promo",
                 "Status pesanan (Diproses, Dikirim, Selesai) + riwayat omzet",
-                "SEO produk & integrasi Meta Pixel / Google Analytics"
+                "Halaman produk mudah dicari di Google & siap sambung iklan IG/TikTok"
               ],
               en: [
                 "Everything in Ridge + Admin panel to manage products, pricing & stock",
                 "QRIS orders flow straight to live Admin Dashboard (Cash routes to WA)",
                 "Auto stock updates & promo voucher codes",
                 "Order status tracking (Processing, Shipped, Done) + sales log",
-                "Product SEO & Meta Pixel / Google Analytics ready"
+                "Google-friendly product pages & ready for IG/TikTok ads"
               ]
             },
             benefits: {
@@ -1514,12 +1518,12 @@ window.ROOTUP_DATA = {
             },
             limitations: {
               id: [
-                "Verifikasi bukti QRIS masih dicek di dashboard (belum auto-verifikasi bank)",
-                "Belum termasuk akun login member & hitung ongkir otomatis API ekspedisi"
+                "Bukti bayar QRIS dicek di dashboard (belum cek mutasi bank otomatis)",
+                "Belum termasuk akun login member & hitung ongkir otomatis ekspedisi"
               ],
               en: [
-                "QRIS payments verified inside dashboard (no automatic bank webhook)",
-                "Excludes customer accounts & automated courier shipping API"
+                "QRIS payments verified inside dashboard (no automatic bank verification yet)",
+                "Excludes customer accounts & automated courier shipping rates"
               ]
             }
           },
@@ -1534,7 +1538,7 @@ window.ROOTUP_DATA = {
             estimate: { id: "4-6 minggu", en: "4-6 weeks" },
             features: {
               id: [
-                "Semua fitur Summit + Integrasi Payment Gateway (Midtrans/Xendit: VA, QRIS, E-Wallet)",
+                "Semua fitur Summit + Pembayaran otomatis VA, QRIS & E-Wallet (Midtrans/Xendit)",
                 "Hitung ongkir otomatis multi-ekspedisi (JNE, J&T, SiCepat, dll)",
                 "Akun pelanggan (riwayat belanja, alamat tersimpan, poin/member)",
                 "Notifikasi status pesanan otomatis & laporan penjualan export Excel",
@@ -1652,7 +1656,7 @@ window.ROOTUP_DATA = {
             },
             benefits: {
               id: [
-                "Menghilangkan jadwal ganda dan menekan angka pelanggan batal mendadak (no-show)",
+                "Menghilangkan jadwal ganda dan mengurangi pelanggan batal mendadak",
                 "Tampilan kalender harian membuat kerja tim resepsionis jauh lebih tenang"
               ],
               en: [
@@ -1834,14 +1838,14 @@ window.ROOTUP_DATA = {
                 "Sinkronisasi stok sparepart/bahan baku otomatis saat dipakai",
                 "Notifikasi otomatis ke WA pelanggan tiap status berubah",
                 "Riwayat servis per pelanggan/kendaraan + klaim garansi digital",
-                "Laporan performa teknisi, SLA waktu kerja & export Excel/PDF"
+                "Laporan kinerja teknisi, waktu pengerjaan & unduh laporan Excel/PDF"
               ],
               en: [
                 "Everything in Summit + Multi-technician job assignments",
                 "Auto spare-part/material stock deduction per ticket",
                 "Automated WhatsApp alerts on every stage change",
                 "Customer/vehicle service history + digital warranty log",
-                "Technician SLA reports & Excel/PDF exports"
+                "Technician turnaround reports & Excel/PDF exports"
               ]
             },
             benefits: {
@@ -2089,11 +2093,11 @@ window.ROOTUP_DATA = {
         limitations: {
           id: [
             "Data katalog/menu perlu diperbarui jika ada perubahan harga besar",
-            "Memakai kuota API AI sesuai volume percakapan bulanan"
+            "Memakai biaya pemakaian AI bulanan sesuai jumlah percakapan"
           ],
           en: [
             "Catalog context needs syncing after major price/menu changes",
-            "Uses monthly AI API quota proportional to chat volume"
+            "Uses monthly AI usage billing based on chat volume"
           ]
         }
       },
