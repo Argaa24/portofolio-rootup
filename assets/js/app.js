@@ -527,7 +527,7 @@
             }
           });
         },
-        { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
       );
       document.querySelectorAll("[data-split-reveal]:not(.is-inview)").forEach(function (el) {
         // Hero headline reveal is synchronized with the preloader curtain exit via .hero-ready
@@ -1650,8 +1650,6 @@
         return (
           '<article class="pricing-col' +
           colClass +
-          ' stagger-item" style="--stagger:' +
-          idx +
           '">' +
           '  <header class="pricing-col-head">' +
           '    <div class="pricing-col-index">' +
@@ -1845,47 +1843,49 @@
     }
 
     mount.innerHTML =
-      '<div class="pricing-head">' +
-      '  <div class="pricing-head-copy">' +
-      '    <h2 class="section-title" id="pricelist-heading">' +
+      '<div class="pricing-header-plate">' +
+      '  <div class="pricing-head">' +
+      '    <div class="pricing-head-copy">' +
+      '      <h2 class="section-title" id="pricelist-heading">' +
       escapeHtml(copy.title) +
       "</h2>" +
-      '    <p class="lead-text" style="margin-top:0.85rem;">' +
+      '      <p class="lead-text" style="margin-top:0.85rem;">' +
       escapeHtml(copy.lead) +
       "</p>" +
-      "  </div>" +
-      '  <div class="pricing-head-actions">' +
-      '    <a class="pricing-btn pricing-btn--dark" href="' +
+      "    </div>" +
+      '    <div class="pricing-head-actions">' +
+      '      <a class="pricing-btn pricing-btn--dark" href="' +
       escapeHtml(p.pdfUrl) +
       '" download="RootUp-Pricelist-2026.pdf" target="_blank" rel="noopener noreferrer">' +
       escapeHtml(copy.pdfBtn) +
       "</a>" +
+      "    </div>" +
       "  </div>" +
-      "</div>" +
       (promoOn
-        ? '<div class="pricing-promo-bar" role="status">' +
-          '  <strong class="pricing-promo-label">' +
+        ? '  <div class="pricing-promo-bar" role="status">' +
+          '    <strong class="pricing-promo-label">' +
           escapeHtml(copy.promoBadge) +
           "</strong>" +
-          '  <span class="pricing-promo-note">' +
+          '    <span class="pricing-promo-note">' +
           escapeHtml(copy.promoNote) +
           "</span>" +
-          "</div>"
+          "  </div>"
         : "") +
-      '<div class="pricing-tabs" role="tablist" aria-label="' +
+      '  <div class="pricing-tabs" role="tablist" aria-label="' +
       escapeHtml(copy.title) +
       '">' +
       tabsHtml +
-      "</div>" +
-      '<div class="pricing-system-bar">' +
-      '  <p class="pricing-system-summary">' +
+      "  </div>" +
+      '  <div class="pricing-system-bar">' +
+      '    <p class="pricing-system-summary">' +
       escapeHtml(activeSystem.summary[currentLang]) +
       "</p>" +
-      '  <a class="text-link" href="' +
+      '    <a class="text-link" href="' +
       escapeHtml(activeSystem.demoUrl) +
       '" target="_blank" rel="noopener noreferrer">' +
       escapeHtml(demoPrompt) +
       "</a>" +
+      "  </div>" +
       "</div>" +
       '<div class="pricing-ledger" role="tabpanel">' +
       cardsHtml +
@@ -1976,8 +1976,6 @@
           return (
             '<article class="pricing-col' +
             colClass +
-            ' stagger-item" style="--stagger:' +
-            idx +
             '">' +
             '  <header class="pricing-col-head">' +
             '    <div class="pricing-col-index">' +
@@ -2686,7 +2684,7 @@
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
 
     nodes.forEach(function (n) {
