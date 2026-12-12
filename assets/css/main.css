@@ -4312,6 +4312,52 @@ body.drawer-open .site-header {
   position: relative;
   z-index: 1;
 }
+
+/* Solid Editorial Header Plate — shields all intro copy, promo & tabs from dot-matrix */
+.pricing-header-plate {
+  background: #F8F7F4;
+  border: 1px solid rgba(28, 27, 25, 0.24);
+  border-radius: 6px;
+  padding: 2rem 2rem 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.pricing-header-plate .lead-text {
+  color: #2E2C28;
+}
+
+.pricing-header-plate .pricing-head {
+  margin-bottom: 1.4rem;
+}
+
+.pricing-header-plate .pricing-promo-bar {
+  margin-bottom: 1.25rem;
+}
+
+.pricing-header-plate .pricing-promo-note {
+  color: #36332E;
+}
+
+.pricing-header-plate .pricing-tabs {
+  margin-bottom: 1.1rem;
+}
+
+.pricing-header-plate .pricing-tab {
+  color: #36332E;
+}
+
+.pricing-header-plate .pricing-tab-num {
+  opacity: 0.7;
+}
+
+.pricing-header-plate .pricing-system-bar {
+  margin-bottom: 0;
+  padding: 0.2rem 0 0;
+}
+
+.pricing-header-plate .pricing-system-summary {
+  color: #2E2C28;
+}
 .pricing-head {
   display: flex;
   flex-wrap: wrap;
@@ -5023,6 +5069,11 @@ body.drawer-open .site-header {
 }
 
 @media (max-width: 640px) {
+  .pricing-header-plate {
+    padding: 1.35rem 1.15rem 1.2rem;
+    margin-bottom: 1.25rem;
+  }
+
   .pricing-head-actions {
     width: 100%;
   }
@@ -5035,8 +5086,8 @@ body.drawer-open .site-header {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-bottom: 0;
-    border-top: 1px solid rgba(28, 27, 25, 0.18);
-    border-left: 1px solid rgba(28, 27, 25, 0.18);
+    border-top: 1px solid rgba(28, 27, 25, 0.2);
+    border-left: 1px solid rgba(28, 27, 25, 0.2);
   }
 
   .pricing-tab {
@@ -5044,8 +5095,10 @@ body.drawer-open .site-header {
     text-align: left;
     padding: 0.65rem 0.65rem;
     margin-bottom: 0;
-    border-right: 1px solid rgba(28, 27, 25, 0.18);
-    border-bottom: 1px solid rgba(28, 27, 25, 0.18);
+    background: #F3EFE6;
+    color: #262421;
+    border-right: 1px solid rgba(28, 27, 25, 0.2);
+    border-bottom: 1px solid rgba(28, 27, 25, 0.2);
     min-width: 0;
     overflow-wrap: break-word;
   }
