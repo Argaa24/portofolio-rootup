@@ -2709,7 +2709,10 @@
       alreadySeen = false;
     }
 
-    if (!preloader || prefersReducedMotion || alreadySeen) {
+    const isMobileViewport =
+      window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
+
+    if (!preloader || prefersReducedMotion || alreadySeen || isMobileViewport) {
       if (preloader) preloader.classList.add("is-done");
       window.requestAnimationFrame(revealHero);
       return;

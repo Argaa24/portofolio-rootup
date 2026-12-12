@@ -362,7 +362,7 @@ ul, ol {
   text-align: right;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
   .site-preloader {
     display: none !important;
   }
