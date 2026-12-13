@@ -557,7 +557,40 @@
     }
     .pay-step-card[data-pay="Tunai"][aria-pressed="true"] strong { color: #0D4B46; }
 
-    .summary-card { position: static; }
+    .branch-select {
+      min-height: 40px;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .portal-grid, .perf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .member-card {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .bar-row { display: grid; gap: 0.3rem; font-size: 0.82rem; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--indigo); }
+
+    @media (max-width: 960px) {
+      .booking-layout, .portal-grid, .perf-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
       .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
@@ -565,20 +598,20 @@
       .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .card, .summary-card { padding: 1.15rem; }
       .shell { padding: 1rem 0.85rem 3rem; }
-      .mode-switch { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mode-switch { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo Showcase</strong> · Sistem Custom Booking &amp; Antrean oleh RootUp.dev</span>
+    <span><strong>Live Demo · Edisi Zenith</strong> · Booking Multi-Cabang, Reschedule Mandiri, Reminder WA &amp; Performa Staf oleh RootUp.dev</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html">← Kembali ke Portofolio</a>
       <a href="../../contact.html?service=custom-system">Ingin Sistem Custom Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
-    <strong>Disclaimer:</strong> Halaman ini adalah simulasi sistem custom (cocok untuk klinik, salon, bengkel, &amp; jasa reservasi); seluruh jadwal dan nama praktisi hanya bersifat ilustrasi.
+    <strong>Edisi Zenith Lengkap:</strong> Coba pilih <strong>Cabang</strong>, uji <strong>Reschedule Mandiri &amp; Paket Sesi</strong> di tab Portal Pelanggan, serta lihat <strong>Laporan Performa Staf &amp; Auto-Reminder WA</strong> di Dashboard Admin.
   </div>
 
   <header class="app-header">
@@ -587,16 +620,23 @@
         <div class="brand-mark" aria-hidden="true">VR</div>
         <div>
           <h1 class="brand-title">Veralis Booking System</h1>
-          <div class="brand-sub">Reservasi Jadwal · Antrean Live · Pengingat WA</div>
+          <div class="brand-sub" id="branch-sub-txt">Cabang Purwokerto Kota · Auto-Reminder WA H-1 Aktif</div>
         </div>
       </div>
 
       <div class="mode-switch" role="group" aria-label="Pilih mode sistem">
-        <button type="button" class="mode-btn" id="btn-mode-guest" aria-pressed="true">Booking Pelanggan</button>
+        <button type="button" class="mode-btn" id="btn-mode-guest" aria-pressed="true">Booking</button>
+        <button type="button" class="mode-btn" id="btn-mode-portal" aria-pressed="false">Portal &amp; Reschedule</button>
         <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Dashboard Admin</button>
       </div>
 
-      <span class="live-queue-pill" id="live-queue-pill">Antrean Aktif: #VRL-012</span>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <select class="branch-select" id="branch-select" aria-label="Pilih cabang klinik">
+          <option value="Cabang Purwokerto Kota">Cabang Purwokerto Kota</option>
+          <option value="Cabang Purwokerto Timur">Cabang Purwokerto Timur</option>
+        </select>
+        <span class="live-queue-pill" id="live-queue-pill">Antrean Aktif: #VRL-012</span>
+      </div>
     </div>
   </header>
 
@@ -689,6 +729,38 @@
       </aside>
     </section>
 
+    <!-- MODE 1B: PORTAL PELANGGAN (RIWAYAT, MEMBERSHIP & RESCHEDULE MANDIRI) -->
+    <section id="view-portal" hidden aria-label="Portal pelanggan riwayat dan reschedule mandiri">
+      <div class="member-card">
+        <div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:#A5B4FC;">Paket Membership Aktif · Edisi Zenith</span>
+          <h2 style="margin:0.2rem 0 0;font-size:1.35rem;font-family:var(--font-sans);">Dewi Lestari · Paket Perawatan 5x Sesi (Sisa 3 Sesi)</h2>
+          <div style="font-size:0.8rem;color:#CBD5E1;margin-top:0.2rem;">Pengingat WA otomatis aktif H-1 dan 2 jam sebelum kunjungan · Reschedule mandiri gratis hingga H-2 jam.</div>
+        </div>
+        <button type="button" class="btn-sm" id="btn-portal-book" style="background:#FFFFFF;color:var(--ink);">+ Booking Jadwal Baru</button>
+      </div>
+
+      <div class="portal-grid">
+        <div class="card">
+          <h2 class="step-title" style="margin-bottom:0.85rem;">Jadwal Aktif &amp; Reschedule Mandiri</h2>
+          <div id="portal-active-list" style="display:grid;gap:0.75rem;"></div>
+        </div>
+        <div class="card">
+          <h2 class="step-title" style="margin-bottom:0.85rem;">Riwayat Kunjungan Sebelumnya</h2>
+          <div style="display:grid;gap:0.65rem;font-size:0.84rem;">
+            <div class="q-item">
+              <div><strong>Scaling &amp; Pembersihan Karang</strong><div style="font-size:0.78rem;color:var(--muted);">12 Nov 2026 · drg. Rania Putri · Cabang Purwokerto Kota</div></div>
+              <span class="status-pill st-done">Selesai · Sesi 2/5</span>
+            </div>
+            <div class="q-item">
+              <div><strong>Konsultasi Awal &amp; Cek Gigi</strong><div style="font-size:0.78rem;color:var(--muted);">18 Okt 2026 · drg. Bagas Mahendra · Cabang Purwokerto Kota</div></div>
+              <span class="status-pill st-done">Selesai · Sesi 1/5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- MODE 2: ADMIN DASHBOARD LIVE QUEUE -->
     <section id="view-admin" hidden aria-label="Dashboard admin dan antrean live">
       <div class="admin-new-banner" id="admin-new-banner" hidden role="status">
@@ -706,12 +778,26 @@
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;">
           <div>
-            <h2 style="font-family:var(--font-sans);font-size:1.15rem;margin:0;">Daftar Antrean Live Masuk (Dashboard Admin)</h2>
-            <span style="font-size:0.8rem;color:var(--muted);">Pembayaran QRIS otomatis mengunci slot &amp; muncul langsung di sini tanpa perlu konfirmasi WhatsApp.</span>
+            <h2 style="font-family:var(--font-sans);font-size:1.15rem;margin:0;">Daftar Antrean Live &amp; Auto-Reminder WA (<span id="admin-branch-title">Cabang Purwokerto Kota</span>)</h2>
+            <span style="font-size:0.8rem;color:var(--muted);">Pembayaran QRIS otomatis mengunci slot, kirim reminder WA 1-klik, dan ubah status antrean realtime.</span>
           </div>
-          <button type="button" class="btn-sm" id="btn-admin-to-guest">← Kembali ke Form Booking</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn-sm is-accent" id="btn-export-booking">Export Rekap (.csv)</button>
+            <button type="button" class="btn-sm" id="btn-admin-to-guest">← Kembali ke Booking</button>
+          </div>
         </div>
         <div class="queue-list" id="queue-list"></div>
+      </div>
+
+      <div class="perf-grid">
+        <div class="card">
+          <h2 style="font-family:var(--font-sans);font-size:1.05rem;margin:0 0 0.85rem;">Performa Praktisi / Staf Hari Ini</h2>
+          <div id="staff-perf-list" style="display:grid;gap:0.75rem;"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-family:var(--font-sans);font-size:1.05rem;margin:0 0 0.85rem;">Analisis Jam Tersibuk (Peak Hours)</h2>
+          <div id="peak-hours-list" style="display:grid;gap:0.75rem;"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -907,6 +993,7 @@
                   </select>
                   ${q.status === "wait" ? `<button type="button" class="btn-sm is-accent" data-set="${idx}:active">Panggil / Layani</button>` : ""}
                   ${q.status === "active" ? `<button type="button" class="btn-sm is-ok" data-set="${idx}:done">Tandai Selesai</button>` : ""}
+                  <a class="btn-sm" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(`Pengingat Jadwal Veralis (#${q.code}): Halo Kak ${q.name}, jadwal ${q.service} bersama ${q.staff} hari ini pukul ${q.time} WIB.`)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;">Reminder WA</a>
                 </div>
               </div>
             `;
@@ -927,6 +1014,87 @@
             const [i, nextSt] = btn.getAttribute("data-set").split(":");
             queue[Number(i)].status = nextSt;
             queue[Number(i)].isNew = false;
+            renderAdmin();
+          });
+        });
+
+        const branchTitleEl = document.getElementById("admin-branch-title");
+        if (branchTitleEl) branchTitleEl.textContent = activeBranch;
+
+        // Staff performance report
+        const staffMap = {};
+        queue.forEach((q) => {
+          const key = q.staff || "Praktisi Umum";
+          if (!staffMap[key]) staffMap[key] = { count: 0, rev: 0 };
+          staffMap[key].count++;
+          staffMap[key].rev += q.price || 0;
+        });
+        const maxCnt = Math.max(1, ...Object.values(staffMap).map((x) => x.count));
+        document.getElementById("staff-perf-list").innerHTML = Object.keys(staffMap).map((name) => {
+          const st = staffMap[name];
+          const pct = Math.round((st.count / maxCnt) * 100);
+          return `
+            <div class="bar-row">
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;"><strong>${name}</strong><span class="tabular">${st.count} pasien · ${rp(st.rev)}</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        // Peak hours report
+        const peaks = [
+          { label: "09:00 - 11:00 WIB (Pagi)", pct: 85, note: "Sangat Ramai" },
+          { label: "13:00 - 15:00 WIB (Siang)", pct: 68, note: "Ramai" },
+          { label: "15:00 - 17:00 WIB (Sore)", pct: 45, note: "Normal" }
+        ];
+        document.getElementById("peak-hours-list").innerHTML = peaks.map((p) => `
+          <div class="bar-row">
+            <div style="display:flex;justify-content:space-between;"><strong>${p.label}</strong><span style="color:var(--muted);">${p.note} (${p.pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${p.pct}%;background:var(--ok);"></div></div>
+          </div>
+        `).join("");
+      }
+
+      let activeBranch = "Cabang Purwokerto Kota";
+      function renderPortal() {
+        const openSlots = slots.filter((s) => !s.booked).map((s) => s.time);
+        const activeItems = queue.filter((q) => q.status !== "done");
+        const el = document.getElementById("portal-active-list");
+        if (!activeItems.length) {
+          el.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">Belum ada jadwal aktif. Buat booking baru untuk mencoba reschedule mandiri.</div>';
+          return;
+        }
+        el.innerHTML = activeItems.map((q) => {
+          const opts = [q.time, ...openSlots.filter((t) => t !== q.time)]
+            .map((t) => `<option value="${t}" ${t === q.time ? "selected" : ""}>${t} WIB</option>`)
+            .join("");
+          return `
+            <div class="q-item">
+              <div>
+                <strong>#${q.code} · ${q.name}</strong>
+                <div style="font-size:0.78rem;color:var(--muted);">${q.service} · ${q.staff}<br>Jadwal saat ini: <strong>${q.time} WIB</strong></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <select class="status-select" data-resched-code="${q.code}" aria-label="Pilih jam reschedule #${q.code}">${opts}</select>
+                <button type="button" class="btn-sm is-accent" data-resched-apply="${q.code}">Pindah Jam</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        el.querySelectorAll("[data-resched-apply]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const code = btn.getAttribute("data-resched-apply");
+            const sel = el.querySelector(`[data-resched-code="${code}"]`);
+            const q = queue.find((x) => x.code === code);
+            if (!q || !sel || sel.value === q.time) return;
+            const oldSlot = slots.find((s) => s.time === q.time);
+            const newSlot = slots.find((s) => s.time === sel.value);
+            if (oldSlot) oldSlot.booked = false;
+            if (newSlot) newSlot.booked = true;
+            q.time = sel.value;
+            renderSlots();
+            renderPortal();
             renderAdmin();
           });
         });
@@ -1051,34 +1219,52 @@
       });
 
       const btnGuest = document.getElementById("btn-mode-guest");
+      const btnPortal = document.getElementById("btn-mode-portal");
       const btnAdmin = document.getElementById("btn-mode-admin");
       const viewGuest = document.getElementById("view-guest");
+      const viewPortal = document.getElementById("view-portal");
       const viewAdmin = document.getElementById("view-admin");
 
-      const showGuest = () => {
-        btnGuest.setAttribute("aria-pressed", "true");
-        btnAdmin.setAttribute("aria-pressed", "false");
-        viewGuest.hidden = false;
-        viewAdmin.hidden = true;
-      };
-
-      const showAdmin = () => {
-        btnGuest.setAttribute("aria-pressed", "false");
-        btnAdmin.setAttribute("aria-pressed", "true");
-        viewGuest.hidden = true;
-        viewAdmin.hidden = false;
-        renderAdmin();
+      const switchVeralisMode = (mode) => {
+        btnGuest.setAttribute("aria-pressed", String(mode === "guest"));
+        btnPortal.setAttribute("aria-pressed", String(mode === "portal"));
+        btnAdmin.setAttribute("aria-pressed", String(mode === "admin"));
+        viewGuest.hidden = mode !== "guest";
+        viewPortal.hidden = mode !== "portal";
+        viewAdmin.hidden = mode !== "admin";
+        if (mode === "portal") renderPortal();
+        if (mode === "admin") renderAdmin();
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
+      const showGuest = () => switchVeralisMode("guest");
+      const showAdmin = () => switchVeralisMode("admin");
 
       btnGuest.addEventListener("click", showGuest);
+      btnPortal.addEventListener("click", () => switchVeralisMode("portal"));
       btnAdmin.addEventListener("click", showAdmin);
+      document.getElementById("btn-portal-book").addEventListener("click", showGuest);
       document.getElementById("btn-back-guest").addEventListener("click", showGuest);
       document.getElementById("btn-admin-to-guest").addEventListener("click", showGuest);
+      document.getElementById("branch-select").addEventListener("change", (e) => {
+        activeBranch = e.target.value;
+        document.getElementById("branch-sub-txt").textContent = `${activeBranch} · Auto-Reminder WA H-1 Aktif`;
+        renderAdmin();
+      });
+      document.getElementById("btn-export-booking").addEventListener("click", () => {
+        const rows = [["Kode", "Nama", "Layanan", "Praktisi", "Jam", "Biaya", "Status", "Cabang"]];
+        queue.forEach((q) => rows.push([q.code, q.name, q.service, q.staff, q.time, q.price, q.status, activeBranch]));
+        const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "veralis-booking-zenith.csv";
+        a.click();
+      });
 
       renderServices();
       renderSlots();
       renderSummary();
+      renderPortal();
       renderAdmin();
     })();
   </script>

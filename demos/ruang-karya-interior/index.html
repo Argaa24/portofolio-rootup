@@ -477,8 +477,69 @@
       font-size: 0.84rem;
     }
 
+    .nav-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .mode-pill-group {
+      display: inline-flex;
+      background: var(--sand);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .mode-pill-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.75rem;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mode-pill-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .cms-shell { padding: 2.25rem 0 4rem; display: grid; gap: 1.5rem; }
+    .cms-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .cms-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .cms-panel h2 { font-size: 1.25rem; }
+    .cms-list { display: grid; gap: 0.65rem; }
+    .cms-row {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+    }
+    .cms-table-wrap { overflow-x: auto; }
+    .cms-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 620px; }
+    .cms-table th, .cms-table td { padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
+    .cms-table th { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+    .btn-sm-cms {
+      min-height: 36px;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .btn-sm-cms.is-danger { color: #B91C1C; border-color: rgba(185, 28, 28, 0.3); }
+
     @media (max-width: 960px) {
-      .hero-grid, .booking-grid { grid-template-columns: 1fr; }
+      .hero-grid, .booking-grid, .cms-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -492,38 +553,47 @@
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo Showcase</strong> · Company Profile &amp; Booking Jasa oleh RootUp.dev</span>
+    <span><strong>Live Demo · Edisi Zenith</strong> · Company Profile CMS Mandiri, Bilingual ID/EN &amp; Survei QRIS oleh RootUp.dev</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html">← Kembali ke Portofolio</a>
       <a href="../../contact.html?service=company-profile">Ingin Website Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
-    <strong>Disclaimer:</strong> Seluruh foto interior &amp; contoh proyek pada halaman demo ini hanya bersifat ilustrasi tampilan.
+    <strong>Edisi Zenith Lengkap:</strong> Coba ganti bahasa <strong>ID / EN</strong>, buka <strong>Panel Admin CMS</strong> untuk tambah/edit proyek sendiri, atau uji booking survei QRIS &amp; Tunai WA.
   </div>
 
   <header class="site-nav">
     <div class="wrap nav-row">
-      <a href="#" class="logo">TERAS<span>VORA</span></a>
+      <a href="#" class="logo" id="brand-logo-btn">TERAS<span>VORA</span></a>
       <nav class="nav-links" aria-label="Navigasi Teras Vora">
-        <a href="#galeri">Hasil Proyek</a>
-        <a href="#proses">Alur Kerja</a>
-        <a href="#booking">Estimasi &amp; Survei</a>
+        <a href="#galeri" id="nav-galeri">Hasil Proyek</a>
+        <a href="#proses" id="nav-proses">Alur Kerja</a>
+        <a href="#booking" id="nav-booking">Estimasi &amp; Survei</a>
       </nav>
-      <a href="#booking" class="btn btn-primary">Jadwalkan Survei</a>
+      <div class="nav-controls">
+        <div class="mode-pill-group" role="group" aria-label="Pilih tampilan">
+          <button type="button" class="mode-pill-btn" id="btn-view-public" aria-pressed="true">Publik</button>
+          <button type="button" class="mode-pill-btn" id="btn-view-cms" aria-pressed="false">Admin CMS</button>
+        </div>
+        <div class="mode-pill-group" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="mode-pill-btn" data-demo-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="mode-pill-btn" data-demo-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="public-view">
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="kicker">Workshop Interior &amp; Furnitur Custom</span>
-          <h1>Interior &amp; kitchen set rapi, transparan dari survei hingga terpasang.</h1>
-          <p class="hero-lead">Kami membantu pemilik rumah dan kafe mewujudkan ruang fungsional dengan material plywood HPL pilihan, jadwal kerja jelas, dan estimasi biaya terbuka sebelum produksi dimulai.</p>
+          <span class="kicker" id="txt-hero-kicker">Workshop Interior &amp; Furnitur Custom</span>
+          <h1 id="txt-hero-title">Interior &amp; kitchen set rapi, transparan dari survei hingga terpasang.</h1>
+          <p class="hero-lead" id="txt-hero-lead">Kami membantu pemilik rumah dan kafe mewujudkan ruang fungsional dengan material plywood HPL pilihan, jadwal kerja jelas, dan estimasi biaya terbuka sebelum produksi dimulai.</p>
           <div class="hero-btns">
-            <a href="#booking" class="btn btn-primary">Hitung Estimasi &amp; Booking</a>
-            <a href="#galeri" class="btn btn-outline">Lihat Galeri Proyek</a>
+            <a href="#booking" class="btn btn-primary" id="txt-hero-cta1">Hitung Estimasi &amp; Booking</a>
+            <a href="#galeri" class="btn btn-outline" id="txt-hero-cta2">Lihat Galeri Proyek</a>
           </div>
           <dl class="facts">
             <div><dt>Garansi Finishing</dt><dd>12 Bulan Engsel &amp; HPL</dd></div>
@@ -682,6 +752,97 @@
       </div>
     </section>
   </main>
+
+  <!-- PANEL ADMIN CMS ZENITH -->
+  <section id="cms-view" class="wrap cms-shell" hidden aria-label="Panel Admin CMS Teras Vora">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+      <div>
+        <span class="kicker" style="margin-bottom:0.25rem;">Panel Admin CMS · Paket Zenith</span>
+        <h2 style="font-size:1.65rem;">Kelola Konten Website, Portofolio &amp; Survei Masuk</h2>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="btn-export-surveys">Export Survei (CSV)</button>
+        <button type="button" class="btn btn-primary" id="btn-cms-to-public">Lihat Hasil di Halaman Publik</button>
+      </div>
+    </div>
+
+    <div class="cms-grid">
+      <div class="cms-panel">
+        <h2>1. Edit Teks Halaman Utama (Live)</h2>
+        <div class="field">
+          <label for="cms-hero-title">Judul Utama Hero</label>
+          <input type="text" id="cms-hero-title">
+        </div>
+        <div class="field">
+          <label for="cms-hero-lead">Deskripsi Singkat Hero</label>
+          <textarea id="cms-hero-lead"></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-save-hero">Simpan Perubahan Teks Hero</button>
+        <div id="cms-hero-msg" style="font-size:0.8rem;color:var(--sage);font-weight:600;" hidden>Teks hero langsung diperbarui di tampilan publik.</div>
+      </div>
+
+      <form class="cms-panel" id="cms-add-work-form">
+        <h2>2. Tambah Proyek ke Galeri Portofolio</h2>
+        <div class="form-row">
+          <div class="field">
+            <label for="cms-w-title">Nama Proyek</label>
+            <input type="text" id="cms-w-title" required placeholder="Contoh: Pantry Kantor Purwokerto">
+          </div>
+          <div class="field">
+            <label for="cms-w-cat">Kategori</label>
+            <select id="cms-w-cat">
+              <option value="Kitchen Set">Kitchen Set</option>
+              <option value="Kafe & Toko">Kafe &amp; Toko</option>
+              <option value="Ruang Keluarga">Ruang Keluarga</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="cms-w-area">Ukuran / Luas</label>
+            <input type="text" id="cms-w-area" required placeholder="Contoh: 4.0 meter lari">
+          </div>
+          <div class="field">
+            <label for="cms-w-budget">Kisaran Biaya</label>
+            <input type="text" id="cms-w-budget" required placeholder="Contoh: Rp 13,5 juta">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cms-w-img">Pilih Foto Ilustrasi</label>
+          <select id="cms-w-img">
+            <option value="images/kitchen-lshape.webp">Kitchen Set L-Shape Kayu Oak</option>
+            <option value="images/cafe-bar.webp">Bar &amp; Seating Kafe</option>
+            <option value="images/living-backdrop.webp">Backdrop TV Ruang Keluarga</option>
+            <option value="images/kitchen-island.webp">Kitchen Set Island Matte Sage</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Tambah ke Galeri Portofolio</button>
+      </form>
+    </div>
+
+    <div class="cms-panel">
+      <h2>3. Daftar Proyek Portofolio Aktif (<span id="cms-work-count">4</span> Proyek)</h2>
+      <div class="cms-list" id="cms-work-list"></div>
+    </div>
+
+    <div class="cms-panel">
+      <h2>4. Daftar Booking Survei Masuk (QRIS &amp; Progres Pengerjaan)</h2>
+      <div class="cms-table-wrap">
+        <table class="cms-table">
+          <thead>
+            <tr>
+              <th>Klien &amp; Kota</th>
+              <th>Kebutuhan</th>
+              <th>Estimasi</th>
+              <th>Pembayaran</th>
+              <th>Status Pengerjaan</th>
+            </tr>
+          </thead>
+          <tbody id="cms-surveys-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
@@ -857,9 +1018,170 @@
       const WA_ADMIN = "62895416598090";
       let surveyPayMethod = "QRIS";
       let pendingSurvey = null;
-      const confirmedSurveys = [];
+      let demoLang = "id";
+      const confirmedSurveys = [
+        { name: "Ibu Ratna Wijaya", city: "Purwokerto Utara", type: "Kitchen Set", meter: "4.5", est: "Rp 12.600.000 - Rp 14.868.000", status: "Desain 3D" },
+        { name: "Kopi Senja Roastery", city: "Banyumas", type: "Interior Kafe & Toko", meter: "8", est: "Rp 22.400.000 - Rp 26.432.000", status: "Produksi Workshop" }
+      ];
       const surveyQrisModal = document.getElementById("survey-qris-modal");
       const bookingSubmitBtn = document.getElementById("booking-submit-btn");
+
+      const I18N_DEMO = {
+        id: {
+          navGaleri: "Hasil Proyek",
+          navProses: "Alur Kerja",
+          navBooking: "Estimasi & Survei",
+          kicker: "Workshop Interior & Furnitur Custom",
+          title: "Interior & kitchen set rapi, transparan dari survei hingga terpasang.",
+          lead: "Kami membantu pemilik rumah dan kafe mewujudkan ruang fungsional dengan material plywood HPL pilihan, jadwal kerja jelas, dan estimasi biaya terbuka sebelum produksi dimulai.",
+          cta1: "Hitung Estimasi & Booking",
+          cta2: "Lihat Galeri Proyek"
+        },
+        en: {
+          navGaleri: "Portfolio",
+          navProses: "Workflow",
+          navBooking: "Estimator & Survey",
+          kicker: "Custom Interior & Furniture Workshop",
+          title: "Precision interiors and custom kitchens, transparent from survey to install.",
+          lead: "We help homeowners and cafes build functional spaces with curated plywood HPL finishes, clear timelines, and upfront cost estimates before workshop production begins.",
+          cta1: "Estimate & Book Survey",
+          cta2: "Explore Projects"
+        }
+      };
+
+      function applyDemoLang() {
+        const d = I18N_DEMO[demoLang];
+        document.getElementById("nav-galeri").textContent = d.navGaleri;
+        document.getElementById("nav-proses").textContent = d.navProses;
+        document.getElementById("nav-booking").textContent = d.navBooking;
+        document.getElementById("txt-hero-kicker").textContent = d.kicker;
+        if (!document.getElementById("txt-hero-title").hasAttribute("data-custom-edited")) {
+          document.getElementById("txt-hero-title").textContent = d.title;
+          document.getElementById("txt-hero-lead").textContent = d.lead;
+        }
+        document.getElementById("txt-hero-cta1").textContent = d.cta1;
+        document.getElementById("txt-hero-cta2").textContent = d.cta2;
+        document.querySelectorAll("[data-demo-lang]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-demo-lang") === demoLang));
+        });
+      }
+
+      document.querySelectorAll("[data-demo-lang]").forEach((b) => {
+        b.addEventListener("click", () => {
+          demoLang = b.getAttribute("data-demo-lang");
+          applyDemoLang();
+        });
+      });
+
+      function switchTerasView(mode) {
+        const isCms = mode === "cms";
+        document.getElementById("public-view").hidden = isCms;
+        document.getElementById("cms-view").hidden = !isCms;
+        document.getElementById("btn-view-public").setAttribute("aria-pressed", String(!isCms));
+        document.getElementById("btn-view-cms").setAttribute("aria-pressed", String(isCms));
+        if (isCms) {
+          document.getElementById("cms-hero-title").value = document.getElementById("txt-hero-title").textContent.trim();
+          document.getElementById("cms-hero-lead").value = document.getElementById("txt-hero-lead").textContent.trim();
+          renderCms();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("btn-view-public").addEventListener("click", () => switchTerasView("public"));
+      document.getElementById("btn-view-cms").addEventListener("click", () => switchTerasView("cms"));
+      document.getElementById("btn-cms-to-public").addEventListener("click", () => switchTerasView("public"));
+      document.getElementById("brand-logo-btn").addEventListener("click", (e) => { e.preventDefault(); switchTerasView("public"); });
+
+      document.getElementById("btn-save-hero").addEventListener("click", () => {
+        const t = document.getElementById("cms-hero-title").value.trim();
+        const l = document.getElementById("cms-hero-lead").value.trim();
+        if (t) {
+          const el = document.getElementById("txt-hero-title");
+          el.textContent = t;
+          el.setAttribute("data-custom-edited", "1");
+        }
+        if (l) document.getElementById("txt-hero-lead").textContent = l;
+        document.getElementById("cms-hero-msg").hidden = false;
+      });
+
+      document.getElementById("cms-add-work-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("cms-w-title").value.trim();
+        const cat = document.getElementById("cms-w-cat").value;
+        const area = document.getElementById("cms-w-area").value.trim();
+        const budget = document.getElementById("cms-w-budget").value.trim();
+        const img = document.getElementById("cms-w-img").value;
+        if (!title) return;
+        works.unshift({
+          id: Date.now(),
+          title,
+          cat,
+          img,
+          area: area || "4 meter lari",
+          material: "Plywood 18mm + HPL Premium",
+          duration: "14 hari kerja",
+          budget: budget || "Rp 14 juta",
+          meter: 4,
+          desc: "Proyek ditambahkan langsung melalui Panel Admin CMS mandiri Teras Vora."
+        });
+        e.target.reset();
+        renderWorks();
+        renderCms();
+      });
+
+      function renderCms() {
+        document.getElementById("cms-work-count").textContent = works.length;
+        const listEl = document.getElementById("cms-work-list");
+        listEl.innerHTML = works.map((w, idx) => `
+          <div class="cms-row">
+            <div><strong>${w.title}</strong><div style="font-size:0.76rem;color:var(--muted);">${w.cat} · ${w.area} · ${w.budget}</div></div>
+            <button type="button" class="btn-sm-cms is-danger" data-del-work="${idx}">Hapus</button>
+          </div>
+        `).join("");
+        listEl.querySelectorAll("[data-del-work]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (works.length <= 1) return;
+            works.splice(Number(btn.getAttribute("data-del-work")), 1);
+            renderWorks();
+            renderCms();
+          });
+        });
+
+        const tbody = document.getElementById("cms-surveys-body");
+        tbody.innerHTML = confirmedSurveys.map((item, idx) => `
+          <tr>
+            <td><strong>${item.name}</strong><div style="font-size:0.76rem;color:var(--muted);">${item.city}</div></td>
+            <td>${item.type} (${item.meter}m)</td>
+            <td class="tabular">${item.est}</td>
+            <td><span class="admin-survey-badge">Lunas · QRIS</span></td>
+            <td>
+              <select class="btn-sm-cms" data-cms-st="${idx}" aria-label="Status pengerjaan ${item.name}">
+                <option value="Jadwal Survei" ${item.status === "Jadwal Survei" ? "selected" : ""}>Jadwal Survei</option>
+                <option value="Desain 3D" ${item.status === "Desain 3D" ? "selected" : ""}>Desain 3D</option>
+                <option value="Produksi Workshop" ${item.status === "Produksi Workshop" ? "selected" : ""}>Produksi Workshop</option>
+                <option value="Selesai" ${item.status === "Selesai" ? "selected" : ""}>Selesai</option>
+              </select>
+            </td>
+          </tr>
+        `).join("");
+        tbody.querySelectorAll("[data-cms-st]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            confirmedSurveys[Number(sel.getAttribute("data-cms-st"))].status = sel.value;
+            renderConfirmedSurveys();
+          });
+        });
+      }
+
+      document.getElementById("btn-export-surveys").addEventListener("click", () => {
+        const rows = [["Nama Klien", "Kota", "Kebutuhan", "Panjang (m)", "Estimasi", "Status"]];
+        confirmedSurveys.forEach((s) => rows.push([s.name, s.city, s.type, s.meter, s.est, s.status]));
+        const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "teras-vora-survei-zenith.csv";
+        a.click();
+      });
 
       function updateSurveyPayUi() {
         document.querySelectorAll("[data-survey-pay]").forEach((btn) => {
@@ -972,6 +1294,8 @@
       renderWorks();
       updateEstimator();
       updateSurveyPayUi();
+      renderConfirmedSurveys();
+      applyDemoLang();
     })();
   </script>
 </body>

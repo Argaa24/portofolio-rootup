@@ -728,13 +728,51 @@
       .modal-actions { display: none !important; }
     }
 
+    .cap-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+    .cap-day {
+      padding: 0.5rem 0.4rem;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 245, 236, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FAF5EC;
+      text-align: center;
+      font-size: 0.7rem;
+      display: grid;
+      gap: 0.12rem;
+    }
+    .cap-day[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: rgba(212, 168, 83, 0.24);
+    }
+    .cap-day.is-full {
+      opacity: 0.48;
+      border-color: rgba(248, 113, 113, 0.5);
+      background: rgba(185, 28, 28, 0.24);
+    }
+    .scheme-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.5rem; }
+    .shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+    .shop-item {
+      padding: 0.85rem 0.95rem;
+      border-radius: 10px;
+      background: #F7F2E8;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .shop-item strong { display: block; font-size: 1.15rem; color: var(--pandan); margin-top: 0.2rem; }
     @media (max-width: 980px) {
       .hero-copy-row, .planner-layout { grid-template-columns: 1fr; }
       .quote-panel { position: static; }
+      .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .shell { padding: 1.2rem 0.95rem 2.75rem; }
-      .menu-grid, .choice-grid, .input-pair { grid-template-columns: 1fr; }
+      .menu-grid, .choice-grid, .input-pair, .shop-grid { grid-template-columns: 1fr; }
+      .cap-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .system-tabs { width: 100%; }
       .system-tab { flex: 1; padding-inline: 0.65rem; font-size: 0.84rem; }
     }
@@ -742,7 +780,7 @@
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo Showcase</strong> &middot; Sistem Susun Menu Katering &amp; Proposal Acara oleh RootUp</span>
+    <span><strong>Live Demo · Edisi Zenith</strong> &middot; Katering Kalender Kuota Dapur, DP 50%/Lunas, Invoice PDF &amp; Rekap Bahan oleh RootUp</span>
     <div class="demo-ribbon-links">
       <a href="../../index.html#projects">&larr; Kembali ke Portofolio</a>
       <a href="../../contact.html?service=custom-system">Ingin Sistem Seperti Ini?</a>
@@ -847,12 +885,27 @@
           </div>
         </div>
 
+        <div>
+          <span class="field-label" style="margin-bottom:0;">Kalender Kapasitas Dapur (Auto-Tutup Jika 500 Porsi Penuh)</span>
+          <div class="cap-strip" id="capacity-strip"></div>
+        </div>
+
         <div class="pay-block">
-          <span class="field-label" style="margin-bottom:0;">Metode Pembayaran</span>
+          <span class="field-label" style="margin-bottom:0;">Skema &amp; Metode Pembayaran</span>
+          <div class="scheme-row" role="group" aria-label="Pilih skema pembayaran">
+            <button type="button" class="pay-opt" data-scheme="lunas" aria-pressed="true">
+              <strong>Bayar Lunas 100%</strong>
+              <span>Kwitansi lunas otomatis</span>
+            </button>
+            <button type="button" class="pay-opt" data-scheme="dp50" aria-pressed="false">
+              <strong>DP 50% Kunci Tanggal</strong>
+              <span>Sisa 50% di Hari-H</span>
+            </button>
+          </div>
           <div class="pay-options" role="group" aria-label="Pilih metode pembayaran">
             <button type="button" class="pay-opt" data-pay="QRIS" aria-pressed="true">
-              <strong>QRIS</strong>
-              <span>Langsung ke Dashboard Admin</span>
+              <strong>QRIS / VA</strong>
+              <span>Langsung ke Dashboard</span>
             </button>
             <button type="button" class="pay-opt" data-pay="Tunai" aria-pressed="false">
               <strong>Tunai</strong>
@@ -860,7 +913,7 @@
             </button>
           </div>
           <div class="pay-hint" id="pay-hint">
-            Bayar <strong>QRIS</strong> akan menampilkan kode QR simulasi lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).
+            Bayar <strong>QRIS / VA</strong> menampilkan kode simulasi lalu otomatis masuk ke <strong>Dashboard Admin</strong> &amp; memotong kuota harian dapur.
           </div>
         </div>
 
@@ -873,7 +926,7 @@
 
         <div class="panel-actions">
           <button type="button" class="btn btn-gold" id="btn-pay-now" disabled>Pilih Paket / Menu Terlebih Dahulu</button>
-          <button type="button" class="btn btn-ghost-light" id="btn-open-proposal" disabled>Lihat &amp; Cetak Proposal Penawaran (PDF)</button>
+          <button type="button" class="btn btn-ghost-light" id="btn-open-proposal" disabled>Lihat &amp; Cetak Invoice / Proposal Resmi (PDF)</button>
         </div>
       </aside>
     </div>
@@ -895,10 +948,13 @@
       <div class="admin-card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
           <div>
-            <h2 style="font-family:var(--font-display);margin:0;font-size:1.35rem;">Daftar Pesanan Katering Masuk (QRIS)</h2>
-            <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--muted);">Pembayaran QRIS dari pelanggan langsung masuk ke jadwal produksi dapur secara otomatis tanpa lewat chat WhatsApp.</p>
+            <h2 style="font-family:var(--font-display);margin:0;font-size:1.35rem;">Daftar Pesanan Katering, Margin &amp; Jadwal Pengiriman</h2>
+            <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--muted);">Setiap pesanan memotong kuota dapur harian otomatis dan menghitung estimasi margin bersih per acara.</p>
           </div>
-          <button type="button" class="st-btn" id="btn-back-packages">← Kembali ke Pilihan Paket</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="st-btn is-pandan" id="btn-export-catering">Export Pembukuan (.csv)</button>
+            <button type="button" class="st-btn" id="btn-back-packages">← Kembali ke Pilihan Paket</button>
+          </div>
         </div>
         <div class="admin-table-wrap">
           <table class="admin-table">
@@ -908,13 +964,21 @@
                 <th>Acara &amp; Tanggal</th>
                 <th>Paket &amp; Porsi</th>
                 <th>Pembayaran</th>
-                <th>Total</th>
+                <th>Total &amp; Est. Margin</th>
                 <th>Status Produksi</th>
               </tr>
             </thead>
             <tbody id="admin-orders-body"></tbody>
           </table>
         </div>
+      </div>
+
+      <div class="admin-card">
+        <div>
+          <h2 style="font-family:var(--font-display);margin:0;font-size:1.25rem;">Rekap Belanja Bahan Baku Otomatis (Pesanan Aktif)</h2>
+          <p style="margin:0.2rem 0 0;font-size:0.82rem;color:var(--muted);">Dihitung langsung dari total porsi yang belum selesai diantar agar tim belanja dapur tidak kelebihan atau kekurangan stok.</p>
+        </div>
+        <div class="shop-grid tabular" id="shopping-recap-grid"></div>
       </div>
     </section>
   </main>
@@ -1071,8 +1135,18 @@
       let builderPicked = false;
       let portions = 50;
       let payMethod = "QRIS";
+      let payScheme = "lunas";
       let nextOrderNum = 91;
       let pendingQris = null;
+      const MAX_DAILY_QUOTA = 500;
+      const capacityDays = [
+        { date: "2026-12-14", label: "Sen 14 Des", used: 500 },
+        { date: "2026-12-15", label: "Sel 15 Des", used: 220 },
+        { date: "2026-12-16", label: "Rab 16 Des", used: 100 },
+        { date: "2026-12-17", label: "Kam 17 Des", used: 360 },
+        { date: "2026-12-18", label: "Jum 18 Des", used: 80 }
+      ];
+      let selectedCapDate = "2026-12-15";
       const customPick = {
         carbs: "nasi-liwet",
         main: "ayam-bakar",
@@ -1137,7 +1211,31 @@
         const discountRate = qty >= 250 ? 0.1 : qty >= 100 ? 0.05 : 0;
         const discount = Math.round(subtotal * discountRate);
         const grandTotal = subtotal - discount;
-        return { selected: true, title, sub, unitPrice, minOrder, detailItems, qty, subtotal, discountRate, discount, grandTotal };
+        const payNow = payScheme === "dp50" ? Math.round(grandTotal * 0.5) : grandTotal;
+        return { selected: true, title, sub, unitPrice, minOrder, detailItems, qty, subtotal, discountRate, discount, grandTotal, payNow };
+      }
+
+      function renderCapacityStrip() {
+        const el = document.getElementById("capacity-strip");
+        if (!el) return;
+        el.innerHTML = capacityDays.map((d) => {
+          const rem = Math.max(0, MAX_DAILY_QUOTA - d.used);
+          const full = rem === 0;
+          return (
+            '<button type="button" class="cap-day' + (full ? " is-full" : "") + '" data-cap-date="' + d.date + '" aria-pressed="' + String(!full && selectedCapDate === d.date) + '" ' + (full ? "disabled" : "") + ">" +
+            "<strong>" + d.label + "</strong>" +
+            "<span>" + (full ? "PENUH" : "Sisa " + rem) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+        el.querySelectorAll("[data-cap-date]").forEach((b) => {
+          b.addEventListener("click", () => {
+            selectedCapDate = b.getAttribute("data-cap-date");
+            document.getElementById("event-date").value = selectedCapDate;
+            renderCapacityStrip();
+            renderQuote();
+          });
+        });
       }
 
       function renderFilters() {
@@ -1319,8 +1417,11 @@
           );
         }
         document.getElementById("quote-rows").innerHTML = rows.join("");
-        document.getElementById("quote-total").textContent = rp(q.grandTotal);
+        document.getElementById("quote-total").textContent = q.selected ? rp(q.payNow) : rp(0);
 
+        document.querySelectorAll("[data-scheme]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-scheme") === payScheme));
+        });
         document.querySelectorAll("[data-pay]").forEach((b) => {
           b.setAttribute("aria-pressed", String(b.getAttribute("data-pay") === payMethod));
         });
@@ -1329,15 +1430,16 @@
         const propBtn = document.getElementById("btn-open-proposal");
         payBtn.disabled = !q.selected;
         propBtn.disabled = !q.selected;
+        const schemeLbl = payScheme === "dp50" ? "DP 50% (" + rp(q.payNow) + ")" : "Lunas (" + rp(q.grandTotal) + ")";
 
         if (payMethod === "QRIS") {
-          hintEl.innerHTML = "Bayar <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).";
+          hintEl.innerHTML = "Bayar <strong>QRIS / VA</strong> menerbitkan kwitansi " + (payScheme === "dp50" ? "DP 50%" : "Lunas") + ", memotong kuota dapur harian, dan masuk otomatis ke <strong>Dashboard Admin</strong>.";
           payBtn.className = "btn btn-gold";
-          payBtn.textContent = q.selected ? "Bayar via QRIS" : "Pilih Paket / Menu Terlebih Dahulu";
+          payBtn.textContent = q.selected ? "Bayar " + schemeLbl + " via QRIS / VA" : "Pilih Paket / Menu Terlebih Dahulu";
         } else {
           hintEl.innerHTML = "Bayar <strong>Tunai</strong> akan langsung mengarahkan Anda ke <strong>halaman WhatsApp Admin</strong> untuk konfirmasi pesanan.";
           payBtn.className = "btn btn-wa-solid";
-          payBtn.textContent = q.selected ? "Konfirmasi Tunai via WhatsApp" : "Pilih Paket / Menu Terlebih Dahulu";
+          payBtn.textContent = q.selected ? "Konfirmasi " + schemeLbl + " via WhatsApp" : "Pilih Paket / Menu Terlebih Dahulu";
         }
       }
 
@@ -1369,7 +1471,7 @@
               "  <td><strong>" + o.eventName + '</strong><div style="font-size:0.78rem;color:var(--muted);">Jadwal: ' + o.eventDate + "</div></td>" +
               "  <td><strong>" + o.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + o.qty + " porsi</div></td>" +
               '  <td><span class="badge-qris">' + o.payment + "</span></td>" +
-              '  <td class="tabular" style="font-family:var(--font-mono);font-weight:700;">' + rp(o.total) + "</td>" +
+              '  <td class="tabular" style="font-family:var(--font-mono);font-weight:700;">' + rp(o.total) + '<div style="font-size:0.72rem;color:var(--pandan);font-weight:600;">Est. Margin: ' + rp(Math.round(o.total * 0.38)) + "</div></td>" +
               '  <td><div style="display:grid;gap:0.4rem;justify-items:start;">' +
               '    <select class="st-select ' + (o.status === "selesai" ? "is-done" : "") + '" data-st-select="' + idx + '" aria-label="Ubah status produksi ' + o.id + '">' +
               '      <option value="baru"' + (o.status === "baru" ? " selected" : "") + '>Pesanan Baru</option>' +
@@ -1401,6 +1503,16 @@
             showToast("Status " + adminOrders[Number(i)].id + " diperbarui.");
           });
         });
+
+        const activePortions = adminOrders.filter((o) => o.status !== "selesai").reduce((s, o) => s + o.qty, 0);
+        const recapEl = document.getElementById("shopping-recap-grid");
+        if (recapEl) {
+          recapEl.innerHTML =
+            '<div class="shop-item">Beras Premium<strong>' + (activePortions * 0.14).toFixed(1) + " kg</strong></div>" +
+            '<div class="shop-item">Daging / Ayam Segar<strong>' + (activePortions * 0.18).toFixed(1) + " kg</strong></div>" +
+            '<div class="shop-item">Sayuran &amp; Bumbu<strong>' + (activePortions * 0.1).toFixed(1) + " kg</strong></div>" +
+            '<div class="shop-item">Kemasan Box &amp; Sendok<strong>' + activePortions + " pcs</strong></div>";
+        }
       }
 
       function switchMode(next) {
@@ -1431,11 +1543,27 @@
       document.getElementById("btn-back-packages").addEventListener("click", () => switchMode("packages"));
       document.getElementById("btn-admin-new-order").addEventListener("click", () => switchMode("packages"));
 
+      document.querySelectorAll("[data-scheme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          payScheme = btn.getAttribute("data-scheme");
+          renderQuote();
+        });
+      });
       document.querySelectorAll("[data-pay]").forEach((btn) => {
         btn.addEventListener("click", () => {
           payMethod = btn.getAttribute("data-pay");
           renderQuote();
         });
+      });
+      document.getElementById("btn-export-catering").addEventListener("click", () => {
+        const rows = [["No Order", "Acara", "Tanggal", "Paket", "Porsi", "Pembayaran", "Total", "Est Margin", "Status"]];
+        adminOrders.forEach((o) => rows.push([o.id, o.eventName, o.eventDate, o.title, o.qty, o.payment, o.total, Math.round(o.total * 0.38), o.status]));
+        const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "dapur-nusa-pembukuan-zenith.csv";
+        a.click();
       });
 
       document.getElementById("portion-range").addEventListener("input", (e) => {
@@ -1492,10 +1620,12 @@
           eventDate: evDate,
           title: q.title,
           qty: q.qty,
-          total: q.grandTotal
+          total: q.grandTotal,
+          payNow: q.payNow,
+          scheme: payScheme
         };
-        document.getElementById("qris-amount").textContent = rp(q.grandTotal);
-        document.getElementById("qris-summary").textContent = "#" + orderId + " · " + evName + " · " + q.title + " (" + q.qty + " porsi)";
+        document.getElementById("qris-amount").textContent = rp(q.payNow);
+        document.getElementById("qris-summary").textContent = "#" + orderId + " · " + evName + " · " + (payScheme === "dp50" ? "DP 50%" : "Lunas 100%") + " (" + q.qty + " porsi)";
         document.getElementById("qris-modal").hidden = false;
         document.getElementById("btn-confirm-qris").focus();
       });
@@ -1510,6 +1640,8 @@
       document.getElementById("btn-confirm-qris").addEventListener("click", () => {
         if (!pendingQris) return;
         nextOrderNum++;
+        const cap = capacityDays.find((d) => d.date === pendingQris.eventDate);
+        if (cap) cap.used = Math.min(MAX_DAILY_QUOTA, cap.used + pendingQris.qty);
         adminOrders.forEach((o) => { o.isNew = false; });
         adminOrders.unshift({
           id: pendingQris.id,
@@ -1518,17 +1650,18 @@
           title: pendingQris.title,
           qty: pendingQris.qty,
           total: pendingQris.total,
-          payment: "Lunas · QRIS",
+          payment: pendingQris.scheme === "dp50" ? "DP 50% · QRIS" : "Lunas · QRIS",
           status: "baru",
           isNew: true
         });
         document.getElementById("admin-new-text").textContent =
-          "Pembayaran QRIS #" + pendingQris.id + " (" + rp(pendingQris.total) + ") dari " + pendingQris.eventName + " langsung masuk ke Dashboard Admin!";
+          "Pembayaran " + (pendingQris.scheme === "dp50" ? "DP 50%" : "Lunas") + " #" + pendingQris.id + " (" + rp(pendingQris.payNow) + ") dari " + pendingQris.eventName + " masuk ke Dashboard Admin & kuota harian terpotong!";
         document.getElementById("admin-new-alert").hidden = false;
         selectedPkgId = null;
         builderPicked = false;
         document.getElementById("event-name").value = "";
         closeQris();
+        renderCapacityStrip();
         switchMode("admin");
       });
 
@@ -1565,10 +1698,11 @@
         showToast("Ringkasan proposal disalin!");
       });
 
-      document.getElementById("event-date").value = new Date().toISOString().split("T")[0];
+      document.getElementById("event-date").value = selectedCapDate;
       renderFilters();
       renderPackages();
       renderBuilder();
+      renderCapacityStrip();
       renderQuote();
       renderAdmin();
     })();

@@ -612,9 +612,45 @@
       font-size: 0.84rem;
     }
 
+    .member-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.25rem; }
+    .addr-card {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: var(--stone);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+    }
+    .points-banner {
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .va-code-box {
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1.5px dashed var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
     @media (max-width: 900px) {
       .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-banner { grid-template-columns: 1fr; }
+      .hero-banner, .member-grid { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
@@ -628,26 +664,27 @@
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo Showcase</strong> · Toko Online E-Commerce UMKM oleh RootUp.dev</span>
+    <span><strong>Live Demo · Edisi Zenith</strong> · Toko Online Payment Gateway, Ongkir Multi-Ekspedisi &amp; Akun Member oleh RootUp.dev</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html">← Kembali ke Portofolio</a>
       <a href="../../contact.html?service=ecommerce">Ingin Toko Online Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
-    <strong>Disclaimer:</strong> Seluruh foto produk &amp; simulasi pesanan pada halaman demo ini hanya bersifat ilustrasi tampilan toko online.
+    <strong>Edisi Zenith Lengkap:</strong> Coba hitung ongkir otomatis <strong>JNE / J&amp;T / SiCepat</strong>, bayar <strong>QRIS / VA / E-Wallet / Tunai WA</strong>, tukar <strong>Poin Member</strong>, dan <strong>Export Excel</strong> di Dashboard Admin.
   </div>
 
   <div class="promo-strip">
-    Coba kode voucher <strong>HEMAT10</strong> (Diskon 10%) atau <strong>ONGKIRFREE</strong> (Gratis Ongkir) di keranjang belanja!
+    Coba kode voucher <strong>HEMAT10</strong> (Diskon 10%), <strong>ONGKIRFREE</strong> (Gratis Ongkir), atau tukar <strong>200 Poin Member</strong> di keranjang!
   </div>
 
   <header class="store-header">
     <div class="wrap header-row">
       <a href="#" class="store-brand" id="brand-home-link">NUVRA GOODS</a>
       <div class="mode-switch" role="group" aria-label="Pilih tampilan demo">
-        <button type="button" class="mode-btn" id="btn-view-shop" aria-pressed="true">Etalase Toko</button>
-        <button type="button" class="mode-btn" id="btn-view-admin" aria-pressed="false">Dashboard Admin <span class="admin-pill tabular" id="admin-order-count">2</span></button>
+        <button type="button" class="mode-btn" id="btn-view-shop" aria-pressed="true">Etalase</button>
+        <button type="button" class="mode-btn" id="btn-view-member" aria-pressed="false">Akun Member</button>
+        <button type="button" class="mode-btn" id="btn-view-admin" aria-pressed="false">Admin <span class="admin-pill tabular" id="admin-order-count">2</span></button>
       </div>
       <input type="search" id="store-search" class="search-bar" placeholder="Cari kemeja linen, hampers, tote bag..." aria-label="Cari produk">
       <button type="button" class="cart-trigger" id="btn-open-cart">
@@ -683,6 +720,47 @@
     </footer>
   </main>
 
+  <!-- AKUN MEMBER VIEW (ZENITH) -->
+  <section class="wrap admin-shell" id="view-member" hidden aria-label="Akun Pelanggan & Member Nuvra Goods">
+    <div class="points-banner">
+      <div>
+        <span style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:#A7F3D0;">Member Gold · Akun Pelanggan Zenith</span>
+        <h2 style="margin:0.2rem 0 0;font-family:var(--font-sans);font-size:1.3rem;">Rani Kartika · <span class="tabular" id="member-points-val">420</span> Poin Aktif</h2>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="st-btn" id="btn-toggle-points" style="min-height:42px;padding:0.45rem 0.9rem;">Pakai 200 Poin (Diskon Rp 20.000)</button>
+        <button type="button" class="st-btn is-accent" id="btn-member-shop" style="min-height:42px;padding:0.45rem 0.9rem;background:#FFFFFF;color:var(--ink);">Lanjut Belanja</button>
+      </div>
+    </div>
+
+    <div class="member-grid">
+      <div class="admin-panel">
+        <h2>Alamat Tersimpan (1-Klik Isi Checkout)</h2>
+        <div style="display:grid;gap:0.65rem;" id="saved-addr-list">
+          <div class="addr-card">
+            <div>
+              <strong>Rumah Purwokerto (Utama)</strong>
+              <div style="color:var(--muted);font-size:0.78rem;">Rani Kartika · 08129901122<br>Jl. Jenderal Sudirman No. 45, Purwokerto</div>
+            </div>
+            <button type="button" class="st-btn is-accent" data-use-addr="0">Pakai Alamat Ini</button>
+          </div>
+          <div class="addr-card">
+            <div>
+              <strong>Kantor Yogyakarta</strong>
+              <div style="color:var(--muted);font-size:0.78rem;">Rani Kartika · 08129901122<br>Jl. Kaliurang KM 6, Sleman, Yogyakarta</div>
+            </div>
+            <button type="button" class="st-btn" data-use-addr="1">Pakai Alamat Ini</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Riwayat Belanja &amp; Status Pesanan Anda</h2>
+        <div id="member-orders-list" style="display:grid;gap:0.65rem;"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- DASHBOARD ADMIN VIEW -->
   <section class="wrap admin-shell" id="view-admin" hidden aria-label="Dashboard Admin Nuvra Goods">
     <div class="admin-banner" id="admin-new-banner" hidden role="status">
@@ -691,7 +769,7 @@
     </div>
 
     <div class="kpi-grid tabular">
-      <div class="kpi-card"><span>Omzet Lunas (QRIS)</span><strong id="kpi-omzet">Rp 0</strong></div>
+      <div class="kpi-card"><span>Omzet Lunas (Gateway)</span><strong id="kpi-omzet">Rp 0</strong></div>
       <div class="kpi-card"><span>Total Pesanan Masuk</span><strong id="kpi-total-orders">0</strong></div>
       <div class="kpi-card"><span>Perlu Diproses</span><strong id="kpi-pending" style="color:var(--clay);">0</strong></div>
       <div class="kpi-card"><span>Selesai Dikirim</span><strong id="kpi-done" style="color:var(--sage);">0</strong></div>
@@ -700,10 +778,13 @@
     <div class="admin-panel">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
         <div>
-          <h2>Pesanan Masuk Otomatis (Pembayaran QRIS)</h2>
-          <p style="margin:0.2rem 0 0;font-size:0.82rem;color:var(--muted);">Setiap transaksi QRIS dari etalase langsung tercatat di sini tanpa perlu chat WhatsApp, dan stok produk otomatis berkurang.</p>
+          <h2>Pesanan Masuk Otomatis (QRIS, Virtual Account &amp; E-Wallet)</h2>
+          <p style="margin:0.2rem 0 0;font-size:0.82rem;color:var(--muted);">Transaksi payment gateway otomatis tercatat, stok produk berkurang realtime, dan admin bisa kirim notif status ke WA pembeli.</p>
         </div>
-        <button type="button" class="st-btn" id="btn-go-shop">← Kembali ke Etalase</button>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="st-btn is-accent" id="btn-export-orders" style="min-height:40px;padding:0.4rem 0.85rem;">Export Penjualan (.csv)</button>
+          <button type="button" class="st-btn" id="btn-go-shop" style="min-height:40px;">← Kembali ke Etalase</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="admin-table">
@@ -750,12 +831,18 @@
           </div>
 
           <div class="field" style="margin-top:1rem;">
-            <label for="shipping-select">Pilihan Pengiriman</label>
-            <select id="shipping-select">
-              <option value="18000">Reguler 2-3 Hari (Rp 18.000)</option>
-              <option value="32000">Next Day 1 Hari (Rp 32.000)</option>
-              <option value="0">Ambil di Toko (Gratis)</option>
+            <label for="city-select">Kota Tujuan (Hitung Ongkir Otomatis)</label>
+            <select id="city-select">
+              <option value="pwt">Purwokerto / Banyumas (Zona 1)</option>
+              <option value="jog">Yogyakarta / Semarang (Zona 2)</option>
+              <option value="jkt">Jakarta / Bandung (Zona 3)</option>
+              <option value="sby">Surabaya / Luar Jawa (Zona 4)</option>
             </select>
+          </div>
+
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="shipping-select">Pilihan Ekspedisi (Multi-Kurir)</label>
+            <select id="shipping-select"></select>
           </div>
         </div>
 
@@ -765,14 +852,22 @@
           <div class="field"><label for="co-phone">Nomor WhatsApp</label><input type="tel" id="co-phone" required placeholder="0812xxxxxxxx"></div>
           <div class="field"><label for="co-addr">Alamat Lengkap</label><input type="text" id="co-addr" required placeholder="Jl. Contoh No. 10, Purwokerto"></div>
           <div class="field">
-            <label>Pilih Metode Pembayaran</label>
+            <label>Pilih Metode Pembayaran (Payment Gateway Zenith)</label>
             <div class="pay-options" role="group" aria-label="Metode pembayaran">
               <button type="button" class="pay-opt" data-pay="QRIS" aria-pressed="true">
                 <strong>QRIS</strong>
-                <span>Langsung masuk Dashboard Admin</span>
+                <span>Otomatis masuk Dashboard</span>
+              </button>
+              <button type="button" class="pay-opt" data-pay="VA BCA" aria-pressed="false">
+                <strong>Virtual Account</strong>
+                <span>BCA / Mandiri otomatis</span>
+              </button>
+              <button type="button" class="pay-opt" data-pay="E-Wallet" aria-pressed="false">
+                <strong>E-Wallet</strong>
+                <span>GoPay / OVO / DANA</span>
               </button>
               <button type="button" class="pay-opt" data-pay="Tunai" aria-pressed="false">
-                <strong>Tunai</strong>
+                <strong>Tunai (WA)</strong>
                 <span>Konfirmasi ke Admin via WA</span>
               </button>
             </div>
@@ -806,13 +901,13 @@
     <div class="qris-modal">
       <div class="qris-head">
         <div>
-          <span class="qris-badge">QRIS INSTAN · SIMULASI</span>
+          <span class="qris-badge" id="gw-badge">PAYMENT GATEWAY · SIMULASI</span>
           <h3 id="qris-modal-title" style="margin:0.35rem 0 0;font-family:var(--font-sans);font-size:1.15rem;">Scan QRIS Nuvra Goods</h3>
         </div>
-        <button type="button" class="btn-close" id="btn-close-qris" aria-label="Tutup popup QRIS">×</button>
+        <button type="button" class="btn-close" id="btn-close-qris" aria-label="Tutup popup pembayaran">×</button>
       </div>
       <div class="qris-box">
-        <svg class="qris-svg" viewBox="0 0 120 120" fill="none" aria-label="Simulasi Kode QRIS">
+        <svg class="qris-svg" id="gw-qr-svg" viewBox="0 0 120 120" fill="none" aria-label="Simulasi Kode QRIS">
           <rect width="120" height="120" fill="#FFFFFF"/>
           <rect x="8" y="8" width="28" height="28" stroke="#111111" stroke-width="6"/><rect x="16" y="16" width="12" height="12" fill="#111111"/>
           <rect x="84" y="8" width="28" height="28" stroke="#111111" stroke-width="6"/><rect x="92" y="16" width="12" height="12" fill="#111111"/>
@@ -824,11 +919,12 @@
           <rect x="46" y="84" width="12" height="8" fill="#111111"/><rect x="66" y="84" width="10" height="12" fill="#111111"/><rect x="84" y="84" width="10" height="10" fill="#111111"/>
           <rect x="100" y="84" width="10" height="26" fill="#111111"/><rect x="46" y="98" width="16" height="12" fill="#111111"/><rect x="70" y="102" width="22" height="8" fill="#111111"/>
         </svg>
+        <div class="va-code-box" id="gw-va-box" hidden>8808 0812 9901 122</div>
         <div class="qris-amount tabular" id="qris-amount">Rp 0</div>
         <div class="qris-meta" id="qris-summary">Menunggu konfirmasi pembayaran...</div>
       </div>
       <div class="qris-actions">
-        <button type="button" class="btn-primary" id="btn-confirm-qris" style="background:var(--sage);">Konfirmasi Bayar QRIS → Masuk Dashboard Admin</button>
+        <button type="button" class="btn-primary" id="btn-confirm-qris" style="background:var(--sage);">Konfirmasi Bayar Lunas → Masuk Dashboard Admin</button>
         <button type="button" class="btn-ghost" id="btn-cancel-qris">Batal</button>
       </div>
     </div>
@@ -864,9 +960,42 @@
       let pendingQrisOrder = null;
 
       const cats = ["Semua", "Apparel", "Hampers", "Tas & Aksesori"];
+      const SAVED_ADDRESSES = [
+        { name: "Rani Kartika", phone: "08129901122", addr: "Jl. Jenderal Sudirman No. 45, Purwokerto", city: "pwt" },
+        { name: "Rani Kartika", phone: "08129901122", addr: "Jl. Kaliurang KM 6, Sleman, Yogyakarta", city: "jog" }
+      ];
+      const SHIPPING_ZONES = {
+        pwt: [
+          { label: "J&T Express Lokal · 1 Hari", price: 10000 },
+          { label: "JNE Reguler · 1-2 Hari", price: 11000 },
+          { label: "SiCepat BEST · Same/Next Day", price: 16000 },
+          { label: "Ambil di Toko (Gratis)", price: 0 }
+        ],
+        jog: [
+          { label: "J&T Express · 1-2 Hari", price: 16000 },
+          { label: "JNE Reguler · 2 Hari", price: 17000 },
+          { label: "SiCepat BEST · 1 Hari", price: 26000 },
+          { label: "Ambil di Toko (Gratis)", price: 0 }
+        ],
+        jkt: [
+          { label: "J&T Express · 2-3 Hari", price: 21000 },
+          { label: "JNE Reguler · 2-3 Hari", price: 22000 },
+          { label: "SiCepat BEST · 1 Hari", price: 34000 }
+        ],
+        sby: [
+          { label: "J&T Express · 2-3 Hari", price: 24000 },
+          { label: "JNE Reguler · 3 Hari", price: 25000 },
+          { label: "SiCepat BEST · 1-2 Hari", price: 38000 }
+        ]
+      };
+      let memberPoints = 420;
+      let useMemberPoints = false;
+
       const viewShop = document.getElementById("view-shop");
+      const viewMember = document.getElementById("view-member");
       const viewAdmin = document.getElementById("view-admin");
       const btnViewShop = document.getElementById("btn-view-shop");
+      const btnViewMember = document.getElementById("btn-view-member");
       const btnViewAdmin = document.getElementById("btn-view-admin");
       const drawerBg = document.getElementById("cart-drawer-bg");
       const cartItemsView = document.getElementById("cart-items-view");
@@ -875,16 +1004,43 @@
       const drawerFoot = document.getElementById("drawer-foot");
       const qrisModalBg = document.getElementById("qris-modal-bg");
 
+      function renderShippingOptions() {
+        const city = document.getElementById("city-select").value || "pwt";
+        const sel = document.getElementById("shipping-select");
+        const opts = SHIPPING_ZONES[city] || SHIPPING_ZONES.pwt;
+        sel.innerHTML = opts.map((o) => `<option value="${o.price}">${o.label} (${o.price === 0 ? "Gratis" : rp(o.price)})</option>`).join("");
+        renderCart();
+      }
+
+      function renderMemberView() {
+        document.getElementById("member-points-val").textContent = memberPoints;
+        const pBtn = document.getElementById("btn-toggle-points");
+        pBtn.textContent = useMemberPoints ? "Poin Aktif (-Rp 20.000) · Batalkan" : "Pakai 200 Poin (Diskon Rp 20.000)";
+        pBtn.disabled = !useMemberPoints && memberPoints < 200;
+
+        const list = document.getElementById("member-orders-list");
+        const stMap = { baru: "Pesanan Baru", diproses: "Sedang Diproses", dikirim: "Dikirim Kurir", selesai: "Selesai" };
+        list.innerHTML = adminOrders.map((o) => `
+          <div class="addr-card">
+            <div>
+              <strong style="font-family:var(--font-mono);">${o.id}</strong> · <span>${o.payment}</span>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:0.15rem;">${o.itemsText}<br>${o.ship} · <strong class="tabular">${rp(o.total)}</strong></div>
+            </div>
+            <span class="badge-qris">${stMap[o.status] || o.status}</span>
+          </div>
+        `).join("");
+      }
+
       function switchMainView(target) {
-        const isAdmin = target === "admin";
-        viewShop.hidden = isAdmin;
-        viewAdmin.hidden = !isAdmin;
-        btnViewShop.setAttribute("aria-pressed", String(!isAdmin));
-        btnViewAdmin.setAttribute("aria-pressed", String(isAdmin));
-        if (isAdmin) {
-          renderAdmin();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        viewShop.hidden = target !== "shop";
+        viewMember.hidden = target !== "member";
+        viewAdmin.hidden = target !== "admin";
+        btnViewShop.setAttribute("aria-pressed", String(target === "shop"));
+        btnViewMember.setAttribute("aria-pressed", String(target === "member"));
+        btnViewAdmin.setAttribute("aria-pressed", String(target === "admin"));
+        if (target === "admin") renderAdmin();
+        if (target === "member") renderMemberView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function addToCart(id, variant) {
@@ -978,7 +1134,8 @@
         const baseShip = count > 0 ? Number(document.getElementById("shipping-select").value) : 0;
         let discount = 0;
         let ship = baseShip;
-        if (activeVoucher === "HEMAT10") discount = Math.round(subtotal * 0.1);
+        if (activeVoucher === "HEMAT10") discount += Math.round(subtotal * 0.1);
+        if (useMemberPoints && count > 0) discount += 20000;
         if (activeVoucher === "ONGKIRFREE") ship = 0;
         const grand = Math.max(0, subtotal - discount + ship);
         return { subtotal, discount, ship, grand, count };
@@ -990,10 +1147,10 @@
         });
         const hintEl = document.getElementById("co-pay-hint");
         const submitBtn = document.getElementById("btn-submit-checkout");
-        if (selectedPay === "QRIS") {
+        if (selectedPay !== "Tunai") {
           hintEl.className = "pay-hint is-qris";
-          hintEl.innerHTML = "Pembayaran <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WhatsApp).";
-          submitBtn.textContent = "Bayar via QRIS";
+          hintEl.innerHTML = `Pembayaran <strong>${selectedPay}</strong> diverifikasi otomatis lewat Payment Gateway, lalu langsung masuk ke <strong>Dashboard Admin &amp; Riwayat Member</strong>.`;
+          submitBtn.textContent = `Bayar via ${selectedPay}`;
           submitBtn.classList.remove("is-wa");
         } else {
           hintEl.className = "pay-hint is-cash";
@@ -1092,6 +1249,7 @@
                       <option value="selesai" ${o.status === "selesai" ? "selected" : ""}>Selesai</option>
                     </select>
                     ${nextAction}
+                    <a class="st-btn" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(`Halo Kak ${o.customer}, status pesanan Nuvra Goods #${o.id} (${o.itemsText}) saat ini: *${o.status.toUpperCase()}*.`)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;">Notif WA Pembeli</a>
                   </div>
                 </td>
               </tr>
@@ -1141,7 +1299,39 @@
       function closeQrisModal() { qrisModalBg.hidden = true; pendingQrisOrder = null; }
 
       btnViewShop.addEventListener("click", () => switchMainView("shop"));
+      btnViewMember.addEventListener("click", () => switchMainView("member"));
       btnViewAdmin.addEventListener("click", () => switchMainView("admin"));
+      document.getElementById("btn-member-shop").addEventListener("click", () => switchMainView("shop"));
+      document.getElementById("btn-toggle-points").addEventListener("click", () => {
+        if (!useMemberPoints && memberPoints < 200) return;
+        useMemberPoints = !useMemberPoints;
+        renderMemberView();
+        renderCart();
+      });
+      document.querySelectorAll("[data-use-addr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const a = SAVED_ADDRESSES[Number(btn.getAttribute("data-use-addr"))];
+          if (!a) return;
+          document.getElementById("co-name").value = a.name;
+          document.getElementById("co-phone").value = a.phone;
+          document.getElementById("co-addr").value = a.addr;
+          document.getElementById("city-select").value = a.city;
+          renderShippingOptions();
+          switchMainView("shop");
+          openDrawer();
+        });
+      });
+      document.getElementById("city-select").addEventListener("change", renderShippingOptions);
+      document.getElementById("btn-export-orders").addEventListener("click", () => {
+        const rows = [["No Order", "Waktu", "Pelanggan", "Pengiriman", "Produk", "Pembayaran", "Total", "Status"]];
+        adminOrders.forEach((o) => rows.push([o.id, o.time, o.customer, o.ship, o.itemsText, o.payment, o.total, o.status]));
+        const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "nuvra-goods-penjualan-zenith.csv";
+        a.click();
+      });
       document.getElementById("brand-home-link").addEventListener("click", (e) => { e.preventDefault(); switchMainView("shop"); });
       document.getElementById("btn-go-shop").addEventListener("click", () => switchMainView("shop"));
       document.getElementById("btn-back-shop-banner").addEventListener("click", () => switchMainView("shop"));
@@ -1246,7 +1436,6 @@
           return;
         }
 
-        // QRIS Flow -> Show QRIS simulation popup first, then jump directly to Dashboard Admin (NOT WhatsApp)
         pendingQrisOrder = {
           id: orderId,
           customer: name,
@@ -1255,8 +1444,16 @@
           ship: shipTxt,
           itemsArr,
           itemsText: itemsSummary,
-          total: grand
+          total: grand,
+          payChannel: selectedPay
         };
+        const isQr = selectedPay === "QRIS";
+        document.getElementById("gw-badge").textContent = `${selectedPay.toUpperCase()} · PAYMENT GATEWAY SIMULASI`;
+        document.getElementById("qris-modal-title").textContent = isQr ? "Scan QRIS Nuvra Goods" : selectedPay === "VA BCA" ? "Transfer Virtual Account BCA" : "Bayar E-Wallet (GoPay / OVO)";
+        document.getElementById("gw-qr-svg").hidden = !isQr;
+        const vaBox = document.getElementById("gw-va-box");
+        vaBox.hidden = isQr;
+        vaBox.textContent = selectedPay === "VA BCA" ? "8808 " + (phone.replace(/\D/g, "").slice(-8) || "08129901") : "GOPAY / OVO · NUVRA-" + orderId.slice(-4);
         document.getElementById("qris-amount").textContent = rp(grand);
         document.getElementById("qris-summary").textContent = `#${orderId} · ${name} · ${itemsSummary}`;
         qrisModalBg.hidden = false;
@@ -1272,6 +1469,11 @@
           const prod = catalog.find((x) => x.id === it.id);
           if (prod) prod.stock = Math.max(0, prod.stock - it.qty);
         });
+        if (useMemberPoints) {
+          memberPoints = Math.max(0, memberPoints - 200);
+          useMemberPoints = false;
+        }
+        memberPoints += Math.floor(pendingQrisOrder.total / 10000);
 
         adminOrders.forEach((o) => { o.isNew = false; });
         adminOrders.unshift({
@@ -1283,14 +1485,14 @@
           ship: pendingQrisOrder.ship,
           itemsText: pendingQrisOrder.itemsText,
           total: pendingQrisOrder.total,
-          payment: "Lunas · QRIS",
+          payment: "Lunas · " + (pendingQrisOrder.payChannel || "QRIS"),
           status: "baru",
           isNew: true
         });
 
         const banner = document.getElementById("admin-new-banner");
         document.getElementById("admin-new-msg").textContent =
-          `Pembayaran QRIS #${pendingQrisOrder.id} (${rp(pendingQrisOrder.total)}) dari ${pendingQrisOrder.customer} berhasil masuk ke Dashboard Admin!`;
+          `Pembayaran ${pendingQrisOrder.payChannel || "QRIS"} #${pendingQrisOrder.id} (${rp(pendingQrisOrder.total)}) dari ${pendingQrisOrder.customer} masuk otomatis ke Dashboard Admin & Akun Member!`;
         banner.hidden = false;
 
         cart.length = 0;
@@ -1300,6 +1502,7 @@
         closeDrawer();
         renderCatalog();
         renderCart();
+        renderMemberView();
         switchMainView("admin");
       });
 
@@ -1307,7 +1510,9 @@
 
       renderCats();
       renderCatalog();
+      renderShippingOptions();
       renderCart();
+      renderMemberView();
       renderAdmin();
     })();
   </script>
