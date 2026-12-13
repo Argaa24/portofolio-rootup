@@ -609,7 +609,7 @@
       font-weight: 700;
     }
     .st-btn {
-      min-height: 32px;
+      min-height: 36px;
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
@@ -617,6 +617,21 @@
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
+    }
+    .st-select {
+      min-height: 40px;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .st-select.is-done {
+      border-color: var(--pandan);
+      background: #E6F4EC;
+      color: #166534;
     }
     .st-btn.is-pandan { background: var(--pandan); border-color: var(--pandan); color: #FAF5EC; }
 
@@ -1340,13 +1355,14 @@
         const tbody = document.getElementById("admin-orders-body");
         tbody.innerHTML = adminOrders
           .map((o, idx) => {
-            const stTxt = o.status === "baru" ? "Pesanan Baru" : o.status === "produksi" ? "Proses Dapur" : "Selesai Diantar";
             const actionHtml =
               o.status === "baru"
                 ? '<button type="button" class="st-btn is-pandan" data-st="' + idx + ':produksi">Mulai Masak</button>'
                 : o.status === "produksi"
+                ? '<button type="button" class="st-btn" data-st="' + idx + ':antar">Kirim Kurir</button>'
+                : o.status === "antar"
                 ? '<button type="button" class="st-btn" data-st="' + idx + ':selesai">Tandai Selesai</button>'
-                : '<span style="font-size:0.78rem;color:var(--pandan);font-weight:700;">✓ Selesai</span>';
+                : "";
             return (
               '<tr class="' + (o.isNew ? "is-new" : "") + '">' +
               '  <td><strong style="font-family:var(--font-mono);">' + o.id + "</strong>" + (o.isNew ? '<span class="badge-new">BARU</span>' : "") + "</td>" +
@@ -1354,11 +1370,27 @@
               "  <td><strong>" + o.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + o.qty + " porsi</div></td>" +
               '  <td><span class="badge-qris">' + o.payment + "</span></td>" +
               '  <td class="tabular" style="font-family:var(--font-mono);font-weight:700;">' + rp(o.total) + "</td>" +
-              '  <td><div style="display:grid;gap:0.35rem;justify-items:start;"><span style="font-size:0.76rem;color:var(--muted);">' + stTxt + "</span>" + actionHtml + "</div></td>" +
+              '  <td><div style="display:grid;gap:0.4rem;justify-items:start;">' +
+              '    <select class="st-select ' + (o.status === "selesai" ? "is-done" : "") + '" data-st-select="' + idx + '" aria-label="Ubah status produksi ' + o.id + '">' +
+              '      <option value="baru"' + (o.status === "baru" ? " selected" : "") + '>Pesanan Baru</option>' +
+              '      <option value="produksi"' + (o.status === "produksi" ? " selected" : "") + '>Proses Dapur</option>' +
+              '      <option value="antar"' + (o.status === "antar" ? " selected" : "") + '>Dalam Pengantaran</option>' +
+              '      <option value="selesai"' + (o.status === "selesai" ? " selected" : "") + '>Selesai Diantar</option>' +
+              '    </select>' + actionHtml + "</div></td>" +
               "</tr>"
             );
           })
           .join("");
+
+        tbody.querySelectorAll("[data-st-select]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const i = Number(sel.getAttribute("data-st-select"));
+            adminOrders[i].status = sel.value;
+            adminOrders[i].isNew = false;
+            renderAdmin();
+            showToast("Status " + adminOrders[i].id + " diperbarui.");
+          });
+        });
 
         tbody.querySelectorAll("[data-st]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -1366,6 +1398,7 @@
             adminOrders[Number(i)].status = nextSt;
             adminOrders[Number(i)].isNew = false;
             renderAdmin();
+            showToast("Status " + adminOrders[Number(i)].id + " diperbarui.");
           });
         });
       }

@@ -1725,12 +1725,12 @@ window.ROOTUP_DATA = {
       },
       {
         id: "live-tracking",
-        tabLabel: { id: "Live Tracking Servis", en: "Live Service Tracking" },
-        demoName: "Garasi Raka",
+        tabLabel: { id: "Order & Tracking Servis", en: "Order & Live Tracking" },
+        demoName: "Kora Fix Lab",
         demoUrl: "demos/garasi-raka-tracking/index.html",
         summary: {
-          id: "Halaman cek status nota realtime untuk bengkel, servis HP/laptop, laundry, percetakan, maupun konveksi.",
-          en: "Real-time job & ticket status tracker for repair workshops, laundries, print shops, and garment makers."
+          id: "Sistem order mandiri, persetujuan biaya tambahan, pembayaran QRIS/Tunai, dan cek status nota untuk servis HP/laptop, cuci sepatu, maupun laundry.",
+          en: "Self-order, extra-cost approval, QRIS/Cash payment, and live status tracking for phone/laptop repair, shoe care, and laundry shops."
         },
         tiers: [
           {
@@ -1744,7 +1744,7 @@ window.ROOTUP_DATA = {
             estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
-                "Halaman cek status menggunakan kode nota / plat nomor",
+                "Halaman cek status menggunakan kode nota atau nomor WA",
                 "Progress bar tahapan pengerjaan (Diterima → Dikerjakan → Siap Ambil)",
                 "Panel admin sederhana untuk input & update status nota",
                 "Tombol hubungi teknisi/admin via WhatsApp"
@@ -1837,20 +1837,20 @@ window.ROOTUP_DATA = {
                 "Semua fitur Summit + Multi-teknisi & penugasan kerja (job assignment)",
                 "Sinkronisasi stok sparepart/bahan baku otomatis saat dipakai",
                 "Notifikasi otomatis ke WA pelanggan tiap status berubah",
-                "Riwayat servis per pelanggan/kendaraan + klaim garansi digital",
+                "Riwayat servis per pelanggan/perangkat + klaim garansi digital",
                 "Laporan kinerja teknisi, waktu pengerjaan & unduh laporan Excel/PDF"
               ],
               en: [
                 "Everything in Summit + Multi-technician job assignments",
                 "Auto spare-part/material stock deduction per ticket",
                 "Automated WhatsApp alerts on every stage change",
-                "Customer/vehicle service history + digital warranty log",
+                "Customer/device service history + digital warranty log",
                 "Technician turnaround reports & Excel/PDF exports"
               ]
             },
             benefits: {
               id: [
-                "Operasional bengkel/konveksi skala besar terpantau end-to-end tanpa kertas",
+                "Operasional tempat servis & konveksi skala besar terpantau end-to-end tanpa kertas",
                 "Meningkatkan retensi lewat riwayat garansi & servis berkala"
               ],
               en: [
@@ -2565,15 +2565,15 @@ window.ROOTUP_DATA = {
       slug: "garasi-raka-tracking",
       featured: false,
       previewType: "custom-system",
-      name: "Garasi Raka: Tracking Servis",
+      name: "Kora Fix Lab: Reparasi HP & Laptop",
       category: "custom-system",
-      categoryLabel: { id: "Sistem Live Tracking", en: "Live Tracking System" },
+      categoryLabel: { id: "Order & Tracking Servis", en: "Order & Live Tracking" },
       filterKeys: ["custom-system"],
       status: "demo",
       year: "2026",
-      clientType: { id: "Bengkel, Servis HP/Laptop, Laundry & Jasa Perbaikan", en: "Workshops, Device Repair, Laundry & Service Centers" },
-      teamRole: { id: "Sistem Tracking Nota Realtime & Panel Mekanik Live", en: "Real-Time Service Ticket Tracking & Workshop Panel" },
-      techStack: ["Cek Nota Realtime", "Timeline 5 Tahap", "Panel Mekanik Live", "Update Status WA"],
+      clientType: { id: "Servis HP/Laptop, Cuci Sepatu, Laundry & Percetakan", en: "Phone/Laptop Repair, Shoe Care, Laundry & Print Shops" },
+      teamRole: { id: "Order Mandiri, Approval Sparepart, Tracking & Dashboard Admin", en: "Self-Order, Extra-Cost Approval, Live Tracking & Admin Panel" },
+      techStack: ["Order QRIS / Tunai", "Cek Nota via WA", "Persetujuan Biaya Tambahan", "Dashboard Teknisi"],
       liveUrl: "demos/garasi-raka-tracking/index.html",
       metrics: {
         performance: 100,
@@ -2583,57 +2583,57 @@ window.ROOTUP_DATA = {
         loadTime: "1.5s",
         cls: "0.01"
       },
-      poster: "assets/videos/poster-garasi-raka.webp?v=2",
+      poster: "assets/videos/poster-garasi-raka.webp?v=3",
       summary: {
-        id: "Sistem pelacakan status servis realtime untuk bengkel, servis gadget, atau laundry: pelanggan cukup masukkan kode nota untuk melihat tahapan pengerjaan & rincian biaya, sementara admin mengupdate progres live.",
-        en: "A real-time service tracking system for workshops, gadget repair, and laundry shops: customers enter a ticket code to see live progress and itemized costs while staff update stages in one tap."
+        id: "Sistem order dan tracking servis untuk reparasi HP/laptop (juga cocok untuk cuci sepatu dan laundry): pelanggan pilih layanan, bayar QRIS atau Tunai, setujui tambahan sparepart di HP, dan pantau 4 tahap pengerjaan live.",
+        en: "An order and live tracking system for phone and laptop repair (also suited for shoe care and laundries): customers pick a service, pay via QRIS or Cash, approve extra parts on mobile, and track 4 repair stages live."
       },
       contributionNote: {
-        id: "Status: Demo Interaktif. Coba lacak nota aktif (SRV-2041 sampai SRV-2043), lalu pindah ke Panel Bengkel untuk membuat nota baru dan menggeser tahap pengerjaan.",
-        en: "Status: Live Demo. Track active tickets (SRV-2041 to SRV-2043), then switch to the Workshop Panel to create new service tickets and update stages live."
+        id: "Status: Demo Interaktif. Coba pesan servis baru (QRIS masuk Dashboard Admin, Tunai ke WA), lalu buka tab Lacak Nota (#KF-201 sampai #KF-203) untuk mencoba tombol Setujui Tambahan Sparepart.",
+        en: "Status: Live Demo. Place a new repair order (QRIS routes to Admin Dashboard, Cash to WA), then open Track Ticket (#KF-201 to #KF-203) to test extra-part approval."
       },
       caseStudy: {
         overview: {
-          id: "Garasi Raka adalah contoh halaman cek nota realtime untuk bengkel, servis HP/laptop, percetakan, atau laundry agar pelanggan bisa mengecek progres tanpa terus bertanya di chat.",
-          en: "Garasi Raka is a live ticket tracker for repair shops, print houses, and laundries so customers can check progress on their own."
+          id: "Kora Fix Lab adalah contoh sistem order dan tracking nota untuk usaha servis HP, laptop, cuci sepatu, atau laundry. Pelanggan bisa memesan layanan, menyetujui biaya tambahan, dan mengecek progres unit sendiri.",
+          en: "Kora Fix Lab is an order and ticket tracking example for phone/laptop repair, shoe care, and laundry shops. Customers book services, approve extra repair costs, and check unit progress on their own."
         },
         background: {
-          id: "Admin bengkel dan jasa servis sering kewalahan membalas chat pelanggan yang menanyakan progres pengerjaan atau total biaya, sementara pencatatan kertas mudah terselip saat antrean padat.",
-          en: "Repair shop admins spend hours answering repetitive status messages while paper job tickets easily go missing during busy periods."
+          id: "Admin tempat servis HP/laptop dan cuci sepatu sering kewalahan membalas chat 'sudah selesai belum?', sementara temuan kerusakan atau sparepart tambahan sering memicu salah paham saat pengambilan unit.",
+          en: "Repair shop and shoe-care admins spend hours answering repetitive status chats, while unexpected extra parts often cause misunderstandings at pickup."
         },
         challenges: {
           id: [
             "Pelanggan sering bertanya berulang lewat WhatsApp karena tidak tahu unitnya sudah sampai tahap apa.",
-            "Rincian biaya jasa dan suku cadang baru terlihat saat pengambilan sehingga kadang memicu kesalahpahaman.",
-            "Pemilik usaha sulit memantau jumlah unit aktif dan estimasi omzet harian secara cepat."
+            "Tambahan biaya sparepart atau treatment baru diketahui saat pengambilan sehingga memicu komplain.",
+            "Pencatatan nota kertas dan konfirmasi transfer manual mudah terselip saat antrean ramai."
           ],
           en: [
             "Customers repeatedly message WhatsApp because they have no visibility into repair progress.",
-            "Itemized service and parts costs are only shared at pickup, causing occasional surprises.",
-            "Owners lack a real-time overview of active jobs and daily estimated revenue."
+            "Extra parts or treatment costs are only revealed at pickup, causing disputes.",
+            "Paper tickets and manual payment tracking easily get misplaced during busy hours."
           ]
         },
         solutions: {
-          id: "Kami merancang dua layar terpadu: Layar Pelanggan dengan pencarian kode nota + timeline 5 tahap pengerjaan + rincian biaya transparan, dan Panel Bengkel untuk mencatat nota baru, menggeser status secara live, serta mengirim update WA dalam 1 klik.",
-          en: "We built two synchronized modes: a Customer Tracker with ticket lookup, 5-stage progress timeline, and transparent cost breakdown, paired with a Workshop Panel to log jobs, advance statuses live, and send one-click WhatsApp updates."
+          id: "Kami menyusun tiga tab terpadu: Pesan Servis (pilih layanan, Drop-Off/Kurir, bayar QRIS langsung ke Dashboard atau Tunai ke WA), Lacak Nota (cek lewat kode atau nomor WA, timeline 4 tahap, dan tombol persetujuan sparepart tambahan), serta Dashboard Teknisi untuk menggeser progres dalam 1 klik.",
+          en: "We built three connected tabs: Book Repair (pick service, Drop-Off/Courier, pay QRIS to Admin Dashboard or Cash to WA), Track Ticket (lookup by code or phone, 4-stage timeline, and extra-part approval), and Technician Dashboard to advance stages in one tap."
         },
         features: {
           id: [
-            "Pelacakan kode nota servis instan lengkap dengan timeline 5 tahap dan nama mekanik bertugas",
-            "Rincian estimasi biaya jasa & suku cadang yang transparan sebelum unit diambil",
-            "Panel Bengkel live dengan KPI harian, form tambah nota baru, dan tombol geser tahap 1 klik",
-            "Tautan kirim update progres otomatis ke WhatsApp pelanggan"
+            "Order mandiri dengan pilihan layanan HP/laptop, serah terima Drop-Off/Kurir, dan pembayaran QRIS atau Tunai",
+            "Pelacakan nota pakai kode nota atau nomor WA lengkap dengan 4 tahap pengerjaan",
+            "Kartu persetujuan biaya sparepart tambahan langsung di layar pelanggan sebelum teknisi memasang",
+            "Dashboard Teknisi dengan KPI omzet QRIS, tombol geser status 1 klik, dan kirim update ke WA pelanggan"
           ],
           en: [
-            "Instant service ticket lookup with a 5-stage progress timeline and assigned technician",
-            "Transparent itemized labor and parts estimate prior to pickup",
-            "Live Workshop Panel with daily KPIs, new ticket intake form, and one-click stage advancement",
-            "One-tap WhatsApp progress notification generator"
+            "Self-service ordering with device repair services, Drop-Off/Courier pickup, and QRIS or Cash payment",
+            "Ticket lookup by code or WhatsApp number with a clear 4-stage repair timeline",
+            "In-page extra-part approval prompt for customers before technicians proceed",
+            "Technician Dashboard with QRIS revenue KPIs, one-click stage updates, and WhatsApp progress alerts"
           ]
         },
         result: {
-          id: "Menghemat waktu admin dari chat berulang dan membuat proses servis serta rincian biaya lebih jelas sejak awal.",
-          en: "Frees staff from repetitive status inquiries while keeping repair progress and pricing clear from the start."
+          id: "Mengurangi chat berulang ke admin, menghilangkan salah paham soal biaya tambahan, dan merapikan antrean servis harian.",
+          en: "Cuts repetitive admin chats, prevents billing surprises on extra parts, and keeps daily repair queues organized."
         }
       }
     },

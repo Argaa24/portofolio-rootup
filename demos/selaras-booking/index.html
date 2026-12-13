@@ -493,9 +493,19 @@
     .st-wait { background: var(--warn-soft); color: var(--warn); }
     .st-active { background: var(--indigo-soft); color: var(--indigo); }
     .st-done { background: var(--ok-soft); color: var(--ok); }
-    .q-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .status-select {
+      min-height: 44px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
     .btn-sm {
-      min-height: 36px;
+      min-height: 44px;
       padding: 0.35rem 0.75rem;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
@@ -890,6 +900,11 @@
                   <span class="status-pill ${st.cls}">${st.txt}</span>
                 </div>
                 <div class="q-actions">
+                  <select class="status-select" data-select-st="${idx}" aria-label="Ubah status pengerjaan #${q.code}">
+                    <option value="wait" ${q.status === "wait" ? "selected" : ""}>Menunggu</option>
+                    <option value="active" ${q.status === "active" ? "selected" : ""}>Sedang Dilayani</option>
+                    <option value="done" ${q.status === "done" ? "selected" : ""}>Selesai</option>
+                  </select>
                   ${q.status === "wait" ? `<button type="button" class="btn-sm is-accent" data-set="${idx}:active">Panggil / Layani</button>` : ""}
                   ${q.status === "active" ? `<button type="button" class="btn-sm is-ok" data-set="${idx}:done">Tandai Selesai</button>` : ""}
                 </div>
@@ -897,6 +912,15 @@
             `;
           })
           .join("");
+
+        document.querySelectorAll("[data-select-st]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const i = Number(sel.getAttribute("data-select-st"));
+            queue[i].status = sel.value;
+            queue[i].isNew = false;
+            renderAdmin();
+          });
+        });
 
         document.querySelectorAll("[data-set]").forEach((btn) => {
           btn.addEventListener("click", () => {

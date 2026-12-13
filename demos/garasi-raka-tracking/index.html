@@ -3,35 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Garasi Raka — Cek Status Servis &amp; Tracking Nota Realtime | RootUp</title>
-  <meta name="description" content="Live demo sistem tracking nota servis realtime dan panel bengkel/servis custom buatan RootUp untuk bengkel, servis gadget, dan jasa perbaikan UMKM.">
-  <meta name="theme-color" content="#18181B">
+  <title>Kora Fix Lab | Live Demo Order &amp; Tracking Servis HP &amp; Laptop</title>
+  <meta name="description" content="Demo interaktif sistem order servis HP &amp; laptop, pembayaran QRIS/Tunai, persetujuan sparepart tambahan, live tracking progres, dan dashboard teknisi buatan RootUp.dev.">
+  <meta name="theme-color" content="#0F172A">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #EEF1F4;
+      --bg: #F4F6F9;
       --surface: #FFFFFF;
-      --surface-soft: #E2E8F0;
-      --dark-panel: #0F172A;
-      --dark-card: #182234;
+      --soft: #E9EEF5;
       --ink: #0F172A;
       --muted: #475569;
-      --accent: #EA580C;
-      --accent-hover: #C2410C;
-      --accent-soft: #FFEDD5;
-      --ok: #059669;
-      --ok-soft: #D1FAE5;
-      --info: #2563EB;
-      --info-soft: #DBEAFE;
+      --teal: #0F766E;
+      --teal-hover: #0B5D56;
+      --teal-soft: #E1F5F2;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
       --border: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(15, 23, 42, 0.25);
-      --radius: 6px;
-      --font-display: 'Space Grotesk', -apple-system, sans-serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --font-display: 'Outfit', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -47,1025 +44,1374 @@
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button:not(:disabled), a[href], select { cursor: pointer; }
     button:disabled { cursor: not-allowed; opacity: 0.45; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
     .tabular { font-variant-numeric: tabular-nums; }
     [hidden] { display: none !important; }
 
-    /* Showcase Top Ribbon */
     .demo-ribbon {
-      background: #141416;
-      color: #F5F5F4;
-      padding: 0.6rem 1.25rem;
-      font-size: 0.85rem;
+      background: #0B1120;
+      color: #F8FAFC;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.8rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
-    .demo-ribbon a { color: #FCD34D; font-weight: 600; }
+    .demo-ribbon a { color: #5EEAD4; font-weight: 600; }
     .demo-ribbon a:hover { text-decoration: underline; }
     .demo-ribbon-links { display: flex; gap: 1rem; flex-wrap: wrap; }
 
     .disclaimer-bar {
-      background: var(--surface-soft);
+      background: var(--soft);
       border-bottom: 1px solid var(--border);
       padding: 0.45rem 1.25rem;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--muted);
       text-align: center;
     }
 
-    /* Sticky App Header — Dark Slate Industrial Telemetry */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--dark-panel);
-      color: #F8FAFC;
-      border-bottom: 3px solid var(--accent);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       padding: 0.85rem 1.25rem;
     }
     .header-inner {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.9rem;
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.7rem; }
     .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #5EEAD4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 800;
+      font-size: 0.95rem;
       letter-spacing: -0.02em;
     }
-    .brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 0; line-height: 1.15; color: #FFFFFF; }
-    .brand-sub { font-family: var(--font-mono); font-size: 0.78rem; color: #94A3B8; }
+    .brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin: 0; line-height: 1.15; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
 
     .mode-switch {
       display: inline-flex;
-      background: var(--dark-card);
+      background: var(--soft);
       padding: 4px;
-      border-radius: 8px;
-      border: 1px solid rgba(248, 250, 252, 0.14);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
     }
     .mode-btn {
       min-height: 44px;
-      padding: 0.45rem 1.05rem;
+      padding: 0.45rem 0.95rem;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       background: transparent;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: #CBD5E1;
-      transition: background 180ms ease, color 180ms ease;
+      color: var(--muted);
+      white-space: nowrap;
     }
     .mode-btn[aria-pressed="true"] {
-      background: var(--accent);
+      background: var(--ink);
       color: #FFFFFF;
     }
 
-    /* Main Shell */
     .shell {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 1.75rem 1.25rem 3.5rem;
+      padding: 1.5rem 1.25rem 3.5rem;
     }
 
-    /* Search & Ticket Picker Band — Dark Telemetry Command Box */
-    .lookup-card {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      color: #F8FAFC;
-      border: 1px solid rgba(248, 250, 252, 0.14);
-      border-radius: var(--radius);
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .grid-main > * { min-width: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 1.5rem;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
       margin-bottom: 1.5rem;
     }
-    .lookup-card .lookup-desc { color: #CBD5E1; }
-    .lookup-card .lookup-input {
-      background: rgba(15, 23, 42, 0.75);
-      border-color: rgba(248, 250, 252, 0.25);
-      color: #FFFFFF;
-    }
-    .lookup-card .lookup-input:focus { border-color: var(--accent); background: #0F172A; }
-    .lookup-card .btn-primary { background: var(--accent); color: #FFFFFF; }
-    .lookup-card .btn-primary:hover { background: var(--accent-hover); }
-    .lookup-card .sample-row { color: #94A3B8; }
-    .lookup-card .sample-chip {
-      background: rgba(248, 250, 252, 0.08);
-      border-color: rgba(248, 250, 252, 0.22);
-      color: #F8FAFC;
-    }
-    .lookup-card .sample-chip[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-    .lookup-head {
+    .srv-card {
+      padding: 0.95rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      text-align: left;
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .srv-card[aria-pressed="true"] {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .srv-cat {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 600;
+    }
+    .srv-name { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .srv-meta {
+      display: flex;
       justify-content: space-between;
-      gap: 0.5rem 1rem;
-      margin-bottom: 1rem;
-    }
-    .lookup-head h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.45rem, 2.6vw, 2rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .lookup-desc {
-      margin: 0.35rem 0 0;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       color: var(--muted);
-      font-size: 0.95rem;
+      margin-top: 0.15rem;
+    }
+    .srv-meta strong { color: var(--ink); font-size: 0.82rem; }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .choice-card {
+      min-height: 70px;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: border-color 160ms, background 160ms;
+    }
+    .choice-card strong { font-size: 0.9rem; color: var(--ink); }
+    .choice-card span { font-size: 0.75rem; color: var(--muted); line-height: 1.35; }
+    .choice-card[aria-pressed="true"] {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .choice-card[aria-pressed="true"] strong { color: #0B4A45; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 16px;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .summary-card {
+      position: sticky;
+      top: 86px;
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .summary-card h2 { font-family: var(--font-display); font-size: 1.18rem; margin: 0; }
+    .sum-list { display: grid; gap: 0.6rem; font-size: 0.86rem; color: #CBD5E1; }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 0.5rem;
+    }
+    .sum-row strong { color: #FFFFFF; text-align: right; }
+
+    .pay-hint {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .lookup-form {
+    .form-err {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-hover); }
+    .btn-primary.is-dark { background: var(--ink); }
+    .btn-primary.is-dark:hover:not(:disabled) { background: #1E293B; }
+
+    .btn-outline {
+      min-height: 42px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .btn-outline:hover { background: var(--soft); }
+
+    .ticket-ok {
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      color: #0B4A45;
+      border: 1px solid var(--teal);
+      font-size: 0.84rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .btn-wa {
+      min-height: 44px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+    }
+
+    /* Tracking View */
+    .lookup-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.15rem;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
     }
-    .lookup-input {
-      flex: 1;
-      min-width: 220px;
-      min-height: 48px;
-      padding: 0.65rem 1rem;
+    .lookup-bar input {
+      flex: 1 1 220px;
+      min-height: 46px;
+      padding: 0.55rem 0.9rem;
       border-radius: 10px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg);
       font-family: var(--font-mono);
-      font-size: 1rem;
-      font-weight: 500;
-      text-transform: uppercase;
+      font-size: 0.95rem;
     }
-    .lookup-input:focus { border-color: var(--accent); background: var(--surface); outline: none; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      min-height: 48px;
-      padding: 0.65rem 1.25rem;
+    .lookup-bar button {
+      min-height: 46px;
+      padding: 0.55rem 1.25rem;
       border-radius: 10px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      font-size: 0.94rem;
-      transition: background 180ms ease, border-color 180ms ease, transform 140ms ease;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.88rem;
     }
-    .btn-primary { background: var(--ink); color: #FFFFFF; }
-    .btn-primary:hover { background: #27272A; }
-    .btn-accent { background: var(--accent); color: #FFFFFF; }
-    .btn-accent:hover { background: var(--accent-hover); }
-    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
-    .btn-outline:hover { border-color: var(--ink); background: var(--surface-soft); }
-
-    .sample-row {
+    .sample-chips {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      font-size: 0.88rem;
+      gap: 0.45rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
     .sample-chip {
-      min-height: 44px;
-      padding: 0.35rem 0.85rem;
+      min-height: 36px;
+      padding: 0.25rem 0.7rem;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: var(--bg);
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ink);
-      transition: background 150ms ease, border-color 150ms ease;
-    }
-    .sample-chip[aria-pressed="true"] {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #78350F;
-    }
-
-    /* Ticket Tracking View */
-    .track-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
-      gap: 1.25rem;
-      align-items: start;
-    }
-    .panel {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-    .ticket-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .ticket-code {
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--muted);
     }
-    .ticket-vehicle {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2vw, 1.6rem);
-      margin: 0.25rem 0 0.2rem;
-      line-height: 1.2;
-    }
-    .ticket-owner {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--muted);
+    .sample-chip.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .status-pill.is-done { background: var(--ok-soft); color: #065F46; }
-    .status-pill.is-progress { background: var(--accent-soft); color: #78350F; }
-    .status-pill.is-qc { background: var(--info-soft); color: #1E40AF; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-
-    /* 5-Step Progress Timeline — Horizontal Industrial Rail on Desktop */
-    .stepper {
-      list-style: none;
-      margin: 1.5rem 0 0;
-      padding: 0;
+    .timeline {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 1.25rem 0;
     }
-    .step-item {
+    .t-step {
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      padding: 0.85rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      position: relative;
+      gap: 0.25rem;
     }
-    .step-item.is-completed {
-      background: #F0FDF4;
-      border-color: rgba(5, 150, 105, 0.35);
+    .t-step.is-done {
+      border-color: var(--teal);
+      background: var(--teal-soft);
     }
-    .step-item.is-current {
-      background: #FFF7ED;
-      border-color: var(--accent);
-      box-shadow: inset 0 3px 0 var(--accent);
-    }
-
-    .step-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .step-item.is-completed .step-badge {
-      background: var(--ok);
-      border-color: var(--ok);
+    .t-step.is-current {
+      border-color: var(--ink);
+      background: var(--ink);
       color: #FFFFFF;
     }
-    .step-item.is-current .step-badge {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-    .step-title { font-weight: 700; font-size: 0.9rem; margin: 0; line-height: 1.25; }
-    .step-meta { font-size: 0.8rem; color: var(--muted); margin: 0.15rem 0 0; line-height: 1.4; }
-    .step-item.is-pending .step-title { color: var(--muted); font-weight: 600; }
+    .t-step-num { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.72; }
+    .t-step-title { font-weight: 700; font-size: 0.84rem; line-height: 1.25; }
+    .t-step-sub { font-size: 0.72rem; opacity: 0.82; }
 
-    /* Dark Industrial Cost Summary Aside */
-    .track-grid aside.panel {
-      background: var(--dark-panel);
-      color: #F8FAFC;
-      border-color: rgba(248, 250, 252, 0.12);
-    }
-    .track-grid aside.panel .info-pairs { border-bottom-color: rgba(248, 250, 252, 0.14); }
-    .track-grid aside.panel .info-row span:first-child { color: #94A3B8; }
-    .track-grid aside.panel .cost-total { border-top-color: rgba(248, 250, 252, 0.32); }
-    .track-grid aside.panel .cost-total strong { color: #FDBA74; }
-    .track-grid aside.panel .btn-outline {
-      background: rgba(248, 250, 252, 0.08);
-      border-color: rgba(248, 250, 252, 0.25);
-      color: #F8FAFC;
-    }
-    .track-grid aside.panel .btn-outline:hover { background: rgba(248, 250, 252, 0.16); }
-
-    /* Cost & Mechanic Summary */
-    .summary-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      margin: 0 0 1rem;
-    }
-    .info-pairs {
+    .approval-box {
+      padding: 1.1rem 1.2rem;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      color: #78350F;
       display: grid;
       gap: 0.65rem;
-      padding-bottom: 1.15rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      margin-top: 1rem;
     }
-    .info-row {
+    .approval-box.is-approved {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: #0B4A45;
+    }
+    .approval-actions {
       display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .info-row span:first-child { color: var(--muted); }
-    .info-row strong { text-align: right; }
-
-    .cost-list {
-      list-style: none;
-      margin: 1.15rem 0;
-      padding: 0;
-      display: grid;
+      flex-wrap: wrap;
       gap: 0.6rem;
-      font-size: 0.92rem;
     }
+
+    .cost-list { display: grid; gap: 0.55rem; font-size: 0.86rem; }
     .cost-row {
       display: flex;
       justify-content: space-between;
       gap: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #CBD5E1;
     }
+    .cost-row strong { color: #FFFFFF; }
     .cost-total {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      padding-top: 0.95rem;
-      border-top: 1.5px solid var(--ink);
-      margin-bottom: 1.25rem;
-    }
-    .cost-total strong {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-    }
-    .panel-actions {
-      display: grid;
-      gap: 0.65rem;
+      padding-top: 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #5EEAD4;
     }
 
-    /* Mechanic Admin View */
-    .kpi-grid {
+    /* Admin Dashboard */
+    .kpi-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.5rem;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
     }
-    .kpi-card {
+    .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem 1.2rem;
+      border-radius: 12px;
+      padding: 1.1rem;
     }
-    .kpi-label { font-size: 0.85rem; color: var(--muted); display: block; }
-    .kpi-val {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
-      display: block;
-    }
+    .kpi span { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .kpi strong { display: block; font-family: var(--font-display); font-size: 1.55rem; margin-top: 0.2rem; }
 
-    .admin-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(310px, 0.85fr);
-      gap: 1.25rem;
-      align-items: start;
-    }
-    .ticket-list {
-      display: grid;
-      gap: 0.9rem;
-    }
-    .admin-ticket {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.15rem 1.25rem;
-      display: grid;
-      gap: 0.85rem;
-    }
-    .admin-ticket-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.65rem;
-    }
-    .admin-ticket-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-    .admin-ticket-actions .btn {
-      min-height: 44px;
-      padding: 0.45rem 0.95rem;
-      font-size: 0.88rem;
-    }
-
-    .form-grid { display: grid; gap: 0.9rem; }
-    .field label {
-      display: block;
-      font-size: 0.88rem;
+    .admin-banner {
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal);
+      color: #0B4A45;
       font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-    .field input, .field select {
-      width: 100%;
-      min-height: 46px;
-      padding: 0.55rem 0.85rem;
-      border-radius: 9px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg);
-      font-size: 0.95rem;
-    }
-    .field input:focus, .field select:focus {
-      border-color: var(--accent);
-      background: var(--surface);
-      outline: none;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      z-index: 90;
+    .order-list { display: grid; gap: 0.85rem; }
+    .order-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .order-item.is-new { background: #ECFDF5; border-color: var(--teal); }
+    .o-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
       background: var(--ink);
       color: #FFFFFF;
-      padding: 0.8rem 1.15rem;
-      border-radius: 10px;
-      font-size: 0.9rem;
+    }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .pill-qris { background: var(--teal-soft); color: var(--teal); }
+    .pill-wait { background: var(--amber-soft); color: var(--amber); }
+    .pill-new { background: var(--teal); color: #FFFFFF; }
+    .o-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .status-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .status-select-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .status-select {
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .status-select.is-ready {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: #0B4A45;
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-sm.is-teal { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+    .btn-sm.is-dark { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 160;
+      max-width: min(360px, calc(100vw - 2.5rem));
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.28);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 200ms ease, transform 200ms ease;
+      transition: opacity 180ms ease, transform 180ms ease;
     }
     .toast.is-open { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 920px) {
-      .track-grid, .admin-grid { grid-template-columns: 1fr; }
-      .stepper { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* QRIS Modal */
+    .qris-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(11, 17, 32, 0.74);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
     }
-    @media (max-width: 560px) {
-      .shell { padding: 1.15rem 0.95rem 2.75rem; }
-      .lookup-card, .panel { padding: 1.15rem; }
-      .mode-switch { width: 100%; }
-      .mode-btn { flex: 1; padding-inline: 0.65rem; font-size: 0.86rem; }
+    .qris-modal {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      display: grid;
+      gap: 1rem;
+      text-align: center;
+    }
+    .qris-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.5rem;
+    }
+    .qris-svg { width: 172px; height: 172px; background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .qris-amount { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+
+    @media (max-width: 960px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .srv-grid, .choice-grid, .form-grid, .kpi-row, .timeline { grid-template-columns: 1fr; }
+      .card, .summary-card { padding: 1.15rem; }
+      .shell { padding: 1rem 0.85rem 3rem; }
+      .mode-switch { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mode-btn { padding: 0.45rem 0.35rem; font-size: 0.76rem; }
     }
   </style>
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo Showcase</strong> &middot; Sistem Tracking Nota Servis Custom oleh RootUp</span>
+    <span><strong>Demo Interaktif</strong> · Sistem Order &amp; Tracking Reparasi HP &amp; Laptop oleh RootUp.dev</span>
     <div class="demo-ribbon-links">
-      <a href="../../index.html#projects">&larr; Kembali ke Portofolio</a>
+      <a href="../../projects.html">← Kembali ke Portofolio</a>
       <a href="../../contact.html?service=custom-system">Ingin Sistem Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
-    Disclaimer: Seluruh data nota servis, nama bengkel, dan estimasi biaya pada halaman ini adalah simulasi interaktif untuk pratinjau sistem.
+    <strong>Catatan:</strong> Halaman ini adalah contoh sistem untuk usaha servis HP, laptop, gadget, maupun cuci sepatu &amp; laundry. Seluruh data nota hanya simulasi.
   </div>
 
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">GR</span>
+        <div class="brand-mark" aria-hidden="true">KF</div>
         <div>
-          <p class="brand-title">Garasi Raka Service</p>
-          <span class="brand-sub">Purwokerto &middot; Tracking Nota Realtime</span>
+          <h1 class="brand-title">Kora Fix Lab</h1>
+          <div class="brand-sub">Reparasi HP &amp; Laptop · Order · Tracking Live</div>
         </div>
       </div>
 
-      <div class="mode-switch" role="group" aria-label="Pilih tampilan">
-        <button type="button" class="mode-btn" id="btn-mode-customer" aria-pressed="true">Cek Status Pelanggan</button>
-        <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Panel Bengkel</button>
+      <div class="mode-switch" role="group" aria-label="Pilih mode tampilan">
+        <button type="button" class="mode-btn" id="btn-tab-order" aria-pressed="true">Pesan Servis</button>
+        <button type="button" class="mode-btn" id="btn-tab-track" aria-pressed="false">Lacak Nota</button>
+        <button type="button" class="mode-btn" id="btn-tab-admin" aria-pressed="false">Dashboard Admin</button>
       </div>
     </div>
   </header>
 
   <main class="shell">
-    <!-- CUSTOMER VIEW -->
-    <section id="view-customer" aria-labelledby="customer-heading">
-      <div class="lookup-card">
-        <div class="lookup-head">
-          <div>
-            <h1 id="customer-heading">Pantau progres servis kendaraan atau perangkat Anda.</h1>
-            <p class="lookup-desc">Masukkan kode nota servis untuk melihat tahapan pengerjaan, mekanik bertugas, dan rincian biaya secara transparan tanpa perlu chat bolak-balik.</p>
+    <!-- TAB 1: SELF-ORDER SERVIS HP & LAPTOP -->
+    <section id="view-order" class="grid-main" aria-label="Formulir pesan servis">
+      <div class="card">
+        <h2 class="step-title"><span class="step-badge">1</span> Pilih Layanan Reparasi HP / Laptop</h2>
+        <div class="srv-grid" id="srv-grid"></div>
+
+        <h2 class="step-title"><span class="step-badge">2</span> Pilih Serah Terima Unit</h2>
+        <div class="choice-grid" role="group" aria-label="Metode serah terima">
+          <button type="button" class="choice-card" data-delivery="Drop-Off ke Counter" aria-pressed="true">
+            <strong>Drop-Off ke Counter</strong>
+            <span>Antar langsung ke toko. Bebas biaya kurir (Rp 0).</span>
+          </button>
+          <button type="button" class="choice-card" data-delivery="Jemput-Antar Kurir" aria-pressed="false">
+            <strong>Jemput-Antar Kurir (+ Rp 15.000)</strong>
+            <span>Kurir menjemput dan mengantar unit kembali ke lokasi Anda.</span>
+          </button>
+        </div>
+
+        <h2 class="step-title"><span class="step-badge">3</span> Data Pelanggan &amp; Unit</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="o-name">Nama Lengkap</label>
+            <input type="text" id="o-name" placeholder="Contoh: Nadia Pratiwi">
+          </div>
+          <div class="field">
+            <label for="o-phone">Nomor WhatsApp</label>
+            <input type="tel" id="o-phone" placeholder="0812xxxxxxxx">
+          </div>
+          <div class="field field-full">
+            <label for="o-device">Tipe HP / Laptop &amp; Keluhan</label>
+            <input type="text" id="o-device" placeholder="Contoh: iPhone 13 baterai cepat habis / Asus Vivobook layar bergaris">
           </div>
         </div>
 
-        <form class="lookup-form" id="lookup-form">
-          <label for="ticket-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Kode Nota Servis</label>
-          <input type="text" id="ticket-search" class="lookup-input" placeholder="Contoh: SRV-2041" value="SRV-2041" autocomplete="off">
-          <button type="submit" class="btn btn-primary">Lacak Nota</button>
-        </form>
-
-        <div class="sample-row" id="sample-chips" role="group" aria-label="Contoh kode nota aktif"></div>
-      </div>
-
-      <div id="track-result-mount"></div>
-    </section>
-
-    <!-- ADMIN / MECHANIC VIEW -->
-    <section id="view-admin" aria-labelledby="admin-heading" hidden>
-      <div class="lookup-head" style="margin-bottom:1.15rem;">
-        <div>
-          <h2 id="admin-heading" style="font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,1.85rem);margin:0;">Panel Operasional Bengkel &amp; Update Status Live</h2>
-          <p class="lookup-desc">Perbarui tahap pengerjaan di sini—status di halaman Cek Pelanggan otomatis berubah secara realtime.</p>
+        <h2 class="step-title"><span class="step-badge">4</span> Pilih Metode Pembayaran</h2>
+        <div class="choice-grid" style="margin-bottom:0;" role="group" aria-label="Metode pembayaran">
+          <button type="button" class="choice-card" data-pay="QRIS" aria-pressed="true">
+            <strong>Bayar via QRIS</strong>
+            <span>Scan QRIS simulasi, nota langsung terbit dan masuk Dashboard Admin.</span>
+          </button>
+          <button type="button" class="choice-card" data-pay="Tunai" aria-pressed="false">
+            <strong>Bayar Tunai (di Toko / COD)</strong>
+            <span>Langsung diarahkan ke WhatsApp Admin untuk konfirmasi jadwal.</span>
+          </button>
         </div>
       </div>
 
-      <div class="kpi-grid" id="admin-kpi-grid"></div>
+      <aside class="summary-card" aria-label="Ringkasan pesanan servis">
+        <h2>Ringkasan &amp; Pembayaran</h2>
+        <div class="sum-list tabular">
+          <div class="sum-row"><span>Layanan</span><strong id="sum-srv">Pilih layanan dulu</strong></div>
+          <div class="sum-row"><span>Estimasi Kerja</span><strong id="sum-est">-</strong></div>
+          <div class="sum-row"><span>Serah Terima</span><strong id="sum-del">Drop-Off ke Counter</strong></div>
+          <div class="sum-row"><span>Biaya Kurir</span><strong id="sum-fee">Rp 0</strong></div>
+          <div class="sum-row"><span>Total Biaya</span><strong id="sum-total" style="color:#5EEAD4;font-size:1.05rem;">Rp 0</strong></div>
+        </div>
 
-      <div class="admin-grid">
-        <div class="ticket-list" id="admin-ticket-list"></div>
+        <div class="pay-hint" id="pay-hint">
+          Bayar <strong>QRIS</strong> menerbitkan kode nota otomatis dan langsung masuk ke <strong>Dashboard Admin</strong> tanpa perlu chat WhatsApp.
+        </div>
 
-        <aside class="panel">
-          <h3 class="summary-title">Catat Nota Servis Baru</h3>
-          <form class="form-grid" id="new-ticket-form">
-            <div class="field">
-              <label for="new-owner">Nama Pelanggan</label>
-              <input type="text" id="new-owner" required placeholder="Contoh: Budi Santoso">
+        <div class="form-err" id="order-err" hidden role="alert"></div>
+
+        <button type="button" class="btn-primary" id="btn-submit-order" disabled>Pilih Layanan Dulu</button>
+
+        <div class="ticket-ok" id="cash-ok" hidden role="status">
+          <strong id="cash-ok-title">Pesanan Tunai Siap Dikonfirmasi di WhatsApp</strong>
+          <span id="cash-ok-desc"></span>
+          <a class="btn-wa" id="cash-wa-link" href="#" target="_blank" rel="noopener noreferrer">Buka Halaman WhatsApp Admin</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: LIVE TRACKING + APPROVAL SPAREPART TAMBAHAN -->
+    <section id="view-track" hidden aria-label="Lacak progres servis">
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h2 class="step-title" style="margin-bottom:0.65rem;">Lacak Progres Servis (Kode Nota atau Nomor WA)</h2>
+        <div class="lookup-bar">
+          <input type="text" id="track-input" placeholder="Masukkan kode nota (KF-201) atau nomor WA..." aria-label="Kode nota atau nomor WhatsApp">
+          <button type="button" id="btn-lookup">Cek Status</button>
+        </div>
+        <div class="sample-chips" id="sample-chips"></div>
+      </div>
+
+      <div id="track-empty" class="card" hidden style="text-align:center;color:var(--muted);">
+        Nota atau nomor WA tidak ditemukan. Coba klik salah satu nota contoh di atas.
+      </div>
+
+      <div id="track-result" class="grid-main">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="o-code" id="tr-code">#KF-201</span>
+              <h2 id="tr-device" style="font-family:var(--font-display);font-size:1.3rem;margin:0.45rem 0 0.15rem;">-</h2>
+              <div id="tr-customer" style="font-size:0.84rem;color:var(--muted);">-</div>
             </div>
-            <div class="field">
-              <label for="new-vehicle">Unit / Kendaraan / Perangkat</label>
-              <input type="text" id="new-vehicle" required placeholder="Contoh: Honda Vario 160 (R 4821 XY)">
+            <span class="pill pill-qris" id="tr-pay-badge">Lunas · QRIS</span>
+          </div>
+
+          <div class="timeline" id="tr-timeline"></div>
+
+          <div style="font-size:0.86rem;color:var(--muted);" id="tr-note"></div>
+
+          <div class="approval-box" id="tr-approval" hidden>
+            <strong id="tr-approval-title">Ditemukan Tambahan Sparepart Saat Pengecekan</strong>
+            <div id="tr-approval-desc" style="font-size:0.84rem;"></div>
+            <div class="approval-actions" id="tr-approval-actions">
+              <button type="button" class="btn-sm is-teal" id="btn-approve-extra" style="min-height:44px;padding:0.5rem 1rem;">Setujui Tambahan &amp; Lanjut Servis</button>
+              <a class="btn-outline" id="btn-ask-extra-wa" href="#" target="_blank" rel="noopener noreferrer" style="min-height:44px;">Tanya Teknisi via WA</a>
             </div>
-            <div class="field">
-              <label for="new-issue">Keluhan / Jenis Servis</label>
-              <input type="text" id="new-issue" required placeholder="Contoh: Servis CVT + Ganti Oli">
-            </div>
-            <div class="field">
-              <label for="new-mechanic">Mekanik Bertugas</label>
-              <select id="new-mechanic">
-                <option value="Mas Hendra (Senior Mekanik)">Mas Hendra (Senior Mekanik)</option>
-                <option value="Mas Bagas (Spesialis Injeksi)">Mas Bagas (Spesialis Injeksi)</option>
-                <option value="Mas Arif (Kelistrikan &amp; Rem)">Mas Arif (Kelistrikan &amp; Rem)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="new-cost">Estimasi Biaya (Rp)</label>
-              <input type="number" id="new-cost" min="25000" step="5000" value="185000" required>
-            </div>
-            <button type="submit" class="btn btn-accent">Buat Nota &amp; Masuk Antrean</button>
-          </form>
+          </div>
+        </div>
+
+        <aside class="summary-card">
+          <h2>Rincian Biaya &amp; Pengambilan</h2>
+          <div class="cost-list tabular" id="tr-costs"></div>
+          <div id="tr-pay-actions" style="display:grid;gap:0.55rem;" hidden>
+            <button type="button" class="btn-primary" id="btn-pay-extra-qris">Bayar Tambahan via QRIS</button>
+            <a class="btn-wa" id="btn-pickup-wa" href="#" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.12);">Konfirmasi Ambil Tunai via WA</a>
+          </div>
+          <a class="btn-wa" id="btn-track-wa-default" href="#" target="_blank" rel="noopener noreferrer">Hubungi Teknisi via WhatsApp</a>
         </aside>
       </div>
     </section>
+
+    <!-- TAB 3: DASHBOARD ADMIN / TEKNISI -->
+    <section id="view-admin" hidden aria-label="Dashboard admin teknisi">
+      <div class="admin-banner" id="admin-banner" hidden role="status">
+        <span id="admin-banner-msg">Order QRIS baru berhasil masuk ke Dashboard Admin.</span>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn-sm is-dark" id="btn-banner-track">Lihat di Lacak Nota</button>
+          <button type="button" class="btn-sm" id="btn-banner-new">+ Buat Order Baru</button>
+        </div>
+      </div>
+
+      <div class="kpi-row tabular">
+        <div class="kpi"><span>Total Nota Aktif</span><strong id="kpi-total">0</strong></div>
+        <div class="kpi"><span>Omzet Lunas (QRIS)</span><strong id="kpi-omzet" style="color:var(--teal);font-size:1.3rem;">Rp 0</strong></div>
+        <div class="kpi"><span>Sedang Dikerjakan</span><strong id="kpi-prog" style="color:var(--amber);">0</strong></div>
+        <div class="kpi"><span>Siap Diambil</span><strong id="kpi-ready">0</strong></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0;">Daftar Nota Servis Masuk (Dashboard Teknisi)</h2>
+            <span style="font-size:0.8rem;color:var(--muted);">Order QRIS masuk otomatis ke sini. Pilih status pengerjaan lewat dropdown atau tombol cepat agar progres langsung berubah di layar pelanggan.</span>
+          </div>
+          <button type="button" class="btn-sm is-dark" id="btn-admin-new">+ Pesan Servis Baru</button>
+        </div>
+        <div class="order-list" id="admin-order-list"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- QRIS Modal -->
+  <div class="qris-backdrop" id="qris-modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="qris-title">
+    <div class="qris-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
+        <div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--teal);text-transform:uppercase;">QRIS SIMULASI · KORA FIX LAB</span>
+          <h3 id="qris-title" style="font-family:var(--font-display);font-size:1.15rem;margin:0.15rem 0 0;">Scan Kode QRIS</h3>
+        </div>
+        <button type="button" class="btn-sm" id="btn-close-qris" aria-label="Tutup">×</button>
+      </div>
+      <div class="qris-box">
+        <svg class="qris-svg" viewBox="0 0 120 120" fill="none" aria-label="Simulasi Kode QRIS">
+          <rect width="120" height="120" fill="#FFFFFF"/>
+          <rect x="8" y="8" width="28" height="28" stroke="#0F172A" stroke-width="6"/><rect x="16" y="16" width="12" height="12" fill="#0F172A"/>
+          <rect x="84" y="8" width="28" height="28" stroke="#0F172A" stroke-width="6"/><rect x="92" y="16" width="12" height="12" fill="#0F172A"/>
+          <rect x="8" y="84" width="28" height="28" stroke="#0F172A" stroke-width="6"/><rect x="16" y="92" width="12" height="12" fill="#0F172A"/>
+          <rect x="44" y="44" width="32" height="32" rx="6" fill="#0F766E"/>
+          <text x="60" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="sans-serif" font-weight="700">QRIS</text>
+          <rect x="46" y="12" width="10" height="10" fill="#0F172A"/><rect x="64" y="16" width="10" height="12" fill="#0F172A"/>
+          <rect x="14" y="48" width="10" height="14" fill="#0F172A"/><rect x="86" y="48" width="14" height="10" fill="#0F172A"/>
+          <rect x="48" y="88" width="14" height="10" fill="#0F172A"/><rect x="70" y="92" width="16" height="12" fill="#0F172A"/>
+        </svg>
+        <div class="qris-amount tabular" id="qris-amount">Rp 0</div>
+        <div style="font-size:0.8rem;color:var(--muted);" id="qris-desc">Ringkasan transaksi</div>
+      </div>
+      <div style="display:grid;gap:0.5rem;">
+        <button type="button" class="btn-primary" id="btn-confirm-qris">Konfirmasi Sudah Bayar QRIS → Masuk Dashboard Admin</button>
+        <button type="button" class="btn-sm" id="btn-cancel-qris" style="width:100%;min-height:42px;">Batal</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const STAGES = [
-        { key: "masuk", title: "Unit Masuk & Registrasi", desc: "Kendaraan diterima dan keluhan dicatat di sistem." },
-        { key: "diagnosa", title: "Pengecekan & Diagnosa", desc: "Mekanik memeriksa komponen dan mengonfirmasi estimasi biaya." },
-        { key: "pengerjaan", title: "Proses Pengerjaan", desc: "Servis berkala / penggantian suku cadang sedang dilakukan." },
-        { key: "qc", title: "Quality Check & Uji Jalan", desc: "Pemeriksaan ulang rem, kelistrikan, dan kebersihan unit." },
-        { key: "siap", title: "Siap Diambil", desc: "Unit selesai dan siap diambil di kasir Garasi Raka." }
-      ];
-
-      let tickets = [
-        {
-          code: "SRV-2041",
-          owner: "Dimas Pratama",
-          phone: "6281234567890",
-          vehicle: "Honda PCX 160 · R 5512 KB",
-          issue: "Servis Berkala 12.000 km + Bersih CVT",
-          mechanic: "Mas Hendra (Senior Mekanik)",
-          eta: "Hari ini, 15.30 WIB",
-          stageIndex: 2,
-          updatedAt: "13.15 WIB",
-          items: [
-            { name: "Jasa Servis Berkala & Injeksi", price: 85000 },
-            { name: "Oli Mesin Synthetic 0.8L", price: 72000 },
-            { name: "Pembersihan & Grease CVT", price: 45000 },
-            { name: "Filter Udara Original", price: 58000 }
-          ]
-        },
-        {
-          code: "SRV-2042",
-          owner: "Rina Wulandari",
-          phone: "6281398765432",
-          vehicle: "Yamaha NMAX 155 · R 3109 DA",
-          issue: "Ganti Kampas Rem Depan & Cek Aki",
-          mechanic: "Mas Arif (Kelistrikan & Rem)",
-          eta: "Selesai · Siap Diambil",
-          stageIndex: 4,
-          updatedAt: "12.40 WIB",
-          items: [
-            { name: "Kampas Rem Depan Original", price: 95000 },
-            { name: "Jasa Pemasangan & Bleed Rem", price: 35000 },
-            { name: "Pengecekan Tegangan Aki & Charging", price: 20000 }
-          ]
-        },
-        {
-          code: "SRV-2043",
-          owner: "Fajar Nugroho",
-          phone: "6285711223344",
-          vehicle: "Toyota Avanza Veloz · R 1842 EG",
-          issue: "Tune Up Mesin + Ganti Oli & Spooring",
-          mechanic: "Mas Bagas (Spesialis Injeksi)",
-          eta: "Hari ini, 16.45 WIB",
-          stageIndex: 3,
-          updatedAt: "13.05 WIB",
-          items: [
-            { name: "Paket Tune Up + Scanner OBD", price: 275000 },
-            { name: "Oli Full Synthetic 4L + Filter", price: 420000 },
-            { name: "Spooring & Balancing 4 Roda", price: 225000 }
-          ]
-        }
-      ];
-
-      let activeCode = "SRV-2041";
-      let toastTimer = null;
-
+      "use strict";
+      const WA_ADMIN = "62895416598090";
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
-      const getTotal = (tk) => tk.items.reduce((sum, it) => sum + it.price, 0);
-
+      let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById("toast");
+        if (!el) return;
         el.textContent = msg;
         el.classList.add("is-open");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.remove("is-open"), 2600);
       }
 
-      function statusPillHtml(stageIndex) {
-        if (stageIndex >= 4) {
-          return '<span class="status-pill is-done"><span class="status-dot"></span>Siap Diambil</span>';
-        }
-        if (stageIndex === 3) {
-          return '<span class="status-pill is-qc"><span class="status-dot"></span>Quality Check</span>';
-        }
-        return '<span class="status-pill is-progress"><span class="status-dot"></span>' + STAGES[stageIndex].title + "</span>";
-      }
+      const STAGES = [
+        { num: "01", title: "Unit Diterima", sub: "Nota tercatat & dicek fisik" },
+        { num: "02", title: "Pengecekan & Servis", sub: "Dikerjakan teknisi di lab" },
+        { num: "03", title: "Uji Fungsi (QC)", sub: "Tes layar, daya & suhu" },
+        { num: "04", title: "Siap Diambil / Kirim", sub: "Selesai & garansi aktif" }
+      ];
 
-      function renderChips() {
-        const mount = document.getElementById("sample-chips");
-        mount.innerHTML =
-          '<span>Coba nota aktif:</span>' +
-          tickets
-            .map(
-              (tk) =>
-                '<button type="button" class="sample-chip" data-code="' +
-                tk.code +
-                '" aria-pressed="' +
-                (tk.code === activeCode ? "true" : "false") +
-                '">' +
-                tk.code +
-                "</button>"
-            )
-            .join("");
+      const SERVICES = [
+        { id: "bat-hp", cat: "Smartphone", name: "Ganti Baterai iPhone / Android", est: "2-3 jam", price: 280000 },
+        { id: "lcd-hp", cat: "Smartphone", name: "Ganti LCD / Layar Pecah", est: "3-4 jam", price: 550000 },
+        { id: "ssd-lap", cat: "Laptop", name: "Upgrade SSD + Install Ulang", est: "4 jam", price: 450000 },
+        { id: "clean-lap", cat: "Laptop", name: "Cleaning + Ganti Thermal Paste", est: "2 jam", price: 175000 },
+        { id: "port-ic", cat: "Smartphone / Laptop", name: "Servis Port Charger / IC Power", est: "1-2 hari", price: 320000 },
+        { id: "diag", cat: "Cek Awal", name: "Diagnosa Cek Kerusakan Awal", est: "1 jam", price: 50000 }
+      ];
 
-        mount.querySelectorAll("[data-code]").forEach((btn) => {
+      const orders = [
+        {
+          code: "KF-201",
+          name: "Raka Pratama",
+          phone: "08123450201",
+          device: "MacBook Air M1 · Kipas panas & cleaning",
+          service: "Cleaning + Ganti Thermal Paste",
+          delivery: "Drop-Off ke Counter",
+          deliveryFee: 0,
+          basePrice: 175000,
+          extraItem: null,
+          extraApproved: false,
+          extraPaid: false,
+          payment: "Lunas · QRIS",
+          stage: 3,
+          tech: "Teknisi Arga",
+          note: "Thermal paste diganti, suhu turun normal 42 C. Unit siap diambil di counter.",
+          isNew: false
+        },
+        {
+          code: "KF-202",
+          name: "Nadia Kusuma",
+          phone: "08123450202",
+          device: "iPhone 13 · Ganti Baterai",
+          service: "Ganti Baterai iPhone / Android",
+          delivery: "Jemput-Antar Kurir",
+          deliveryFee: 15000,
+          basePrice: 280000,
+          extraItem: { name: "Konektor fleksibel baterai retak", price: 95000 },
+          extraApproved: false,
+          extraPaid: false,
+          payment: "Lunas Awal · QRIS",
+          stage: 1,
+          tech: "Teknisi Rafa",
+          note: "Saat dibongkar ditemukan konektor fleksibel baterai retak. Menunggu persetujuan pelanggan sebelum dipasang.",
+          isNew: false
+        },
+        {
+          code: "KF-203",
+          name: "Bagus Setiawan",
+          phone: "08123450203",
+          device: "Asus Vivobook 14 · Lambat & upgrade SSD",
+          service: "Upgrade SSD + Install Ulang",
+          delivery: "Drop-Off ke Counter",
+          deliveryFee: 0,
+          basePrice: 450000,
+          extraItem: null,
+          extraApproved: false,
+          extraPaid: false,
+          payment: "Lunas · QRIS",
+          stage: 2,
+          tech: "Teknisi Ikraam",
+          note: "SSD NVMe terpasang dan Windows selesai di-install. Sedang uji kecepatan dan driver.",
+          isNew: false
+        }
+      ];
+
+      let nextCodeNum = 204;
+      let selectedSrv = null;
+      let deliveryMode = "Drop-Off ke Counter";
+      let payMode = "QRIS";
+      let activeTrackCode = "KF-202";
+      let pendingQris = null; // { type: "new" | "extra", data }
+
+      const nameEl = document.getElementById("o-name");
+      const phoneEl = document.getElementById("o-phone");
+      const deviceEl = document.getElementById("o-device");
+      const errEl = document.getElementById("order-err");
+      const qrisBg = document.getElementById("qris-modal-bg");
+
+      const clearErr = () => { errEl.hidden = true; };
+      [nameEl, phoneEl, deviceEl].forEach((el) => el.addEventListener("input", clearErr));
+
+      function renderServices() {
+        const el = document.getElementById("srv-grid");
+        el.innerHTML = SERVICES.map((s) => `
+          <button type="button" class="srv-card" data-sid="${s.id}" aria-pressed="${Boolean(selectedSrv && selectedSrv.id === s.id)}">
+            <span class="srv-cat">${s.cat}</span>
+            <span class="srv-name">${s.name}</span>
+            <span class="srv-meta"><span>${s.est}</span><strong class="tabular">${rp(s.price)}</strong></span>
+          </button>
+        `).join("");
+        el.querySelectorAll("[data-sid]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            activeCode = btn.getAttribute("data-code");
-            document.getElementById("ticket-search").value = activeCode;
-            renderCustomerView();
+            selectedSrv = SERVICES.find((x) => x.id === btn.getAttribute("data-sid")) || null;
+            clearErr();
+            renderServices();
+            renderSummary();
           });
         });
       }
 
-      function renderCustomerView() {
-        renderChips();
-        const mount = document.getElementById("track-result-mount");
-        const tk = tickets.find((x) => x.code.toUpperCase() === activeCode.toUpperCase());
+      function renderSummary() {
+        const fee = deliveryMode === "Jemput-Antar Kurir" ? 15000 : 0;
+        const total = selectedSrv ? selectedSrv.price + fee : 0;
+        document.getElementById("sum-srv").textContent = selectedSrv ? selectedSrv.name : "Pilih layanan dulu";
+        document.getElementById("sum-est").textContent = selectedSrv ? selectedSrv.est : "-";
+        document.getElementById("sum-del").textContent = deliveryMode;
+        document.getElementById("sum-fee").textContent = rp(fee);
+        document.getElementById("sum-total").textContent = rp(total);
 
-        if (!tk) {
-          mount.innerHTML =
-            '<div class="panel"><h2 class="summary-title">Kode nota "' +
-            activeCode.replace(/[<>&"]/g, "") +
-            '" tidak ditemukan.</h2><p class="lookup-desc">Pastikan kode nota sesuai struk masuk (misalnya <strong>SRV-2041</strong>, <strong>SRV-2042</strong>, atau <strong>SRV-2043</strong>).</p></div>';
+        document.querySelectorAll("[data-delivery]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-delivery") === deliveryMode));
+        });
+        document.querySelectorAll("[data-pay]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-pay") === payMode));
+        });
+
+        const btn = document.getElementById("btn-submit-order");
+        const hint = document.getElementById("pay-hint");
+        btn.disabled = !selectedSrv;
+
+        if (payMode === "QRIS") {
+          hint.innerHTML = "Bayar <strong>QRIS</strong> menerbitkan kode nota otomatis dan langsung masuk ke <strong>Dashboard Admin</strong> tanpa perlu chat WhatsApp.";
+          btn.textContent = selectedSrv ? `Bayar via QRIS (${rp(total)})` : "Pilih Layanan Dulu";
+        } else {
+          hint.innerHTML = "Bayar <strong>Tunai</strong> langsung membuka halaman <strong>WhatsApp Admin</strong> berisi rincian servis untuk konfirmasi jadwal.";
+          btn.textContent = selectedSrv ? "Konfirmasi Tunai via WhatsApp" : "Pilih Layanan Dulu";
+        }
+      }
+
+      document.querySelectorAll("[data-delivery]").forEach((b) => {
+        b.addEventListener("click", () => {
+          deliveryMode = b.getAttribute("data-delivery");
+          renderSummary();
+        });
+      });
+      document.querySelectorAll("[data-pay]").forEach((b) => {
+        b.addEventListener("click", () => {
+          payMode = b.getAttribute("data-pay");
+          renderSummary();
+        });
+      });
+
+      document.getElementById("btn-submit-order").addEventListener("click", () => {
+        clearErr();
+        if (!selectedSrv) {
+          errEl.textContent = "Pilih jenis layanan reparasi HP/laptop terlebih dahulu.";
+          errEl.hidden = false;
+          return;
+        }
+        const name = nameEl.value.trim();
+        const phone = phoneEl.value.trim();
+        const device = deviceEl.value.trim();
+        if (!name || !phone || !device) {
+          errEl.textContent = !name
+            ? "Isi Nama Lengkap Anda dulu."
+            : !phone
+            ? "Isi Nomor WhatsApp Anda dulu untuk update status."
+            : "Tulis tipe HP/laptop dan keluhannya dulu.";
+          errEl.hidden = false;
+          const target = !name ? nameEl : !phone ? phoneEl : deviceEl;
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.focus();
           return;
         }
 
-        const total = getTotal(tk);
-        const waMsg = encodeURIComponent(
-          "Halo Garasi Raka, saya ingin menanyakan update nota servis " +
-            tk.code +
-            " (" +
-            tk.vehicle +
-            ") atas nama " +
-            tk.owner +
-            "."
+        const fee = deliveryMode === "Jemput-Antar Kurir" ? 15000 : 0;
+        const total = selectedSrv.price + fee;
+        const code = "KF-" + nextCodeNum;
+
+        if (payMode === "Tunai") {
+          const msg =
+            `Halo Admin Kora Fix Lab, saya ingin konfirmasi servis *TUNAI* (#${code}):\n` +
+            `Nama: ${name}\nNo. WA: ${phone}\nUnit & Keluhan: ${device}\n` +
+            `Layanan: ${selectedSrv.name} (${rp(selectedSrv.price)})\n` +
+            `Serah Terima: ${deliveryMode} (${rp(fee)})\n` +
+            `Total Estimasi: ${rp(total)}\nMetode: Tunai (Mohon konfirmasi jadwal)`;
+          const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}`;
+          nextCodeNum++;
+          document.getElementById("cash-ok-title").textContent = `Order Tunai #${code} Dialihkan ke WhatsApp`;
+          document.getElementById("cash-ok-desc").textContent =
+            `${name} · ${selectedSrv.name} (${rp(total)}). Jika halaman WhatsApp belum terbuka otomatis, klik tombol di bawah.`;
+          document.getElementById("cash-wa-link").href = waUrl;
+          document.getElementById("cash-ok").hidden = false;
+          const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+          if (!popup) window.location.href = waUrl;
+          return;
+        }
+
+        pendingQris = {
+          type: "new",
+          data: {
+            code,
+            name,
+            phone,
+            device,
+            service: selectedSrv.name,
+            delivery: deliveryMode,
+            deliveryFee: fee,
+            basePrice: selectedSrv.price,
+            total
+          }
+        };
+        document.getElementById("qris-amount").textContent = rp(total);
+        document.getElementById("qris-desc").textContent = `#${code} · ${name} · ${selectedSrv.name}`;
+        qrisBg.hidden = false;
+        document.getElementById("btn-confirm-qris").focus();
+      });
+
+      const closeQris = () => {
+        qrisBg.hidden = true;
+        pendingQris = null;
+      };
+      document.getElementById("btn-close-qris").addEventListener("click", closeQris);
+      document.getElementById("btn-cancel-qris").addEventListener("click", closeQris);
+      qrisBg.addEventListener("click", (e) => { if (e.target === qrisBg) closeQris(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !qrisBg.hidden) closeQris(); });
+
+      document.getElementById("btn-confirm-qris").addEventListener("click", () => {
+        if (!pendingQris) return;
+        if (pendingQris.type === "new") {
+          const d = pendingQris.data;
+          nextCodeNum++;
+          orders.forEach((o) => { o.isNew = false; });
+          orders.unshift({
+            code: d.code,
+            name: d.name,
+            phone: d.phone,
+            device: d.device,
+            service: d.service,
+            delivery: d.delivery,
+            deliveryFee: d.deliveryFee,
+            basePrice: d.basePrice,
+            extraItem: null,
+            extraApproved: false,
+            extraPaid: false,
+            payment: "Lunas · QRIS",
+            stage: 0,
+            tech: "Teknisi Jaga",
+            note: "Order QRIS baru diterima. Menunggu pengecekan awal teknisi.",
+            isNew: true
+          });
+          activeTrackCode = d.code;
+          document.getElementById("admin-banner-msg").textContent =
+            `Pembayaran QRIS #${d.code} (${rp(d.total)}) dari ${d.name} berhasil masuk ke Dashboard Admin.`;
+          document.getElementById("admin-banner").hidden = false;
+          document.getElementById("cash-ok").hidden = true;
+          selectedSrv = null;
+          nameEl.value = "";
+          phoneEl.value = "";
+          deviceEl.value = "";
+          closeQris();
+          renderServices();
+          renderSummary();
+          switchTab("admin");
+          return;
+        }
+
+        if (pendingQris.type === "extra") {
+          const ord = orders.find((o) => o.code === pendingQris.data.code);
+          if (ord) {
+            ord.extraPaid = true;
+            ord.payment = "Lunas Penuh · QRIS";
+            ord.note = "Biaya sparepart tambahan sudah lunas via QRIS. Unit siap diproses sampai selesai.";
+          }
+          closeQris();
+          renderTrack(activeTrackCode);
+          renderAdmin();
+        }
+      });
+
+      function renderTrack(query) {
+        const q = String(query || activeTrackCode || "").trim().toLowerCase();
+        const chipsEl = document.getElementById("sample-chips");
+        chipsEl.innerHTML =
+          "<span>Pilih nota contoh:</span>" +
+          orders.slice(0, 5).map((o) => `
+            <button type="button" class="sample-chip ${o.code.toLowerCase() === q ? "is-active" : ""}" data-chip="${o.code}">#${o.code}</button>
+          `).join("");
+        chipsEl.querySelectorAll("[data-chip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTrackCode = btn.getAttribute("data-chip");
+            document.getElementById("track-input").value = activeTrackCode;
+            renderTrack(activeTrackCode);
+          });
+        });
+
+        const ord = orders.find(
+          (o) =>
+            o.code.toLowerCase() === q ||
+            ("#" + o.code.toLowerCase()) === q ||
+            o.phone.replace(/\D/g, "") === q.replace(/\D/g, "")
         );
 
-        const stepsHtml = STAGES.map((st, idx) => {
-          const state = idx < tk.stageIndex ? "is-completed" : idx === tk.stageIndex ? "is-current" : "is-pending";
-          const icon = idx < tk.stageIndex ? "&#10003;" : String(idx + 1);
-          const note =
-            idx === tk.stageIndex
-              ? st.desc + " · Update " + tk.updatedAt
-              : idx < tk.stageIndex
-                ? "Selesai diverifikasi mekanik."
-                : "Menunggu tahap sebelumnya.";
-          return (
-            '<li class="step-item ' +
-            state +
-            '">' +
-            '  <span class="step-badge" aria-hidden="true">' +
-            icon +
-            "</span>" +
-            "  <div>" +
-            '    <p class="step-title">' +
-            st.title +
-            "</p>" +
-            '    <p class="step-meta">' +
-            note +
-            "</p>" +
-            "  </div>" +
-            "</li>"
-          );
+        const resEl = document.getElementById("track-result");
+        const emptyEl = document.getElementById("track-empty");
+        if (!ord) {
+          resEl.hidden = true;
+          emptyEl.hidden = false;
+          return;
+        }
+        activeTrackCode = ord.code;
+        resEl.hidden = false;
+        emptyEl.hidden = true;
+
+        document.getElementById("tr-code").textContent = "#" + ord.code;
+        document.getElementById("tr-device").textContent = ord.device;
+        document.getElementById("tr-customer").textContent =
+          `${ord.name} · ${ord.phone} · ${ord.delivery} · ${ord.tech}`;
+        document.getElementById("tr-pay-badge").textContent = ord.payment;
+        document.getElementById("tr-note").textContent = "Catatan teknisi: " + ord.note;
+
+        document.getElementById("tr-timeline").innerHTML = STAGES.map((st, idx) => {
+          const cls = idx < ord.stage ? "is-done" : idx === ord.stage ? "is-current" : "";
+          return `
+            <div class="t-step ${cls}">
+              <span class="t-step-num">${st.num}</span>
+              <span class="t-step-title">${st.title}</span>
+              <span class="t-step-sub">${st.sub}</span>
+            </div>
+          `;
         }).join("");
 
-        const costRows = tk.items
-          .map(
-            (it) =>
-              '<li class="cost-row"><span>' +
-              it.name +
-              '</span><strong class="tabular">' +
-              rp(it.price) +
-              "</strong></li>"
-          )
-          .join("");
-
-        mount.innerHTML =
-          '<div class="track-grid">' +
-          '  <div class="panel">' +
-          '    <div class="ticket-top">' +
-          "      <div>" +
-          '        <span class="ticket-code">' +
-          tk.code +
-          " &middot; Update " +
-          tk.updatedAt +
-          "</span>" +
-          '        <h2 class="ticket-vehicle">' +
-          tk.vehicle +
-          "</h2>" +
-          '        <p class="ticket-owner">Pemilik: <strong>' +
-          tk.owner +
-          "</strong> &middot; " +
-          tk.issue +
-          "</p>" +
-          "      </div>" +
-          statusPillHtml(tk.stageIndex) +
-          "    </div>" +
-          '    <ol class="stepper" aria-label="Tahapan pengerjaan servis">' +
-          stepsHtml +
-          "    </ol>" +
-          "  </div>" +
-          '  <aside class="panel">' +
-          '    <h3 class="summary-title">Rincian Biaya &amp; Estimasi</h3>' +
-          '    <div class="info-pairs">' +
-          '      <div class="info-row"><span>Mekanik</span><strong>' +
-          tk.mechanic +
-          "</strong></div>" +
-          '      <div class="info-row"><span>Estimasi Selesai</span><strong>' +
-          tk.eta +
-          "</strong></div>" +
-          '      <div class="info-row"><span>Status Bayar</span><strong>Bayar saat ambil unit</strong></div>' +
-          "    </div>" +
-          '    <ul class="cost-list">' +
-          costRows +
-          "    </ul>" +
-          '    <div class="cost-total"><span>Total Estimasi</span><strong class="tabular">' +
-          rp(total) +
-          "</strong></div>" +
-          '    <div class="panel-actions">' +
-          '      <a class="btn btn-accent" href="https://wa.me/62895416598090?text=' +
-          waMsg +
-          '" target="_blank" rel="noopener noreferrer">Tanya Mekanik via WhatsApp</a>' +
-          '      <button type="button" class="btn btn-outline" id="btn-copy-ticket">Salin Ringkasan Nota</button>' +
-          "    </div>" +
-          "  </aside>" +
-          "</div>";
-
-        document.getElementById("btn-copy-ticket").addEventListener("click", () => {
-          const text =
-            "Status Servis " +
-            tk.code +
-            " (" +
-            tk.vehicle +
-            "): " +
-            STAGES[tk.stageIndex].title +
-            " | Estimasi: " +
-            rp(total);
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(text).catch(() => {});
+        const appBox = document.getElementById("tr-approval");
+        const appActions = document.getElementById("tr-approval-actions");
+        if (ord.extraItem) {
+          appBox.hidden = false;
+          if (!ord.extraApproved) {
+            appBox.classList.remove("is-approved");
+            document.getElementById("tr-approval-title").textContent = "Butuh Persetujuan Tambahan Sparepart";
+            document.getElementById("tr-approval-desc").textContent =
+              `${ord.extraItem.name} (+ ${rp(ord.extraItem.price)}). Pengerjaan tambahan baru dilanjutkan setelah Anda menyetujui.`;
+            appActions.hidden = false;
+            const askMsg = `Halo ${ord.tech} Kora Fix Lab, saya ${ord.name} (#${ord.code}) mau tanya soal tambahan ${ord.extraItem.name} (${rp(ord.extraItem.price)}).`;
+            document.getElementById("btn-ask-extra-wa").href = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(askMsg)}`;
+          } else {
+            appBox.classList.add("is-approved");
+            document.getElementById("tr-approval-title").textContent = ord.extraPaid
+              ? "Sparepart Tambahan Disetujui & Lunas"
+              : "Sparepart Tambahan Sudah Disetujui";
+            document.getElementById("tr-approval-desc").textContent =
+              `${ord.extraItem.name} (${rp(ord.extraItem.price)}) telah disetujui dan langsung dikerjakan oleh teknisi.`;
+            appActions.hidden = true;
           }
-          showToast("Ringkasan nota " + tk.code + " disalin!");
-        });
+        } else {
+          appBox.hidden = true;
+        }
+
+        const extraPrice = ord.extraItem && ord.extraApproved ? ord.extraItem.price : 0;
+        const totalAll = ord.basePrice + ord.deliveryFee + extraPrice;
+        const unpaidExtra = ord.extraItem && ord.extraApproved && !ord.extraPaid ? ord.extraItem.price : 0;
+
+        document.getElementById("tr-costs").innerHTML = `
+          <div class="cost-row"><span>${ord.service}</span><strong>${rp(ord.basePrice)}</strong></div>
+          <div class="cost-row"><span>${ord.delivery}</span><strong>${rp(ord.deliveryFee)}</strong></div>
+          ${ord.extraItem ? `<div class="cost-row"><span>Tambahan: ${ord.extraItem.name} ${ord.extraApproved ? "(Disetujui)" : "(Menunggu)"}</span><strong>${rp(ord.extraItem.price)}</strong></div>` : ""}
+          <div class="cost-total"><span>Total Keseluruhan</span><span>${rp(totalAll)}</span></div>
+          ${unpaidExtra > 0 ? `<div class="cost-row" style="border-bottom:0;color:#FDE68A;"><span>Sisa Tambahan Belum Lunas</span><strong>${rp(unpaidExtra)}</strong></div>` : ""}
+        `;
+
+        const payActions = document.getElementById("tr-pay-actions");
+        const waDefault = document.getElementById("btn-track-wa-default");
+        const baseWaMsg = `Halo Admin Kora Fix Lab, saya ${ord.name} ingin menanyakan nota #${ord.code} (${ord.device}).`;
+        waDefault.href = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(baseWaMsg)}`;
+
+        if (unpaidExtra > 0) {
+          payActions.hidden = false;
+          waDefault.hidden = true;
+          document.getElementById("btn-pay-extra-qris").textContent = `Bayar Sisa ${rp(unpaidExtra)} via QRIS`;
+          const pickMsg = `Halo Admin Kora Fix Lab, saya ${ord.name} (#${ord.code}) mau bayar sisa tambahan ${rp(unpaidExtra)} secara TUNAI saat ambil unit.`;
+          document.getElementById("btn-pickup-wa").href = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(pickMsg)}`;
+        } else {
+          payActions.hidden = true;
+          waDefault.hidden = false;
+        }
       }
 
-      function renderAdminView() {
-        const activeCount = tickets.filter((t) => t.stageIndex < 4).length;
-        const readyCount = tickets.filter((t) => t.stageIndex >= 4).length;
-        const revenue = tickets.reduce((s, t) => s + getTotal(t), 0);
+      document.getElementById("btn-lookup").addEventListener("click", () => {
+        renderTrack(document.getElementById("track-input").value);
+      });
+      document.getElementById("track-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") renderTrack(e.target.value);
+      });
+      document.getElementById("btn-approve-extra").addEventListener("click", () => {
+        const ord = orders.find((o) => o.code === activeTrackCode);
+        if (!ord || !ord.extraItem) return;
+        ord.extraApproved = true;
+        ord.note = `Pelanggan menyetujui tambahan ${ord.extraItem.name}. Teknisi langsung melanjutkan pengerjaan.`;
+        renderTrack(ord.code);
+        renderAdmin();
+      });
+      document.getElementById("btn-pay-extra-qris").addEventListener("click", () => {
+        const ord = orders.find((o) => o.code === activeTrackCode);
+        if (!ord || !ord.extraItem) return;
+        pendingQris = { type: "extra", data: { code: ord.code } };
+        document.getElementById("qris-amount").textContent = rp(ord.extraItem.price);
+        document.getElementById("qris-desc").textContent = `Pelunasan tambahan #${ord.code} · ${ord.extraItem.name}`;
+        qrisBg.hidden = false;
+        document.getElementById("btn-confirm-qris").focus();
+      });
 
-        document.getElementById("admin-kpi-grid").innerHTML =
-          '<div class="kpi-card"><span class="kpi-label">Total Nota Hari Ini</span><span class="kpi-val tabular">' +
-          tickets.length +
-          "</span></div>" +
-          '<div class="kpi-card"><span class="kpi-label">Sedang Diproses</span><span class="kpi-val tabular">' +
-          activeCount +
-          "</span></div>" +
-          '<div class="kpi-card"><span class="kpi-label">Siap Diambil</span><span class="kpi-val tabular" style="color:var(--ok);">' +
-          readyCount +
-          "</span></div>" +
-          '<div class="kpi-card"><span class="kpi-label">Estimasi Omzet</span><span class="kpi-val tabular">' +
-          rp(revenue) +
-          "</span></div>";
+      function renderAdmin() {
+        const omzet = orders.reduce((sum, o) => sum + o.basePrice + o.deliveryFee + (o.extraPaid && o.extraItem ? o.extraItem.price : 0), 0);
+        const prog = orders.filter((o) => o.stage < 3).length;
+        const ready = orders.filter((o) => o.stage === 3).length;
 
-        const listEl = document.getElementById("admin-ticket-list");
-        listEl.innerHTML = tickets
-          .map((tk) => {
-            const canAdvance = tk.stageIndex < STAGES.length - 1;
-            const nextStageTitle = canAdvance ? STAGES[tk.stageIndex + 1].title : "Sudah Selesai";
-            const waUpdate = encodeURIComponent(
-              "Halo Kak " +
-                tk.owner +
-                ", update nota servis *" +
-                tk.code +
-                "* (" +
-                tk.vehicle +
-                ") saat ini berstatus: *" +
-                STAGES[tk.stageIndex].title +
-                "*. Estimasi biaya: " +
-                rp(getTotal(tk)) +
-                "."
-            );
-            return (
-              '<article class="admin-ticket">' +
-              '  <div class="admin-ticket-head">' +
-              "    <div>" +
-              '      <span class="ticket-code">' +
-              tk.code +
-              " &middot; " +
-              tk.mechanic +
-              "</span>" +
-              '      <h3 style="font-family:var(--font-display);margin:0.2rem 0;font-size:1.12rem;">' +
-              tk.vehicle +
-              "</h3>" +
-              '      <p class="ticket-owner">' +
-              tk.owner +
-              " &middot; " +
-              tk.issue +
-              ' &middot; <strong class="tabular">' +
-              rp(getTotal(tk)) +
-              "</strong></p>" +
-              "    </div>" +
-              statusPillHtml(tk.stageIndex) +
-              "  </div>" +
-              '  <div class="admin-ticket-actions">' +
-              '    <button type="button" class="btn btn-primary" data-advance="' +
-              tk.code +
-              '" ' +
-              (canAdvance ? "" : "disabled") +
-              ">" +
-              (canAdvance ? "Lanjut ke: " + nextStageTitle + " &rarr;" : "Selesai &#10003;") +
-              "</button>" +
-              '    <button type="button" class="btn btn-outline" data-preview="' +
-              tk.code +
-              '">Lihat Layar Pelanggan</button>' +
-              '    <a class="btn btn-outline" href="https://wa.me/62895416598090?text=' +
-              waUpdate +
-              '" target="_blank" rel="noopener noreferrer">Kirim Update WA</a>' +
-              "  </div>" +
-              "</article>"
-            );
-          })
-          .join("");
+        document.getElementById("kpi-total").textContent = orders.length;
+        document.getElementById("kpi-omzet").textContent = rp(omzet);
+        document.getElementById("kpi-prog").textContent = prog;
+        document.getElementById("kpi-ready").textContent = ready;
 
-        listEl.querySelectorAll("[data-advance]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const code = btn.getAttribute("data-advance");
-            const tk = tickets.find((x) => x.code === code);
-            if (!tk || tk.stageIndex >= STAGES.length - 1) return;
-            tk.stageIndex += 1;
-            const now = new Date();
-            tk.updatedAt =
-              String(now.getHours()).padStart(2, "0") +
-              "." +
-              String(now.getMinutes()).padStart(2, "0") +
-              " WIB";
-            if (tk.stageIndex === 4) tk.eta = "Selesai · Siap Diambil";
-            renderAdminView();
-            renderCustomerView();
-            showToast(tk.code + " diperbarui ke: " + STAGES[tk.stageIndex].title);
+        document.getElementById("admin-order-list").innerHTML = orders.map((o, idx) => {
+          const st = STAGES[o.stage];
+          const extraStatus = o.extraItem
+            ? (o.extraApproved ? (o.extraPaid ? "Tambahan Lunas" : "Tambahan Disetujui") : "Tunggu Persetujuan")
+            : "";
+          const waUpd = `Halo Kak ${o.name}, update nota servis #${o.code} (${o.device}): saat ini di tahap *${st.title}*. Cek detail & biaya di halaman Kora Fix Lab.`;
+          const stageOptions = STAGES.map((s, sIdx) =>
+            `<option value="${sIdx}" ${sIdx === o.stage ? "selected" : ""}>${s.num} · ${s.title}</option>`
+          ).join("");
+          return `
+            <div class="order-item ${o.isNew ? "is-new" : ""}">
+              <div style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+                <span class="o-code">#${o.code}</span>
+                ${o.isNew ? '<span class="pill pill-new">BARU</span>' : ""}
+                <div>
+                  <div style="font-weight:700;">${o.name} · <span style="color:var(--teal);">${o.device}</span></div>
+                  <div style="font-size:0.8rem;color:var(--muted);">${o.service} · ${o.delivery} · <strong class="tabular">${rp(o.basePrice + o.deliveryFee)}</strong></div>
+                </div>
+                <span class="pill pill-qris">${o.payment}</span>
+                <span class="pill ${o.stage === 3 ? "pill-qris" : "pill-wait"}">${st.num} · ${st.title}</span>
+                ${extraStatus ? `<span class="pill pill-wait">${extraStatus}</span>` : ""}
+              </div>
+              <div class="o-actions">
+                <label class="status-select-wrap">
+                  <span class="status-select-label">Status</span>
+                  <select class="status-select ${o.stage === 3 ? "is-ready" : ""}" data-stage-idx="${idx}" aria-label="Ubah status pengerjaan nota #${o.code}">
+                    ${stageOptions}
+                  </select>
+                </label>
+                ${o.stage < 3 ? `<button type="button" class="btn-sm is-teal" data-next="${idx}">Lanjut → ${STAGES[o.stage + 1].title}</button>` : ""}
+                <button type="button" class="btn-sm" data-view="${o.code}">Buka Lacak</button>
+                <a class="btn-sm is-dark" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(waUpd)}" target="_blank" rel="noopener noreferrer">Kirim Update WA</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const updateStage = (idx, nextStage) => {
+          const o = orders[idx];
+          if (!o || nextStage < 0 || nextStage >= STAGES.length) return;
+          o.stage = nextStage;
+          o.isNew = false;
+          o.note = `Status pengerjaan diperbarui teknisi ke tahap ${STAGES[o.stage].title}.`;
+          renderAdmin();
+          if (activeTrackCode === o.code) renderTrack(o.code);
+          showToast(`Status #${o.code} diubah ke: ${STAGES[o.stage].title}`);
+        };
+
+        document.querySelectorAll("[data-stage-idx]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            updateStage(Number(sel.getAttribute("data-stage-idx")), Number(sel.value));
           });
         });
 
-        listEl.querySelectorAll("[data-preview]").forEach((btn) => {
+        document.querySelectorAll("[data-next]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            activeCode = btn.getAttribute("data-preview");
-            document.getElementById("ticket-search").value = activeCode;
-            switchMode("customer");
+            const idx = Number(btn.getAttribute("data-next"));
+            const o = orders[idx];
+            if (o && o.stage < 3) updateStage(idx, o.stage + 1);
+          });
+        });
+
+        document.querySelectorAll("[data-view]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTrackCode = btn.getAttribute("data-view");
+            document.getElementById("track-input").value = activeTrackCode;
+            renderTrack(activeTrackCode);
+            switchTab("track");
           });
         });
       }
 
-      function switchMode(mode) {
-        const isCustomer = mode === "customer";
-        document.getElementById("view-customer").hidden = !isCustomer;
-        document.getElementById("view-admin").hidden = isCustomer;
-        document.getElementById("btn-mode-customer").setAttribute("aria-pressed", String(isCustomer));
-        document.getElementById("btn-mode-admin").setAttribute("aria-pressed", String(!isCustomer));
-        if (isCustomer) renderCustomerView();
-        else renderAdminView();
+      const tabBtns = {
+        order: document.getElementById("btn-tab-order"),
+        track: document.getElementById("btn-tab-track"),
+        admin: document.getElementById("btn-tab-admin")
+      };
+      const views = {
+        order: document.getElementById("view-order"),
+        track: document.getElementById("view-track"),
+        admin: document.getElementById("view-admin")
+      };
+
+      function switchTab(name) {
+        Object.keys(views).forEach((k) => {
+          views[k].hidden = k !== name;
+          tabBtns[k].setAttribute("aria-pressed", String(k === name));
+        });
+        if (name === "track") renderTrack(activeTrackCode);
+        if (name === "admin") renderAdmin();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      document.getElementById("btn-mode-customer").addEventListener("click", () => switchMode("customer"));
-      document.getElementById("btn-mode-admin").addEventListener("click", () => switchMode("admin"));
-
-      document.getElementById("lookup-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        activeCode = (document.getElementById("ticket-search").value || "").trim().toUpperCase();
-        renderCustomerView();
+      tabBtns.order.addEventListener("click", () => switchTab("order"));
+      tabBtns.track.addEventListener("click", () => switchTab("track"));
+      tabBtns.admin.addEventListener("click", () => switchTab("admin"));
+      document.getElementById("btn-admin-new").addEventListener("click", () => switchTab("order"));
+      document.getElementById("btn-banner-new").addEventListener("click", () => switchTab("order"));
+      document.getElementById("btn-banner-track").addEventListener("click", () => {
+        document.getElementById("track-input").value = activeTrackCode;
+        switchTab("track");
       });
 
-      document.getElementById("new-ticket-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const owner = document.getElementById("new-owner").value.trim();
-        const vehicle = document.getElementById("new-vehicle").value.trim();
-        const issue = document.getElementById("new-issue").value.trim();
-        const mechanic = document.getElementById("new-mechanic").value;
-        const cost = Number(document.getElementById("new-cost").value) || 150000;
-        if (!owner || !vehicle || !issue) return;
-        const nextNum = 2041 + tickets.length;
-        const code = "SRV-" + nextNum;
-        const now = new Date();
-        const timeStr =
-          String(now.getHours()).padStart(2, "0") +
-          "." +
-          String(now.getMinutes()).padStart(2, "0") +
-          " WIB";
-        tickets.unshift({
-          code,
-          owner,
-          phone: "62895416598090",
-          vehicle,
-          issue,
-          mechanic,
-          eta: "Hari ini, estimasi 2 jam",
-          stageIndex: 0,
-          updatedAt: timeStr,
-          items: [
-            { name: "Jasa Pengerjaan & Pengecekan", price: Math.round(cost * 0.45) },
-            { name: "Estimasi Suku Cadang / Material", price: Math.round(cost * 0.55) }
-          ]
-        });
-        activeCode = code;
-        e.target.reset();
-        document.getElementById("new-cost").value = "185000";
-        renderAdminView();
-        showToast("Nota baru " + code + " berhasil dibuat!");
-      });
-
-      renderCustomerView();
-      renderAdminView();
+      document.getElementById("track-input").value = activeTrackCode;
+      renderServices();
+      renderSummary();
+      renderTrack(activeTrackCode);
+      renderAdmin();
     })();
   </script>
 </body>

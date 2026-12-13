@@ -574,7 +574,7 @@
       vertical-align: middle;
     }
     .st-btn {
-      min-height: 32px;
+      min-height: 36px;
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
@@ -582,6 +582,21 @@
       font-size: 0.74rem;
       font-weight: 600;
       white-space: nowrap;
+    }
+    .st-select {
+      min-height: 40px;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .st-select.is-done {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      color: var(--sage);
     }
     .st-btn.is-accent { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
     .stock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
@@ -1053,13 +1068,14 @@
         const tbody = document.getElementById("admin-orders-body");
         tbody.innerHTML = adminOrders
           .map((o, idx) => {
-            const stLabel = o.status === "baru" ? "Pesanan Baru" : o.status === "diproses" ? "Diproses" : "Selesai";
             const nextAction =
               o.status === "baru"
                 ? `<button type="button" class="st-btn is-accent" data-st="${idx}:diproses">Proses Order</button>`
                 : o.status === "diproses"
+                ? `<button type="button" class="st-btn" data-st="${idx}:dikirim">Kirim Kurir</button>`
+                : o.status === "dikirim"
                 ? `<button type="button" class="st-btn" data-st="${idx}:selesai">Tandai Selesai</button>`
-                : `<span style="font-size:0.78rem;color:var(--sage);font-weight:700;">✓ Selesai</span>`;
+                : "";
             return `
               <tr class="${o.isNew ? "is-new" : ""}">
                 <td><strong style="font-family:var(--font-mono);">${o.id}</strong>${o.isNew ? '<span class="badge-new">BARU</span>' : ""}<div style="font-size:0.74rem;color:var(--muted);">${o.time} WIB</div></td>
@@ -1067,11 +1083,30 @@
                 <td>${o.itemsText}</td>
                 <td><span class="badge-qris">${o.payment}</span></td>
                 <td class="tabular" style="font-family:var(--font-mono);font-weight:700;">${rp(o.total)}</td>
-                <td><div style="display:grid;gap:0.35rem;justify-items:start;"><span style="font-size:0.76rem;color:var(--muted);">${stLabel}</span>${nextAction}</div></td>
+                <td>
+                  <div style="display:grid;gap:0.4rem;justify-items:start;">
+                    <select class="st-select ${o.status === "selesai" ? "is-done" : ""}" data-st-select="${idx}" aria-label="Ubah status pesanan ${o.id}">
+                      <option value="baru" ${o.status === "baru" ? "selected" : ""}>Pesanan Baru</option>
+                      <option value="diproses" ${o.status === "diproses" ? "selected" : ""}>Sedang Diproses</option>
+                      <option value="dikirim" ${o.status === "dikirim" ? "selected" : ""}>Dikirim Kurir</option>
+                      <option value="selesai" ${o.status === "selesai" ? "selected" : ""}>Selesai</option>
+                    </select>
+                    ${nextAction}
+                  </div>
+                </td>
               </tr>
             `;
           })
           .join("");
+
+        tbody.querySelectorAll("[data-st-select]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const i = Number(sel.getAttribute("data-st-select"));
+            adminOrders[i].status = sel.value;
+            adminOrders[i].isNew = false;
+            renderAdmin();
+          });
+        });
 
         tbody.querySelectorAll("[data-st]").forEach((btn) => {
           btn.addEventListener("click", () => {

@@ -413,9 +413,20 @@
       font-size: 0.8rem;
       color: #EFECE5;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
+    }
+    .admin-survey-select {
+      min-height: 36px;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: #23211E;
+      color: #F6F4EF;
+      font-size: 0.74rem;
+      font-weight: 600;
     }
     .admin-survey-badge {
       font-family: var(--font-mono);
@@ -876,15 +887,38 @@
       surveyQrisModal.addEventListener("click", (e) => { if (e.target === surveyQrisModal) closeSurveyQris(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !surveyQrisModal.hidden) closeSurveyQris(); });
 
-      document.getElementById("survey-qris-confirm").addEventListener("click", () => {
-        if (!pendingSurvey) return;
-        confirmedSurveys.unshift(pendingSurvey);
+      function renderConfirmedSurveys() {
         const box = document.getElementById("admin-survey-box");
         const list = document.getElementById("admin-survey-items");
-        box.hidden = false;
+        box.hidden = confirmedSurveys.length === 0;
         list.innerHTML = confirmedSurveys
-          .map((item) => `<div class="admin-survey-item"><span><strong>${item.name}</strong> (${item.city}) · ${item.type} ${item.meter}m</span><span class="admin-survey-badge">Lunas · QRIS</span></div>`)
+          .map((item, idx) => `
+            <div class="admin-survey-item">
+              <span><strong>${item.name}</strong> (${item.city}) · ${item.type} ${item.meter}m</span>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <span class="admin-survey-badge">Lunas · QRIS</span>
+                <select class="admin-survey-select" data-survey-idx="${idx}" aria-label="Status pengerjaan ${item.name}">
+                  <option value="Jadwal Survei" ${item.status === "Jadwal Survei" ? "selected" : ""}>Jadwal Survei</option>
+                  <option value="Desain 3D" ${item.status === "Desain 3D" ? "selected" : ""}>Desain 3D</option>
+                  <option value="Produksi Workshop" ${item.status === "Produksi Workshop" ? "selected" : ""}>Produksi Workshop</option>
+                  <option value="Selesai" ${item.status === "Selesai" ? "selected" : ""}>Selesai</option>
+                </select>
+              </div>
+            </div>
+          `)
           .join("");
+        list.querySelectorAll("[data-survey-idx]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const idx = Number(sel.getAttribute("data-survey-idx"));
+            if (confirmedSurveys[idx]) confirmedSurveys[idx].status = sel.value;
+          });
+        });
+      }
+
+      document.getElementById("survey-qris-confirm").addEventListener("click", () => {
+        if (!pendingSurvey) return;
+        confirmedSurveys.unshift({ ...pendingSurvey, status: "Jadwal Survei" });
+        renderConfirmedSurveys();
 
         document.getElementById("booking-ok-title").textContent = "Pembayaran QRIS Lunas & Masuk Dashboard Admin";
         document.getElementById("booking-summary-text").textContent =
