@@ -3031,7 +3031,7 @@
           document.body.setAttribute("data-page", data.pageKey);
           syncActiveNav(data.pageKey);
 
-          mainEl.classList.remove("spa-enter-fade", "spa-enter-forward", "spa-enter-back");
+          mainEl.classList.remove("spa-enter");
           mainEl.innerHTML = data.mainHtml;
 
           const header = document.getElementById("site-header");
@@ -3067,8 +3067,9 @@
           if (hero) hero.classList.add("hero-ready");
 
           if (!prefersReducedMotion) {
-            void mainEl.offsetWidth;
-            mainEl.classList.add("spa-enter-" + dir);
+            window.requestAnimationFrame(function () {
+              mainEl.classList.add("spa-enter");
+            });
           }
         })
         .catch(function () {
