@@ -178,12 +178,39 @@
     };
 
     const navItems = [
-      { key: "home", href: pageHref("index.html") },
-      { key: "services", href: pageHref("services.html") },
-      { key: "projects", href: pageHref("projects.html") },
-      { key: "about", href: pageHref("about.html") },
-      { key: "contact", href: pageHref("contact.html") }
+      { key: "home", mobileKey: "mobileHome", href: pageHref("index.html") },
+      { key: "projects", mobileKey: "mobileProjects", href: pageHref("projects.html") },
+      { key: "services", mobileKey: "mobileServices", href: pageHref("services.html") },
+      { key: "about", mobileKey: "mobileAbout", href: pageHref("about.html") },
+      { key: "contact", mobileKey: "mobileContact", href: pageHref("contact.html") }
     ];
+
+    const desktopNavItems = navItems.filter(function (item) {
+      return item.key !== "contact";
+    });
+
+    const bottomIcons = {
+      home:
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/>' +
+        "</svg>",
+      projects:
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M10.2 8.2l4.3 2.5-4.3 2.5V8.2z"/>' +
+        "</svg>",
+      services:
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/>' +
+        "</svg>",
+      about:
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.5a3.5 3.5 0 0 1 0 6.8"/>' +
+        "</svg>",
+      contact:
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
+        "</svg>"
+    };
 
     const monogramSvg =
       '<svg class="brand-monogram" viewBox="0 0 58 69" fill="none" aria-hidden="true">' +
@@ -194,12 +221,12 @@
       "</svg>";
 
     const waIconSvg =
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
       "</svg>";
 
     if (headerMount) {
-      const desktopLinks = navItems
+      const desktopLinks = desktopNavItems
         .map(function (item) {
           const isCurrent =
             pageKey === item.key || (pageKey === "detail" && item.key === "projects");
@@ -215,20 +242,23 @@
         })
         .join("");
 
-      const mobileLinks = navItems
-        .map(function (item, idx) {
+      const mobileBottomTabs = navItems
+        .map(function (item) {
           const isCurrent =
             pageKey === item.key || (pageKey === "detail" && item.key === "projects");
           return (
-            '<li><a class="mobile-nav-link" href="' +
+            '<li><a class="mobile-bottom-item" href="' +
             item.href +
             '"' +
             (isCurrent ? ' aria-current="page"' : "") +
-            '><span data-i18n="nav.' +
-            item.key +
-            '"></span><span aria-hidden="true">0' +
-            (idx + 1) +
-            "</span></a></li>"
+            '>' +
+            '<span class="mobile-bottom-icon">' +
+            bottomIcons[item.key] +
+            "</span>" +
+            '<span class="mobile-bottom-label" data-i18n="nav.' +
+            item.mobileKey +
+            '"></span>' +
+            "</a></li>"
           );
         })
         .join("");
@@ -255,31 +285,20 @@
         "        </ul>" +
         "      </nav>" +
         '      <div class="nav-actions">' +
-        '        <div class="lang-switch" role="group" aria-label="Language Switcher">' +
-        '          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="true">ID</button>' +
-        '          <span class="lang-sep" aria-hidden="true">/</span>' +
-        '          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>' +
-        "        </div>" +
-        '        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menuOpen">' +
-        '          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
-        '            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>' +
-        "          </svg>" +
-        "        </button>" +
+        '        <a class="nav-cta" href="#" target="_blank" rel="noopener noreferrer" data-wa-link>' +
+        waIconSvg +
+        '          <span class="nav-cta-desktop" data-i18n="nav.cta"></span>' +
+        '          <span class="nav-cta-mobile" data-i18n="nav.ctaShort"></span>' +
+        "        </a>" +
         "      </div>" +
         "    </div>" +
         "  </div>" +
         "</header>" +
-        '<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">' +
-        '  <nav aria-label="Mobile Navigation">' +
-        '    <ul class="mobile-nav-list">' +
-        mobileLinks +
-        "    </ul>" +
-        "  </nav>" +
-        '  <div class="mobile-drawer-footer">' +
-        '    <a class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn"></a>' +
-        '    <a class="btn btn-secondary" href="' + pageHref("contact.html") + '" data-i18n="ctaBand.contactBtn"></a>' +
-        "  </div>" +
-        "</div>";
+        '<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navigasi utama mobile">' +
+        '  <ul class="mobile-bottom-list">' +
+        mobileBottomTabs +
+        "  </ul>" +
+        "</nav>";
     }
 
     if (footerMount) {
@@ -357,7 +376,14 @@
         escapeHtml(DATA.config.brandName) +
         escapeHtml(DATA.config.brandSuffix || "") +
         '. <span data-i18n="footer.rights"></span></span>' +
-        '      <span data-i18n="footer.builtNote"></span>' +
+        '      <div class="footer-bottom-meta">' +
+        '        <span data-i18n="footer.builtNote"></span>' +
+        '        <div class="lang-switch lang-switch-footer" role="group" aria-label="Language Switcher">' +
+        '          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="true">ID</button>' +
+        '          <span class="lang-sep" aria-hidden="true">/</span>' +
+        '          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>' +
+        "        </div>" +
+        "      </div>" +
         "    </div>" +
         "  </div>" +
         "</footer>" +
@@ -1532,6 +1558,7 @@
     const policies = p.policies ? p.policies[currentLang] || p.policies.id : null;
     const tierStandards = p.tierStandards || {};
     const promoOn = Boolean(p.promoActive);
+    const detailsOpenAttr = window.innerWidth > 900 ? " open" : "";
 
     const activeSystem =
       p.systems.find(function (s) {
@@ -1694,22 +1721,32 @@
           featuresHtml +
           "    </ul>" +
           "  </div>" +
-          '  <div class="pricing-section">' +
-          '    <p class="pricing-section-label">' +
+          '  <details class="pricing-details"' +
+          detailsOpenAttr +
+          ">" +
+          '    <summary class="pricing-details-summary">' +
+          '      <span>' +
+          escapeHtml(copy.detailsToggleLabel || "Lihat manfaat & keterbatasan") +
+          "</span>" +
+          '      <span class="pricing-details-icon" aria-hidden="true"></span>' +
+          "    </summary>" +
+          '    <div class="pricing-section">' +
+          '      <p class="pricing-section-label">' +
           escapeHtml(copy.benefitsLabel) +
           "</p>" +
-          '    <ul class="pricing-list pricing-list--benefits">' +
+          '      <ul class="pricing-list pricing-list--benefits">' +
           benefitsHtml +
-          "    </ul>" +
-          "  </div>" +
-          '  <div class="pricing-section pricing-section--limits">' +
-          '    <p class="pricing-section-label">' +
+          "      </ul>" +
+          "    </div>" +
+          '    <div class="pricing-section pricing-section--limits">' +
+          '      <p class="pricing-section-label">' +
           escapeHtml(copy.limitationsLabel) +
           "</p>" +
-          '    <ul class="pricing-list pricing-list--limits">' +
+          '      <ul class="pricing-list pricing-list--limits">' +
           limitsHtml +
-          "    </ul>" +
-          "  </div>" +
+          "      </ul>" +
+          "    </div>" +
+          "  </details>" +
           '  <footer class="pricing-col-foot">' +
           '    <a class="pricing-btn ' +
           ctaBtnClass +
@@ -1779,15 +1816,23 @@
 
       policiesHtml =
         '<div class="pricing-policies">' +
-        '  <div class="pricing-policies-head">' +
-        '    <h3 class="pricing-policies-title">' +
+        '  <details class="pricing-policies-details"' +
+        detailsOpenAttr +
+        ">" +
+        '    <summary class="pricing-policies-head">' +
+        '      <div class="pricing-policies-head-text">' +
+        '        <h3 class="pricing-policies-title">' +
         escapeHtml(policies.title) +
         "</h3>" +
-        '    <p class="pricing-policies-lead">' +
+        '        <p class="pricing-policies-lead">' +
         escapeHtml(policies.lead) +
         "</p>" +
-        "  </div>" +
-        '  <div class="pricing-policies-grid">' +
+        "      </div>" +
+        '      <span class="pricing-policies-toggle" aria-hidden="true">' +
+        escapeHtml(copy.policiesToggleHint || "Lihat rincian tarif") +
+        "</span>" +
+        "    </summary>" +
+        '    <div class="pricing-policies-grid">' +
         '    <section class="policy-cell">' +
         '      <p class="policy-cell-index">01 / ' +
         escapeHtml(policies.extraRevTitle) +
@@ -1838,7 +1883,8 @@
         "        </div>" +
         "      </div>" +
         "    </section>" +
-        "  </div>" +
+        "    </div>" +
+        "  </details>" +
         "</div>";
     }
 
@@ -2005,22 +2051,32 @@
             featuresHtml +
             "    </ul>" +
             "  </div>" +
-            '  <div class="pricing-section">' +
-            '    <p class="pricing-section-label">' +
+            '  <details class="pricing-details"' +
+            detailsOpenAttr +
+            ">" +
+            '    <summary class="pricing-details-summary">' +
+            '      <span>' +
+            escapeHtml(copy.detailsToggleLabel || "Lihat manfaat & keterbatasan") +
+            "</span>" +
+            '      <span class="pricing-details-icon" aria-hidden="true"></span>' +
+            "    </summary>" +
+            '    <div class="pricing-section">' +
+            '      <p class="pricing-section-label">' +
             escapeHtml(copy.benefitsLabel) +
             "</p>" +
-            '    <ul class="pricing-list pricing-list--benefits">' +
+            '      <ul class="pricing-list pricing-list--benefits">' +
             benefitsHtml +
-            "    </ul>" +
-            "  </div>" +
-            '  <div class="pricing-section pricing-section--limits">' +
-            '    <p class="pricing-section-label">' +
+            "      </ul>" +
+            "    </div>" +
+            '    <div class="pricing-section pricing-section--limits">' +
+            '      <p class="pricing-section-label">' +
             escapeHtml(copy.limitationsLabel) +
             "</p>" +
-            '    <ul class="pricing-list pricing-list--limits">' +
+            '      <ul class="pricing-list pricing-list--limits">' +
             limitsHtml +
-            "    </ul>" +
-            "  </div>" +
+            "      </ul>" +
+            "    </div>" +
+            "  </details>" +
             '  <footer class="pricing-col-foot">' +
             '    <a class="pricing-btn ' +
             ctaBtnClass +

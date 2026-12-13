@@ -51,11 +51,17 @@ window.ROOTUP_DATA = {
       nav: {
         skip: "Lewati ke konten utama",
         home: "Beranda",
-        services: "Solusi",
-        projects: "Karya",
+        projects: "Demo Live",
+        services: "Layanan & Harga",
         about: "Tim",
         contact: "Kontak",
         cta: "Konsultasi WA",
+        ctaShort: "Chat WA",
+        mobileHome: "Beranda",
+        mobileProjects: "Demo",
+        mobileServices: "Harga",
+        mobileAbout: "Tim",
+        mobileContact: "Kontak",
         menuOpen: "Buka menu navigasi",
         menuClose: "Tutup menu navigasi"
       },
@@ -407,11 +413,17 @@ window.ROOTUP_DATA = {
       nav: {
         skip: "Skip to main content",
         home: "Home",
-        services: "Solutions",
-        projects: "Work",
+        projects: "Live Demos",
+        services: "Services & Pricing",
         about: "Team",
         contact: "Contact",
         cta: "WhatsApp Us",
+        ctaShort: "WhatsApp",
+        mobileHome: "Home",
+        mobileProjects: "Demos",
+        mobileServices: "Pricing",
+        mobileAbout: "Team",
+        mobileContact: "Contact",
         menuOpen: "Open navigation menu",
         menuClose: "Close navigation menu"
       },
@@ -1037,17 +1049,18 @@ window.ROOTUP_DATA = {
           { tier: "Summit", price: "Mulai Rp 150.000", desc: "Per revisi penyesuaian tampilan, alur modul, atau tambah seksi baru." },
           { tier: "Zenith", price: "Mulai Rp 250.000", desc: "Gratis sampai setuju saat pengerjaan; modifikasi fitur baru pasca-rilis menyesuaikan kompleksitas." }
         ],
-        maintTitle: "Maintenance & Perawatan Berkala",
-        maintNote: "Durasi garansi awal & biaya perawatan lanjutan menyesuaikan tingkat kompleksitas proyek klien (mencakup backup data, monitoring server, update keamanan, dan perbaikan kendala).",
+        maintTitle: "Maintenance & Perawatan Berkala (Opsional)",
+        maintNote: "Tidak wajib langganan bulanan. Website dibayar sekali di awal; paket perawatan berkala di bawah ini opsional jika Anda ingin tim kami rutin menangani backup data, monitoring server, update keamanan, dan perbaikan kendala.",
         maintRates: [
           { tier: "Ridge", price: "Mulai Rp 150.000 / bln", desc: "Untuk website profil/katalog ringan (backup & cek performa berkala)." },
           { tier: "Summit", price: "Mulai Rp 300.000 / bln", desc: "Untuk sistem dengan database, dashboard admin, & transaksi aktif." },
-          { tier: "Zenith", price: "Mulai Rp 550.000 / bln", desc: "Untuk sistem kompleks, integrasi API/gateway, multi-cabang, & respon prioritas." }
+          { tier: "Zenith", price: "Mulai Rp 550.000 / bln", desc: "Untuk sistem kompleks, integrasi pembayaran otomatis, multi-cabang, & bantuan prioritas." }
         ],
         paymentTitle: "Skema Pembayaran & Domain",
         paymentPoints: [
+          "Bayar sekali jadi di awal tanpa biaya sewa aplikasi bulanan (perpanjangan tahunan hanya domain & hosting atas nama usaha Anda).",
           "Pembayaran bertahap: DP 50% setelah rancangan disetujui, pelunasan 50% setelah sistem diuji coba dan siap tayang.",
-          "Domain dipilih sesuai kebutuhan klien (.com, .id, .co.id, atau .my.id) dan didaftarkan transparan atas nama usaha Anda.",
+          "Domain dipilih sesuai kebutuhan klien (.com, .id, .co.id, atau .my.id) dan didaftarkan atas nama usaha Anda.",
           "Tersedia opsi Surat Penawaran Resmi (PDF) untuk kebutuhan persetujuan manajemen atau atasan."
         ]
       },
@@ -1061,33 +1074,36 @@ window.ROOTUP_DATA = {
           { tier: "Summit", price: "From IDR 150,000", desc: "Per UI/module workflow update or added section." },
           { tier: "Zenith", price: "From IDR 250,000", desc: "Free until sign-off during build; post-launch new features scoped by complexity." }
         ],
-        maintTitle: "Ongoing Maintenance & Care",
-        maintNote: "Warranty duration and optional ongoing maintenance scale with project complexity (backups, uptime monitoring, security updates, troubleshooting).",
+        maintTitle: "Ongoing Maintenance & Care (Optional)",
+        maintNote: "No mandatory monthly subscription. Website builds are a one-time fee; the optional care plans below are only if you want us handling backups, uptime monitoring, security updates, and routine fixes.",
         maintRates: [
           { tier: "Ridge", price: "From IDR 150,000 / mo", desc: "For lightweight company profiles & static catalogs." },
           { tier: "Summit", price: "From IDR 300,000 / mo", desc: "For database-backed systems, admin dashboards & active orders." },
-          { tier: "Zenith", price: "From IDR 550,000 / mo", desc: "For complex integrations, payment gateways, multi-branch & priority SLA." }
+          { tier: "Zenith", price: "From IDR 550,000 / mo", desc: "For complex integrations, payment gateways, multi-branch & priority support." }
         ],
         paymentTitle: "Payment Milestones & Domain",
         paymentPoints: [
+          "One-time build fee with zero mandatory monthly software subscription (annual renewal only covers your domain & hosting under your business name).",
           "Staged payment: 50% deposit upon scope approval, 50% balance after testing and launch sign-off.",
-          "Domains are chosen per client needs (.com, .id, .co.id, or .my.id) and registered transparently under your business.",
+          "Domains are chosen per client needs (.com, .id, .co.id, or .my.id) and registered under your business name.",
           "Official PDF proposal letters are available for management approval."
         ]
       }
     },
     copy: {
       id: {
-        title: "Paket & Pricelist Transparan",
+        title: "Paket & Daftar Harga",
         lead: "Pilih sistem dan level paket yang sesuai tahap usaha Anda: mulai dari pijakan awal (Ridge), operasional harian (Summit), hingga skala penuh (Zenith). Fitur bisa ditambah atau dikurangi sesuai alur toko, dan harga langsung menyesuaikan.",
         promoBadge: "Promo Early Partner · Khusus 5 Klien Pertama",
-        promoNote: "Harga normal tetap kami tampilkan sebagai acuan. Kuota promo berlaku untuk 5 proyek pertama.",
+        promoNote: "Biaya pembuatan dibayar sekali (DP 50% setelah rancangan disetujui, pelunasan 50% saat siap tayang). Tidak ada sewa aplikasi bulanan; biaya tahunan hanya perpanjangan domain dan hosting atas nama usaha Anda.",
         pdfBtn: "Unduh Pricelist (PDF)",
         featuredBadge: "Pilihan Utama",
         standardsLabel: "Sudah Termasuk di Paket Ini",
         featuresLabel: "Fitur Utama",
         benefitsLabel: "Manfaat untuk Usaha",
         limitationsLabel: "Catatan & Keterbatasan",
+        detailsToggleLabel: "Lihat manfaat & keterbatasan",
+        policiesToggleHint: "Lihat rincian tarif",
         estimateLabel: "Estimasi pengerjaan",
         ctaLabel: "Pilih Paket Ini",
         ctaFeaturedLabel: "Pilih Paket Summit",
@@ -1098,20 +1114,22 @@ window.ROOTUP_DATA = {
         aiLead: "Tambahkan fitur AI ke salah satu dari 6 sistem di atas, mulai dari CS otomatis 24 jam, asisten rekomendasi paket, hingga cek laporan omzet dari database.",
         aiBadge: "Opsional · Bisa Dipasang di Semua Sistem",
         aiCtaLabel: "Tambah Topping AI",
-        aiApiNoteTitle: "Catatan Biaya API AI:",
-        aiApiNoteBody: "Biaya di atas adalah biaya setup dan integrasi satu kali. Untuk trafik ringan tersedia kuota gratis terbatas; untuk trafik chat tinggi, biaya token API bulanan mulai sekitar Rp 75rb-250rb/bulan sesuai pemakaian (atau memakai akun API milik bisnis Anda)."
+        aiApiNoteTitle: "Catatan Biaya Pemakaian AI:",
+        aiApiNoteBody: "Biaya di atas adalah biaya pasang satu kali. Untuk trafik chat ringan tersedia kuota gratis terbatas; jika chat ramai, biaya pemakaian API AI bulanan mulai sekitar Rp 75rb-250rb/bulan sesuai pemakaian (atau memakai akun bisnis Anda sendiri)."
       },
       en: {
         title: "Packages & Pricelist",
         lead: "Pick the system and tier that match your stage: clean launch (Ridge), daily operations (Summit), or full scale (Zenith). Features can be added or trimmed to fit your workflow, and pricing adjusts accordingly.",
         promoBadge: "Early Partner Promo · First 5 Clients",
-        promoNote: "Standard pricing stays listed for reference. Promo pricing applies to our first 5 projects.",
+        promoNote: "One-time build fee (50% deposit after scope approval, 50% at launch). No monthly software subscription; yearly renewals only cover your own domain and hosting.",
         pdfBtn: "Download Pricelist (PDF)",
         featuredBadge: "Recommended",
         standardsLabel: "Included in This Tier",
         featuresLabel: "Core Features",
         benefitsLabel: "Business Benefits",
         limitationsLabel: "Limitations",
+        detailsToggleLabel: "View benefits & limitations",
+        policiesToggleHint: "View full rates",
         estimateLabel: "Estimated timeline",
         ctaLabel: "Select This Tier",
         ctaFeaturedLabel: "Select Summit Tier",
@@ -1133,8 +1151,8 @@ window.ROOTUP_DATA = {
         demoName: "Teras Vora Interior",
         demoUrl: "demos/ruang-karya-interior/index.html",
         summary: {
-          id: "Untuk usaha jasa, kontraktor, interior, agensi, atau brand lokal yang butuh tampil meyakinkan di Google & WhatsApp.",
-          en: "For service businesses, interior studios, contractors, and local brands that need instant credibility on Google & WhatsApp."
+          id: "Untuk usaha jasa, kontraktor, interior, agensi, atau brand lokal yang butuh profil resmi di Google dan link rapi untuk WhatsApp.",
+          en: "For service businesses, interior studios, contractors, and local brands that need an official site for Google Search and WhatsApp."
         },
         tiers: [
           {
@@ -1195,15 +1213,15 @@ window.ROOTUP_DATA = {
                 "Website multi-halaman (Beranda, Layanan, Portofolio, Tentang, Kontak)",
                 "Galeri karya/katalog dengan filter kategori rapi",
                 "Formulir leads terstruktur langsung ke WhatsApp & email",
-                "SEO penuh (Sitemap, JSON-LD LocalBusiness, Open Graph)",
-                "Integrasi Google Maps & Google Analytics"
+                "Optimasi pencarian Google lokal & tampilan rapi saat link dikirim ke WA",
+                "Integrasi Google Maps & statistik pengunjung"
               ],
               en: [
                 "Multi-page site (Home, Services, Portfolio, About, Contact)",
                 "Filterable project gallery & service list",
                 "Structured inquiry form routed to WhatsApp & email",
-                "Full technical SEO (Sitemap, JSON-LD, Open Graph)",
-                "Google Maps & Google Analytics setup"
+                "Local Google Search setup & clean link preview on WhatsApp",
+                "Google Maps & visitor analytics setup"
               ]
             },
             benefits: {
@@ -1238,17 +1256,17 @@ window.ROOTUP_DATA = {
             estimate: { id: "2-3 minggu", en: "2-3 weeks" },
             features: {
               id: [
-                "Semua fitur Summit + Panel Admin (CMS) edit artikel/portofolio sendiri",
+                "Semua fitur Summit + Panel Admin untuk ganti foto, teks & portofolio sendiri",
                 "Dukungan 2 bahasa (Indonesia & Inggris) penuh",
                 "Kalkulator estimasi biaya / form survei interaktif custom",
-                "Animasi transisi halus & optimasi PageSpeed 95+",
+                "Animasi transisi halus & website cepat dibuka di HP (skor kecepatan 95+)",
                 "Revisi sampai klien setuju & pendampingan prioritas"
               ],
               en: [
-                "Everything in Summit + Admin CMS to edit projects & articles",
+                "Everything in Summit + Admin Panel to edit photos, text & projects",
                 "Full bilingual support (Indonesian & English)",
                 "Custom interactive quote estimator / booking form",
-                "Smooth page transitions & 95+ PageSpeed optimization",
+                "Smooth page transitions & fast mobile load (95+ speed score)",
                 "Revisions until sign-off & priority care"
               ]
             },
@@ -1367,11 +1385,11 @@ window.ROOTUP_DATA = {
             limitations: {
               id: [
                 "Dirancang untuk 1 cabang aktif (belum sinkronisasi multi-cabang)",
-                "Belum mencakup perhitungan resep bahan baku/HPP otomatis"
+                "Belum mencakup hitung modal bahan baku otomatis per porsi"
               ],
               en: [
                 "Built for a single active outlet (no multi-branch sync yet)",
-                "Does not include automated raw-ingredient COGS recipes"
+                "Does not include automated ingredient cost calculation per menu"
               ]
             }
           },
@@ -1492,14 +1510,14 @@ window.ROOTUP_DATA = {
                 "Pembayaran QRIS langsung masuk Dashboard Admin realtime (Tunai tetap ke WA)",
                 "Stok berkurang otomatis & kode voucher/diskon promo",
                 "Status pesanan (Diproses, Dikirim, Selesai) + riwayat omzet",
-                "SEO produk & integrasi Meta Pixel / Google Analytics"
+                "Halaman produk mudah dicari di Google & siap sambung iklan IG/TikTok"
               ],
               en: [
                 "Everything in Ridge + Admin panel to manage products, pricing & stock",
                 "QRIS orders flow straight to live Admin Dashboard (Cash routes to WA)",
                 "Auto stock updates & promo voucher codes",
                 "Order status tracking (Processing, Shipped, Done) + sales log",
-                "Product SEO & Meta Pixel / Google Analytics ready"
+                "Google-friendly product pages & ready for IG/TikTok ads"
               ]
             },
             benefits: {
@@ -1514,12 +1532,12 @@ window.ROOTUP_DATA = {
             },
             limitations: {
               id: [
-                "Verifikasi bukti QRIS masih dicek di dashboard (belum auto-verifikasi bank)",
-                "Belum termasuk akun login member & hitung ongkir otomatis API ekspedisi"
+                "Bukti bayar QRIS dicek di dashboard (belum cek mutasi bank otomatis)",
+                "Belum termasuk akun login member & hitung ongkir otomatis ekspedisi"
               ],
               en: [
-                "QRIS payments verified inside dashboard (no automatic bank webhook)",
-                "Excludes customer accounts & automated courier shipping API"
+                "QRIS payments verified inside dashboard (no automatic bank verification yet)",
+                "Excludes customer accounts & automated courier shipping rates"
               ]
             }
           },
@@ -1534,7 +1552,7 @@ window.ROOTUP_DATA = {
             estimate: { id: "4-6 minggu", en: "4-6 weeks" },
             features: {
               id: [
-                "Semua fitur Summit + Integrasi Payment Gateway (Midtrans/Xendit: VA, QRIS, E-Wallet)",
+                "Semua fitur Summit + Pembayaran otomatis VA, QRIS & E-Wallet (Midtrans/Xendit)",
                 "Hitung ongkir otomatis multi-ekspedisi (JNE, J&T, SiCepat, dll)",
                 "Akun pelanggan (riwayat belanja, alamat tersimpan, poin/member)",
                 "Notifikasi status pesanan otomatis & laporan penjualan export Excel",
@@ -1652,7 +1670,7 @@ window.ROOTUP_DATA = {
             },
             benefits: {
               id: [
-                "Menghilangkan jadwal ganda dan menekan angka pelanggan batal mendadak (no-show)",
+                "Menghilangkan jadwal ganda dan mengurangi pelanggan batal mendadak",
                 "Tampilan kalender harian membuat kerja tim resepsionis jauh lebih tenang"
               ],
               en: [
@@ -1721,12 +1739,12 @@ window.ROOTUP_DATA = {
       },
       {
         id: "live-tracking",
-        tabLabel: { id: "Live Tracking Servis", en: "Live Service Tracking" },
-        demoName: "Garasi Raka",
+        tabLabel: { id: "Order & Tracking Servis", en: "Order & Live Tracking" },
+        demoName: "Kora Fix Lab",
         demoUrl: "demos/garasi-raka-tracking/index.html",
         summary: {
-          id: "Halaman cek status nota realtime untuk bengkel, servis HP/laptop, laundry, percetakan, maupun konveksi.",
-          en: "Real-time job & ticket status tracker for repair workshops, laundries, print shops, and garment makers."
+          id: "Sistem order mandiri, persetujuan biaya tambahan, pembayaran QRIS/Tunai, dan cek status nota untuk servis HP/laptop, cuci sepatu, maupun laundry.",
+          en: "Self-order, extra-cost approval, QRIS/Cash payment, and live status tracking for phone/laptop repair, shoe care, and laundry shops."
         },
         tiers: [
           {
@@ -1740,7 +1758,7 @@ window.ROOTUP_DATA = {
             estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
-                "Halaman cek status menggunakan kode nota / plat nomor",
+                "Halaman cek status menggunakan kode nota atau nomor WA",
                 "Progress bar tahapan pengerjaan (Diterima → Dikerjakan → Siap Ambil)",
                 "Panel admin sederhana untuk input & update status nota",
                 "Tombol hubungi teknisi/admin via WhatsApp"
@@ -1833,20 +1851,20 @@ window.ROOTUP_DATA = {
                 "Semua fitur Summit + Multi-teknisi & penugasan kerja (job assignment)",
                 "Sinkronisasi stok sparepart/bahan baku otomatis saat dipakai",
                 "Notifikasi otomatis ke WA pelanggan tiap status berubah",
-                "Riwayat servis per pelanggan/kendaraan + klaim garansi digital",
-                "Laporan performa teknisi, SLA waktu kerja & export Excel/PDF"
+                "Riwayat servis per pelanggan/perangkat + klaim garansi digital",
+                "Laporan kinerja teknisi, waktu pengerjaan & unduh laporan Excel/PDF"
               ],
               en: [
                 "Everything in Summit + Multi-technician job assignments",
                 "Auto spare-part/material stock deduction per ticket",
                 "Automated WhatsApp alerts on every stage change",
-                "Customer/vehicle service history + digital warranty log",
-                "Technician SLA reports & Excel/PDF exports"
+                "Customer/device service history + digital warranty log",
+                "Technician turnaround reports & Excel/PDF exports"
               ]
             },
             benefits: {
               id: [
-                "Operasional bengkel/konveksi skala besar terpantau end-to-end tanpa kertas",
+                "Operasional tempat servis & konveksi skala besar terpantau end-to-end tanpa kertas",
                 "Meningkatkan retensi lewat riwayat garansi & servis berkala"
               ],
               en: [
@@ -2089,11 +2107,11 @@ window.ROOTUP_DATA = {
         limitations: {
           id: [
             "Data katalog/menu perlu diperbarui jika ada perubahan harga besar",
-            "Memakai kuota API AI sesuai volume percakapan bulanan"
+            "Memakai biaya pemakaian AI bulanan sesuai jumlah percakapan"
           ],
           en: [
             "Catalog context needs syncing after major price/menu changes",
-            "Uses monthly AI API quota proportional to chat volume"
+            "Uses monthly AI usage billing based on chat volume"
           ]
         }
       },
@@ -2561,15 +2579,15 @@ window.ROOTUP_DATA = {
       slug: "garasi-raka-tracking",
       featured: false,
       previewType: "custom-system",
-      name: "Garasi Raka: Tracking Servis",
+      name: "Kora Fix Lab: Reparasi HP & Laptop",
       category: "custom-system",
-      categoryLabel: { id: "Sistem Live Tracking", en: "Live Tracking System" },
+      categoryLabel: { id: "Order & Tracking Servis", en: "Order & Live Tracking" },
       filterKeys: ["custom-system"],
       status: "demo",
       year: "2026",
-      clientType: { id: "Bengkel, Servis HP/Laptop, Laundry & Jasa Perbaikan", en: "Workshops, Device Repair, Laundry & Service Centers" },
-      teamRole: { id: "Sistem Tracking Nota Realtime & Panel Mekanik Live", en: "Real-Time Service Ticket Tracking & Workshop Panel" },
-      techStack: ["Cek Nota Realtime", "Timeline 5 Tahap", "Panel Mekanik Live", "Update Status WA"],
+      clientType: { id: "Servis HP/Laptop, Cuci Sepatu, Laundry & Percetakan", en: "Phone/Laptop Repair, Shoe Care, Laundry & Print Shops" },
+      teamRole: { id: "Order Mandiri, Approval Sparepart, Tracking & Dashboard Admin", en: "Self-Order, Extra-Cost Approval, Live Tracking & Admin Panel" },
+      techStack: ["Order QRIS / Tunai", "Cek Nota via WA", "Persetujuan Biaya Tambahan", "Dashboard Teknisi"],
       liveUrl: "demos/garasi-raka-tracking/index.html",
       metrics: {
         performance: 100,
@@ -2579,57 +2597,57 @@ window.ROOTUP_DATA = {
         loadTime: "1.5s",
         cls: "0.01"
       },
-      poster: "assets/videos/poster-garasi-raka.webp?v=2",
+      poster: "assets/videos/poster-garasi-raka.webp?v=3",
       summary: {
-        id: "Sistem pelacakan status servis realtime untuk bengkel, servis gadget, atau laundry: pelanggan cukup masukkan kode nota untuk melihat tahapan pengerjaan & rincian biaya, sementara admin mengupdate progres live.",
-        en: "A real-time service tracking system for workshops, gadget repair, and laundry shops: customers enter a ticket code to see live progress and itemized costs while staff update stages in one tap."
+        id: "Sistem order dan tracking servis untuk reparasi HP/laptop (juga cocok untuk cuci sepatu dan laundry): pelanggan pilih layanan, bayar QRIS atau Tunai, setujui tambahan sparepart di HP, dan pantau 4 tahap pengerjaan live.",
+        en: "An order and live tracking system for phone and laptop repair (also suited for shoe care and laundries): customers pick a service, pay via QRIS or Cash, approve extra parts on mobile, and track 4 repair stages live."
       },
       contributionNote: {
-        id: "Status: Demo Interaktif. Coba lacak nota aktif (SRV-2041 sampai SRV-2043), lalu pindah ke Panel Bengkel untuk membuat nota baru dan menggeser tahap pengerjaan.",
-        en: "Status: Live Demo. Track active tickets (SRV-2041 to SRV-2043), then switch to the Workshop Panel to create new service tickets and update stages live."
+        id: "Status: Demo Interaktif. Coba pesan servis baru (QRIS masuk Dashboard Admin, Tunai ke WA), lalu buka tab Lacak Nota (#KF-201 sampai #KF-203) untuk mencoba tombol Setujui Tambahan Sparepart.",
+        en: "Status: Live Demo. Place a new repair order (QRIS routes to Admin Dashboard, Cash to WA), then open Track Ticket (#KF-201 to #KF-203) to test extra-part approval."
       },
       caseStudy: {
         overview: {
-          id: "Garasi Raka adalah contoh halaman cek nota realtime untuk bengkel, servis HP/laptop, percetakan, atau laundry agar pelanggan bisa mengecek progres tanpa terus bertanya di chat.",
-          en: "Garasi Raka is a live ticket tracker for repair shops, print houses, and laundries so customers can check progress on their own."
+          id: "Kora Fix Lab adalah contoh sistem order dan tracking nota untuk usaha servis HP, laptop, cuci sepatu, atau laundry. Pelanggan bisa memesan layanan, menyetujui biaya tambahan, dan mengecek progres unit sendiri.",
+          en: "Kora Fix Lab is an order and ticket tracking example for phone/laptop repair, shoe care, and laundry shops. Customers book services, approve extra repair costs, and check unit progress on their own."
         },
         background: {
-          id: "Admin bengkel dan jasa servis sering kewalahan membalas chat pelanggan yang menanyakan progres pengerjaan atau total biaya, sementara pencatatan kertas mudah terselip saat antrean padat.",
-          en: "Repair shop admins spend hours answering repetitive status messages while paper job tickets easily go missing during busy periods."
+          id: "Admin tempat servis HP/laptop dan cuci sepatu sering kewalahan membalas chat 'sudah selesai belum?', sementara temuan kerusakan atau sparepart tambahan sering memicu salah paham saat pengambilan unit.",
+          en: "Repair shop and shoe-care admins spend hours answering repetitive status chats, while unexpected extra parts often cause misunderstandings at pickup."
         },
         challenges: {
           id: [
             "Pelanggan sering bertanya berulang lewat WhatsApp karena tidak tahu unitnya sudah sampai tahap apa.",
-            "Rincian biaya jasa dan suku cadang baru terlihat saat pengambilan sehingga kadang memicu kesalahpahaman.",
-            "Pemilik usaha sulit memantau jumlah unit aktif dan estimasi omzet harian secara cepat."
+            "Tambahan biaya sparepart atau treatment baru diketahui saat pengambilan sehingga memicu komplain.",
+            "Pencatatan nota kertas dan konfirmasi transfer manual mudah terselip saat antrean ramai."
           ],
           en: [
             "Customers repeatedly message WhatsApp because they have no visibility into repair progress.",
-            "Itemized service and parts costs are only shared at pickup, causing occasional surprises.",
-            "Owners lack a real-time overview of active jobs and daily estimated revenue."
+            "Extra parts or treatment costs are only revealed at pickup, causing disputes.",
+            "Paper tickets and manual payment tracking easily get misplaced during busy hours."
           ]
         },
         solutions: {
-          id: "Kami merancang dua layar terpadu: Layar Pelanggan dengan pencarian kode nota + timeline 5 tahap pengerjaan + rincian biaya transparan, dan Panel Bengkel untuk mencatat nota baru, menggeser status secara live, serta mengirim update WA dalam 1 klik.",
-          en: "We built two synchronized modes: a Customer Tracker with ticket lookup, 5-stage progress timeline, and transparent cost breakdown, paired with a Workshop Panel to log jobs, advance statuses live, and send one-click WhatsApp updates."
+          id: "Kami menyusun tiga tab terpadu: Pesan Servis (pilih layanan, Drop-Off/Kurir, bayar QRIS langsung ke Dashboard atau Tunai ke WA), Lacak Nota (cek lewat kode atau nomor WA, timeline 4 tahap, dan tombol persetujuan sparepart tambahan), serta Dashboard Teknisi untuk menggeser progres dalam 1 klik.",
+          en: "We built three connected tabs: Book Repair (pick service, Drop-Off/Courier, pay QRIS to Admin Dashboard or Cash to WA), Track Ticket (lookup by code or phone, 4-stage timeline, and extra-part approval), and Technician Dashboard to advance stages in one tap."
         },
         features: {
           id: [
-            "Pelacakan kode nota servis instan lengkap dengan timeline 5 tahap dan nama mekanik bertugas",
-            "Rincian estimasi biaya jasa & suku cadang yang transparan sebelum unit diambil",
-            "Panel Bengkel live dengan KPI harian, form tambah nota baru, dan tombol geser tahap 1 klik",
-            "Tautan kirim update progres otomatis ke WhatsApp pelanggan"
+            "Order mandiri dengan pilihan layanan HP/laptop, serah terima Drop-Off/Kurir, dan pembayaran QRIS atau Tunai",
+            "Pelacakan nota pakai kode nota atau nomor WA lengkap dengan 4 tahap pengerjaan",
+            "Kartu persetujuan biaya sparepart tambahan langsung di layar pelanggan sebelum teknisi memasang",
+            "Dashboard Teknisi dengan KPI omzet QRIS, tombol geser status 1 klik, dan kirim update ke WA pelanggan"
           ],
           en: [
-            "Instant service ticket lookup with a 5-stage progress timeline and assigned technician",
-            "Transparent itemized labor and parts estimate prior to pickup",
-            "Live Workshop Panel with daily KPIs, new ticket intake form, and one-click stage advancement",
-            "One-tap WhatsApp progress notification generator"
+            "Self-service ordering with device repair services, Drop-Off/Courier pickup, and QRIS or Cash payment",
+            "Ticket lookup by code or WhatsApp number with a clear 4-stage repair timeline",
+            "In-page extra-part approval prompt for customers before technicians proceed",
+            "Technician Dashboard with QRIS revenue KPIs, one-click stage updates, and WhatsApp progress alerts"
           ]
         },
         result: {
-          id: "Menghemat waktu admin dari chat berulang dan membuat proses servis serta rincian biaya lebih jelas sejak awal.",
-          en: "Frees staff from repetitive status inquiries while keeping repair progress and pricing clear from the start."
+          id: "Mengurangi chat berulang ke admin, menghilangkan salah paham soal biaya tambahan, dan merapikan antrean servis harian.",
+          en: "Cuts repetitive admin chats, prevents billing surprises on extra parts, and keeps daily repair queues organized."
         }
       }
     },
