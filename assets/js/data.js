@@ -84,8 +84,8 @@ window.ROOTUP_DATA = {
             id: "custom-system",
             num: "01",
             label: "Sistem Booking",
-            caption: "Sistem Booking & Antrean Live",
-            image: "assets/images/hero/hero-selaras-booking.webp",
+            caption: "Sistem Booking Villa & Hotel",
+            image: "assets/images/hero/hero-selaras-booking.webp?v=20261213v",
             pos: "center center",
             liveUrl: "demos/selaras-booking/index.html"
           },
@@ -446,8 +446,8 @@ window.ROOTUP_DATA = {
             id: "custom-system",
             num: "01",
             label: "Booking System",
-            caption: "Live Booking & Queue System",
-            image: "assets/images/hero/hero-selaras-booking.webp",
+            caption: "Villa & Hotel Booking System",
+            image: "assets/images/hero/hero-selaras-booking.webp?v=20261213v",
             pos: "center center",
             liveUrl: "demos/selaras-booking/index.html"
           },
