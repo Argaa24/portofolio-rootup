@@ -1591,12 +1591,12 @@ window.ROOTUP_DATA = {
       },
       {
         id: "booking",
-        tabLabel: { id: "Booking & Antrean", en: "Booking & Queue" },
-        demoName: "Veralis Booking",
+        tabLabel: { id: "Booking Villa & Hotel", en: "Villa & Hotel Booking" },
+        demoName: "Soraia Villa & Suites",
         demoUrl: "demos/selaras-booking/index.html",
         summary: {
-          id: "Sistem reservasi jadwal & antrean untuk klinik, salon, barbershop, studio foto, maupun jasa konsultasi.",
-          en: "Online appointment scheduling & queue control for clinics, salons, barbershops, studios, and services."
+          id: "Sistem reservasi kamar, villa, hotel, penginapan, klinik, maupun jasa booking lengkap dengan foto & fasilitas tiap unit.",
+          en: "Online reservation system for villas, boutique hotels, clinics, and service bookings with photos and included amenities."
         },
         tiers: [
           {
@@ -2501,15 +2501,15 @@ window.ROOTUP_DATA = {
       slug: "selaras-booking",
       featured: false,
       previewType: "custom-system",
-      name: "Veralis Booking & Antrean",
+      name: "Soraia Villa & Suites",
       category: "custom-system",
       categoryLabel: { id: "Sistem Booking", en: "Booking System" },
       filterKeys: ["custom-system"],
       status: "demo",
       year: "2026",
-      clientType: { id: "Klinik, Salon, Barbershop & Jasa Reservasi", en: "Clinics, Salons, Barbershops & Service Studios" },
-      teamRole: { id: "Sistem Custom Booking Anti-Bentrok & Panel Antrean Live", en: "Custom Conflict-Free Booking & Live Queue System" },
-      techStack: ["Booking Slot Anti-Bentrok", "Panel Resepsionis Live", "Nomor Antrean Otomatis", "Pengingat WA"],
+      clientType: { id: "Villa, Hotel, Penginapan & Jasa Reservasi", en: "Villas, Boutique Hotels & Reservation Services" },
+      teamRole: { id: "Sistem Reservasi Kamar & Villa dengan Foto, Fasilitas & Resepsionis Live", en: "Custom Villa & Hotel Booking System with Room Photos, Facilities & Front-Desk Panel" },
+      techStack: ["Foto & Fasilitas Unit", "QRIS & Tunai WA", "Reschedule Mandiri", "Dashboard Resepsionis"],
       liveUrl: "demos/selaras-booking/index.html",
       metrics: {
         performance: 100,
@@ -2519,48 +2519,46 @@ window.ROOTUP_DATA = {
         loadTime: "1.5s",
         cls: "0.00"
       },
-      video: "assets/videos/demo-selaras-booking.mp4",
-      videoWebm: "assets/videos/demo-selaras-booking.webm",
       poster: "assets/videos/poster-selaras-booking.webp",
       summary: {
-        id: "Contoh sistem custom reservasi jadwal dan antrean live (cocok untuk klinik, salon, bengkel, maupun jasa servis) agar jadwal tidak bentrok dan resepsionis mudah memantau giliran pelanggan.",
-        en: "A custom online scheduling and live queue system demo (ideal for clinics, salons, workshops, and repair services) that prevents double-booking and streamlines front-desk operations."
+        id: "Contoh sistem reservasi villa, hotel, dan penginapan (Edisi Zenith) yang menampilkan foto asli serta fasilitas tiap unit, pilihan add-on, reschedule mandiri, pembayaran QRIS/Tunai WA, dan dashboard resepsionis.",
+        en: "A Zenith-edition villa and boutique hotel reservation demo showcasing unit photos and included amenities, optional add-ons, self-service rescheduling, QRIS/Cash WhatsApp flows, and a front-desk dashboard."
       },
       contributionNote: {
-        id: "Status: Demo Interaktif. Buka demo untuk mencoba booking jam dari sisi pelanggan, melihat slot terkunci otomatis, lalu kelola antrean dari Panel Resepsionis.",
-        en: "Status: Live Demo. Open the demo to book a time slot as a customer, see automatic slot locking, and manage the live queue from the Receptionist Panel."
+        id: "Status: Demo Interaktif (Edisi Zenith). Pilih tipe villa atau kamar beserta fasilitasnya, coba pembayaran QRIS (langsung masuk Dashboard Admin) atau Tunai via WhatsApp, serta uji Reschedule Mandiri.",
+        en: "Status: Live Demo (Zenith Edition). Pick a villa or suite with its amenities, test QRIS checkout straight to the Front-Desk Dashboard or Cash via WhatsApp, and try self-service rescheduling."
       },
       caseStudy: {
         overview: {
-          id: "Veralis Booking & Antrean menyatukan halaman reservasi pelanggan di HP dengan papan antrean resepsionis secara langsung dalam satu web ringan.",
-          en: "Veralis Booking & Queue connects mobile customer appointment booking directly with a live front-desk queue board in one lightweight web app."
+          id: "Soraia Villa & Suites menyatukan katalog kamar & villa berfoto lengkap, fasilitas per unit, portal reschedule tamu, dan dashboard resepsionis dalam satu sistem ringan.",
+          en: "Soraia Villa & Suites unifies visual room and villa catalogs, included amenities, a guest rescheduling portal, and a live front-desk dashboard in one lightweight web app."
         },
         background: {
-          id: "Banyak klinik lokal, salon, barbershop, hingga bengkel masih mencatat janji temu di buku agenda atau chat WhatsApp. Akibatnya jadwal sering bentrok, pelanggan menunggu terlalu lama di ruang tunggu, dan admin kewalahan mengirim pengingat satu per satu.",
-          en: "Many local clinics, salons, barbershops, and workshops still log appointments in paper notebooks or chat threads, leading to double-bookings, long waiting times, and stressed receptionists."
+          id: "Banyak pengelola villa, homestay, dan hotel butik lokal masih menerima pesanan lewat chat WhatsApp manual sehingga harus berulang kali mengirim foto kamar, daftar fasilitas, dan mengecek ketersediaan tanggal satu per satu.",
+          en: "Many local villas, guesthouses, and boutique hotels still take bookings manually over WhatsApp, repeatedly sending room photos, amenity lists, and checking room availability by hand."
         },
         challenges: {
           id: [
-            "Jadwal dua pelanggan sering bentrok pada jam dan petugas yang sama karena pencatatan manual.",
-            "Pelanggan tidak tahu slot jam mana yang masih kosong sehingga harus bolak-balik chat admin.",
-            "Pemilik usaha sulit memantau jumlah kunjungan harian dan status layanan yang sedang berjalan."
+            "Calon tamu sering bolak-balik chat hanya untuk melihat foto kamar, kapasitas tamu, dan fasilitas yang didapat.",
+            "Jadwal check-in dan sisa unit rawan bentrok saat akhir pekan karena dicatat manual.",
+            "Resepsionis kesulitan memantau okupansi per tipe kamar dan status check-in tamu secara langsung."
           ],
           en: [
-            "Two customers often get booked into the same slot due to manual notebook scheduling.",
-            "Customers have to message back and forth just to ask which appointment hours are still open.",
-            "Business owners lack clear visibility into daily bookings and live service status."
+            "Prospective guests repeatedly message just to see room photos, capacity, and included facilities.",
+            "Weekend check-in schedules and remaining units risk double-booking when tracked manually.",
+            "Front-desk teams lack live visibility into occupancy by unit type and guest check-in states."
           ]
         },
         solutions: {
-          id: "Kami merancang sistem dua sisi dalam satu web ringan: halaman Booking Pelanggan yang menampilkan slot jam tersedia secara real-time (otomatis mengunci slot setelah dipesan), serta Panel Resepsionis untuk memanggil antrean, mengubah status layanan, dan mengirim pengingat WhatsApp dalam 1 klik.",
-          en: "We engineered a dual-mode web system: a Customer Booking flow showing real-time open time slots (auto-locking booked slots), paired with a Receptionist Panel to call queues, update service states, and trigger one-click WhatsApp reminders."
+          id: "Kami merancang sistem reservasi lengkap Edisi Zenith: setiap pilihan villa/kamar menampilkan foto, luas ruangan, kapasitas tamu, dan daftar fasilitas jelas, terhubung ke pembayaran QRIS otomatis atau Tunai via WA, portal reschedule mandiri, dan dashboard resepsionis multi-cabang.",
+          en: "We built a complete Zenith-edition booking system: each villa and suite displays clear photos, room specs, guest capacity, and included facilities, wired into instant QRIS or Cash WhatsApp checkout, a self-service reschedule portal, and a multi-branch front-desk dashboard."
         },
         features: {
           id: [
-            "Pilihan layanan dengan durasi & estimasi biaya jelas serta pilihan praktisi/petugas",
-            "Pemilih slot jam anti-bentrok yang langsung terkunci otomatis setelah booking berhasil",
-            "Nomor antrean otomatis lengkap dengan bukti reservasi siap simpan ke WhatsApp",
-            "Panel Resepsionis dengan KPI kunjungan, update status live (Menunggu / Dilayani / Selesai), dan pengingat WA"
+            "Kartu pilihan villa & kamar lengkap dengan foto, sisa unit realtime, kapasitas tamu, dan daftar fasilitas",
+            "Kalkulator durasi inap, jam check-in, dan tambahan fasilitas (Floating Breakfast, Extra Bed, BBQ)",
+            "Pembayaran QRIS (langsung kunci unit & masuk Dashboard Admin) atau Tunai (langsung buka WA Resepsionis)",
+            "Portal Tamu untuk reschedule mandiri + Dashboard Resepsionis dengan status check-in, okupansi & export CSV"
           ],
           en: [
             "Service picker with clear duration, estimated fee, and staff selection",

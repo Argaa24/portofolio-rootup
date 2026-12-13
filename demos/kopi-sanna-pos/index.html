@@ -627,6 +627,73 @@
       justify-content: center;
     }
 
+    .zenith-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .zenith-select {
+      min-height: 38px;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .dash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .btn-export {
+      min-height: 40px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .btn-export.is-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .role-lock-box {
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      color: #78350F;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+    .ing-bar-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.3rem;
+    }
+    .ing-bar-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+    }
+    .ing-bar-fill.is-low { background: var(--alert); }
+    @media print {
+      .demo-ribbon, .disclaimer-bar, .app-header, .dash-toolbar, .btn-restock { display: none !important; }
+      body { background: #FFFFFF; }
+    }
+
     @media (max-width: 1023px) {
       .pos-layout, .dash-grid { grid-template-columns: 1fr; }
       .cart-panel { position: static; }
@@ -643,14 +710,14 @@
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo Showcase</strong> · Sistem Kasir (POS) &amp; Stok Custom oleh RootUp.dev</span>
+    <span><strong>Live Demo · Edisi Zenith</strong> · Sistem Kasir POS Multi-Cabang, Shift, HPP &amp; Laba Bersih oleh RootUp.dev</span>
     <div class="demo-ribbon-actions">
       <a href="../../projects.html">← Kembali ke Portofolio</a>
       <a href="../../contact.html?service=pos-kasir">Ingin Sistem Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
-    <strong>Disclaimer:</strong> Seluruh foto menu &amp; data transaksi pada halaman demo ini hanya bersifat ilustrasi untuk keperluan pratinjau sistem.
+    <strong>Edisi Zenith Lengkap:</strong> Coba pindah <strong>Cabang / Peran (Owner vs Kasir)</strong>, transaksi kasir otomatis memotong <strong>Stok Bahan Baku &amp; HPP</strong>, serta <strong>Export Excel (.csv) / Cetak PDF</strong>.
   </div>
 
   <header class="app-header">
@@ -658,7 +725,7 @@
       <div class="brand-icon" aria-hidden="true">MV</div>
       <div>
         <h1 class="brand-title">Kedai Morva POS</h1>
-        <div class="brand-sub">Cabang Utama · Shift Pagi · Kasir 01</div>
+        <div class="brand-sub" id="pos-branch-sub">Cabang Purwokerto Pusat · Shift Pagi · Owner</div>
       </div>
     </div>
 
@@ -667,8 +734,16 @@
       <button type="button" class="mode-btn" id="btn-mode-dash" aria-pressed="false">Dashboard Pemilik</button>
     </div>
 
-    <div class="header-meta">
-      <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Stok &amp; Omzet Live</span>
+    <div class="zenith-bar">
+      <select class="zenith-select" id="branch-select" aria-label="Pilih cabang">
+        <option value="Cabang Purwokerto Pusat">Cabang Purwokerto Pusat</option>
+        <option value="Cabang UNSOED">Cabang UNSOED</option>
+      </select>
+      <select class="zenith-select" id="role-select" aria-label="Pilih shift dan peran">
+        <option value="owner">Owner (Full Access)</option>
+        <option value="kasir-pagi">Shift Pagi · Kasir Dini</option>
+        <option value="kasir-sore">Shift Sore · Kasir Raka</option>
+      </select>
     </div>
   </header>
 
@@ -742,28 +817,44 @@
 
     <!-- MODE 2: OWNER DASHBOARD -->
     <section id="view-dash" hidden aria-label="Dashboard pemilik toko">
+      <div class="dash-toolbar">
+        <div>
+          <strong style="font-size:1.05rem;">Laporan Operasional &amp; Laba-Rugi (<span id="dash-branch-label">Cabang Purwokerto Pusat</span>)</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Sinkron realtime dengan transaksi kasir, pemakaian bahan baku (HPP), dan shift aktif.</div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn-export" id="btn-close-shift">Rekap Tutup Shift</button>
+          <button type="button" class="btn-export" id="btn-export-csv">Export Excel (.csv)</button>
+          <button type="button" class="btn-export is-primary" id="btn-print-pdf">Cetak Laporan PDF</button>
+        </div>
+      </div>
+
+      <div class="role-lock-box" id="role-lock-box" hidden>
+        Mode Kasir aktif: data <strong>HPP &amp; Laba Bersih</strong> disembunyikan sesuai hak akses peran. Ubah pilihan peran di kanan atas ke <strong>Owner (Full Access)</strong> untuk membuka laporan laba-rugi lengkap.
+      </div>
+
       <div class="kpi-grid tabular">
         <div class="kpi-card">
-          <div class="kpi-label">Omzet Hari Ini</div>
+          <div class="kpi-label">Omzet Kotor Hari Ini</div>
           <div class="kpi-val" id="kpi-revenue">Rp 0</div>
+        </div>
+        <div class="kpi-card" id="kpi-profit-card">
+          <div class="kpi-label">Laba Bersih (Setelah HPP)</div>
+          <div class="kpi-val" id="kpi-profit" style="color:var(--sage);">Rp 0</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Total Transaksi</div>
           <div class="kpi-val" id="kpi-orders">0 Nota</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Menu Terlaris</div>
-          <div class="kpi-val" id="kpi-top" style="font-size:1.15rem;margin-top:0.55rem;">-</div>
-        </div>
         <div class="kpi-card is-alert">
-          <div class="kpi-label">Peringatan Stok Menipis</div>
+          <div class="kpi-label">Stok &amp; Bahan Menipis</div>
           <div class="kpi-val" id="kpi-low">0 Item</div>
         </div>
       </div>
 
       <div class="dash-grid">
         <div class="panel">
-          <h2>Riwayat Transaksi Hari Ini</h2>
+          <h2>Riwayat Transaksi &amp; Status Pengerjaan Barista</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -781,9 +872,16 @@
           </div>
         </div>
 
-        <div class="panel">
-          <h2>Kontrol Stok Barang (Klik Restok untuk Uji Coba)</h2>
-          <div class="stock-list" id="stock-list"></div>
+        <div style="display:grid;gap:1.25rem;">
+          <div class="panel">
+            <h2>Tracking Bahan Baku (Otomatis Terpotong)</h2>
+            <div class="stock-list" id="ingredient-list"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Kontrol Stok Menu (Klik Restok)</h2>
+            <div class="stock-list" id="stock-list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -808,23 +906,32 @@
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
       const products = [
-        { id: "kopi-aren", name: "Es Kopi Susu Gula Aren", cat: "Kopi", img: "images/kopi-aren.webp", note: "Best seller · 250ml", price: 24000, stock: 18, sold: 26 },
-        { id: "americano", name: "Iced Americano House Blend", cat: "Kopi", img: "images/kopi-aren.webp", note: "Arabika Gayo + Toraja", price: 22000, stock: 14, sold: 15 },
-        { id: "cappuccino", name: "Hot Cappuccino", cat: "Kopi", img: "images/coffee-hot.webp", note: "Double shot · Oat / Fresh", price: 28000, stock: 11, sold: 12 },
-        { id: "matcha", name: "Matcha Oat Latte", cat: "Non-Kopi", img: "images/matcha-latte.webp", note: "Uji Matcha · Less sugar", price: 32000, stock: 4, sold: 14 },
-        { id: "coklat", name: "Artisan Dark Chocolate", cat: "Non-Kopi", img: "images/coffee-hot.webp", note: "Single origin Bali", price: 29000, stock: 9, sold: 8 },
-        { id: "croissant", name: "Butter Croissant", cat: "Pastry", img: "images/pastry-bakery.webp", note: "Fresh bake pagi", price: 28000, stock: 3, sold: 19 },
-        { id: "banana", name: "Banana Walnut Cake", cat: "Pastry", img: "images/pastry-bakery.webp", note: "Slice · Homemade", price: 26000, stock: 7, sold: 10 },
-        { id: "beans-gayo", name: "Biji Kopi Gayo 250g", cat: "Biji Kopi", img: "images/coffee-beans.webp", note: "Whole bean / Giling halus", price: 95000, stock: 6, sold: 6 },
-        { id: "beans-house", name: "Sanna House Blend 500g", cat: "Biji Kopi", img: "images/coffee-beans.webp", note: "Cocok untuk espresso", price: 155000, stock: 4, sold: 4 }
+        { id: "kopi-aren", name: "Es Kopi Susu Gula Aren", cat: "Kopi", img: "images/kopi-aren.webp", note: "Best seller · 250ml", price: 24000, hpp: 8200, stock: 18, sold: 26, recipe: { beans: 18, milk: 150 } },
+        { id: "americano", name: "Iced Americano House Blend", cat: "Kopi", img: "images/kopi-aren.webp", note: "Arabika Gayo + Toraja", price: 22000, hpp: 6500, stock: 14, sold: 15, recipe: { beans: 18 } },
+        { id: "cappuccino", name: "Hot Cappuccino", cat: "Kopi", img: "images/coffee-hot.webp", note: "Double shot · Oat / Fresh", price: 28000, hpp: 9800, stock: 11, sold: 12, recipe: { beans: 20, milk: 180 } },
+        { id: "matcha", name: "Matcha Oat Latte", cat: "Non-Kopi", img: "images/matcha-latte.webp", note: "Uji Matcha · Less sugar", price: 32000, hpp: 12500, stock: 4, sold: 14, recipe: { matcha: 8, milk: 180 } },
+        { id: "coklat", name: "Artisan Dark Chocolate", cat: "Non-Kopi", img: "images/coffee-hot.webp", note: "Single origin Bali", price: 29000, hpp: 10500, stock: 9, sold: 8, recipe: { milk: 180 } },
+        { id: "croissant", name: "Butter Croissant", cat: "Pastry", img: "images/pastry-bakery.webp", note: "Fresh bake pagi", price: 28000, hpp: 11000, stock: 3, sold: 19, recipe: { pastry: 1 } },
+        { id: "banana", name: "Banana Walnut Cake", cat: "Pastry", img: "images/pastry-bakery.webp", note: "Slice · Homemade", price: 26000, hpp: 9500, stock: 7, sold: 10, recipe: { pastry: 1 } },
+        { id: "beans-gayo", name: "Biji Kopi Gayo 250g", cat: "Biji Kopi", img: "images/coffee-beans.webp", note: "Whole bean / Giling halus", price: 95000, hpp: 48000, stock: 6, sold: 6, recipe: { beans: 250 } },
+        { id: "beans-house", name: "Sanna House Blend 500g", cat: "Biji Kopi", img: "images/coffee-beans.webp", note: "Cocok untuk espresso", price: 155000, hpp: 78000, stock: 4, sold: 4, recipe: { beans: 500 } }
+      ];
+
+      const ingredients = [
+        { id: "beans", name: "Biji Kopi Arabika House Blend", unit: "g", qty: 1850, max: 3000, min: 600, restock: 1000 },
+        { id: "milk", name: "Susu Fresh & Oat Barista", unit: "ml", qty: 4200, max: 8000, min: 1500, restock: 3000 },
+        { id: "matcha", name: "Bubuk Uji Matcha Grade A", unit: "g", qty: 120, max: 300, min: 60, restock: 150 },
+        { id: "pastry", name: "Stok Adonan Pastry Harian", unit: "pcs", qty: 10, max: 30, min: 6, restock: 15 }
       ];
 
       const transactions = [
-        { id: "MV-066", time: "09:12", summary: "2x Es Kopi Susu, 1x Croissant", method: "QRIS", total: 76000, status: "Selesai" },
-        { id: "MV-067", time: "10:04", summary: "1x Biji Kopi Gayo 250g, 1x Americano", method: "Transfer", total: 117000, status: "Siap Diambil" },
-        { id: "MV-068", time: "11:25", summary: "2x Matcha Oat Latte, 2x Banana Cake", method: "Tunai", total: 116000, status: "Sedang Dibuat" }
+        { id: "MV-066", time: "09:12", summary: "2x Es Kopi Susu, 1x Croissant", method: "QRIS", total: 76000, hpp: 27400, status: "Selesai", branch: "Cabang Purwokerto Pusat", shift: "Shift Pagi" },
+        { id: "MV-067", time: "10:04", summary: "1x Biji Kopi Gayo 250g, 1x Americano", method: "Transfer", total: 117000, hpp: 54500, status: "Siap Diambil", branch: "Cabang Purwokerto Pusat", shift: "Shift Pagi" },
+        { id: "MV-068", time: "11:25", summary: "2x Matcha Oat Latte, 2x Banana Cake", method: "Tunai", total: 116000, hpp: 44000, status: "Sedang Dibuat", branch: "Cabang UNSOED", shift: "Shift Pagi" }
       ];
       let nextBillNum = 69;
+      let activeBranch = "Cabang Purwokerto Pusat";
+      let activeRole = "owner";
 
       const cart = new Map();
       let selectedCat = "Semua";
@@ -1008,17 +1115,51 @@
       }
 
       function renderDashboard() {
-        const baseRevenue = 4541000;
+        const isOwner = activeRole === "owner";
+        const branchOffset = activeBranch === "Cabang UNSOED" ? 2180000 : 4541000;
+        const baseHpp = Math.round(branchOffset * 0.37);
         const txSum = transactions.reduce((s, tx) => s + tx.total, 0);
-        const totalRevenue = baseRevenue + txSum;
-        const totalOrders = 65 + transactions.length;
-        const topItem = [...products].sort((a, b) => b.sold - a.sold)[0];
-        const lowCount = products.filter((p) => p.stock <= 5).length;
+        const txHpp = transactions.reduce((s, tx) => s + (tx.hpp || Math.round(tx.total * 0.37)), 0);
+        const totalRevenue = branchOffset + txSum;
+        const netProfit = totalRevenue - (baseHpp + txHpp);
+        const marginPct = totalRevenue > 0 ? Math.round((netProfit / totalRevenue) * 100) : 0;
+        const totalOrders = (activeBranch === "Cabang UNSOED" ? 38 : 65) + transactions.length;
+        const lowCount = products.filter((p) => p.stock <= 5).length + ingredients.filter((i) => i.qty <= i.min).length;
 
+        document.getElementById("dash-branch-label").textContent = activeBranch;
+        document.getElementById("role-lock-box").hidden = isOwner;
         document.getElementById("kpi-revenue").textContent = rp(totalRevenue);
+        document.getElementById("kpi-profit").textContent = isOwner ? `${rp(netProfit)} (${marginPct}%)` : "Terkunci (Kasir)";
         document.getElementById("kpi-orders").textContent = `${totalOrders} Nota`;
-        document.getElementById("kpi-top").textContent = topItem ? `${topItem.name} (${topItem.sold})` : "-";
         document.getElementById("kpi-low").textContent = `${lowCount} Item`;
+
+        const ingEl = document.getElementById("ingredient-list");
+        ingEl.innerHTML = ingredients.map((ing) => {
+          const pct = Math.min(100, Math.round((ing.qty / ing.max) * 100));
+          const isLow = ing.qty <= ing.min;
+          return `
+            <div class="stock-row">
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:600;">${ing.name}</div>
+                <div style="font-size:0.75rem;color:${isLow ? "var(--alert)" : "var(--muted)"};">
+                  Sisa: <strong class="tabular">${ing.qty.toLocaleString("id-ID")} ${ing.unit}</strong> ${isLow ? "· Perlu beli bahan" : ""}
+                </div>
+                <div class="ing-bar-track"><div class="ing-bar-fill ${isLow ? "is-low" : ""}" style="width:${pct}%;"></div></div>
+              </div>
+              <button type="button" class="btn-restock" data-ing-restock="${ing.id}">+${ing.restock} ${ing.unit}</button>
+            </div>
+          `;
+        }).join("");
+
+        ingEl.querySelectorAll("[data-ing-restock]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ing = ingredients.find((x) => x.id === btn.getAttribute("data-ing-restock"));
+            if (ing) {
+              ing.qty += ing.restock;
+              renderDashboard();
+            }
+          });
+        });
 
         const txBody = document.getElementById("tx-table-body");
         txBody.innerHTML = [...transactions]
@@ -1177,11 +1318,19 @@
         if (total <= 0) return;
 
         const items = [];
+        let txHpp = 0;
         cart.forEach((qty, id) => {
           const p = products.find((x) => x.id === id);
           if (p) {
             p.stock = Math.max(0, p.stock - qty);
             p.sold += qty;
+            txHpp += (p.hpp || 0) * qty;
+            if (p.recipe) {
+              Object.keys(p.recipe).forEach((ingId) => {
+                const ing = ingredients.find((i) => i.id === ingId);
+                if (ing) ing.qty = Math.max(0, ing.qty - p.recipe[ingId] * qty);
+              });
+            }
             items.push({ name: p.name, qty, price: p.price });
           }
         });
@@ -1198,7 +1347,10 @@
           summary: items.map((i) => `${i.qty}x ${i.name}`).join(", "),
           method: payMethod,
           total,
-          status: "Sedang Dibuat"
+          hpp: txHpp,
+          status: "Sedang Dibuat",
+          branch: activeBranch,
+          shift: activeRole === "kasir-sore" ? "Shift Sore" : "Shift Pagi"
         });
 
         cart.clear();
@@ -1216,6 +1368,51 @@
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && !receiptModal.hidden) receiptModal.hidden = true;
+      });
+
+      document.getElementById("branch-select").addEventListener("change", (e) => {
+        activeBranch = e.target.value;
+        updateRoleSub();
+        renderDashboard();
+      });
+      document.getElementById("role-select").addEventListener("change", (e) => {
+        activeRole = e.target.value;
+        updateRoleSub();
+        renderDashboard();
+      });
+      function updateRoleSub() {
+        const roleLabel = activeRole === "owner" ? "Owner (Full Access)" : activeRole === "kasir-pagi" ? "Shift Pagi · Kasir Dini" : "Shift Sore · Kasir Raka";
+        document.getElementById("pos-branch-sub").textContent = `${activeBranch} · ${roleLabel}`;
+      }
+
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        const rows = [["No Nota", "Waktu", "Cabang", "Item", "Metode", "Omzet", "HPP", "Laba Kotor", "Status"]];
+        transactions.forEach((tx) => rows.push([tx.id, tx.time, tx.branch || activeBranch, tx.summary, tx.method, tx.total, tx.hpp || 0, tx.total - (tx.hpp || 0), tx.status]));
+        const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "kedai-morva-laporan-zenith.csv";
+        a.click();
+      });
+      document.getElementById("btn-print-pdf").addEventListener("click", () => window.print());
+      document.getElementById("btn-close-shift").addEventListener("click", () => {
+        const tunai = transactions.filter((t) => t.method === "Tunai").reduce((s, t) => s + t.total, 0);
+        const nonTunai = transactions.filter((t) => t.method !== "Tunai").reduce((s, t) => s + t.total, 0);
+        openReceipt({
+          id: "REKAP-SHIFT",
+          time: new Date().toTimeString().slice(0, 5),
+          items: [
+            { name: "Total Kas Tunai Laci", qty: 1, price: tunai },
+            { name: "Total QRIS & Transfer", qty: 1, price: nonTunai }
+          ],
+          subtotal: tunai + nonTunai,
+          discount: 0,
+          total: tunai + nonTunai,
+          method: activeBranch,
+          paid: tunai + nonTunai,
+          change: 0
+        });
       });
 
       const btnPos = document.getElementById("btn-mode-pos");

@@ -636,8 +636,39 @@
     .qris-svg { width: 172px; height: 172px; background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
     .qris-amount { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--ink); }
 
+    .warranty-card {
+      margin-top: 1.1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: #F0FDF4;
+      border: 1.5px solid var(--teal);
+      color: #0B4A45;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+    }
+    .admin-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .part-row {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+    }
+    @media print {
+      .demo-ribbon, .disclaimer-bar, .app-header, .o-actions, .admin-banner { display: none !important; }
+    }
     @media (max-width: 960px) {
-      .grid-main { grid-template-columns: 1fr; }
+      .grid-main, .admin-sub-grid { grid-template-columns: 1fr; }
       .summary-card { position: static; }
       .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -653,14 +684,14 @@
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Demo Interaktif</strong> · Sistem Order &amp; Tracking Reparasi HP &amp; Laptop oleh RootUp.dev</span>
+    <span><strong>Live Demo · Edisi Zenith</strong> · Reparasi HP &amp; Laptop Multi-Teknisi, Stok Sparepart, Garansi Digital &amp; Export Laporan oleh RootUp.dev</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html">← Kembali ke Portofolio</a>
       <a href="../../contact.html?service=custom-system">Ingin Sistem Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
-    <strong>Catatan:</strong> Halaman ini adalah contoh sistem untuk usaha servis HP, laptop, gadget, maupun cuci sepatu &amp; laundry. Seluruh data nota hanya simulasi.
+    <strong>Edisi Zenith Lengkap:</strong> Coba tugaskan <strong>Multi-Teknisi</strong>, lihat <strong>Stok Sparepart otomatis terpotong</strong>, cek <strong>Kartu Garansi Digital 30 Hari</strong> di tab Lacak Nota, serta <strong>Export Excel / PDF</strong>.
   </div>
 
   <header class="app-header">
@@ -793,6 +824,17 @@
               <a class="btn-outline" id="btn-ask-extra-wa" href="#" target="_blank" rel="noopener noreferrer" style="min-height:44px;">Tanya Teknisi via WA</a>
             </div>
           </div>
+
+          <div class="warranty-card" id="tr-warranty" hidden>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+              <strong id="tr-warranty-title">Kartu Garansi Digital Aktif (30 Hari)</strong>
+              <span class="pill pill-qris" id="tr-warranty-code">GRN-KF-201</span>
+            </div>
+            <div id="tr-warranty-desc">Berlaku hingga 30 hari sejak unit diambil untuk keluhan &amp; sparepart yang sama.</div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.2rem;">
+              <button type="button" class="btn-sm is-teal" id="btn-claim-warranty">Ajukan Klaim Garansi Digital</button>
+            </div>
+          </div>
         </div>
 
         <aside class="summary-card">
@@ -830,9 +872,24 @@
             <h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0;">Daftar Nota Servis Masuk (Dashboard Teknisi)</h2>
             <span style="font-size:0.8rem;color:var(--muted);">Order QRIS masuk otomatis ke sini. Pilih status pengerjaan lewat dropdown atau tombol cepat agar progres langsung berubah di layar pelanggan.</span>
           </div>
-          <button type="button" class="btn-sm is-dark" id="btn-admin-new">+ Pesan Servis Baru</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn-sm" id="btn-kora-csv">Export Excel (.csv)</button>
+            <button type="button" class="btn-sm" id="btn-kora-pdf">Cetak PDF</button>
+            <button type="button" class="btn-sm is-dark" id="btn-admin-new">+ Pesan Servis Baru</button>
+          </div>
         </div>
         <div class="order-list" id="admin-order-list"></div>
+      </div>
+
+      <div class="admin-sub-grid">
+        <div class="card">
+          <h2 style="font-family:var(--font-display);font-size:1.05rem;margin:0 0 0.85rem;">Stok Sparepart Lab (Sinkron Otomatis)</h2>
+          <div id="admin-parts-list" style="display:grid;gap:0.65rem;"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-family:var(--font-display);font-size:1.05rem;margin:0 0 0.85rem;">Laporan Kinerja Multi-Teknisi</h2>
+          <div id="admin-tech-perf" style="display:grid;gap:0.65rem;"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -894,12 +951,22 @@
       ];
 
       const SERVICES = [
-        { id: "bat-hp", cat: "Smartphone", name: "Ganti Baterai iPhone / Android", est: "2-3 jam", price: 280000 },
-        { id: "lcd-hp", cat: "Smartphone", name: "Ganti LCD / Layar Pecah", est: "3-4 jam", price: 550000 },
-        { id: "ssd-lap", cat: "Laptop", name: "Upgrade SSD + Install Ulang", est: "4 jam", price: 450000 },
-        { id: "clean-lap", cat: "Laptop", name: "Cleaning + Ganti Thermal Paste", est: "2 jam", price: 175000 },
-        { id: "port-ic", cat: "Smartphone / Laptop", name: "Servis Port Charger / IC Power", est: "1-2 hari", price: 320000 },
-        { id: "diag", cat: "Cek Awal", name: "Diagnosa Cek Kerusakan Awal", est: "1 jam", price: 50000 }
+        { id: "bat-hp", cat: "Smartphone", name: "Ganti Baterai iPhone / Android", est: "2-3 jam", price: 280000, partId: "part-bat" },
+        { id: "lcd-hp", cat: "Smartphone", name: "Ganti LCD / Layar Pecah", est: "3-4 jam", price: 550000, partId: "part-lcd" },
+        { id: "ssd-lap", cat: "Laptop", name: "Upgrade SSD + Install Ulang", est: "4 jam", price: 450000, partId: "part-ssd" },
+        { id: "clean-lap", cat: "Laptop", name: "Cleaning + Ganti Thermal Paste", est: "2 jam", price: 175000, partId: "part-paste" },
+        { id: "port-ic", cat: "Smartphone / Laptop", name: "Servis Port Charger / IC Power", est: "1-2 hari", price: 320000, partId: "part-flex" },
+        { id: "diag", cat: "Cek Awal", name: "Diagnosa Cek Kerusakan Awal", est: "1 jam", price: 50000, partId: null }
+      ];
+
+      const TECHNICIANS = ["Teknisi Arga", "Teknisi Rafa", "Teknisi Ikraam", "Teknisi Alfien"];
+
+      const spareparts = [
+        { id: "part-bat", name: "Baterai Original Grade (iPhone/Android)", stock: 9, min: 3 },
+        { id: "part-lcd", name: "Panel LCD / OLED Replacement", stock: 6, min: 2 },
+        { id: "part-ssd", name: "SSD NVMe 512GB Garansi Resmi", stock: 5, min: 2 },
+        { id: "part-paste", name: "Thermal Paste Arctic MX-6", stock: 12, min: 4 },
+        { id: "part-flex", name: "Konektor Fleksibel & IC Power", stock: 4, min: 2 }
       ];
 
       const orders = [
@@ -1116,6 +1183,11 @@
         if (pendingQris.type === "new") {
           const d = pendingQris.data;
           nextCodeNum++;
+          const srvObj = SERVICES.find((s) => s.name === d.service);
+          if (srvObj && srvObj.partId) {
+            const pt = spareparts.find((p) => p.id === srvObj.partId);
+            if (pt && pt.stock > 0) pt.stock--;
+          }
           orders.forEach((o) => { o.isNew = false; });
           orders.unshift({
             code: d.code,
@@ -1131,8 +1203,8 @@
             extraPaid: false,
             payment: "Lunas · QRIS",
             stage: 0,
-            tech: "Teknisi Jaga",
-            note: "Order QRIS baru diterima. Menunggu pengecekan awal teknisi.",
+            tech: TECHNICIANS[orders.length % TECHNICIANS.length],
+            note: "Order QRIS baru diterima. Sparepart otomatis dicadangkan dan ditugaskan ke teknisi.",
             isNew: true
           });
           activeTrackCode = d.code;
@@ -1241,6 +1313,21 @@
           appBox.hidden = true;
         }
 
+        const warBox = document.getElementById("tr-warranty");
+        if (ord.stage === 3) {
+          warBox.hidden = false;
+          document.getElementById("tr-warranty-code").textContent = "GRN-" + ord.code;
+          document.getElementById("tr-warranty-title").textContent = ord.warrantyClaimed
+            ? "Klaim Garansi Digital Sedang Diproses"
+            : "Kartu Garansi Digital Aktif (30 Hari)";
+          document.getElementById("tr-warranty-desc").textContent = ord.warrantyClaimed
+            ? "Tiket klaim garansi sudah masuk ke Dashboard Teknisi. Silakan antar unit ke counter tanpa biaya cek."
+            : `Berlaku 30 hari penuh untuk ${ord.service} oleh ${ord.tech}. Simpan kode GRN-${ord.code}.`;
+          document.getElementById("btn-claim-warranty").hidden = Boolean(ord.warrantyClaimed);
+        } else {
+          warBox.hidden = true;
+        }
+
         const extraPrice = ord.extraItem && ord.extraApproved ? ord.extraItem.price : 0;
         const totalAll = ord.basePrice + ord.deliveryFee + extraPrice;
         const unpaidExtra = ord.extraItem && ord.extraApproved && !ord.extraPaid ? ord.extraItem.price : 0;
@@ -1280,9 +1367,21 @@
         const ord = orders.find((o) => o.code === activeTrackCode);
         if (!ord || !ord.extraItem) return;
         ord.extraApproved = true;
-        ord.note = `Pelanggan menyetujui tambahan ${ord.extraItem.name}. Teknisi langsung melanjutkan pengerjaan.`;
+        const flexPart = spareparts.find((p) => p.id === "part-flex");
+        if (flexPart && flexPart.stock > 0) flexPart.stock--;
+        ord.note = `Pelanggan menyetujui tambahan ${ord.extraItem.name}. Stok sparepart otomatis terpotong dan teknisi lanjut bekerja.`;
         renderTrack(ord.code);
         renderAdmin();
+        showToast("Tambahan sparepart disetujui & stok otomatis terpotong.");
+      });
+      document.getElementById("btn-claim-warranty").addEventListener("click", () => {
+        const ord = orders.find((o) => o.code === activeTrackCode);
+        if (!ord) return;
+        ord.warrantyClaimed = true;
+        ord.note = "Pelanggan mengajukan klaim garansi digital GRN-" + ord.code + ".";
+        renderTrack(ord.code);
+        renderAdmin();
+        showToast("Klaim garansi GRN-" + ord.code + " tercatat di sistem.");
       });
       document.getElementById("btn-pay-extra-qris").addEventListener("click", () => {
         const ord = orders.find((o) => o.code === activeTrackCode);
@@ -1313,11 +1412,15 @@
           const stageOptions = STAGES.map((s, sIdx) =>
             `<option value="${sIdx}" ${sIdx === o.stage ? "selected" : ""}>${s.num} · ${s.title}</option>`
           ).join("");
+          const techOptions = TECHNICIANS.map((t) =>
+            `<option value="${t}" ${t === o.tech ? "selected" : ""}>${t}</option>`
+          ).join("");
           return `
             <div class="order-item ${o.isNew ? "is-new" : ""}">
               <div style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
                 <span class="o-code">#${o.code}</span>
                 ${o.isNew ? '<span class="pill pill-new">BARU</span>' : ""}
+                ${o.warrantyClaimed ? '<span class="pill pill-wait">KLAIM GARANSI</span>' : ""}
                 <div>
                   <div style="font-weight:700;">${o.name} · <span style="color:var(--teal);">${o.device}</span></div>
                   <div style="font-size:0.8rem;color:var(--muted);">${o.service} · ${o.delivery} · <strong class="tabular">${rp(o.basePrice + o.deliveryFee)}</strong></div>
@@ -1328,6 +1431,12 @@
               </div>
               <div class="o-actions">
                 <label class="status-select-wrap">
+                  <span class="status-select-label">Teknisi</span>
+                  <select class="status-select" data-tech-idx="${idx}" aria-label="Pilih teknisi nota #${o.code}">
+                    ${techOptions}
+                  </select>
+                </label>
+                <label class="status-select-wrap">
                   <span class="status-select-label">Status</span>
                   <select class="status-select ${o.stage === 3 ? "is-ready" : ""}" data-stage-idx="${idx}" aria-label="Ubah status pengerjaan nota #${o.code}">
                     ${stageOptions}
@@ -1337,6 +1446,53 @@
                 <button type="button" class="btn-sm" data-view="${o.code}">Buka Lacak</button>
                 <a class="btn-sm is-dark" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(waUpd)}" target="_blank" rel="noopener noreferrer">Kirim Update WA</a>
               </div>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll("[data-tech-idx]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const idx = Number(sel.getAttribute("data-tech-idx"));
+            if (orders[idx]) {
+              orders[idx].tech = sel.value;
+              renderAdmin();
+              if (activeTrackCode === orders[idx].code) renderTrack(orders[idx].code);
+              showToast(`Nota #${orders[idx].code} ditugaskan ke ${sel.value}`);
+            }
+          });
+        });
+
+        const partsEl = document.getElementById("admin-parts-list");
+        partsEl.innerHTML = spareparts.map((pt) => `
+          <div class="part-row">
+            <div>
+              <strong>${pt.name}</strong>
+              <div style="font-size:0.76rem;color:${pt.stock <= pt.min ? "var(--danger)" : "var(--muted)"};">
+                Sisa stok: <strong class="tabular">${pt.stock} pcs</strong> ${pt.stock <= pt.min ? "· Stok Menipis" : ""}
+              </div>
+            </div>
+            <button type="button" class="btn-sm" data-restock-part="${pt.id}">+ Restok 5</button>
+          </div>
+        `).join("");
+        partsEl.querySelectorAll("[data-restock-part]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const pt = spareparts.find((x) => x.id === b.getAttribute("data-restock-part"));
+            if (pt) {
+              pt.stock += 5;
+              renderAdmin();
+              showToast(`Restok +5 ${pt.name}`);
+            }
+          });
+        });
+
+        const techEl = document.getElementById("admin-tech-perf");
+        techEl.innerHTML = TECHNICIANS.map((tName) => {
+          const mine = orders.filter((o) => o.tech === tName);
+          const done = mine.filter((o) => o.stage === 3).length;
+          return `
+            <div class="part-row">
+              <div><strong>${tName}</strong><div style="font-size:0.76rem;color:var(--muted);">Rata-rata kerja: 2,4 jam · Selesai: ${done}/${mine.length}</div></div>
+              <span class="pill pill-qris tabular">${mine.length} Unit</span>
             </div>
           `;
         }).join("");
@@ -1401,6 +1557,17 @@
       tabBtns.track.addEventListener("click", () => switchTab("track"));
       tabBtns.admin.addEventListener("click", () => switchTab("admin"));
       document.getElementById("btn-admin-new").addEventListener("click", () => switchTab("order"));
+      document.getElementById("btn-kora-pdf").addEventListener("click", () => window.print());
+      document.getElementById("btn-kora-csv").addEventListener("click", () => {
+        const rows = [["Kode Nota", "Pelanggan", "Perangkat", "Layanan", "Teknisi", "Biaya", "Status"]];
+        orders.forEach((o) => rows.push([o.code, o.name, o.device, o.service, o.tech, o.basePrice + o.deliveryFee, STAGES[o.stage].title]));
+        const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "kora-fix-lab-laporan-zenith.csv";
+        a.click();
+      });
       document.getElementById("btn-banner-new").addEventListener("click", () => switchTab("order"));
       document.getElementById("btn-banner-track").addEventListener("click", () => {
         document.getElementById("track-input").value = activeTrackCode;
