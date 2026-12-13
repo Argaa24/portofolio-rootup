@@ -559,18 +559,45 @@ ul, ol {
   display: contents;
 }
 
-@view-transition {
-  navigation: auto;
+/* ==========================================================================
+   Instant Soft-SPA Directional Page Transitions (GPU-only transform + opacity)
+   ========================================================================== */
+@keyframes spa-in-fade {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 150ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes spa-in-right {
+  from { opacity: 0; transform: translate3d(26px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes spa-in-left {
+  from { opacity: 0; transform: translate3d(-26px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+#main-content.spa-enter-fade {
+  animation: 220ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-fade;
+}
+
+#main-content.spa-enter-forward {
+  animation: 240ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-right;
+}
+
+#main-content.spa-enter-back {
+  animation: 240ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content.spa-enter-fade,
+  #main-content.spa-enter-forward,
+  #main-content.spa-enter-back {
+    animation: none !important;
+  }
 }
 
 .site-header {
-  view-transition-name: site-header;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -3996,7 +4023,6 @@ body.drawer-open .site-header {
 
   .mobile-bottom-nav {
     display: block;
-    view-transition-name: mobile-bottom-nav;
     position: fixed;
     left: 50%;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));

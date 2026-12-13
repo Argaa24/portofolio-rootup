@@ -2578,7 +2578,8 @@
 
   function initContactForm() {
     const form = document.getElementById("rootup-contact-form");
-    if (!form) return;
+    if (!form || form.hasAttribute("data-form-bound")) return;
+    form.setAttribute("data-form-bound", "true");
 
     const fields = {
       fullName: document.getElementById("field-fullname"),
@@ -2860,73 +2861,269 @@
     });
   }
 
-  function initNavigationPrefetch() {
-    if (window.location.protocol === "file:") return;
-    const prefetched = new Set();
-    const prefetchUrl = function (href) {
-      if (!href || prefetched.has(href)) return;
-      if (href.indexOf("#") === 0 || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
-      try {
-        const url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
-        prefetched.add(href);
-        const link = document.createElement("link");
-        link.rel = "prefetch";
-        link.as = "document";
-        link.href = url.href;
-        document.head.appendChild(link);
-      } catch (_) {}
-    };
-
-    if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
-      const spec = document.createElement("script");
-      spec.type = "speculationrules";
-      spec.textContent = JSON.stringify({
-        prerender: [
-          {
-            source: "document",
-            where: {
-              and: [
-                { href_matches: "/*" },
-                { not: { href_matches: "/demos/*" } },
-                { not: { href_matches: "/assets/*" } }
-              ]
-            },
-            eagerness: "moderate"
-          }
-        ],
-        prefetch: [
-          {
-            source: "document",
-            where: {
-              and: [
-                { href_matches: "/*" },
-                { not: { href_matches: "/demos/*" } },
-                { not: { href_matches: "/assets/*" } }
-              ]
-            },
-            eagerness: "eager"
-          }
-        ]
-      });
-      document.head.appendChild(spec);
+  function initSpaRouter(initialRawMainHtml) {
+    if (window.location.protocol === "file:" || !window.fetch || !window.history || !window.history.pushState) {
+      return;
     }
 
-    const bindPrefetchTarget = function (el) {
-      const href = el.getAttribute("href");
-      if (!href) return;
-      el.addEventListener("pointerdown", function () { prefetchUrl(href); }, { passive: true });
-      el.addEventListener("touchstart", function () { prefetchUrl(href); }, { passive: true });
-      el.addEventListener("mouseenter", function () { prefetchUrl(href); }, { passive: true });
+    const pageCache = new Map();
+    const inflight = new Map();
+    let navSeq = 0;
+
+    const canonicalPath = function (pathname) {
+      const clean = String(pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+      if (clean === "/index.html") return "/";
+      if (clean.endsWith(".html")) return clean.slice(0, -5);
+      return clean;
     };
 
-    document.querySelectorAll(".mobile-bottom-item, .nav-link").forEach(bindPrefetchTarget);
+    const getRouteKey = function (pathname) {
+      const p = canonicalPath(pathname);
+      if (p === "/") return "home";
+      if (p === "/projects") return "projects";
+      if (p === "/project-detail") return "detail";
+      if (p === "/services") return "services";
+      if (p === "/about") return "about";
+      if (p === "/contact") return "contact";
+      return "";
+    };
+
+    const getRouteIndex = function (routeKey) {
+      if (routeKey === "home") return 0;
+      if (routeKey === "projects" || routeKey === "detail") return 1;
+      if (routeKey === "services") return 2;
+      if (routeKey === "about") return 3;
+      if (routeKey === "contact") return 4;
+      return -1;
+    };
+
+    const parseDocumentHtml = function (htmlText, fallbackPath) {
+      const doc = new DOMParser().parseFromString(htmlText, "text/html");
+      const nextMain = doc.getElementById("main-content");
+      if (!nextMain) return null;
+      const pageKey = (doc.body && doc.body.getAttribute("data-page")) || getRouteKey(fallbackPath) || "home";
+      const canonicalEl = doc.querySelector('link[rel="canonical"]');
+      const descEl = doc.querySelector('meta[name="description"]');
+      return {
+        pageKey: pageKey,
+        title: doc.title || document.title,
+        description: descEl ? descEl.getAttribute("content") : "",
+        canonical: canonicalEl ? canonicalEl.getAttribute("href") : "",
+        mainHtml: nextMain.innerHTML
+      };
+    };
+
+    const fetchPageData = function (urlObj) {
+      const cacheKey = canonicalPath(urlObj.pathname);
+      if (pageCache.has(cacheKey)) {
+        return Promise.resolve(pageCache.get(cacheKey));
+      }
+      if (inflight.has(cacheKey)) {
+        return inflight.get(cacheKey);
+      }
+      const p = fetch(urlObj.pathname, { credentials: "same-origin" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(function (html) {
+          const parsed = parseDocumentHtml(html, urlObj.pathname);
+          if (!parsed) throw new Error("Missing #main-content");
+          pageCache.set(cacheKey, parsed);
+          return parsed;
+        })
+        .finally(function () {
+          inflight.delete(cacheKey);
+        });
+      inflight.set(cacheKey, p);
+      return p;
+    };
+
+    const syncActiveNav = function (pageKey) {
+      const targetKey = pageKey === "detail" ? "projects" : pageKey;
+      const matchLink = function (el) {
+        const href = el.getAttribute("href") || "";
+        try {
+          const u = new URL(href, window.location.href);
+          const k = getRouteKey(u.pathname);
+          if (k === targetKey) el.setAttribute("aria-current", "page");
+          else el.removeAttribute("aria-current");
+        } catch (_) {}
+      };
+      document.querySelectorAll(".nav-link, .mobile-bottom-item").forEach(matchLink);
+    };
+
+    // Cache pristine raw initial page HTML in memory immediately
+    if (initialRawMainHtml) {
+      const initKey = canonicalPath(window.location.pathname);
+      const initCanonical = document.querySelector('link[rel="canonical"]');
+      const initDesc = document.querySelector('meta[name="description"]');
+      pageCache.set(initKey, {
+        pageKey: document.body.getAttribute("data-page") || getRouteKey(initKey) || "home",
+        title: document.title,
+        description: initDesc ? initDesc.getAttribute("content") : "",
+        canonical: initCanonical ? initCanonical.getAttribute("href") : "",
+        mainHtml: initialRawMainHtml
+      });
+    }
+
+    const warmSiblingPages = function () {
+      const useClean =
+        window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
+      const siblings = useClean
+        ? ["/", "/projects", "/services", "/about", "/contact"]
+        : ["index.html", "projects.html", "services.html", "about.html", "contact.html"];
+      let idx = 0;
+      const next = function () {
+        if (idx >= siblings.length) return;
+        const target = new URL(siblings[idx++], window.location.href);
+        if (pageCache.has(canonicalPath(target.pathname))) {
+          next();
+          return;
+        }
+        fetchPageData(target).catch(function () {}).finally(function () {
+          window.setTimeout(next, 120);
+        });
+      };
+      next();
+    };
+
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(function () {
+        window.setTimeout(warmSiblingPages, 350);
+      }, { timeout: 1400 });
+    } else {
+      window.setTimeout(warmSiblingPages, 700);
+    }
+
+    const navigateTo = function (targetUrl, options) {
+      const opts = options || {};
+      const mySeq = ++navSeq;
+      const fromKey = document.body.getAttribute("data-page") || getRouteKey(window.location.pathname);
+      const toKey = getRouteKey(targetUrl.pathname);
+      const fromIdx = getRouteIndex(fromKey);
+      const toIdx = getRouteIndex(toKey);
+      let dir = "fade";
+      if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
+        dir = toIdx > fromIdx ? "forward" : "back";
+      }
+
+      if (toKey) syncActiveNav(toKey);
+
+      fetchPageData(targetUrl)
+        .then(function (data) {
+          if (mySeq !== navSeq) return;
+          const mainEl = document.getElementById("main-content");
+          if (!mainEl) {
+            window.location.href = targetUrl.href;
+            return;
+          }
+
+          if (heroAutoTimer) {
+            window.clearInterval(heroAutoTimer);
+            heroAutoTimer = null;
+          }
+
+          if (!opts.isPopState) {
+            window.history.pushState({ spa: true }, "", targetUrl.pathname + targetUrl.search + targetUrl.hash);
+          }
+
+          document.body.setAttribute("data-page", data.pageKey);
+          syncActiveNav(data.pageKey);
+
+          mainEl.classList.remove("spa-enter-fade", "spa-enter-forward", "spa-enter-back");
+          mainEl.innerHTML = data.mainHtml;
+
+          const header = document.getElementById("site-header");
+          if (header) header.classList.remove("is-hidden", "is-scrolled");
+          const progressBar = document.getElementById("scroll-progress-bar");
+          if (progressBar) progressBar.style.transform = "scaleX(0)";
+
+          if (targetUrl.hash) {
+            const hashTarget = document.querySelector(targetUrl.hash);
+            if (hashTarget) {
+              hashTarget.scrollIntoView({ behavior: "auto" });
+            } else {
+              window.scrollTo(0, 0);
+            }
+          } else {
+            window.scrollTo(0, 0);
+          }
+
+          updateSeoMeta({
+            title: data.title,
+            description: data.description,
+            canonical: data.canonical
+          });
+
+          applyTranslations();
+          renderDynamicPageSections();
+          normalizeTopLevelLinks();
+          updateWhatsAppLinks();
+          initContactForm();
+          enhanceMotionPrimitives();
+
+          const hero = document.querySelector(".hero-cinema, .hero-dark");
+          if (hero) hero.classList.add("hero-ready");
+
+          if (!prefersReducedMotion) {
+            void mainEl.offsetWidth;
+            mainEl.classList.add("spa-enter-" + dir);
+          }
+        })
+        .catch(function () {
+          if (mySeq === navSeq) {
+            window.location.href = targetUrl.href;
+          }
+        });
+    };
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = e.target.closest("a[href]");
+      if (!anchor) return;
+      if (anchor.hasAttribute("download") || anchor.getAttribute("target") === "_blank") return;
+
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || rawHref.indexOf("#") === 0 || rawHref.indexOf("mailto:") === 0 || rawHref.indexOf("tel:") === 0 || rawHref.indexOf("javascript:") === 0) return;
+
+      let targetUrl;
+      try {
+        targetUrl = new URL(rawHref, window.location.href);
+      } catch (_) {
+        return;
+      }
+
+      if (targetUrl.origin !== window.location.origin) return;
+      const routeKey = getRouteKey(targetUrl.pathname);
+      if (!routeKey) return;
+
+      if (canonicalPath(targetUrl.pathname) === canonicalPath(window.location.pathname) && targetUrl.search === window.location.search) {
+        if (!targetUrl.hash) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+        return;
+      }
+
+      e.preventDefault();
+      navigateTo(targetUrl, { isPopState: false });
+    });
+
+    window.addEventListener("popstate", function () {
+      const targetUrl = new URL(window.location.href);
+      if (getRouteKey(targetUrl.pathname)) {
+        navigateTo(targetUrl, { isPopState: true });
+      }
+    });
   }
 
   /* ========================================================================
      Bootstrap
      ======================================================================== */
   document.addEventListener("DOMContentLoaded", function () {
+    const rawMainEl = document.getElementById("main-content");
+    const initialRawMainHtml = rawMainEl ? rawMainEl.innerHTML : "";
     document.documentElement.lang = currentLang;
     renderChrome();
     applyTranslations();
@@ -2937,6 +3134,6 @@
     initContactForm();
     enhanceMotionPrimitives();
     runPreloaderAndHeroReveal();
-    initNavigationPrefetch();
+    initSpaRouter(initialRawMainHtml);
   });
 })();
