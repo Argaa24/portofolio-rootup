@@ -16,6 +16,17 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  let initialNavDir = "";
+  if (!prefersReducedMotion) {
+    try {
+      initialNavDir = window.sessionStorage.getItem("rootup_nav_dir") || "";
+      if (initialNavDir) {
+        window.sessionStorage.removeItem("rootup_nav_dir");
+        document.documentElement.setAttribute("data-nav-dir", initialNavDir);
+      }
+    } catch (_) {}
+  }
+
   let currentLang = getInitialLang();
   let currentFilter = "all";
   let activeHeroTab = "custom-system";
@@ -2923,6 +2934,81 @@
     document.querySelectorAll(".mobile-bottom-item, .nav-link").forEach(bindPrefetchTarget);
   }
 
+  function initPageTransitions() {
+    if (prefersReducedMotion) return;
+
+    const getRouteIndex = function (pathname) {
+      const p = String(pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+      if (p === "/" || p.endsWith("/index.html")) return 0;
+      if (p.endsWith("/projects") || p.endsWith("/projects.html") || p.endsWith("/project-detail") || p.endsWith("/project-detail.html")) return 1;
+      if (p.endsWith("/services") || p.endsWith("/services.html")) return 2;
+      if (p.endsWith("/about") || p.endsWith("/about.html")) return 3;
+      if (p.endsWith("/contact") || p.endsWith("/contact.html")) return 4;
+      return -1;
+    };
+
+    const supportsCrossDocVT = "onpageswap" in window && window.location.protocol !== "file:";
+
+    if (initialNavDir && !supportsCrossDocVT) {
+      document.documentElement.classList.add("is-page-entering");
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("is-page-entering");
+      }, 320);
+    }
+
+    window.addEventListener("pageshow", function () {
+      document.documentElement.classList.remove("is-page-leaving");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = e.target.closest("a[href]");
+      if (!anchor) return;
+      if (anchor.hasAttribute("download") || anchor.getAttribute("target") === "_blank") return;
+
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || rawHref.indexOf("#") === 0 || rawHref.indexOf("mailto:") === 0 || rawHref.indexOf("tel:") === 0 || rawHref.indexOf("javascript:") === 0) return;
+
+      let targetUrl;
+      try {
+        targetUrl = new URL(rawHref, window.location.href);
+      } catch (_) {
+        return;
+      }
+
+      if (targetUrl.origin !== window.location.origin) return;
+      if (targetUrl.pathname.indexOf("/demos/") !== -1) return;
+      if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) return;
+
+      const fromIdx = getRouteIndex(window.location.pathname);
+      const toIdx = getRouteIndex(targetUrl.pathname);
+      let dir = "fade";
+      if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
+        dir = toIdx > fromIdx ? "forward" : "back";
+      }
+
+      document.documentElement.setAttribute("data-nav-dir", dir);
+      try {
+        window.sessionStorage.setItem("rootup_nav_dir", dir);
+      } catch (_) {}
+
+      if (anchor.classList.contains("mobile-bottom-item")) {
+        document.querySelectorAll(".mobile-bottom-item[aria-current]").forEach(function (item) {
+          item.removeAttribute("aria-current");
+        });
+        anchor.setAttribute("aria-current", "page");
+      }
+
+      if (!supportsCrossDocVT) {
+        e.preventDefault();
+        document.documentElement.classList.add("is-page-leaving");
+        window.setTimeout(function () {
+          window.location.href = targetUrl.href;
+        }, 155);
+      }
+    });
+  }
+
   /* ========================================================================
      Bootstrap
      ======================================================================== */
@@ -2938,5 +3024,6 @@
     enhanceMotionPrimitives();
     runPreloaderAndHeroReveal();
     initNavigationPrefetch();
+    initPageTransitions();
   });
 })();
