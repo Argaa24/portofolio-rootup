@@ -51,11 +51,17 @@ window.ROOTUP_DATA = {
       nav: {
         skip: "Lewati ke konten utama",
         home: "Beranda",
-        services: "Solusi",
-        projects: "Karya",
+        projects: "Demo Live",
+        services: "Layanan & Harga",
         about: "Tim",
         contact: "Kontak",
         cta: "Konsultasi WA",
+        ctaShort: "Chat WA",
+        mobileHome: "Beranda",
+        mobileProjects: "Demo",
+        mobileServices: "Harga",
+        mobileAbout: "Tim",
+        mobileContact: "Kontak",
         menuOpen: "Buka menu navigasi",
         menuClose: "Tutup menu navigasi"
       },
@@ -407,11 +413,17 @@ window.ROOTUP_DATA = {
       nav: {
         skip: "Skip to main content",
         home: "Home",
-        services: "Solutions",
-        projects: "Work",
+        projects: "Live Demos",
+        services: "Services & Pricing",
         about: "Team",
         contact: "Contact",
         cta: "WhatsApp Us",
+        ctaShort: "WhatsApp",
+        mobileHome: "Home",
+        mobileProjects: "Demos",
+        mobileServices: "Pricing",
+        mobileAbout: "Team",
+        mobileContact: "Contact",
         menuOpen: "Open navigation menu",
         menuClose: "Close navigation menu"
       },
@@ -1037,8 +1049,8 @@ window.ROOTUP_DATA = {
           { tier: "Summit", price: "Mulai Rp 150.000", desc: "Per revisi penyesuaian tampilan, alur modul, atau tambah seksi baru." },
           { tier: "Zenith", price: "Mulai Rp 250.000", desc: "Gratis sampai setuju saat pengerjaan; modifikasi fitur baru pasca-rilis menyesuaikan kompleksitas." }
         ],
-        maintTitle: "Maintenance & Perawatan Berkala",
-        maintNote: "Durasi garansi awal & biaya perawatan lanjutan menyesuaikan tingkat kompleksitas proyek klien (mencakup backup data, monitoring server, update keamanan, dan perbaikan kendala).",
+        maintTitle: "Maintenance & Perawatan Berkala (Opsional)",
+        maintNote: "Tidak wajib langganan bulanan. Website dibayar sekali di awal; paket perawatan berkala di bawah ini opsional jika Anda ingin tim kami rutin menangani backup data, monitoring server, update keamanan, dan perbaikan kendala.",
         maintRates: [
           { tier: "Ridge", price: "Mulai Rp 150.000 / bln", desc: "Untuk website profil/katalog ringan (backup & cek performa berkala)." },
           { tier: "Summit", price: "Mulai Rp 300.000 / bln", desc: "Untuk sistem dengan database, dashboard admin, & transaksi aktif." },
@@ -1046,6 +1058,7 @@ window.ROOTUP_DATA = {
         ],
         paymentTitle: "Skema Pembayaran & Domain",
         paymentPoints: [
+          "Bayar sekali jadi di awal tanpa biaya sewa aplikasi bulanan (perpanjangan tahunan hanya domain & hosting atas nama usaha Anda).",
           "Pembayaran bertahap: DP 50% setelah rancangan disetujui, pelunasan 50% setelah sistem diuji coba dan siap tayang.",
           "Domain dipilih sesuai kebutuhan klien (.com, .id, .co.id, atau .my.id) dan didaftarkan atas nama usaha Anda.",
           "Tersedia opsi Surat Penawaran Resmi (PDF) untuk kebutuhan persetujuan manajemen atau atasan."
@@ -1061,8 +1074,8 @@ window.ROOTUP_DATA = {
           { tier: "Summit", price: "From IDR 150,000", desc: "Per UI/module workflow update or added section." },
           { tier: "Zenith", price: "From IDR 250,000", desc: "Free until sign-off during build; post-launch new features scoped by complexity." }
         ],
-        maintTitle: "Ongoing Maintenance & Care",
-        maintNote: "Warranty duration and optional ongoing maintenance scale with project complexity (backups, uptime monitoring, security updates, troubleshooting).",
+        maintTitle: "Ongoing Maintenance & Care (Optional)",
+        maintNote: "No mandatory monthly subscription. Website builds are a one-time fee; the optional care plans below are only if you want us handling backups, uptime monitoring, security updates, and routine fixes.",
         maintRates: [
           { tier: "Ridge", price: "From IDR 150,000 / mo", desc: "For lightweight company profiles & static catalogs." },
           { tier: "Summit", price: "From IDR 300,000 / mo", desc: "For database-backed systems, admin dashboards & active orders." },
@@ -1070,6 +1083,7 @@ window.ROOTUP_DATA = {
         ],
         paymentTitle: "Payment Milestones & Domain",
         paymentPoints: [
+          "One-time build fee with zero mandatory monthly software subscription (annual renewal only covers your domain & hosting under your business name).",
           "Staged payment: 50% deposit upon scope approval, 50% balance after testing and launch sign-off.",
           "Domains are chosen per client needs (.com, .id, .co.id, or .my.id) and registered under your business name.",
           "Official PDF proposal letters are available for management approval."
