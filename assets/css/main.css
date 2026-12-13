@@ -560,39 +560,19 @@ ul, ol {
 }
 
 /* ==========================================================================
-   Instant Soft-SPA Directional Page Transitions (GPU-only transform + opacity)
+   Lightweight 60fps SPA Page Transition (Opacity-only, zero giant GPU layer)
    ========================================================================== */
-@keyframes spa-in-fade {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes spa-in-soft {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
 }
 
-@keyframes spa-in-right {
-  from { opacity: 0; transform: translate3d(26px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-@keyframes spa-in-left {
-  from { opacity: 0; transform: translate3d(-26px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-#main-content.spa-enter-fade {
-  animation: 220ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-fade;
-}
-
-#main-content.spa-enter-forward {
-  animation: 240ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-right;
-}
-
-#main-content.spa-enter-back {
-  animation: 240ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-left;
+#main-content.spa-enter {
+  animation: 140ms ease-out both spa-in-soft;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #main-content.spa-enter-fade,
-  #main-content.spa-enter-forward,
-  #main-content.spa-enter-back {
+  #main-content.spa-enter {
     animation: none !important;
   }
 }
@@ -4098,10 +4078,16 @@ body.drawer-open .site-header {
     color: var(--accent);
   }
 
+  @keyframes tab-pill-pop {
+    from { transform: scale(0.86); }
+    to   { transform: scale(1); }
+  }
+
   .mobile-bottom-item[aria-current="page"] .mobile-bottom-icon {
     background: var(--accent);
     color: var(--ink-on-dark);
     box-shadow: 0 4px 12px rgba(46, 74, 62, 0.28);
+    animation: 180ms cubic-bezier(0.22, 1, 0.36, 1) tab-pill-pop;
   }
 
   .mobile-bottom-item[aria-current="page"] .mobile-bottom-label {
