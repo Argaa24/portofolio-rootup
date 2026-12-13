@@ -559,127 +559,45 @@ ul, ol {
   display: contents;
 }
 
-@view-transition {
-  navigation: auto;
-}
-
-@keyframes vt-fade-out-up {
-  from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to   { opacity: 0; transform: translate3d(0, -10px, 0); }
-}
-
-@keyframes vt-fade-in-up {
-  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+/* ==========================================================================
+   Instant Soft-SPA Directional Page Transitions (GPU-only transform + opacity)
+   ========================================================================== */
+@keyframes spa-in-fade {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes vt-slide-out-left {
-  from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to   { opacity: 0; transform: translate3d(-24px, 0, 0); }
-}
-
-@keyframes vt-slide-in-right {
-  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+@keyframes spa-in-right {
+  from { opacity: 0; transform: translate3d(26px, 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes vt-slide-out-right {
-  from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to   { opacity: 0; transform: translate3d(24px, 0, 0); }
-}
-
-@keyframes vt-slide-in-left {
-  from { opacity: 0; transform: translate3d(-28px, 0, 0); }
+@keyframes spa-in-left {
+  from { opacity: 0; transform: translate3d(-26px, 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-::view-transition-group(site-header),
-::view-transition-group(mobile-bottom-nav) {
-  z-index: 120;
-  animation-duration: 240ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+#main-content.spa-enter-fade {
+  animation: 220ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-fade;
 }
 
-::view-transition-old(site-header),
-::view-transition-new(site-header),
-::view-transition-old(mobile-bottom-nav),
-::view-transition-new(mobile-bottom-nav) {
-  animation: none;
-  mix-blend-mode: normal;
+#main-content.spa-enter-forward {
+  animation: 240ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-right;
 }
 
-::view-transition-old(root) {
-  animation: 210ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out-up;
-}
-
-::view-transition-new(root) {
-  animation: 300ms cubic-bezier(0.16, 1, 0.3, 1) both vt-fade-in-up;
-}
-
-html[data-nav-dir="forward"]::view-transition-old(root) {
-  animation: 200ms cubic-bezier(0.4, 0, 1, 1) both vt-slide-out-left;
-}
-
-html[data-nav-dir="forward"]::view-transition-new(root) {
-  animation: 290ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-in-right;
-}
-
-html[data-nav-dir="back"]::view-transition-old(root) {
-  animation: 200ms cubic-bezier(0.4, 0, 1, 1) both vt-slide-out-right;
-}
-
-html[data-nav-dir="back"]::view-transition-new(root) {
-  animation: 290ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-in-left;
-}
-
-/* Smooth Fallback Page Transitions (for browsers without cross-document View Transitions) */
-#main-content {
-  transition: opacity 170ms cubic-bezier(0.4, 0, 1, 1), transform 170ms cubic-bezier(0.4, 0, 1, 1);
-}
-
-html.is-page-leaving #main-content {
-  opacity: 0;
-  transform: translate3d(0, -10px, 0);
-  pointer-events: none;
-}
-
-html.is-page-leaving[data-nav-dir="forward"] #main-content {
-  transform: translate3d(-20px, 0, 0);
-}
-
-html.is-page-leaving[data-nav-dir="back"] #main-content {
-  transform: translate3d(20px, 0, 0);
-}
-
-html.is-page-entering #main-content {
-  animation: 280ms cubic-bezier(0.16, 1, 0.3, 1) both vt-fade-in-up;
-}
-
-html.is-page-entering[data-nav-dir="forward"] #main-content {
-  animation: 280ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-in-right;
-}
-
-html.is-page-entering[data-nav-dir="back"] #main-content {
-  animation: 280ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-in-left;
+#main-content.spa-enter-back {
+  animation: 240ms cubic-bezier(0.16, 1, 0.3, 1) both spa-in-left;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  html[data-nav-dir]::view-transition-old(root),
-  html[data-nav-dir]::view-transition-new(root),
-  html.is-page-entering #main-content {
+  #main-content.spa-enter-fade,
+  #main-content.spa-enter-forward,
+  #main-content.spa-enter-back {
     animation: none !important;
-  }
-  #main-content {
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
   }
 }
 
 .site-header {
-  view-transition-name: site-header;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -4105,7 +4023,6 @@ body.drawer-open .site-header {
 
   .mobile-bottom-nav {
     display: block;
-    view-transition-name: mobile-bottom-nav;
     position: fixed;
     left: 50%;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
