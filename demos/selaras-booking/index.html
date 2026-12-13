@@ -3,38 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Veralis Booking &amp; Antrean | Live Demo Sistem Custom UMKM</title>
-  <meta name="description" content="Demo interaktif sistem custom booking jadwal online, antrean live, dan panel resepsionis untuk klinik, salon, barbershop, atau bengkel buatan RootUp.dev.">
-  <meta name="theme-color" content="#17213A">
+  <title>Soraia Villa &amp; Suites | Live Demo Reservasi Villa &amp; Hotel Edisi Zenith</title>
+  <meta name="description" content="Demo interaktif sistem reservasi villa, hotel, dan resort dengan galeri foto kamar, daftar fasilitas, pembayaran QRIS/Tunai WA, reschedule mandiri, dan dashboard resepsionis buatan RootUp.dev.">
+  <meta name="theme-color" content="#1E3A2F">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F6F8FC;
+      --bg: #F6F4EF;
       --surface: #FFFFFF;
-      --soft: #EEF2FA;
-      --ink: #17213A;
-      --muted: #586580;
-      --indigo: #2F49C8;
-      --indigo-hover: #243AA6;
-      --indigo-soft: #E8EEFD;
-      --ok: #0F766E;
-      --ok-soft: #E0F5F2;
+      --soft: #ECE8DF;
+      --ink: #1C1B19;
+      --muted: #524E47;
+      --pine: #1E3A2F;
+      --pine-hover: #152A22;
+      --pine-soft: #E5EFEA;
+      --brass: #9A6B3F;
+      --brass-soft: #F6ECE1;
       --warn: #B45309;
       --warn-soft: #FEF3C7;
-      --border: rgba(23, 33, 58, 0.11);
-      --border-strong: rgba(23, 33, 58, 0.24);
-      --font-sans: 'Outfit', -apple-system, sans-serif;
-      --font-ui: 'Inter', -apple-system, sans-serif;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --border: rgba(28, 27, 25, 0.12);
+      --border-strong: rgba(28, 27, 25, 0.24);
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: var(--font-ui);
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
@@ -43,14 +45,14 @@
     a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
     button:not(:disabled), a[href], select { cursor: pointer; }
-    button:disabled { cursor: not-allowed; opacity: 0.45; }
-    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+    button:disabled { cursor: not-allowed; opacity: 0.48; }
+    :focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
     .tabular { font-variant-numeric: tabular-nums; }
     [hidden] { display: none !important; }
 
     .demo-ribbon {
-      background: #101729;
-      color: #F6F8FC;
+      background: #141A17;
+      color: #F6F4EF;
       padding: 0.55rem 1.25rem;
       font-size: 0.8rem;
       display: flex;
@@ -59,7 +61,7 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
-    .demo-ribbon a { color: #9BB2FA; font-weight: 600; }
+    .demo-ribbon a { color: #86EFAC; font-weight: 600; }
     .demo-ribbon a:hover { text-decoration: underline; }
     .demo-ribbon-links { display: flex; gap: 1rem; flex-wrap: wrap; }
 
@@ -77,34 +79,34 @@
       top: 0;
       z-index: 40;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.25rem;
+      padding: 0.8rem 1.25rem;
     }
     .header-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
     }
     .brand { display: flex; align-items: center; gap: 0.7rem; }
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: var(--indigo);
-      color: #FFFFFF;
+      background: var(--pine);
+      color: #F6F4EF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-sans);
-      font-weight: 800;
-      font-size: 0.95rem;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
     }
-    .brand-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.05rem; margin: 0; line-height: 1.15; }
+    .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; margin: 0; line-height: 1.15; }
     .brand-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
 
     .mode-switch {
@@ -113,256 +115,551 @@
       padding: 4px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      gap: 2px;
     }
     .mode-btn {
-      min-height: 44px;
-      padding: 0.45rem 0.95rem;
+      min-height: 42px;
+      padding: 0.4rem 0.95rem;
       border: none;
       border-radius: 999px;
       background: transparent;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--muted);
+      white-space: nowrap;
     }
     .mode-btn[aria-pressed="true"] {
-      background: var(--indigo);
+      background: var(--pine);
       color: #FFFFFF;
     }
 
-    .live-queue-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      background: var(--ok-soft);
-      color: var(--ok);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
+    .header-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .branch-select {
+      min-height: 40px;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
       font-weight: 600;
+    }
+    .live-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      white-space: nowrap;
     }
 
     .shell {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 3.5rem;
     }
 
-    /* Booking View */
     .booking-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
       gap: 1.5rem;
       align-items: start;
     }
     .booking-layout > * { min-width: 0; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1.5rem;
-      box-shadow: 0 6px 24px rgba(23, 33, 58, 0.04);
-      max-width: 100%;
+      box-shadow: 0 4px 20px rgba(28, 27, 25, 0.04);
     }
+
     .step-title {
-      font-family: var(--font-sans);
-      font-size: 1.08rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
       font-weight: 700;
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.9rem;
       display: flex;
       align-items: center;
       gap: 0.55rem;
     }
     .step-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--indigo-soft);
-      color: var(--indigo);
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--pine-soft);
+      color: var(--pine);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .service-grid {
+    /* Villa / Room Cards with Photo & Facilities */
+    .room-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      gap: 1rem;
+      margin-bottom: 1.65rem;
     }
-    .srv-card {
-      padding: 0.95rem;
-      border-radius: 12px;
+    .room-card {
+      padding: 0;
+      border-radius: 14px;
       border: 1.5px solid var(--border);
-      background: var(--bg);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      transition: border-color 160ms, background 160ms;
-    }
-    .srv-card[aria-pressed="true"] {
-      border-color: var(--indigo);
-      background: var(--indigo-soft);
-    }
-    .srv-name { font-weight: 700; font-size: 0.9rem; }
-    .srv-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; }
-
-    .slot-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.55rem;
-      margin-bottom: 1.5rem;
-    }
-    .slot-btn {
-      min-height: 44px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
       background: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
+      text-align: left;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 0.35rem;
+      transition: border-color 180ms, box-shadow 180ms, transform 180ms;
     }
-    .slot-btn span { font-size: 0.62rem; font-family: var(--font-ui); color: var(--muted); }
-    .slot-btn[aria-pressed="true"] {
-      background: var(--indigo);
-      border-color: var(--indigo);
-      color: #FFFFFF;
+    .room-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
-    .slot-btn[aria-pressed="true"] span { color: #DCE4FD; }
-    .slot-btn.is-booked {
+    .room-card[aria-pressed="true"] {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 2px rgba(30, 58, 47, 0.16), 0 10px 24px rgba(30, 58, 47, 0.1);
+    }
+    .room-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
       background: var(--soft);
-      border-style: dashed;
+      overflow: hidden;
+    }
+    .room-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .room-tag {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(20, 26, 23, 0.82);
+      color: #F6F4EF;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .room-avail {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(246, 244, 239, 0.94);
+      color: var(--pine);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .room-avail.is-low { background: var(--warn-soft); color: var(--warn); }
+    .room-body {
+      padding: 0.95rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+    .room-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .room-name {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .room-spec {
+      font-size: 0.76rem;
       color: var(--muted);
+    }
+    .fac-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.15rem 0;
+    }
+    .fac-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .room-card[aria-pressed="true"] .fac-chip {
+      background: var(--pine-soft);
+      border-color: rgba(30, 58, 47, 0.22);
+      color: var(--pine);
+    }
+    .room-foot {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .room-price {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--pine);
+    }
+    .room-price small { font-family: var(--font-sans); font-weight: 500; font-size: 0.72rem; color: var(--muted); }
+    .room-pick-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .room-card[aria-pressed="true"] .room-pick-badge {
+      color: var(--pine);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
     }
-    .field { display: flex; flex-direction: column; gap: 0.38rem; }
-    .field label { font-size: 0.82rem; font-weight: 600; }
+    .form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field { display: flex; flex-direction: column; gap: 0.32rem; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
     .field input, .field select {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       min-height: 44px;
-      padding: 0.55rem 0.85rem;
+      padding: 0.5rem 0.8rem;
       border-radius: 10px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg);
       font-size: 16px;
     }
 
-    .form-err {
-      padding: 0.75rem 0.9rem;
-      border-radius: 10px;
-      background: #FEF2F2;
-      border: 1px solid #DC2626;
-      color: #991B1B;
-      font-size: 0.82rem;
-      font-weight: 600;
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
     }
+    .slot-btn {
+      min-height: 46px;
+      padding: 0.45rem 0.4rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-btn small { font-family: var(--font-sans); font-size: 0.66rem; color: var(--muted); font-weight: 500; }
+    .slot-btn[aria-pressed="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+    .slot-btn[aria-pressed="true"] small { color: #D1FAE5; }
+
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    .addon-btn {
+      min-height: 52px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .addon-btn strong { font-size: 0.84rem; display: block; }
+    .addon-btn span { font-size: 0.72rem; color: var(--muted); }
+    .addon-btn .addon-price { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--pine); white-space: nowrap; }
+    .addon-btn[aria-pressed="true"] {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+
     .pay-step-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.75rem;
-      margin-top: 0.25rem;
     }
     .pay-step-card {
-      min-height: 76px;
-      padding: 0.9rem 1rem;
+      min-height: 70px;
+      padding: 0.85rem 1rem;
       border-radius: 12px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg);
       text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 0.22rem;
-      transition: border-color 160ms, background 160ms;
+      gap: 0.2rem;
     }
-    .pay-step-card strong { font-size: 0.92rem; color: var(--ink); }
+    .pay-step-card strong { font-size: 0.9rem; color: var(--ink); }
     .pay-step-card span { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
     .pay-step-card[aria-pressed="true"] {
-      border-color: var(--indigo);
-      background: var(--indigo-soft);
+      border-color: var(--pine);
+      background: var(--pine-soft);
     }
-    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] {
-      border-color: var(--ok);
-      background: var(--ok-soft);
-    }
-    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] strong { color: #0D4B46; }
+    .pay-step-card[aria-pressed="true"] strong { color: var(--pine); }
 
+    /* Sticky Summary Panel */
     .summary-card {
       position: sticky;
-      top: 86px;
-      background: var(--ink);
-      color: #F6F8FC;
+      top: 84px;
+      background: #172721;
+      color: #F6F4EF;
       border-radius: 16px;
-      padding: 1.5rem;
+      padding: 1.45rem;
       display: grid;
-      gap: 1rem;
+      gap: 0.95rem;
     }
-    .summary-card h2 { font-family: var(--font-sans); font-size: 1.2rem; margin: 0; }
-    .sum-list { display: grid; gap: 0.6rem; font-size: 0.86rem; color: #C1CBE0; }
-    .sum-row { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 0.5rem; }
+    .summary-card h2 { font-family: var(--font-serif); font-size: 1.2rem; margin: 0; }
+    .sum-preview {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sum-preview img {
+      width: 68px;
+      height: 50px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .sum-list { display: grid; gap: 0.55rem; font-size: 0.84rem; color: #D5E2DC; }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 0.45rem;
+    }
     .sum-row strong { color: #FFFFFF; text-align: right; }
-
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #86EFAC;
+    }
+    .pay-hint {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2EBE7;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .form-err {
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
     .btn-primary {
       width: 100%;
       min-height: 48px;
       border: none;
       border-radius: 10px;
-      background: var(--indigo);
+      background: #D4A853;
+      color: #16221C;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+    }
+    .btn-primary:hover:not(:disabled) { background: #E3B965; }
+    .btn-primary.is-wa { background: #22C55E; color: #0B2214; }
+
+    .ticket-ok {
+      padding: 0.95rem;
+      border-radius: 12px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid var(--pine);
+      font-size: 0.82rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .btn-wa {
+      min-height: 44px;
+      border-radius: 8px;
+      background: var(--pine);
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
     }
-    .btn-primary:hover:not(:disabled) { background: var(--indigo-hover); }
-    .btn-primary.is-wa { background: var(--ok); }
-    .btn-primary.is-wa:hover:not(:disabled) { background: #0B5D56; }
 
-    .pay-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
-    .pay-opt {
-      padding: 0.65rem 0.7rem;
-      border-radius: 10px;
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
-      color: #F6F8FC;
-      text-align: left;
+    /* Portal & Admin Dashboard */
+    .member-card {
+      background: #172721;
+      color: #F6F4EF;
+      border-radius: 16px;
+      padding: 1.4rem;
       display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      transition: border-color 160ms, background 160ms;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
     }
-    .pay-opt strong { font-size: 0.85rem; }
-    .pay-opt span { font-size: 0.71rem; color: #B8C4DC; line-height: 1.3; }
-    .pay-opt[aria-pressed="true"] { border-color: #9BB2FA; background: rgba(47, 73, 200, 0.32); }
-    .pay-opt[data-pay="Tunai"][aria-pressed="true"] { border-color: #5EEAD4; background: rgba(15, 118, 110, 0.34); }
-    .pay-hint {
-      font-size: 0.77rem;
-      line-height: 1.45;
-      padding: 0.6rem 0.75rem;
+    .portal-grid, .perf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+    .kpi span { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+    .kpi strong { display: block; font-family: var(--font-serif); font-size: 1.5rem; margin-top: 0.2rem; }
+
+    .admin-new-banner {
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      background: var(--pine-soft);
+      border: 1px solid var(--pine);
+      color: var(--pine);
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .queue-list { display: grid; gap: 0.85rem; }
+    .q-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .q-item.is-new { background: #ECFDF5; border-color: var(--pine); }
+    .q-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.26rem 0.6rem;
+      border-radius: 6px;
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+    }
+    .st-wait { background: var(--warn-soft); color: var(--warn); }
+    .st-active { background: var(--brass-soft); color: var(--brass); }
+    .st-done { background: var(--pine-soft); color: var(--pine); }
+    .badge-qris {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .status-select {
+      min-height: 42px;
+      padding: 0.35rem 0.7rem;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.07);
-      color: #D7E0F2;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
     }
+    .btn-sm {
+      min-height: 42px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-sm.is-accent { background: var(--pine); border-color: var(--pine); color: #FFFFFF; }
+    .btn-sm.is-brass { background: var(--brass); border-color: var(--brass); color: #FFFFFF; }
+
+    .bar-row { display: grid; gap: 0.3rem; font-size: 0.82rem; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--pine); }
 
     /* QRIS Modal */
     .qris-backdrop {
       position: fixed;
       inset: 0;
       z-index: 140;
-      background: rgba(16, 23, 41, 0.72);
+      background: rgba(20, 26, 23, 0.74);
       display: grid;
       place-items: center;
       padding: 1rem;
@@ -381,409 +678,225 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.15rem;
+      padding: 1.1rem;
       display: grid;
       justify-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
-    .qris-svg { width: 176px; height: 176px; background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
-    .qris-amount { font-family: var(--font-sans); font-size: 1.6rem; font-weight: 800; color: var(--ink); }
-    .admin-new-banner {
-      padding: 1rem 1.2rem;
-      border-radius: 14px;
-      background: var(--ok-soft);
-      border: 1px solid var(--ok);
-      color: #0D4B46;
-      font-weight: 600;
-      font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-    .q-item.is-new { background: #ECFDF5; border-color: var(--ok); }
-    .badge-qris {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: 999px;
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-    .badge-new {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 700;
-      padding: 0.14rem 0.42rem;
-      border-radius: 4px;
-      background: var(--indigo);
-      color: #FFFFFF;
-    }
+    .qris-svg { width: 170px; height: 170px; background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .qris-amount { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700; color: var(--ink); }
 
-    .ticket-ok {
-      padding: 1rem;
-      border-radius: 12px;
-      background: var(--ok-soft);
-      color: #0D4B46;
-      border: 1px solid var(--ok);
-      font-size: 0.85rem;
-      display: grid;
-      gap: 0.55rem;
-    }
-    .btn-wa {
-      min-height: 42px;
-      border-radius: 8px;
-      background: var(--ok);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.5rem 0.9rem;
-    }
-
-    /* Admin Receptionist Panel */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.35rem;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem;
-    }
-    .kpi span { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
-    .kpi strong { display: block; font-family: var(--font-sans); font-size: 1.65rem; margin-top: 0.25rem; }
-
-    .queue-list { display: grid; gap: 0.8rem; }
-    .q-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .q-code {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 8px;
-      background: var(--indigo-soft);
-      color: var(--indigo);
-    }
-    .status-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-    }
-    .st-wait { background: var(--warn-soft); color: var(--warn); }
-    .st-active { background: var(--indigo-soft); color: var(--indigo); }
-    .st-done { background: var(--ok-soft); color: var(--ok); }
-    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-    .status-select {
-      min-height: 44px;
-      padding: 0.35rem 0.7rem;
-      border-radius: 8px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .btn-sm {
-      min-height: 44px;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-    .btn-sm.is-accent { background: var(--indigo); border-color: var(--indigo); color: #FFFFFF; }
-    .btn-sm.is-ok { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
-
-    @media (max-width: 960px) {
-      .booking-layout { grid-template-columns: 1fr; }
-      .form-err {
-      padding: 0.75rem 0.9rem;
-      border-radius: 10px;
-      background: #FEF2F2;
-      border: 1px solid #DC2626;
-      color: #991B1B;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .pay-step-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.25rem;
-    }
-    .pay-step-card {
-      min-height: 76px;
-      padding: 0.9rem 1rem;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-      transition: border-color 160ms, background 160ms;
-    }
-    .pay-step-card strong { font-size: 0.92rem; color: var(--ink); }
-    .pay-step-card span { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
-    .pay-step-card[aria-pressed="true"] {
-      border-color: var(--indigo);
-      background: var(--indigo-soft);
-    }
-    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] {
-      border-color: var(--ok);
-      background: var(--ok-soft);
-    }
-    .pay-step-card[data-pay="Tunai"][aria-pressed="true"] strong { color: #0D4B46; }
-
-    .branch-select {
-      min-height: 40px;
-      padding: 0.3rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .portal-grid, .perf-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.25rem;
-    }
-    .member-card {
-      background: var(--ink);
-      color: #F8FAFC;
-      border-radius: 14px;
-      padding: 1.35rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .bar-row { display: grid; gap: 0.3rem; font-size: 0.82rem; }
-    .bar-track { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--indigo); }
-
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       .booking-layout, .portal-grid, .perf-grid { grid-template-columns: 1fr; }
       .summary-card { position: static; }
       .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 600px) {
-      .service-grid, .form-grid, .kpi-row, .pay-step-grid { grid-template-columns: 1fr; }
-      .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 680px) {
+      .room-grid, .form-grid, .form-grid.cols-2, .addon-grid, .pay-step-grid, .kpi-row { grid-template-columns: 1fr; }
+      .slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .card, .summary-card { padding: 1.15rem; }
       .shell { padding: 1rem 0.85rem 3rem; }
       .mode-switch { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mode-btn { padding: 0.4rem 0.35rem; font-size: 0.76rem; }
     }
   </style>
 </head>
 <body>
   <div class="demo-ribbon">
-    <span><strong>Live Demo · Edisi Zenith</strong> · Booking Multi-Cabang, Reschedule Mandiri, Reminder WA &amp; Performa Staf oleh RootUp.dev</span>
+    <span><strong>Live Demo · Edisi Zenith</strong> · Sistem Reservasi Villa, Hotel &amp; Resort Multi-Cabang oleh RootUp.dev</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html">← Kembali ke Portofolio</a>
-      <a href="../../contact.html?service=custom-system">Ingin Sistem Custom Seperti Ini?</a>
+      <a href="../../contact.html?service=custom-system">Ingin Sistem Reservasi Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
-    <strong>Edisi Zenith Lengkap:</strong> Coba pilih <strong>Cabang</strong>, uji <strong>Reschedule Mandiri &amp; Paket Sesi</strong> di tab Portal Pelanggan, serta lihat <strong>Laporan Performa Staf &amp; Auto-Reminder WA</strong> di Dashboard Admin.
+    <strong>Edisi Zenith Lengkap:</strong> Pilih <strong>Tipe Villa / Kamar</strong> lengkap dengan foto &amp; fasilitas, atur durasi inap + add-on, bayar <strong>QRIS / Tunai WA</strong>, uji <strong>Reschedule Mandiri</strong>, dan kelola okupansi di <strong>Dashboard Admin</strong>.
   </div>
 
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">VR</div>
+        <div class="brand-mark" aria-hidden="true">SR</div>
         <div>
-          <h1 class="brand-title">Veralis Booking System</h1>
-          <div class="brand-sub" id="branch-sub-txt">Cabang Purwokerto Kota · Auto-Reminder WA H-1 Aktif</div>
+          <h1 class="brand-title">Soraia Villa &amp; Suites</h1>
+          <div class="brand-sub" id="branch-sub-txt">Cabang Baturraden Hills · Auto-Reminder WA H-1 Aktif</div>
         </div>
       </div>
 
-      <div class="mode-switch" role="group" aria-label="Pilih mode sistem">
-        <button type="button" class="mode-btn" id="btn-mode-guest" aria-pressed="true">Booking</button>
+      <div class="mode-switch" role="group" aria-label="Pilih mode tampilan">
+        <button type="button" class="mode-btn" id="btn-mode-guest" aria-pressed="true">Reservasi</button>
         <button type="button" class="mode-btn" id="btn-mode-portal" aria-pressed="false">Portal &amp; Reschedule</button>
         <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Dashboard Admin</button>
       </div>
 
-      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-        <select class="branch-select" id="branch-select" aria-label="Pilih cabang klinik">
-          <option value="Cabang Purwokerto Kota">Cabang Purwokerto Kota</option>
-          <option value="Cabang Purwokerto Timur">Cabang Purwokerto Timur</option>
+      <div class="header-right">
+        <select class="branch-select" id="branch-select" aria-label="Pilih lokasi properti">
+          <option value="Cabang Baturraden Hills">Cabang Baturraden Hills</option>
+          <option value="Cabang Purwokerto City">Cabang Purwokerto City</option>
         </select>
-        <span class="live-queue-pill" id="live-queue-pill">Antrean Aktif: #VRL-012</span>
+        <span class="live-pill" id="live-occ-pill">Okupansi: 3 Reservasi Aktif</span>
       </div>
     </div>
   </header>
 
   <main class="shell">
-    <!-- MODE 1: CUSTOMER BOOKING -->
-    <section id="view-guest" class="booking-layout" aria-label="Formulir booking pelanggan">
+    <!-- TAB 1: RESERVASI VILLA & KAMAR -->
+    <section id="view-guest" class="booking-layout" aria-label="Formulir reservasi villa dan hotel">
       <div class="card">
-        <h2 class="step-title"><span class="step-badge">1</span> Pilih Layanan &amp; Praktisi</h2>
-        <div class="service-grid" id="service-grid"></div>
+        <h2 class="step-title"><span class="step-badge">1</span> Pilih Tipe Villa / Kamar &amp; Fasilitas</h2>
+        <div class="room-grid" id="room-grid"></div>
 
-        <div class="form-grid" style="margin-bottom:1.5rem;">
+        <h2 class="step-title"><span class="step-badge">2</span> Tanggal Menginap &amp; Perkiraan Jam Check-in</h2>
+        <div class="form-grid">
           <div class="field">
-            <label for="f-staff">Pilih Praktisi / Petugas</label>
-            <select id="f-staff">
-              <option value="drg. Rania Putri (Ruang 1)">drg. Rania Putri (Ruang 1)</option>
-              <option value="drg. Bagas Mahendra (Ruang 2)">drg. Bagas Mahendra (Ruang 2)</option>
-              <option value="Siapa saja yang tersedia lebih cepat">Siapa saja yang tersedia lebih cepat</option>
+            <label for="f-date">Tanggal Check-in</label>
+            <input type="date" id="f-date">
+          </div>
+          <div class="field">
+            <label for="f-nights">Durasi Menginap</label>
+            <select id="f-nights">
+              <option value="1">1 Malam</option>
+              <option value="2" selected>2 Malam</option>
+              <option value="3">3 Malam</option>
+              <option value="4">4 Malam</option>
+              <option value="5">5 Malam</option>
             </select>
           </div>
           <div class="field">
-            <label for="f-date">Tanggal Kunjungan</label>
-            <input type="date" id="f-date">
+            <label for="f-guests">Jumlah Tamu</label>
+            <select id="f-guests">
+              <option value="2 Tamu">2 Tamu</option>
+              <option value="3 Tamu">3 Tamu</option>
+              <option value="4 Tamu">4 Tamu</option>
+              <option value="6 Tamu">6 Tamu (Keluarga)</option>
+            </select>
           </div>
         </div>
 
-        <h2 class="step-title"><span class="step-badge">2</span> Pilih Jam Tersedia (Anti-Bentrok)</h2>
-        <div class="slot-grid" id="slot-grid"></div>
+        <div class="slot-grid" id="slot-grid" role="group" aria-label="Pilih jam check-in"></div>
 
-        <h2 class="step-title"><span class="step-badge">3</span> Data Pelanggan</h2>
-        <form id="booking-form" class="form-grid" style="margin-bottom:1.5rem;">
+        <h2 class="step-title"><span class="step-badge">3</span> Tambahan Fasilitas &amp; Layanan (Opsional)</h2>
+        <div class="addon-grid" id="addon-grid"></div>
+
+        <h2 class="step-title"><span class="step-badge">4</span> Data Tamu &amp; Metode Pembayaran</h2>
+        <form id="booking-form" class="form-grid cols-2" style="margin-bottom:1.15rem;">
           <div class="field">
-            <label for="f-name">Nama Lengkap</label>
+            <label for="f-name">Nama Lengkap Tamu</label>
             <input type="text" id="f-name" required placeholder="Contoh: Dimas Saputra">
           </div>
           <div class="field">
-            <label for="f-phone">Nomor WhatsApp (untuk pengingat)</label>
+            <label for="f-phone">Nomor WhatsApp (e-Voucher &amp; Pengingat)</label>
             <input type="tel" id="f-phone" required placeholder="0812xxxxxxxx">
           </div>
         </form>
 
-        <h2 class="step-title"><span class="step-badge">4</span> Pilih Metode Pembayaran</h2>
-        <div class="pay-step-grid" role="group" aria-label="Pilih metode pembayaran utama">
+        <div class="pay-step-grid" role="group" aria-label="Pilih metode pembayaran">
           <button type="button" class="pay-step-card" data-pay="QRIS" aria-pressed="true">
-            <strong>Bayar via QRIS</strong>
-            <span>Scan kode QRIS, slot langsung terkunci dan masuk Dashboard Admin.</span>
+            <strong>Bayar via QRIS (Instan)</strong>
+            <span>Unit langsung terkunci, e-voucher terbit, dan otomatis masuk Dashboard Admin.</span>
           </button>
           <button type="button" class="pay-step-card" data-pay="Tunai" aria-pressed="false">
-            <strong>Bayar Tunai di Lokasi</strong>
-            <span>Langsung diarahkan ke WhatsApp Admin untuk konfirmasi jadwal booking.</span>
+            <strong>Bayar Tunai di Resepsionis</strong>
+            <span>Langsung mengarah ke WhatsApp Admin untuk konfirmasi ketersediaan unit.</span>
           </button>
         </div>
       </div>
 
       <aside class="summary-card" aria-label="Ringkasan reservasi">
-        <h2>Ringkasan &amp; Pembayaran</h2>
-        <div class="sum-list tabular">
-          <div class="sum-row"><span>Paket Layanan</span><strong id="sum-srv">Pilih layanan dulu</strong></div>
-          <div class="sum-row"><span>Durasi</span><strong id="sum-dur">-</strong></div>
-          <div class="sum-row"><span>Praktisi</span><strong id="sum-staff">-</strong></div>
-          <div class="sum-row"><span>Jadwal</span><strong id="sum-slot">Pilih jam dulu</strong></div>
-          <div class="sum-row"><span>Total Biaya</span><strong id="sum-price">Rp 0</strong></div>
+        <h2>Ringkasan Menginap</h2>
+
+        <div class="sum-preview" id="sum-preview" hidden>
+          <img id="sum-img" src="" alt="" width="68" height="50">
+          <div style="min-width:0;">
+            <strong id="sum-room-title" style="display:block;font-size:0.9rem;color:#FFFFFF;">-</strong>
+            <span id="sum-room-meta" style="font-size:0.74rem;color:#B8CCC2;">-</span>
+          </div>
         </div>
 
-        <div style="display:grid;gap:0.45rem;">
-          <span style="font-size:0.8rem;font-weight:600;color:#D7E0F2;">Metode Pembayaran</span>
-          <div class="pay-options" role="group" aria-label="Pilih metode pembayaran">
-            <button type="button" class="pay-opt" data-pay="QRIS" aria-pressed="true">
-              <strong>QRIS</strong>
-              <span>Langsung ke Dashboard Admin</span>
-            </button>
-            <button type="button" class="pay-opt" data-pay="Tunai" aria-pressed="false">
-              <strong>Tunai</strong>
-              <span>Konfirmasi via WhatsApp</span>
-            </button>
-          </div>
-          <div class="pay-hint" id="pay-hint">
-            Bayar <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).
-          </div>
+        <div class="sum-list tabular">
+          <div class="sum-row"><span>Tipe Unit</span><strong id="sum-srv">Pilih villa/kamar dulu</strong></div>
+          <div class="sum-row"><span>Check-in</span><strong id="sum-date">-</strong></div>
+          <div class="sum-row"><span>Durasi &amp; Tamu</span><strong id="sum-stay">2 Malam · 2 Tamu</strong></div>
+          <div class="sum-row"><span>Sewa Unit</span><strong id="sum-base">Rp 0</strong></div>
+          <div class="sum-row"><span>Add-on Fasilitas</span><strong id="sum-addon">Rp 0</strong></div>
+        </div>
+
+        <div class="sum-total tabular">
+          <span>Total Pembayaran</span>
+          <span id="sum-price">Rp 0</span>
+        </div>
+
+        <div class="pay-hint" id="pay-hint">
+          Bayar <strong>QRIS</strong> langsung mengunci unit, mengurangi sisa kamar, dan masuk ke <strong>Dashboard Admin</strong> tanpa perlu chat WhatsApp.
         </div>
 
         <div class="form-err" id="booking-err" hidden role="alert"></div>
 
-        <button type="button" class="btn-primary" id="btn-confirm" disabled>Pilih Layanan &amp; Jam Dulu</button>
+        <button type="button" class="btn-primary" id="btn-confirm" disabled>Pilih Villa / Kamar Dulu</button>
 
         <div class="ticket-ok" id="ticket-ok" hidden role="status">
           <strong id="ticket-code">Konfirmasi Tunai Siap di WhatsApp</strong>
           <span id="ticket-desc"></span>
-          <a class="btn-wa" id="ticket-wa" href="#" target="_blank" rel="noopener noreferrer">Buka Halaman WhatsApp Admin</a>
+          <a class="btn-wa" id="ticket-wa" href="#" target="_blank" rel="noopener noreferrer">Buka Halaman WhatsApp Resepsionis</a>
         </div>
       </aside>
     </section>
 
-    <!-- MODE 1B: PORTAL PELANGGAN (RIWAYAT, MEMBERSHIP & RESCHEDULE MANDIRI) -->
-    <section id="view-portal" hidden aria-label="Portal pelanggan riwayat dan reschedule mandiri">
+    <!-- TAB 2: PORTAL TAMU & RESCHEDULE MANDIRI -->
+    <section id="view-portal" hidden aria-label="Portal member tamu dan reschedule mandiri">
       <div class="member-card">
         <div>
-          <span style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:#A5B4FC;">Paket Membership Aktif · Edisi Zenith</span>
-          <h2 style="margin:0.2rem 0 0;font-size:1.35rem;font-family:var(--font-sans);">Dewi Lestari · Paket Perawatan 5x Sesi (Sisa 3 Sesi)</h2>
-          <div style="font-size:0.8rem;color:#CBD5E1;margin-top:0.2rem;">Pengingat WA otomatis aktif H-1 dan 2 jam sebelum kunjungan · Reschedule mandiri gratis hingga H-2 jam.</div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:#86EFAC;">Soraia Club Member · Edisi Zenith</span>
+          <h2 style="margin:0.2rem 0 0;font-size:1.35rem;font-family:var(--font-serif);">Dewi Lestari · Member Gold (2x Voucher Late Check-out)</h2>
+          <div style="font-size:0.8rem;color:#D5E2DC;margin-top:0.2rem;">Auto-reminder WA H-1 check-in aktif · Ubah tanggal atau jam check-in mandiri gratis hingga H-1.</div>
         </div>
-        <button type="button" class="btn-sm" id="btn-portal-book" style="background:#FFFFFF;color:var(--ink);">+ Booking Jadwal Baru</button>
+        <button type="button" class="btn-sm" id="btn-portal-book" style="background:#FFFFFF;color:var(--ink);">+ Pesan Villa / Kamar Baru</button>
       </div>
 
       <div class="portal-grid">
         <div class="card">
-          <h2 class="step-title" style="margin-bottom:0.85rem;">Jadwal Aktif &amp; Reschedule Mandiri</h2>
+          <h2 class="step-title" style="margin-bottom:0.85rem;">Reservasi Aktif &amp; Reschedule Mandiri</h2>
           <div id="portal-active-list" style="display:grid;gap:0.75rem;"></div>
         </div>
         <div class="card">
-          <h2 class="step-title" style="margin-bottom:0.85rem;">Riwayat Kunjungan Sebelumnya</h2>
-          <div style="display:grid;gap:0.65rem;font-size:0.84rem;">
+          <h2 class="step-title" style="margin-bottom:0.85rem;">Riwayat Menginap Sebelumnya</h2>
+          <div style="display:grid;gap:0.7rem;font-size:0.84rem;">
             <div class="q-item">
-              <div><strong>Scaling &amp; Pembersihan Karang</strong><div style="font-size:0.78rem;color:var(--muted);">12 Nov 2026 · drg. Rania Putri · Cabang Purwokerto Kota</div></div>
-              <span class="status-pill st-done">Selesai · Sesi 2/5</span>
+              <div><strong>Private Pool Villa (2 Malam)</strong><div style="font-size:0.78rem;color:var(--muted);">14–16 Nov 2026 · Cabang Baturraden Hills · Termasuk Floating Breakfast</div></div>
+              <span class="status-pill st-done">Selesai · +145 Poin</span>
             </div>
             <div class="q-item">
-              <div><strong>Konsultasi Awal &amp; Cek Gigi</strong><div style="font-size:0.78rem;color:var(--muted);">18 Okt 2026 · drg. Bagas Mahendra · Cabang Purwokerto Kota</div></div>
-              <span class="status-pill st-done">Selesai · Sesi 1/5</span>
+              <div><strong>Forest View Suite (1 Malam)</strong><div style="font-size:0.78rem;color:var(--muted);">22–23 Okt 2026 · Cabang Baturraden Hills · Late Check-out 14:00</div></div>
+              <span class="status-pill st-done">Selesai · +85 Poin</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MODE 2: ADMIN DASHBOARD LIVE QUEUE -->
-    <section id="view-admin" hidden aria-label="Dashboard admin dan antrean live">
+    <!-- TAB 3: DASHBOARD ADMIN & RESEPSIONIS -->
+    <section id="view-admin" hidden aria-label="Dashboard admin resepsionis villa dan hotel">
       <div class="admin-new-banner" id="admin-new-banner" hidden role="status">
-        <span id="admin-new-msg">Booking QRIS baru berhasil masuk ke Dashboard Admin!</span>
-        <button type="button" class="btn-sm is-accent" id="btn-back-guest">+ Buat Booking Baru</button>
+        <span id="admin-new-msg">Reservasi QRIS baru berhasil masuk ke Dashboard Resepsionis!</span>
+        <button type="button" class="btn-sm is-accent" id="btn-back-guest">+ Buat Reservasi Baru</button>
       </div>
 
       <div class="kpi-row tabular">
-        <div class="kpi"><span>Total Booking</span><strong id="kpi-total">0</strong></div>
-        <div class="kpi"><span>Omzet Lunas (QRIS)</span><strong id="kpi-omzet" style="color:var(--ok);font-size:1.35rem;">Rp 0</strong></div>
-        <div class="kpi"><span>Menunggu</span><strong id="kpi-wait" style="color:var(--warn);">0</strong></div>
-        <div class="kpi"><span>Selesai</span><strong id="kpi-done" style="color:var(--indigo);">0</strong></div>
+        <div class="kpi"><span>Total Reservasi</span><strong id="kpi-total">0</strong></div>
+        <div class="kpi"><span>Omzet Lunas (QRIS)</span><strong id="kpi-omzet" style="color:var(--pine);font-size:1.35rem;">Rp 0</strong></div>
+        <div class="kpi"><span>Menunggu Check-in</span><strong id="kpi-wait" style="color:var(--warn);">0</strong></div>
+        <div class="kpi"><span>Menginap / Selesai</span><strong id="kpi-done" style="color:var(--brass);">0</strong></div>
       </div>
 
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;">
           <div>
-            <h2 style="font-family:var(--font-sans);font-size:1.15rem;margin:0;">Daftar Antrean Live &amp; Auto-Reminder WA (<span id="admin-branch-title">Cabang Purwokerto Kota</span>)</h2>
-            <span style="font-size:0.8rem;color:var(--muted);">Pembayaran QRIS otomatis mengunci slot, kirim reminder WA 1-klik, dan ubah status antrean realtime.</span>
+            <h2 style="font-family:var(--font-serif);font-size:1.25rem;margin:0;">Daftar Reservasi Masuk (<span id="admin-branch-title">Cabang Baturraden Hills</span>)</h2>
+            <span style="font-size:0.8rem;color:var(--muted);">Pembayaran QRIS langsung mengunci unit, ubah status check-in/check-out dari dropdown, atau kirim pengingat WA 1-klik.</span>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
             <button type="button" class="btn-sm is-accent" id="btn-export-booking">Export Rekap (.csv)</button>
-            <button type="button" class="btn-sm" id="btn-admin-to-guest">← Kembali ke Booking</button>
+            <button type="button" class="btn-sm" id="btn-admin-to-guest">← Kembali ke Reservasi</button>
           </div>
         </div>
         <div class="queue-list" id="queue-list"></div>
@@ -791,12 +904,12 @@
 
       <div class="perf-grid">
         <div class="card">
-          <h2 style="font-family:var(--font-sans);font-size:1.05rem;margin:0 0 0.85rem;">Performa Praktisi / Staf Hari Ini</h2>
-          <div id="staff-perf-list" style="display:grid;gap:0.75rem;"></div>
+          <h2 style="font-family:var(--font-serif);font-size:1.1rem;margin:0 0 0.85rem;">Okupansi &amp; Pendapatan per Tipe Unit</h2>
+          <div id="room-perf-list" style="display:grid;gap:0.75rem;"></div>
         </div>
         <div class="card">
-          <h2 style="font-family:var(--font-sans);font-size:1.05rem;margin:0 0 0.85rem;">Analisis Jam Tersibuk (Peak Hours)</h2>
-          <div id="peak-hours-list" style="display:grid;gap:0.75rem;"></div>
+          <h2 style="font-family:var(--font-serif);font-size:1.1rem;margin:0 0 0.85rem;">Analisis Hari Tersibuk (Peak Occupancy)</h2>
+          <div id="peak-days-list" style="display:grid;gap:0.75rem;"></div>
         </div>
       </div>
     </section>
@@ -807,30 +920,29 @@
     <div class="qris-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
         <div>
-          <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--indigo);text-transform:uppercase;">QRIS INSTAN · SIMULASI</span>
-          <h3 id="qris-modal-title" style="font-family:var(--font-sans);font-size:1.15rem;margin:0.15rem 0 0;">Scan QRIS Veralis Booking</h3>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;font-weight:700;color:var(--pine);text-transform:uppercase;">QRIS SIMULASI · SORAIA VILLA &amp; SUITES</span>
+          <h3 id="qris-modal-title" style="font-family:var(--font-serif);font-size:1.2rem;margin:0.15rem 0 0;">Scan Kode QRIS</h3>
         </div>
         <button type="button" class="btn-sm" id="btn-close-qris" aria-label="Tutup">×</button>
       </div>
       <div class="qris-box">
         <svg class="qris-svg" viewBox="0 0 120 120" fill="none" aria-label="Simulasi Kode QRIS">
           <rect width="120" height="120" fill="#FFFFFF"/>
-          <rect x="8" y="8" width="28" height="28" stroke="#17213A" stroke-width="6"/><rect x="16" y="16" width="12" height="12" fill="#17213A"/>
-          <rect x="84" y="8" width="28" height="28" stroke="#17213A" stroke-width="6"/><rect x="92" y="16" width="12" height="12" fill="#17213A"/>
-          <rect x="8" y="84" width="28" height="28" stroke="#17213A" stroke-width="6"/><rect x="16" y="92" width="12" height="12" fill="#17213A"/>
-          <rect x="46" y="10" width="8" height="8" fill="#17213A"/><rect x="62" y="10" width="8" height="8" fill="#17213A"/><rect x="54" y="22" width="12" height="8" fill="#17213A"/>
-          <rect x="10" y="46" width="8" height="12" fill="#17213A"/><rect x="24" y="52" width="12" height="8" fill="#17213A"/><rect x="44" y="44" width="32" height="32" rx="6" fill="#2F49C8"/>
+          <rect x="8" y="8" width="28" height="28" stroke="#1C1B19" stroke-width="6"/><rect x="16" y="16" width="12" height="12" fill="#1C1B19"/>
+          <rect x="84" y="8" width="28" height="28" stroke="#1C1B19" stroke-width="6"/><rect x="92" y="16" width="12" height="12" fill="#1C1B19"/>
+          <rect x="8" y="84" width="28" height="28" stroke="#1C1B19" stroke-width="6"/><rect x="16" y="92" width="12" height="12" fill="#1C1B19"/>
+          <rect x="44" y="44" width="32" height="32" rx="6" fill="#1E3A2F"/>
           <text x="60" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="sans-serif" font-weight="700">QRIS</text>
-          <rect x="84" y="46" width="10" height="8" fill="#17213A"/><rect x="100" y="46" width="10" height="16" fill="#17213A"/><rect x="84" y="62" width="12" height="10" fill="#17213A"/>
-          <rect x="46" y="84" width="12" height="8" fill="#17213A"/><rect x="66" y="84" width="10" height="12" fill="#17213A"/><rect x="84" y="84" width="10" height="10" fill="#17213A"/>
-          <rect x="100" y="84" width="10" height="26" fill="#17213A"/><rect x="46" y="98" width="16" height="12" fill="#17213A"/><rect x="70" y="102" width="22" height="8" fill="#17213A"/>
+          <rect x="46" y="12" width="10" height="10" fill="#1C1B19"/><rect x="64" y="16" width="10" height="12" fill="#1C1B19"/>
+          <rect x="14" y="48" width="10" height="14" fill="#1C1B19"/><rect x="86" y="48" width="14" height="10" fill="#1C1B19"/>
+          <rect x="48" y="88" width="14" height="10" fill="#1C1B19"/><rect x="70" y="92" width="16" height="12" fill="#1C1B19"/>
         </svg>
         <div class="qris-amount tabular" id="qris-amount">Rp 0</div>
-        <div style="font-size:0.8rem;color:var(--muted);" id="qris-summary">Ringkasan booking</div>
+        <div style="font-size:0.8rem;color:var(--muted);" id="qris-summary">Ringkasan reservasi</div>
       </div>
       <div style="display:grid;gap:0.5rem;">
-        <button type="button" class="btn-primary" id="btn-confirm-qris" style="background:var(--ok);">Konfirmasi Bayar QRIS → Masuk Dashboard Admin</button>
-        <button type="button" class="btn-sm" id="btn-cancel-qris" style="width:100%;min-height:42px;">Batal</button>
+        <button type="button" class="btn-primary" id="btn-confirm-qris" style="background:var(--pine);color:#FFFFFF;">Konfirmasi Bayar QRIS → Kunci Unit &amp; Masuk Dashboard</button>
+        <button type="button" class="btn-sm" id="btn-cancel-qris" style="width:100%;">Batal</button>
       </div>
     </div>
   </div>
@@ -841,269 +953,270 @@
       const WA_ADMIN = "62895416598090";
       const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
-      const services = [
-        { id: "scaling", name: "Scaling & Pembersihan Karang", dur: "45 menit", price: 250000 },
-        { id: "tambal", name: "Konsultasi & Tambal Estetis", dur: "40 menit", price: 320000 },
-        { id: "bleaching", name: "Perawatan Bleaching Cerah", dur: "60 menit", price: 850000 },
-        { id: "kontrol", name: "Kontrol Rutin / Behel", dur: "30 menit", price: 175000 }
+      const ROOMS = [
+        {
+          id: "villa-pool",
+          tag: "Private Pool",
+          name: "Private Pool Villa",
+          spec: "85 m² · 2 Kamar · Maks. 4 Tamu",
+          price: 1450000,
+          avail: 2,
+          img: "images/villa-pool.webp",
+          facilities: ["Kolam Renang Privat", "Sarapan 4 Orang", "Smart TV & Wi-Fi 100Mbps", "Dapur Mini & Bathtub"]
+        },
+        {
+          id: "suite-forest",
+          tag: "Forest View",
+          name: "Forest View Suite",
+          spec: "48 m² · King Bed · Maks. 2 Tamu",
+          price: 850000,
+          avail: 3,
+          img: "images/suite-forest.webp",
+          facilities: ["Balkon View Hutan Pinus", "Sarapan 2 Orang", "Bathtub Air Hangat", "Kopi & Teh Lokal"]
+        },
+        {
+          id: "room-garden",
+          tag: "Garden Room",
+          name: "Deluxe Garden Room",
+          spec: "32 m² · Queen Bed · Maks. 2 Tamu",
+          price: 550000,
+          avail: 4,
+          img: "images/room-garden.webp",
+          facilities: ["Teras Taman Pribadi", "Sarapan 2 Orang", "AC & Water Heater", "Parkir Gratis"]
+        },
+        {
+          id: "cabin-family",
+          tag: "Mountain Cabin",
+          name: "Family Glamping Cabin",
+          spec: "110 m² · Loft 2 Kamar · Maks. 6 Tamu",
+          price: 1850000,
+          avail: 1,
+          img: "images/cabin-family.webp",
+          facilities: ["Area BBQ & Api Unggun", "Sarapan 6 Orang", "Ruang Santai Keluarga", "View Gunung & Teras Luas"]
+        }
       ];
 
-      const slots = [
-        { time: "09:00", booked: true },
-        { time: "10:00", booked: true },
-        { time: "11:00", booked: false },
-        { time: "13:00", booked: false },
-        { time: "14:00", booked: true },
-        { time: "15:00", booked: false },
-        { time: "16:00", booked: false },
-        { time: "17:00", booked: false }
+      const ADDONS = [
+        { id: "float-bf", name: "Floating Breakfast", sub: "Disajikan di kolam renang", price: 150000 },
+        { id: "extra-bed", name: "Extra Bed + Linen", sub: "Termasuk 1 sarapan tambahan", price: 175000 },
+        { id: "honeymoon", name: "Dekorasi Honeymoon", sub: "Bunga segar & kue selamat datang", price: 250000 },
+        { id: "bbq-set", name: "Paket BBQ Malam", sub: "Alat panggang, daging & jagung", price: 220000 }
       ];
 
-      const queue = [
-        { code: "VRL-011", name: "Anita Kusuma", phone: "08123450011", service: "Kontrol Rutin / Behel", staff: "drg. Rania Putri (Ruang 1)", time: "09:00", price: 175000, payment: "Lunas · QRIS", status: "done", isNew: false },
-        { code: "VRL-012", name: "Rizky Fadillah", phone: "08123450012", service: "Scaling & Pembersihan Karang", staff: "drg. Rania Putri (Ruang 1)", time: "10:00", price: 250000, payment: "Lunas · QRIS", status: "active", isNew: false },
-        { code: "VRL-013", name: "Dewi Lestari", phone: "08123450013", service: "Konsultasi & Tambal Estetis", staff: "drg. Bagas Mahendra (Ruang 2)", time: "14:00", price: 320000, payment: "Lunas · QRIS", status: "wait", isNew: false }
+      const CHECKIN_SLOTS = ["14:00", "15:00", "16:00", "18:00", "20:00"];
+
+      const bookings = [
+        {
+          code: "SRA-011",
+          name: "Anita Kusuma",
+          phone: "08123450011",
+          room: "Forest View Suite",
+          date: "2026-12-13",
+          nights: 2,
+          guests: "2 Tamu",
+          checkinTime: "14:00",
+          addons: ["Floating Breakfast"],
+          total: 1850000,
+          payment: "Lunas · QRIS",
+          status: "active",
+          branch: "Cabang Baturraden Hills",
+          isNew: false
+        },
+        {
+          code: "SRA-012",
+          name: "Rizky Fadillah",
+          phone: "08123450012",
+          room: "Private Pool Villa",
+          date: "2026-12-14",
+          nights: 2,
+          guests: "4 Tamu",
+          checkinTime: "15:00",
+          addons: ["Paket BBQ Malam"],
+          total: 3120000,
+          payment: "Lunas · QRIS",
+          status: "wait",
+          branch: "Cabang Baturraden Hills",
+          isNew: false
+        },
+        {
+          code: "SRA-013",
+          name: "Dewi Lestari",
+          phone: "08123450013",
+          room: "Deluxe Garden Room",
+          date: "2026-12-15",
+          nights: 1,
+          guests: "2 Tamu",
+          checkinTime: "14:00",
+          addons: [],
+          total: 550000,
+          payment: "Lunas · QRIS",
+          status: "wait",
+          branch: "Cabang Baturraden Hills",
+          isNew: false
+        }
       ];
+
       let nextNum = 14;
-      let selectedService = null; // Customer must choose service package first
-      let selectedSlot = "";      // Customer must choose time slot first
-      let payMethod = "QRIS";
+      let selectedRoom = null;
+      let selectedCheckin = "14:00";
+      const selectedAddons = new Set();
+      let payMode = "QRIS";
+      let activeBranch = "Cabang Baturraden Hills";
       let pendingBooking = null;
 
       const dateInput = document.getElementById("f-date");
-      dateInput.value = new Date().toISOString().split("T")[0];
-
-      const staffSelect = document.getElementById("f-staff");
+      const nightsSelect = document.getElementById("f-nights");
+      const guestsSelect = document.getElementById("f-guests");
       const nameInput = document.getElementById("f-name");
       const phoneInput = document.getElementById("f-phone");
       const errBox = document.getElementById("booking-err");
       const qrisModalBg = document.getElementById("qris-modal-bg");
 
-      const clearErr = () => { if (errBox) errBox.hidden = true; };
-      nameInput.addEventListener("input", clearErr);
-      phoneInput.addEventListener("input", clearErr);
+      const todayStr = new Date().toISOString().split("T")[0];
+      dateInput.value = todayStr;
+      dateInput.min = todayStr;
 
-      function renderServices() {
-        const el = document.getElementById("service-grid");
-        el.innerHTML = services
-          .map(
-            (s) => `
-            <button type="button" class="srv-card" data-sid="${s.id}" aria-pressed="${Boolean(selectedService && selectedService.id === s.id)}">
-              <span class="srv-name">${s.name}</span>
-              <span class="srv-meta"><span>${s.dur}</span><strong class="tabular" style="color:var(--indigo);">${rp(s.price)}</strong></span>
+      const clearErr = () => { errBox.hidden = true; };
+      [nameInput, phoneInput].forEach((el) => el.addEventListener("input", clearErr));
+
+      function renderRooms() {
+        const grid = document.getElementById("room-grid");
+        grid.innerHTML = ROOMS.map((r, idx) => {
+          const active = Boolean(selectedRoom && selectedRoom.id === r.id);
+          const soldOut = r.avail <= 0;
+          const imgAttr = idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+          return `
+            <button type="button" class="room-card" data-rid="${r.id}" aria-pressed="${active}" ${soldOut ? "disabled" : ""}>
+              <div class="room-media">
+                <img src="${r.img}" alt="Foto ${r.name}" width="960" height="600" decoding="async" ${imgAttr}>
+                <span class="room-tag">${r.tag}</span>
+                <span class="room-avail ${r.avail <= 1 ? "is-low" : ""}">${soldOut ? "Penuh" : "Sisa " + r.avail + " Unit"}</span>
+              </div>
+              <div class="room-body">
+                <div class="room-head">
+                  <div>
+                    <div class="room-name">${r.name}</div>
+                    <div class="room-spec">${r.spec}</div>
+                  </div>
+                </div>
+                <div class="fac-list">
+                  ${r.facilities.map((f) => `<span class="fac-chip">✓ ${f}</span>`).join("")}
+                </div>
+                <div class="room-foot">
+                  <span class="room-price tabular">${rp(r.price)} <small>/ malam</small></span>
+                  <span class="room-pick-badge">${active ? "Dipilih ✓" : "Pilih Unit"}</span>
+                </div>
+              </div>
             </button>
-          `
-          )
-          .join("");
-        el.querySelectorAll("[data-sid]").forEach((b) => {
-          b.addEventListener("click", () => {
-            selectedService = services.find((x) => x.id === b.getAttribute("data-sid")) || null;
-            renderServices();
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-rid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedRoom = ROOMS.find((x) => x.id === btn.getAttribute("data-rid")) || null;
+            clearErr();
+            renderRooms();
             renderSummary();
           });
         });
       }
 
       function renderSlots() {
-        const el = document.getElementById("slot-grid");
-        el.innerHTML = slots
-          .map(
-            (sl) => `
-            <button type="button" class="slot-btn ${sl.booked ? "is-booked" : ""}" data-time="${sl.time}" aria-pressed="${selectedSlot === sl.time}" ${sl.booked ? "disabled" : ""}>
-              ${sl.time}
-              <span>${sl.booked ? "Penuh" : "Tersedia"}</span>
-            </button>
-          `
-          )
-          .join("");
-        el.querySelectorAll("[data-time]").forEach((b) => {
-          b.addEventListener("click", () => {
-            selectedSlot = b.getAttribute("data-time");
+        const grid = document.getElementById("slot-grid");
+        grid.innerHTML = CHECKIN_SLOTS.map((t) => `
+          <button type="button" class="slot-btn" data-time="${t}" aria-pressed="${selectedCheckin === t}">
+            <span>${t}</span>
+            <small>WIB</small>
+          </button>
+        `).join("");
+        grid.querySelectorAll("[data-time]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedCheckin = btn.getAttribute("data-time");
             renderSlots();
             renderSummary();
           });
         });
       }
 
+      function renderAddons() {
+        const grid = document.getElementById("addon-grid");
+        grid.innerHTML = ADDONS.map((a) => `
+          <button type="button" class="addon-btn" data-aid="${a.id}" aria-pressed="${selectedAddons.has(a.id)}">
+            <div>
+              <strong>${a.name}</strong>
+              <span>${a.sub}</span>
+            </div>
+            <span class="addon-price tabular">+${rp(a.price)}</span>
+          </button>
+        `).join("");
+        grid.querySelectorAll("[data-aid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-aid");
+            if (selectedAddons.has(id)) selectedAddons.delete(id);
+            else selectedAddons.add(id);
+            renderAddons();
+            renderSummary();
+          });
+        });
+      }
+
+      function calcTotals() {
+        const nights = Number(nightsSelect.value) || 1;
+        const base = selectedRoom ? selectedRoom.price * nights : 0;
+        let addonTotal = 0;
+        const addonNames = [];
+        selectedAddons.forEach((id) => {
+          const a = ADDONS.find((x) => x.id === id);
+          if (a) {
+            addonTotal += a.price;
+            addonNames.push(a.name);
+          }
+        });
+        return { nights, base, addonTotal, addonNames, total: base + addonTotal };
+      }
+
       function renderSummary() {
-        document.getElementById("sum-srv").textContent = selectedService ? selectedService.name : "Pilih paket layanan dulu";
-        document.getElementById("sum-dur").textContent = selectedService ? selectedService.dur : "-";
-        document.getElementById("sum-staff").textContent = staffSelect.value;
-        document.getElementById("sum-slot").textContent = selectedSlot ? `${dateInput.value} · ${selectedSlot} WIB` : "Pilih jam tersedia";
-        document.getElementById("sum-price").textContent = selectedService ? rp(selectedService.price) : "Rp 0";
+        const { nights, base, addonTotal, total } = calcTotals();
+        const prev = document.getElementById("sum-preview");
+        if (selectedRoom) {
+          prev.hidden = false;
+          document.getElementById("sum-img").src = selectedRoom.img;
+          document.getElementById("sum-img").alt = selectedRoom.name;
+          document.getElementById("sum-room-title").textContent = selectedRoom.name;
+          document.getElementById("sum-room-meta").textContent = selectedRoom.spec;
+        } else {
+          prev.hidden = true;
+        }
+
+        document.getElementById("sum-srv").textContent = selectedRoom ? selectedRoom.name : "Pilih villa/kamar dulu";
+        document.getElementById("sum-date").textContent = `${dateInput.value} · ${selectedCheckin} WIB`;
+        document.getElementById("sum-stay").textContent = `${nights} Malam · ${guestsSelect.value}`;
+        document.getElementById("sum-base").textContent = rp(base);
+        document.getElementById("sum-addon").textContent = rp(addonTotal);
+        document.getElementById("sum-price").textContent = rp(total);
 
         document.querySelectorAll("[data-pay]").forEach((btn) => {
-          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-pay") === payMethod));
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-pay") === payMode));
         });
-        const ready = Boolean(selectedService && selectedSlot);
-        const confirmBtn = document.getElementById("btn-confirm");
-        const hintEl = document.getElementById("pay-hint");
-        confirmBtn.disabled = !ready;
 
-        if (payMethod === "QRIS") {
-          hintEl.innerHTML = "Bayar <strong>QRIS</strong> menampilkan kode QR simulasi, lalu otomatis masuk ke <strong>Dashboard Admin</strong> (bukan ke WA).";
-          confirmBtn.classList.remove("is-wa");
-          confirmBtn.textContent = ready ? "Bayar via QRIS" : "Pilih Paket Layanan & Jam Dulu";
+        const btn = document.getElementById("btn-confirm");
+        const hint = document.getElementById("pay-hint");
+        btn.disabled = !selectedRoom;
+        if (payMode === "QRIS") {
+          hint.innerHTML = "Bayar <strong>QRIS</strong> langsung mengunci unit, mengurangi sisa kamar, dan masuk ke <strong>Dashboard Admin</strong> tanpa perlu chat WhatsApp.";
+          btn.classList.remove("is-wa");
+          btn.textContent = selectedRoom ? `Bayar via QRIS (${rp(total)})` : "Pilih Villa / Kamar Dulu";
         } else {
-          hintEl.innerHTML = "Bayar <strong>Tunai</strong> akan langsung mengarahkan Anda ke <strong>halaman WhatsApp Admin</strong> untuk konfirmasi booking.";
-          confirmBtn.classList.add("is-wa");
-          confirmBtn.textContent = ready ? "Konfirmasi Tunai via WhatsApp" : "Pilih Paket Layanan & Jam Dulu";
+          hint.innerHTML = "Bayar <strong>Tunai</strong> akan langsung mengarahkan Anda ke <strong>WhatsApp Resepsionis</strong> berisi detail villa &amp; fasilitas pilihan Anda.";
+          btn.classList.add("is-wa");
+          btn.textContent = selectedRoom ? "Konfirmasi Tunai via WhatsApp" : "Pilih Villa / Kamar Dulu";
         }
       }
 
-      function renderAdmin() {
-        const active = queue.filter((q) => q.status === "active");
-        const wait = queue.filter((q) => q.status === "wait");
-        const done = queue.filter((q) => q.status === "done");
-        const omzet = queue.reduce((s, q) => s + (q.price || 0), 0);
-
-        document.getElementById("kpi-total").textContent = queue.length;
-        document.getElementById("kpi-omzet").textContent = rp(omzet);
-        document.getElementById("kpi-wait").textContent = wait.length;
-        document.getElementById("kpi-done").textContent = done.length;
-        document.getElementById("live-queue-pill").textContent =
-          active.length ? `Antrean Aktif: #${active[0].code}` : "Antrean Aktif: Siap Panggil";
-
-        const stMap = {
-          wait: { cls: "st-wait", txt: "Menunggu" },
-          active: { cls: "st-active", txt: "Sedang Dilayani" },
-          done: { cls: "st-done", txt: "Selesai" }
-        };
-
-        document.getElementById("queue-list").innerHTML = queue
-          .map((q, idx) => {
-            const st = stMap[q.status];
-            return `
-              <div class="q-item ${q.isNew ? "is-new" : ""}">
-                <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
-                  <span class="q-code">#${q.code}</span>
-                  ${q.isNew ? '<span class="badge-new">BARU</span>' : ""}
-                  <div>
-                    <div style="font-weight:700;">${q.name} · <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--indigo);">${q.time} WIB</span></div>
-                    <div style="font-size:0.8rem;color:var(--muted);">${q.service} · ${q.staff} · <strong class="tabular">${rp(q.price)}</strong></div>
-                  </div>
-                  <span class="badge-qris">${q.payment}</span>
-                  <span class="status-pill ${st.cls}">${st.txt}</span>
-                </div>
-                <div class="q-actions">
-                  <select class="status-select" data-select-st="${idx}" aria-label="Ubah status pengerjaan #${q.code}">
-                    <option value="wait" ${q.status === "wait" ? "selected" : ""}>Menunggu</option>
-                    <option value="active" ${q.status === "active" ? "selected" : ""}>Sedang Dilayani</option>
-                    <option value="done" ${q.status === "done" ? "selected" : ""}>Selesai</option>
-                  </select>
-                  ${q.status === "wait" ? `<button type="button" class="btn-sm is-accent" data-set="${idx}:active">Panggil / Layani</button>` : ""}
-                  ${q.status === "active" ? `<button type="button" class="btn-sm is-ok" data-set="${idx}:done">Tandai Selesai</button>` : ""}
-                  <a class="btn-sm" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(`Pengingat Jadwal Veralis (#${q.code}): Halo Kak ${q.name}, jadwal ${q.service} bersama ${q.staff} hari ini pukul ${q.time} WIB.`)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;">Reminder WA</a>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-
-        document.querySelectorAll("[data-select-st]").forEach((sel) => {
-          sel.addEventListener("change", () => {
-            const i = Number(sel.getAttribute("data-select-st"));
-            queue[i].status = sel.value;
-            queue[i].isNew = false;
-            renderAdmin();
-          });
-        });
-
-        document.querySelectorAll("[data-set]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const [i, nextSt] = btn.getAttribute("data-set").split(":");
-            queue[Number(i)].status = nextSt;
-            queue[Number(i)].isNew = false;
-            renderAdmin();
-          });
-        });
-
-        const branchTitleEl = document.getElementById("admin-branch-title");
-        if (branchTitleEl) branchTitleEl.textContent = activeBranch;
-
-        // Staff performance report
-        const staffMap = {};
-        queue.forEach((q) => {
-          const key = q.staff || "Praktisi Umum";
-          if (!staffMap[key]) staffMap[key] = { count: 0, rev: 0 };
-          staffMap[key].count++;
-          staffMap[key].rev += q.price || 0;
-        });
-        const maxCnt = Math.max(1, ...Object.values(staffMap).map((x) => x.count));
-        document.getElementById("staff-perf-list").innerHTML = Object.keys(staffMap).map((name) => {
-          const st = staffMap[name];
-          const pct = Math.round((st.count / maxCnt) * 100);
-          return `
-            <div class="bar-row">
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;"><strong>${name}</strong><span class="tabular">${st.count} pasien · ${rp(st.rev)}</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
-            </div>
-          `;
-        }).join("");
-
-        // Peak hours report
-        const peaks = [
-          { label: "09:00 - 11:00 WIB (Pagi)", pct: 85, note: "Sangat Ramai" },
-          { label: "13:00 - 15:00 WIB (Siang)", pct: 68, note: "Ramai" },
-          { label: "15:00 - 17:00 WIB (Sore)", pct: 45, note: "Normal" }
-        ];
-        document.getElementById("peak-hours-list").innerHTML = peaks.map((p) => `
-          <div class="bar-row">
-            <div style="display:flex;justify-content:space-between;"><strong>${p.label}</strong><span style="color:var(--muted);">${p.note} (${p.pct}%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${p.pct}%;background:var(--ok);"></div></div>
-          </div>
-        `).join("");
-      }
-
-      let activeBranch = "Cabang Purwokerto Kota";
-      function renderPortal() {
-        const openSlots = slots.filter((s) => !s.booked).map((s) => s.time);
-        const activeItems = queue.filter((q) => q.status !== "done");
-        const el = document.getElementById("portal-active-list");
-        if (!activeItems.length) {
-          el.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">Belum ada jadwal aktif. Buat booking baru untuk mencoba reschedule mandiri.</div>';
-          return;
-        }
-        el.innerHTML = activeItems.map((q) => {
-          const opts = [q.time, ...openSlots.filter((t) => t !== q.time)]
-            .map((t) => `<option value="${t}" ${t === q.time ? "selected" : ""}>${t} WIB</option>`)
-            .join("");
-          return `
-            <div class="q-item">
-              <div>
-                <strong>#${q.code} · ${q.name}</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">${q.service} · ${q.staff}<br>Jadwal saat ini: <strong>${q.time} WIB</strong></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                <select class="status-select" data-resched-code="${q.code}" aria-label="Pilih jam reschedule #${q.code}">${opts}</select>
-                <button type="button" class="btn-sm is-accent" data-resched-apply="${q.code}">Pindah Jam</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        el.querySelectorAll("[data-resched-apply]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const code = btn.getAttribute("data-resched-apply");
-            const sel = el.querySelector(`[data-resched-code="${code}"]`);
-            const q = queue.find((x) => x.code === code);
-            if (!q || !sel || sel.value === q.time) return;
-            const oldSlot = slots.find((s) => s.time === q.time);
-            const newSlot = slots.find((s) => s.time === sel.value);
-            if (oldSlot) oldSlot.booked = false;
-            if (newSlot) newSlot.booked = true;
-            q.time = sel.value;
-            renderSlots();
-            renderPortal();
-            renderAdmin();
-          });
-        });
-      }
-
-      [staffSelect, dateInput].forEach((el) => el.addEventListener("change", renderSummary));
+      [dateInput, nightsSelect, guestsSelect].forEach((el) => el.addEventListener("change", renderSummary));
       document.querySelectorAll("[data-pay]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          payMethod = btn.getAttribute("data-pay");
+          payMode = btn.getAttribute("data-pay");
           renderSummary();
         });
       });
@@ -1119,8 +1232,8 @@
 
       document.getElementById("btn-confirm").addEventListener("click", () => {
         clearErr();
-        if (!selectedService || !selectedSlot) {
-          errBox.textContent = "Pilih paket layanan dan jam kunjungan terlebih dahulu.";
+        if (!selectedRoom) {
+          errBox.textContent = "Pilih tipe villa atau kamar terlebih dahulu.";
           errBox.hidden = false;
           return;
         }
@@ -1128,95 +1241,226 @@
         const phone = phoneInput.value.trim();
         if (!name || !phone) {
           errBox.textContent = !name
-            ? "Isi Nama Lengkap Anda dulu sebelum melanjutkan pembayaran."
-            : "Isi Nomor WhatsApp Anda dulu untuk pengingat & konfirmasi.";
+            ? "Isi Nama Lengkap Tamu dulu sebelum melanjutkan."
+            : "Isi Nomor WhatsApp Anda dulu untuk e-Voucher & pengingat check-in.";
           errBox.hidden = false;
-          const targetField = !name ? nameInput : phoneInput;
-          targetField.scrollIntoView({ behavior: "smooth", block: "center" });
-          targetField.focus();
+          const target = !name ? nameInput : phoneInput;
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.focus();
           return;
         }
-        const slotObj = slots.find((s) => s.time === selectedSlot);
-        if (!slotObj || slotObj.booked) {
-          errBox.textContent = "Jam yang dipilih sudah penuh. Silakan pilih jam lain.";
-          errBox.hidden = false;
-          return;
-        }
-        const code = "VRL-0" + nextNum;
 
-        if (payMethod === "Tunai") {
+        const { nights, addonNames, total } = calcTotals();
+        const code = "SRA-0" + nextNum;
+
+        if (payMode === "Tunai") {
           const msg =
-            `Halo Admin Veralis Booking, saya ingin konfirmasi booking *TUNAI* (#${code}):\n` +
-            `Nama: ${name}\nNo. WA: ${phone}\nPaket Layanan: ${selectedService.name}\n` +
-            `Praktisi: ${staffSelect.value}\nJadwal: ${dateInput.value} pukul ${selectedSlot} WIB\n` +
-            `Biaya: ${rp(selectedService.price)}\nMetode: Tunai di Lokasi (Mohon konfirmasi jadwal)`;
+            `Halo Resepsionis Soraia Villa & Suites, saya ingin konfirmasi reservasi *TUNAI* (#${code}):\n` +
+            `Cabang: ${activeBranch}\nNama Tamu: ${name}\nNo. WA: ${phone}\n` +
+            `Tipe Unit: ${selectedRoom.name} (${selectedRoom.spec})\n` +
+            `Check-in: ${dateInput.value} pukul ${selectedCheckin} WIB (${nights} Malam · ${guestsSelect.value})\n` +
+            `Tambahan: ${addonNames.length ? addonNames.join(", ") : "-"}\n` +
+            `Total Estimasi: ${rp(total)}\nMetode: Tunai di Resepsionis`;
           const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}`;
           nextNum++;
-          document.getElementById("ticket-code").textContent = `Booking Tunai #${code} Siap Dikonfirmasi di WhatsApp`;
+          document.getElementById("ticket-code").textContent = `Reservasi Tunai #${code} Dialihkan ke WhatsApp`;
           document.getElementById("ticket-desc").textContent =
-            `${name} · ${selectedService.name} (${dateInput.value} · ${selectedSlot} WIB · ${rp(selectedService.price)}). Jika halaman WhatsApp belum terbuka otomatis, klik tombol di bawah.`;
+            `${name} · ${selectedRoom.name} (${nights} malam · ${rp(total)}). Jika halaman WhatsApp belum terbuka otomatis, klik tombol di bawah.`;
           document.getElementById("ticket-wa").href = waUrl;
           document.getElementById("ticket-ok").hidden = false;
           const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
-          if (!popup) {
-            window.location.href = waUrl;
-          }
+          if (!popup) window.location.href = waUrl;
           return;
         }
 
-        // QRIS Flow -> Popup simulation -> Confirm -> Straight to Dashboard Admin (NO WhatsApp)
         pendingBooking = {
           code,
           name,
           phone,
-          service: selectedService.name,
-          price: selectedService.price,
-          staff: staffSelect.value,
-          time: selectedSlot,
-          date: dateInput.value
+          roomId: selectedRoom.id,
+          room: selectedRoom.name,
+          date: dateInput.value,
+          nights,
+          guests: guestsSelect.value,
+          checkinTime: selectedCheckin,
+          addons: addonNames,
+          total,
+          branch: activeBranch
         };
-        document.getElementById("qris-amount").textContent = rp(selectedService.price);
+        document.getElementById("qris-amount").textContent = rp(total);
         document.getElementById("qris-summary").textContent =
-          `#${code} · ${name} · ${selectedService.name} (${selectedSlot} WIB)`;
+          `#${code} · ${name} · ${selectedRoom.name} (${nights} Malam)`;
         qrisModalBg.hidden = false;
         document.getElementById("btn-confirm-qris").focus();
       });
 
       document.getElementById("btn-confirm-qris").addEventListener("click", () => {
         if (!pendingBooking) return;
-        const slotObj = slots.find((s) => s.time === pendingBooking.time);
-        if (slotObj) slotObj.booked = true;
+        const rObj = ROOMS.find((x) => x.id === pendingBooking.roomId);
+        if (rObj && rObj.avail > 0) rObj.avail--;
         nextNum++;
-
-        queue.forEach((q) => { q.isNew = false; });
-        queue.unshift({
+        bookings.forEach((b) => { b.isNew = false; });
+        bookings.unshift({
           code: pendingBooking.code,
           name: pendingBooking.name,
           phone: pendingBooking.phone,
-          service: pendingBooking.service,
-          staff: pendingBooking.staff,
-          time: pendingBooking.time,
-          price: pendingBooking.price,
+          room: pendingBooking.room,
+          date: pendingBooking.date,
+          nights: pendingBooking.nights,
+          guests: pendingBooking.guests,
+          checkinTime: pendingBooking.checkinTime,
+          addons: pendingBooking.addons,
+          total: pendingBooking.total,
           payment: "Lunas · QRIS",
           status: "wait",
+          branch: pendingBooking.branch,
           isNew: true
         });
-
         document.getElementById("admin-new-msg").textContent =
-          `Pembayaran QRIS #${pendingBooking.code} (${rp(pendingBooking.price)}) dari ${pendingBooking.name} berhasil masuk ke Dashboard Admin!`;
+          `Pembayaran QRIS #${pendingBooking.code} (${rp(pendingBooking.total)}) · ${pendingBooking.room} atas nama ${pendingBooking.name} masuk ke Dashboard Resepsionis!`;
         document.getElementById("admin-new-banner").hidden = false;
         document.getElementById("ticket-ok").hidden = true;
-
-        selectedService = null;
-        selectedSlot = "";
+        selectedRoom = null;
+        selectedAddons.clear();
         nameInput.value = "";
         phoneInput.value = "";
         closeQris();
-        renderServices();
-        renderSlots();
+        renderRooms();
+        renderAddons();
         renderSummary();
-        showAdmin();
+        switchMode("admin");
       });
+
+      function renderAdmin() {
+        const wait = bookings.filter((b) => b.status === "wait");
+        const activeOrDone = bookings.filter((b) => b.status !== "wait");
+        const omzet = bookings.reduce((s, b) => s + b.total, 0);
+
+        document.getElementById("kpi-total").textContent = bookings.length;
+        document.getElementById("kpi-omzet").textContent = rp(omzet);
+        document.getElementById("kpi-wait").textContent = wait.length;
+        document.getElementById("kpi-done").textContent = activeOrDone.length;
+        document.getElementById("live-occ-pill").textContent = `Okupansi: ${bookings.length} Reservasi Aktif`;
+        document.getElementById("admin-branch-title").textContent = activeBranch;
+
+        const stMap = {
+          wait: { cls: "st-wait", txt: "Menunggu Check-in" },
+          active: { cls: "st-active", txt: "Sedang Menginap" },
+          done: { cls: "st-done", txt: "Check-out / Selesai" }
+        };
+
+        document.getElementById("queue-list").innerHTML = bookings.map((b, idx) => {
+          const st = stMap[b.status];
+          const waRem = `Halo Kak ${b.name}, pengingat reservasi Soraia Villa & Suites (#${b.code}): ${b.room} untuk check-in ${b.date} pukul ${b.checkinTime} WIB (${b.nights} malam). Sampai jumpa di ${b.branch}!`;
+          return `
+            <div class="q-item ${b.isNew ? "is-new" : ""}">
+              <div style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+                <span class="q-code">#${b.code}</span>
+                <div>
+                  <div style="font-weight:700;">${b.name} · <span style="color:var(--pine);">${b.room}</span></div>
+                  <div style="font-size:0.78rem;color:var(--muted);">Check-in ${b.date} (${b.checkinTime} WIB) · ${b.nights} Malam · ${b.guests}${b.addons.length ? " · + " + b.addons.join(", ") : ""} · <strong class="tabular">${rp(b.total)}</strong></div>
+                </div>
+                <span class="badge-qris">${b.payment}</span>
+                <span class="status-pill ${st.cls}">${st.txt}</span>
+              </div>
+              <div class="q-actions">
+                <select class="status-select" data-select-st="${idx}" aria-label="Ubah status reservasi #${b.code}">
+                  <option value="wait" ${b.status === "wait" ? "selected" : ""}>Menunggu Check-in</option>
+                  <option value="active" ${b.status === "active" ? "selected" : ""}>Sedang Menginap</option>
+                  <option value="done" ${b.status === "done" ? "selected" : ""}>Check-out / Selesai</option>
+                </select>
+                ${b.status === "wait" ? `<button type="button" class="btn-sm is-accent" data-set="${idx}:active">Check-in Tamu</button>` : ""}
+                ${b.status === "active" ? `<button type="button" class="btn-sm is-brass" data-set="${idx}:done">Check-out</button>` : ""}
+                <a class="btn-sm" href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(waRem)}" target="_blank" rel="noopener noreferrer">Reminder WA</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll("[data-select-st]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const i = Number(sel.getAttribute("data-select-st"));
+            bookings[i].status = sel.value;
+            bookings[i].isNew = false;
+            renderAdmin();
+            renderPortal();
+          });
+        });
+
+        document.querySelectorAll("[data-set]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [i, nextSt] = btn.getAttribute("data-set").split(":");
+            bookings[Number(i)].status = nextSt;
+            bookings[Number(i)].isNew = false;
+            renderAdmin();
+            renderPortal();
+          });
+        });
+
+        // Room occupancy performance
+        const maxRev = Math.max(1, ...ROOMS.map((r) => bookings.filter((b) => b.room === r.name).reduce((s, b) => s + b.total, 0)));
+        document.getElementById("room-perf-list").innerHTML = ROOMS.map((r) => {
+          const list = bookings.filter((b) => b.room === r.name);
+          const rev = list.reduce((s, b) => s + b.total, 0);
+          const pct = Math.max(8, Math.round((rev / maxRev) * 100));
+          return `
+            <div class="bar-row">
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;"><strong>${r.name}</strong><span class="tabular">${list.length} reservasi · ${rp(rev)}</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        const peaks = [
+          { label: "Jumat – Minggu (Akhir Pekan)", pct: 92, note: "Okupansi Tinggi" },
+          { label: "Libur Nasional & Cuti Bersama", pct: 96, note: "Hampir Penuh" },
+          { label: "Senin – Kamis (Hari Kerja)", pct: 54, note: "Tersedia Promo" }
+        ];
+        document.getElementById("peak-days-list").innerHTML = peaks.map((p) => `
+          <div class="bar-row">
+            <div style="display:flex;justify-content:space-between;"><strong>${p.label}</strong><span style="color:var(--muted);">${p.note} (${p.pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${p.pct}%;background:var(--brass);"></div></div>
+          </div>
+        `).join("");
+      }
+
+      function renderPortal() {
+        const el = document.getElementById("portal-active-list");
+        const activeList = bookings.filter((b) => b.status !== "done");
+        if (!activeList.length) {
+          el.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">Belum ada reservasi aktif. Pesan unit terlebih dahulu untuk mencoba reschedule mandiri.</div>';
+          return;
+        }
+        el.innerHTML = activeList.map((b) => `
+          <div class="q-item">
+            <div>
+              <strong>#${b.code} · ${b.room}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">${b.name} · ${b.nights} Malam · Check-in: <strong>${b.date} (${b.checkinTime} WIB)</strong></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+              <input type="date" class="status-select" data-rs-date="${b.code}" value="${b.date}" min="${todayStr}" aria-label="Tanggal reschedule #${b.code}">
+              <select class="status-select" data-rs-time="${b.code}" aria-label="Jam check-in reschedule #${b.code}">
+                ${CHECKIN_SLOTS.map((t) => `<option value="${t}" ${t === b.checkinTime ? "selected" : ""}>${t} WIB</option>`).join("")}
+              </select>
+              <button type="button" class="btn-sm is-accent" data-rs-save="${b.code}">Ubah Jadwal</button>
+            </div>
+          </div>
+        `).join("");
+
+        el.querySelectorAll("[data-rs-save]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const code = btn.getAttribute("data-rs-save");
+            const b = bookings.find((x) => x.code === code);
+            const dEl = el.querySelector(`[data-rs-date="${code}"]`);
+            const tEl = el.querySelector(`[data-rs-time="${code}"]`);
+            if (!b || !dEl || !tEl) return;
+            b.date = dEl.value || b.date;
+            b.checkinTime = tEl.value || b.checkinTime;
+            renderPortal();
+            renderAdmin();
+          });
+        });
+      }
 
       const btnGuest = document.getElementById("btn-mode-guest");
       const btnPortal = document.getElementById("btn-mode-portal");
@@ -1225,7 +1469,7 @@
       const viewPortal = document.getElementById("view-portal");
       const viewAdmin = document.getElementById("view-admin");
 
-      const switchVeralisMode = (mode) => {
+      function switchMode(mode) {
         btnGuest.setAttribute("aria-pressed", String(mode === "guest"));
         btnPortal.setAttribute("aria-pressed", String(mode === "portal"));
         btnAdmin.setAttribute("aria-pressed", String(mode === "admin"));
@@ -1235,34 +1479,35 @@
         if (mode === "portal") renderPortal();
         if (mode === "admin") renderAdmin();
         window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-      const showGuest = () => switchVeralisMode("guest");
-      const showAdmin = () => switchVeralisMode("admin");
+      }
 
-      btnGuest.addEventListener("click", showGuest);
-      btnPortal.addEventListener("click", () => switchVeralisMode("portal"));
-      btnAdmin.addEventListener("click", showAdmin);
-      document.getElementById("btn-portal-book").addEventListener("click", showGuest);
-      document.getElementById("btn-back-guest").addEventListener("click", showGuest);
-      document.getElementById("btn-admin-to-guest").addEventListener("click", showGuest);
+      btnGuest.addEventListener("click", () => switchMode("guest"));
+      btnPortal.addEventListener("click", () => switchMode("portal"));
+      btnAdmin.addEventListener("click", () => switchMode("admin"));
+      document.getElementById("btn-portal-book").addEventListener("click", () => switchMode("guest"));
+      document.getElementById("btn-back-guest").addEventListener("click", () => switchMode("guest"));
+      document.getElementById("btn-admin-to-guest").addEventListener("click", () => switchMode("guest"));
+
       document.getElementById("branch-select").addEventListener("change", (e) => {
         activeBranch = e.target.value;
         document.getElementById("branch-sub-txt").textContent = `${activeBranch} · Auto-Reminder WA H-1 Aktif`;
         renderAdmin();
       });
+
       document.getElementById("btn-export-booking").addEventListener("click", () => {
-        const rows = [["Kode", "Nama", "Layanan", "Praktisi", "Jam", "Biaya", "Status", "Cabang"]];
-        queue.forEach((q) => rows.push([q.code, q.name, q.service, q.staff, q.time, q.price, q.status, activeBranch]));
+        const rows = [["Kode", "Tamu", "Tipe Unit", "Check-in", "Jam", "Malam", "Total", "Status", "Cabang"]];
+        bookings.forEach((b) => rows.push([b.code, b.name, b.room, b.date, b.checkinTime, b.nights, b.total, b.status, b.branch]));
         const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "veralis-booking-zenith.csv";
+        a.download = "soraia-villa-reservasi-zenith.csv";
         a.click();
       });
 
-      renderServices();
+      renderRooms();
       renderSlots();
+      renderAddons();
       renderSummary();
       renderPortal();
       renderAdmin();
