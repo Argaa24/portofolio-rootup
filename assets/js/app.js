@@ -445,7 +445,7 @@
         const pct = docH > 0 ? Math.min(1, Math.max(0, scrollY / docH)) : 0;
         progressBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
       }
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && window.innerWidth > 767) {
         const vh = window.innerHeight;
         document.querySelectorAll(".project-media-inner").forEach(function (el) {
           const rect = el.getBoundingClientRect();
@@ -518,13 +518,15 @@
      Magnetic Pull, and Showcase Pointer Pill
      ======================================================================== */
   function enhanceSplitHeadings() {
+    const isMobileLite = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
     document.querySelectorAll("[data-split-reveal]").forEach(function (el) {
       if (el.getAttribute("data-split-done") === "true") return;
       const text = el.textContent.trim();
       if (!text) return;
 
-      if (prefersReducedMotion) {
+      if (prefersReducedMotion || isMobileLite) {
         el.setAttribute("data-split-done", "true");
+        el.classList.add("is-inview");
         return;
       }
 
@@ -543,7 +545,7 @@
       el.setAttribute("data-split-done", "true");
     });
 
-    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    if (!prefersReducedMotion && !isMobileLite && "IntersectionObserver" in window) {
       const headingObs = new IntersectionObserver(
         function (entries, obs) {
           entries.forEach(function (entry) {
@@ -568,6 +570,7 @@
   }
 
   function enhanceKineticButtons() {
+    if (!isFinePointer || prefersReducedMotion) return;
     document.querySelectorAll(".btn").forEach(function (btn) {
       if (btn.getAttribute("data-roll-done") === "true") return;
       if (btn.querySelector("svg")) return; // keep icon buttons clean
@@ -660,7 +663,19 @@
       }
     });
 
-    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const isMobileLite = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+    if (isMobileLite) {
+      wraps.forEach(function (wrap) {
+        const video = wrap.querySelector("video.project-video");
+        if (video) {
+          video.pause();
+          video.setAttribute("preload", "none");
+          video.setAttribute("data-user-paused", "true");
+        }
+      });
+    }
+
+    if (!prefersReducedMotion && !isMobileLite && "IntersectionObserver" in window) {
       const vidObs = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
@@ -2724,7 +2739,8 @@
   function initRevealObserver() {
     const nodes = document.querySelectorAll(".reveal:not(.is-visible), .stagger-item:not(.is-visible)");
     if (!nodes.length) return;
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    const isMobileLite = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+    if (prefersReducedMotion || isMobileLite || !("IntersectionObserver" in window)) {
       nodes.forEach(function (n) {
         n.classList.add("is-visible");
       });
@@ -2844,6 +2860,69 @@
     });
   }
 
+  function initNavigationPrefetch() {
+    if (window.location.protocol === "file:") return;
+    const prefetched = new Set();
+    const prefetchUrl = function (href) {
+      if (!href || prefetched.has(href)) return;
+      if (href.indexOf("#") === 0 || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
+      try {
+        const url = new URL(href, window.location.href);
+        if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+        prefetched.add(href);
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.as = "document";
+        link.href = url.href;
+        document.head.appendChild(link);
+      } catch (_) {}
+    };
+
+    if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      const spec = document.createElement("script");
+      spec.type = "speculationrules";
+      spec.textContent = JSON.stringify({
+        prerender: [
+          {
+            source: "document",
+            where: {
+              and: [
+                { href_matches: "/*" },
+                { not: { href_matches: "/demos/*" } },
+                { not: { href_matches: "/assets/*" } }
+              ]
+            },
+            eagerness: "moderate"
+          }
+        ],
+        prefetch: [
+          {
+            source: "document",
+            where: {
+              and: [
+                { href_matches: "/*" },
+                { not: { href_matches: "/demos/*" } },
+                { not: { href_matches: "/assets/*" } }
+              ]
+            },
+            eagerness: "eager"
+          }
+        ]
+      });
+      document.head.appendChild(spec);
+    }
+
+    const bindPrefetchTarget = function (el) {
+      const href = el.getAttribute("href");
+      if (!href) return;
+      el.addEventListener("pointerdown", function () { prefetchUrl(href); }, { passive: true });
+      el.addEventListener("touchstart", function () { prefetchUrl(href); }, { passive: true });
+      el.addEventListener("mouseenter", function () { prefetchUrl(href); }, { passive: true });
+    };
+
+    document.querySelectorAll(".mobile-bottom-item, .nav-link").forEach(bindPrefetchTarget);
+  }
+
   /* ========================================================================
      Bootstrap
      ======================================================================== */
@@ -2858,5 +2937,6 @@
     initContactForm();
     enhanceMotionPrimitives();
     runPreloaderAndHeroReveal();
+    initNavigationPrefetch();
   });
 })();
