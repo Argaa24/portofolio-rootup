@@ -2289,7 +2289,7 @@ window.ROOTUP_DATA = {
       },
       video: "assets/videos/demo-kopi-sanna-pos.mp4",
       videoWebm: "assets/videos/demo-kopi-sanna-pos.webm",
-      poster: "assets/videos/poster-kopi-sanna-pos.webp?v=2",
+      poster: "assets/videos/poster-kopi-sanna-pos.webp?v=20261213z",
       summary: {
         id: "Rancangan sistem kasir (POS) berbasis web untuk kafe dan toko ritel agar pencatatan penjualan, pembayaran tunai/QRIS, struk digital, dan pemantauan stok harian berjalan cepat tanpa selisih.",
         en: "A web-based POS cashier system blueprint for cafes and retail shops designed to speed up checkout, cash/QRIS payments, digital receipts, and daily inventory control."
@@ -2366,7 +2366,7 @@ window.ROOTUP_DATA = {
       },
       video: "assets/videos/demo-ruang-karya-interior.mp4",
       videoWebm: "assets/videos/demo-ruang-karya-interior.webm",
-      poster: "assets/videos/poster-ruang-karya-interior.webp",
+      poster: "assets/videos/poster-ruang-karya-interior.webp?v=20261213z",
       summary: {
         id: "Rancangan website company profile untuk bisnis jasa lokal agar portofolio pengerjaan, daftar layanan, dan jadwal survei/booking tampil meyakinkan dan langsung masuk ke WhatsApp.",
         en: "A company profile website example for local service businesses pairing a project gallery and clear steps with WhatsApp consultation booking."
@@ -2443,7 +2443,7 @@ window.ROOTUP_DATA = {
       },
       video: "assets/videos/demo-karsa-goods.mp4",
       videoWebm: "assets/videos/demo-karsa-goods.webm",
-      poster: "assets/videos/poster-karsa-goods.webp",
+      poster: "assets/videos/poster-karsa-goods.webp?v=20261213z",
       summary: {
         id: "Rancangan toko online e-commerce untuk brand produk lokal lengkap dengan filter kategori, pilihan varian ukuran/warna, keranjang otomatis, voucher promo, dan checkout cepat via WhatsApp.",
         en: "An e-commerce storefront blueprint for local product brands featuring category filtering, size/color variants, live cart totals, promo codes, and flexible online or WhatsApp checkout."
@@ -2519,7 +2519,7 @@ window.ROOTUP_DATA = {
         loadTime: "1.5s",
         cls: "0.00"
       },
-      poster: "assets/videos/poster-selaras-booking.webp",
+      poster: "assets/videos/poster-selaras-booking.webp?v=20261213z",
       summary: {
         id: "Contoh sistem reservasi villa, hotel, dan penginapan (Edisi Zenith) yang menampilkan foto asli serta fasilitas tiap unit, pilihan add-on, reschedule mandiri, pembayaran QRIS/Tunai WA, dan dashboard resepsionis.",
         en: "A Zenith-edition villa and boutique hotel reservation demo showcasing unit photos and included amenities, optional add-ons, self-service rescheduling, QRIS/Cash WhatsApp flows, and a front-desk dashboard."
@@ -2595,7 +2595,7 @@ window.ROOTUP_DATA = {
         loadTime: "1.5s",
         cls: "0.01"
       },
-      poster: "assets/videos/poster-garasi-raka.webp?v=3",
+      poster: "assets/videos/poster-garasi-raka.webp?v=20261213z",
       summary: {
         id: "Sistem order dan tracking servis untuk reparasi HP/laptop (juga cocok untuk cuci sepatu dan laundry): pelanggan pilih layanan, bayar QRIS atau Tunai, setujui tambahan sparepart di HP, dan pantau 4 tahap pengerjaan live.",
         en: "An order and live tracking system for phone and laptop repair (also suited for shoe care and laundries): customers pick a service, pay via QRIS or Cash, approve extra parts on mobile, and track 4 repair stages live."
@@ -2671,7 +2671,7 @@ window.ROOTUP_DATA = {
         loadTime: "1.5s",
         cls: "0.00"
       },
-      poster: "assets/videos/poster-dapur-nusa.webp?v=2",
+      poster: "assets/videos/poster-dapur-nusa.webp?v=20261213z",
       summary: {
         id: "Sistem perencana menu katering acara (berbeda dari toko online ritel): panitia bisa memilih paket siap saji atau menyusun sendiri lauk per box, menghitung diskon grosir otomatis, lalu mencetak Proposal Penawaran Resmi (PDF).",
         en: "An interactive event catering planner distinct from retail e-commerce: organizers either pick ready-made packages or build custom meal boxes step-by-step, compute bulk discounts, and print a formal PDF quotation."
