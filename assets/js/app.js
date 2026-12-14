@@ -171,10 +171,18 @@
       window.location.hostname !== "127.0.0.1" &&
       window.location.hostname !== "localhost";
 
+    const CLEAN_PAGE_MAP = {
+      "index.html": "/",
+      "projects.html": "/demo",
+      "services.html": "/pricelist",
+      "about.html": "/tim",
+      "contact.html": "/kontak",
+      "project-detail.html": "/demo-detail"
+    };
+
     const pageHref = function (file) {
       if (!useCleanUrls) return file;
-      if (file === "index.html") return "/";
-      return "/" + file.replace(/\.html$/i, "");
+      return CLEAN_PAGE_MAP[file.toLowerCase()] || "/" + file.replace(/\.html$/i, "");
     };
 
     const navItems = [
@@ -1211,14 +1219,7 @@
 
     const heroDemoLink = document.getElementById("hero-open-demo");
     if (heroDemoLink && activeScene && activeScene.liveUrl) {
-      const useClean =
-        window.location.protocol !== "file:" &&
-        window.location.hostname !== "127.0.0.1" &&
-        window.location.hostname !== "localhost";
-      const cleanLive = useClean
-        ? "/" + activeScene.liveUrl.replace(/^\/+/, "").replace(/\/index\.html$/i, "/")
-        : activeScene.liveUrl;
-      heroDemoLink.setAttribute("href", cleanLive);
+      heroDemoLink.setAttribute("href", mapCleanDemoHref(activeScene.liveUrl));
     }
 
     tabsEl.innerHTML = tabs
@@ -2329,7 +2330,7 @@
       (cs && cs.overview && cs.overview[currentLang]) ||
       t("meta.detailDesc");
     const detailDesc = rawDesc.length > 160 ? rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "..." : rawDesc;
-    const detailCanonical = siteUrl + "/project-detail?slug=" + encodeURIComponent(project.slug);
+    const detailCanonical = siteUrl + "/demo-detail?slug=" + encodeURIComponent(project.slug);
     const detailImage = project.poster
       ? siteUrl + "/" + project.poster.replace(/^\/+/, "").replace(/\.webp$/i, ".jpg")
       : siteUrl + "/assets/images/og-rootup.jpg";
@@ -2843,31 +2844,56 @@
     window.setTimeout(finishPreloader, 850);
   }
 
-  function normalizeTopLevelLinks() {
-    const useClean =
+  const CLEAN_DEMO_MAP = {
+    "demos/selaras-booking": "/demo/soraia-villa/",
+    "demos/kopi-sanna-pos": "/demo/kedai-morva/",
+    "demos/ruang-karya-interior": "/demo/teras-vora/",
+    "demos/karsa-goods": "/demo/nuvra-goods/",
+    "demos/garasi-raka-tracking": "/demo/kora-fix/",
+    "demos/dapur-nusa-catering": "/demo/dapur-nusa/"
+  };
+
+  function isHostedCleanMode() {
+    return (
       window.location.protocol !== "file:" &&
       window.location.hostname !== "127.0.0.1" &&
-      window.location.hostname !== "localhost";
-    if (!useClean) return;
+      window.location.hostname !== "localhost"
+    );
+  }
+
+  function mapCleanDemoHref(raw) {
+    if (!raw || !isHostedCleanMode()) return raw;
+    const m = raw.match(/^\/?(demos\/[^/?#]+)(?:\/index\.html|\/)?([?#].*)?$/i);
+    if (!m) return raw;
+    const mapped = CLEAN_DEMO_MAP[m[1].toLowerCase()];
+    return (mapped || "/" + m[1] + "/") + (m[2] || "");
+  }
+
+  function normalizeTopLevelLinks() {
+    if (!isHostedCleanMode()) return;
     const map = {
       "index.html": "/",
-      "services.html": "/services",
-      "projects.html": "/projects",
-      "about.html": "/about",
-      "contact.html": "/contact",
-      "project-detail.html": "/project-detail"
+      "projects.html": "/demo",
+      "projects": "/demo",
+      "services.html": "/pricelist",
+      "services": "/pricelist",
+      "about.html": "/tim",
+      "about": "/tim",
+      "contact.html": "/kontak",
+      "contact": "/kontak",
+      "project-detail.html": "/demo-detail",
+      "project-detail": "/demo-detail"
     };
     document.querySelectorAll("a[href]").forEach(function (a) {
       const raw = a.getAttribute("href");
       if (!raw || raw.indexOf("http") === 0 || raw.indexOf("#") === 0 || raw.indexOf("mailto:") === 0 || raw.indexOf("tel:") === 0) return;
 
-      const demoMatch = raw.match(/^\/?(demos\/[^/?#]+)\/index\.html([?#].*)?$/i);
-      if (demoMatch) {
-        a.setAttribute("href", "/" + demoMatch[1] + "/" + (demoMatch[2] || ""));
+      if (/^\/?demos\//i.test(raw)) {
+        a.setAttribute("href", mapCleanDemoHref(raw));
         return;
       }
 
-      const match = raw.match(/^\/?(index\.html|services\.html|projects\.html|about\.html|contact\.html|project-detail\.html)([?#].*)?$/i);
+      const match = raw.match(/^\/?(index\.html|services\.html|services|projects\.html|projects|about\.html|about|contact\.html|contact|project-detail\.html|project-detail)([?#].*)?$/i);
       if (match) {
         const cleanBase = map[match[1].toLowerCase()];
         if (cleanBase) a.setAttribute("href", cleanBase + (match[2] || ""));
@@ -2886,7 +2912,12 @@
 
     const canonicalPath = function (pathname) {
       const clean = String(pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
-      if (clean === "/index.html") return "/";
+      if (clean === "/" || clean === "/index.html") return "/";
+      if (clean === "/demo" || clean === "/projects" || clean === "/projects.html") return "/demo";
+      if (clean === "/pricelist" || clean === "/services" || clean === "/services.html") return "/pricelist";
+      if (clean === "/tim" || clean === "/about" || clean === "/about.html") return "/tim";
+      if (clean === "/kontak" || clean === "/contact" || clean === "/contact.html") return "/kontak";
+      if (clean === "/demo-detail" || clean === "/project-detail" || clean === "/project-detail.html") return "/demo-detail";
       if (clean.endsWith(".html")) return clean.slice(0, -5);
       return clean;
     };
@@ -2894,11 +2925,11 @@
     const getRouteKey = function (pathname) {
       const p = canonicalPath(pathname);
       if (p === "/") return "home";
-      if (p === "/projects") return "projects";
-      if (p === "/project-detail") return "detail";
-      if (p === "/services") return "services";
-      if (p === "/about") return "about";
-      if (p === "/contact") return "contact";
+      if (p === "/demo") return "projects";
+      if (p === "/demo-detail") return "detail";
+      if (p === "/pricelist") return "services";
+      if (p === "/tim") return "about";
+      if (p === "/kontak") return "contact";
       return "";
     };
 
@@ -2981,17 +3012,18 @@
       });
     }
 
-    const useCleanUrls =
-      window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
+    const useCleanUrls = isHostedCleanMode();
 
-    if (useCleanUrls && /\.html$/i.test(window.location.pathname)) {
+    if (useCleanUrls) {
       const cleaned = canonicalPath(window.location.pathname);
-      window.history.replaceState({ spa: true }, "", cleaned + window.location.search + window.location.hash);
+      if (cleaned && cleaned !== window.location.pathname && getRouteKey(cleaned)) {
+        window.history.replaceState({ spa: true }, "", cleaned + window.location.search + window.location.hash);
+      }
     }
 
     const warmSiblingPages = function () {
       const siblings = useCleanUrls
-        ? ["/", "/projects", "/services", "/about", "/contact"]
+        ? ["/", "/demo", "/pricelist", "/tim", "/kontak"]
         : ["index.html", "projects.html", "services.html", "about.html", "contact.html"];
       let idx = 0;
       const next = function () {
