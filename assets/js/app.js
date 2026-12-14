@@ -1211,7 +1211,14 @@
 
     const heroDemoLink = document.getElementById("hero-open-demo");
     if (heroDemoLink && activeScene && activeScene.liveUrl) {
-      heroDemoLink.setAttribute("href", activeScene.liveUrl);
+      const useClean =
+        window.location.protocol !== "file:" &&
+        window.location.hostname !== "127.0.0.1" &&
+        window.location.hostname !== "localhost";
+      const cleanLive = useClean
+        ? "/" + activeScene.liveUrl.replace(/^\/+/, "").replace(/\/index\.html$/i, "/")
+        : activeScene.liveUrl;
+      heroDemoLink.setAttribute("href", cleanLive);
     }
 
     tabsEl.innerHTML = tabs
@@ -2852,8 +2859,15 @@
     };
     document.querySelectorAll("a[href]").forEach(function (a) {
       const raw = a.getAttribute("href");
-      if (!raw || raw.indexOf("demos/") === 0 || raw.indexOf("http") === 0 || raw.indexOf("#") === 0) return;
-      const match = raw.match(/^(index\.html|services\.html|projects\.html|about\.html|contact\.html|project-detail\.html)([?#].*)?$/i);
+      if (!raw || raw.indexOf("http") === 0 || raw.indexOf("#") === 0 || raw.indexOf("mailto:") === 0 || raw.indexOf("tel:") === 0) return;
+
+      const demoMatch = raw.match(/^\/?(demos\/[^/?#]+)\/index\.html([?#].*)?$/i);
+      if (demoMatch) {
+        a.setAttribute("href", "/" + demoMatch[1] + "/" + (demoMatch[2] || ""));
+        return;
+      }
+
+      const match = raw.match(/^\/?(index\.html|services\.html|projects\.html|about\.html|contact\.html|project-detail\.html)([?#].*)?$/i);
       if (match) {
         const cleanBase = map[match[1].toLowerCase()];
         if (cleanBase) a.setAttribute("href", cleanBase + (match[2] || ""));
@@ -2967,10 +2981,16 @@
       });
     }
 
+    const useCleanUrls =
+      window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
+
+    if (useCleanUrls && /\.html$/i.test(window.location.pathname)) {
+      const cleaned = canonicalPath(window.location.pathname);
+      window.history.replaceState({ spa: true }, "", cleaned + window.location.search + window.location.hash);
+    }
+
     const warmSiblingPages = function () {
-      const useClean =
-        window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
-      const siblings = useClean
+      const siblings = useCleanUrls
         ? ["/", "/projects", "/services", "/about", "/contact"]
         : ["index.html", "projects.html", "services.html", "about.html", "contact.html"];
       let idx = 0;
@@ -3025,7 +3045,8 @@
           }
 
           if (!opts.isPopState) {
-            window.history.pushState({ spa: true }, "", targetUrl.pathname + targetUrl.search + targetUrl.hash);
+            const nextPath = useCleanUrls ? canonicalPath(targetUrl.pathname) : targetUrl.pathname;
+            window.history.pushState({ spa: true }, "", nextPath + targetUrl.search + targetUrl.hash);
           }
 
           document.body.setAttribute("data-page", data.pageKey);
