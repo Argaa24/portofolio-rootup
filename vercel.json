@@ -29,6 +29,11 @@
       "source": "/project-detail.html",
       "destination": "/project-detail",
       "permanent": true
+    },
+    {
+      "source": "/demos/:slug/index.html",
+      "destination": "/demos/:slug/",
+      "permanent": true
     }
   ],
   "rewrites": [
