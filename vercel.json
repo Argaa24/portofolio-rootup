@@ -1,62 +1,47 @@
 {
   "redirects": [
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/services.html",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/projects.html",
-      "destination": "/projects",
-      "permanent": true
-    },
-    {
-      "source": "/about.html",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/contact.html",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
-      "source": "/project-detail.html",
-      "destination": "/project-detail",
-      "permanent": true
-    },
-    {
-      "source": "/demos/:slug/index.html",
-      "destination": "/demos/:slug/",
-      "permanent": true
-    }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/projects.html", "destination": "/demo", "permanent": true },
+    { "source": "/projects", "destination": "/demo", "permanent": true },
+    { "source": "/services.html", "destination": "/pricelist", "permanent": true },
+    { "source": "/services", "destination": "/pricelist", "permanent": true },
+    { "source": "/about.html", "destination": "/tim", "permanent": true },
+    { "source": "/about", "destination": "/tim", "permanent": true },
+    { "source": "/contact.html", "destination": "/kontak", "permanent": true },
+    { "source": "/contact", "destination": "/kontak", "permanent": true },
+    { "source": "/project-detail.html", "destination": "/demo-detail", "permanent": true },
+    { "source": "/project-detail", "destination": "/demo-detail", "permanent": true },
+    { "source": "/demos/selaras-booking/index.html", "destination": "/demo/soraia-villa/", "permanent": true },
+    { "source": "/demos/kopi-sanna-pos/index.html", "destination": "/demo/kedai-morva/", "permanent": true },
+    { "source": "/demos/ruang-karya-interior/index.html", "destination": "/demo/teras-vora/", "permanent": true },
+    { "source": "/demos/karsa-goods/index.html", "destination": "/demo/nuvra-goods/", "permanent": true },
+    { "source": "/demos/garasi-raka-tracking/index.html", "destination": "/demo/kora-fix/", "permanent": true },
+    { "source": "/demos/dapur-nusa-catering/index.html", "destination": "/demo/dapur-nusa/", "permanent": true },
+    { "source": "/demo/soraia-villa", "destination": "/demo/soraia-villa/", "permanent": true },
+    { "source": "/demo/kedai-morva", "destination": "/demo/kedai-morva/", "permanent": true },
+    { "source": "/demo/teras-vora", "destination": "/demo/teras-vora/", "permanent": true },
+    { "source": "/demo/nuvra-goods", "destination": "/demo/nuvra-goods/", "permanent": true },
+    { "source": "/demo/kora-fix", "destination": "/demo/kora-fix/", "permanent": true },
+    { "source": "/demo/dapur-nusa", "destination": "/demo/dapur-nusa/", "permanent": true }
   ],
   "rewrites": [
-    {
-      "source": "/services",
-      "destination": "/services.html"
-    },
-    {
-      "source": "/projects",
-      "destination": "/projects.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/about.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/project-detail",
-      "destination": "/project-detail.html"
-    }
+    { "source": "/demo", "destination": "/projects.html" },
+    { "source": "/pricelist", "destination": "/services.html" },
+    { "source": "/tim", "destination": "/about.html" },
+    { "source": "/kontak", "destination": "/contact.html" },
+    { "source": "/demo-detail", "destination": "/project-detail.html" },
+    { "source": "/demo/soraia-villa/", "destination": "/demos/selaras-booking/index.html" },
+    { "source": "/demo/soraia-villa/:path*", "destination": "/demos/selaras-booking/:path*" },
+    { "source": "/demo/kedai-morva/", "destination": "/demos/kopi-sanna-pos/index.html" },
+    { "source": "/demo/kedai-morva/:path*", "destination": "/demos/kopi-sanna-pos/:path*" },
+    { "source": "/demo/teras-vora/", "destination": "/demos/ruang-karya-interior/index.html" },
+    { "source": "/demo/teras-vora/:path*", "destination": "/demos/ruang-karya-interior/:path*" },
+    { "source": "/demo/nuvra-goods/", "destination": "/demos/karsa-goods/index.html" },
+    { "source": "/demo/nuvra-goods/:path*", "destination": "/demos/karsa-goods/:path*" },
+    { "source": "/demo/kora-fix/", "destination": "/demos/garasi-raka-tracking/index.html" },
+    { "source": "/demo/kora-fix/:path*", "destination": "/demos/garasi-raka-tracking/:path*" },
+    { "source": "/demo/dapur-nusa/", "destination": "/demos/dapur-nusa-catering/index.html" },
+    { "source": "/demo/dapur-nusa/:path*", "destination": "/demos/dapur-nusa-catering/:path*" }
   ],
   "headers": [
     {
