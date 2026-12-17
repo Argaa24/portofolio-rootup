@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loka Wedding Organizer | Demo Company Profile Wedding Organizer — RootUp.dev</title>
+  <meta name="description" content="Demo website company profile wedding organizer oleh RootUp.dev: galeri pernikahan editorial, kalkulator paket & tamu interaktif, kunci tanggal QRIS/WA, dan Kanban Portal WO.">
+  <meta name="theme-color" content="#6E2436">
+  <link rel="canonical" href="https://www.rootup.click/demo/loka-wedding/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Loka Wedding Organizer · Demo RootUp.dev">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.rootup.click/demo/loka-wedding/">
+  <meta property="og:title" content="Loka Wedding Organizer | Company Profile Wedding Organizer">
+  <meta property="og:description" content="Contoh website company profile wedding organizer dengan lookbook pernikahan editorial, kalkulator estimasi tamu & vendor, serta Kanban Portal WO.">
+  <meta property="og:image" content="https://www.rootup.click/demo/loka-wedding/og-banner.jpg?v=20261217">
+  <meta property="og:image:secure_url" content="https://www.rootup.click/demo/loka-wedding/og-banner.jpg?v=20261217">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pratinjau Demo Company Profile Wedding Organizer Loka Wedding oleh RootUp.dev">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loka Wedding Organizer | Company Profile Wedding Organizer">
+  <meta name="twitter:description" content="Demo website company profile wedding organizer dengan lookbook, wedding planner interaktif, dan Kanban Portal WO oleh RootUp.dev.">
+  <meta name="twitter:image" content="https://www.rootup.click/demo/loka-wedding/og-banner.jpg?v=20261217">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #FAF6F0;
+      --linen: #F0E8DC;
+      --white: #FFFFFF;
+      --ink: #1F1715;
+      --muted: #5C4F4A;
+      --burgundy: #6E2436;
+      --burgundy-hover: #561A29;
+      --blush: #F7EAEE;
+      --bronze: #6D4F24;
+      --line: rgba(31, 23, 21, 0.13);
+      --line-strong: rgba(31, 23, 21, 0.26);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.62;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    /* RootUp Demo Ribbon */
+    .demo-ribbon {
+      background: #1A1311;
+      color: #FAF6F0;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .demo-ribbon a { color: #DFC79F; font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(1.15rem, 3vw, 2.5rem); }
+
+    /* Centered Editorial Magazine Masthead (Distinct Architecture) */
+    .masthead {
+      background: var(--ivory);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .masthead-top {
+      padding: 1.45rem 0 1.05rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .masthead-brand {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .masthead-sub {
+      display: block;
+      margin-top: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .masthead-bar {
+      min-height: 54px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 0.45rem;
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .masthead-nav a:hover { color: var(--burgundy); }
+    .masthead-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      min-height: 38px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .mode-tab.is-active {
+      background: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.65rem 1.3rem;
+      border-radius: 3px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: background 180ms, border-color 180ms, color 180ms;
+    }
+    .btn-burgundy { background: var(--burgundy); color: #FFFFFF; }
+    .btn-burgundy:hover { background: var(--burgundy-hover); }
+    .btn-ink { background: var(--ink); color: #FAF6F0; }
+    .btn-ink:hover { background: #362925; }
+    .btn-outline { border-color: var(--line-strong); background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--linen); }
+
+    /* Editorial Full-Width Framed Hero */
+    .editorial-hero { padding-block: clamp(2rem, 4vw, 3.25rem) clamp(3rem, 5vw, 4.5rem); }
+    .hero-headline-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 1.5rem 3rem;
+      align-items: end;
+      margin-bottom: 1.85rem;
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.2vw, 3.65rem);
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+    }
+    .hero-title em { font-style: italic; color: var(--burgundy); }
+    .hero-intro p {
+      margin: 0 0 1.15rem;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+    .hero-frame {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      padding: 0.65rem;
+      background: var(--white);
+      border-radius: 3px;
+    }
+    .hero-frame-img {
+      aspect-ratio: 16 / 8.5;
+      overflow: hidden;
+      background: var(--linen);
+    }
+    .hero-frame-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-caption-strip {
+      padding-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .hero-caption-strip strong { color: var(--ink); font-weight: 600; }
+
+    /* Sections */
+    .section { padding-block: clamp(3.5rem, 6vw, 5.25rem); border-top: 1px solid var(--line); }
+    .section-linen { background: var(--linen); }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--bronze);
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.9vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.14;
+    }
+
+    /* Editorial Lookbook Filter + Asymmetric Magazine Masonry */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.75rem;
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 160ms, color 160ms, border-color 160ms;
+    }
+    .filter-chip.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAF6F0;
+    }
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+    .look-card {
+      grid-column: span 6;
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .look-card.is-wide { grid-column: span 7; }
+    .look-card.is-tall { grid-column: span 5; }
+    .look-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--linen);
+    }
+    .look-card.is-tall .look-img { aspect-ratio: 4 / 4.3; }
+    .look-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .look-meta {
+      padding: 0.15rem 0.35rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .look-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--bronze);
+      text-transform: uppercase;
+    }
+    .look-meta h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+    }
+    .look-meta p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* Interactive Wedding Investment & Rundown Planner */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .planner-panel {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: clamp(1.35rem, 3vw, 2rem);
+      display: grid;
+      gap: 1.35rem;
+    }
+    .tier-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .tier-btn {
+      padding: 1rem;
+      border-radius: 3px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--ivory);
+      text-align: left;
+      transition: border-color 160ms, background 160ms;
+    }
+    .tier-btn.is-active {
+      border-color: var(--burgundy);
+      background: var(--blush);
+    }
+    .tier-btn strong { display: block; font-family: var(--font-serif); font-size: 1.12rem; color: var(--ink); }
+    .tier-btn span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+    .tier-btn .mono { color: var(--burgundy); font-weight: 700; margin-top: 0.45rem; }
+
+    .range-wrap { display: grid; gap: 0.5rem; }
+    .range-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .range-head label { font-size: 0.86rem; font-weight: 600; }
+    .range-val { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--burgundy); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--burgundy);
+      height: 28px;
+    }
+
+    .addon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+    .addon-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.8rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: var(--ivory);
+      cursor: pointer;
+    }
+    .addon-item input { margin-top: 0.2rem; width: 18px; height: 18px; accent-color: var(--burgundy); }
+    .addon-item strong { display: block; font-size: 0.85rem; }
+    .addon-item span { font-size: 0.76rem; color: var(--muted); }
+
+    .couple-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label { font-size: 0.8rem; font-weight: 600; }
+    .field input, .field select {
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: var(--white);
+      font-size: 16px;
+    }
+
+    .planner-summary {
+      position: sticky;
+      top: 1.25rem;
+      background: var(--ink);
+      color: #FAF6F0;
+      border: 1px solid #3C2F2B;
+      border-radius: 3px;
+      padding: 1.6rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .planner-summary h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(250, 246, 240, 0.16);
+      padding-bottom: 0.75rem;
+    }
+    .sum-lines { display: grid; gap: 0.55rem; font-size: 0.85rem; color: #D7CCC4; }
+    .sum-line { display: flex; justify-content: space-between; gap: 0.75rem; }
+    .sum-total {
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(250, 246, 240, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .sum-total strong { font-family: var(--font-mono); font-size: 1.3rem; color: #DFC79F; }
+    .sum-alert {
+      padding: 0.7rem 0.85rem;
+      background: rgba(110, 36, 54, 0.4);
+      border: 1px solid #B56074;
+      color: #FFE8ED;
+      font-size: 0.82rem;
+    }
+
+    /* Timeline Editorial Strip */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+    }
+    .tl-cell {
+      padding: 1.5rem 1.25rem;
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--white);
+    }
+    .tl-phase { font-family: var(--font-mono); font-size: 0.74rem; color: var(--burgundy); font-weight: 700; }
+    .tl-cell h3 { margin: 0.45rem 0 0.4rem; font-family: var(--font-serif); font-size: 1.18rem; font-weight: 500; }
+    .tl-cell p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    /* Secondary View: 4-Column Kanban Couple Pipeline (Portal WO) */
+    .kanban-section { padding-block: 2.25rem 4rem; }
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+    .kanban-col {
+      background: var(--linen);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .kanban-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kanban-count {
+      font-family: var(--font-mono);
+      background: var(--ink);
+      color: #FAF6F0;
+      padding: 0.1rem 0.45rem;
+      border-radius: 2px;
+      font-size: 0.74rem;
+    }
+    .couple-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .couple-card strong { font-family: var(--font-serif); font-size: 1.05rem; }
+    .couple-card-meta { font-size: 0.78rem; color: var(--muted); }
+    .couple-card-price { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--burgundy); }
+    .stage-btn {
+      margin-top: 0.35rem;
+      min-height: 36px;
+      padding: 0.3rem 0.6rem;
+      border-radius: 2px;
+      border: 1px solid var(--line-strong);
+      background: var(--ivory);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stage-btn:hover { background: var(--burgundy); border-color: var(--burgundy); color: #FFFFFF; }
+
+    /* QRIS Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 19, 17, 0.65);
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal-box {
+      width: min(440px, 100%);
+      background: var(--ivory);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 1.65rem;
+      text-align: center;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .modal-box h3 { margin: 0; font-family: var(--font-serif); font-size: 1.4rem; }
+
+    footer {
+      border-top: 1px solid var(--line-strong);
+      padding-block: 1.85rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+
+    @media (max-width: 980px) {
+      .hero-headline-row,
+      .planner-grid { grid-template-columns: 1fr; }
+      .look-card, .look-card.is-wide, .look-card.is-tall { grid-column: span 12; }
+      .timeline-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kanban-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .planner-summary { position: static; }
+    }
+    @media (max-width: 640px) {
+      .masthead-nav { display: none; }
+      .masthead-bar { justify-content: center; }
+      .tier-toggle, .addon-list, .couple-fields, .timeline-row, .kanban-board { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .filter-chip, .tier-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Company Profile · Wedding Organizer</strong> oleh <strong>RootUp.dev</strong> (Data &amp; estimasi simulasi)</span>
+    <div class="demo-ribbon-links">
+      <a href="../../projects.html?kategori=company-profile" id="back-portfolio-link">&larr; Kembali ke Portfolio</a>
+      <a href="https://wa.me/62895416598090?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Company%20Profile%20Wedding%20Organizer%20(Loka%20Wedding)%20dan%20ingin%20tanya%20pembuatan%20untuk%20WO%20saya." target="_blank" rel="noopener noreferrer">Ingin Website WO Seperti Ini?</a>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <a class="masthead-brand" href="#top">Loka Wedding</a>
+        <span class="masthead-sub">Bespoke Wedding Organizer &amp; Event Styling · Purwokerto &amp; Yogyakarta</span>
+      </div>
+      <div class="masthead-bar">
+        <nav class="masthead-nav" id="public-nav-links" aria-label="Navigasi Loka Wedding">
+          <a href="#galeri">Galeri Pernikahan</a>
+          <a href="#planner">Planner &amp; Estimasi</a>
+          <a href="#alur">Alur Persiapan</a>
+        </nav>
+        <div class="masthead-controls">
+          <div class="mode-switch" role="tablist" aria-label="Mode tampilan">
+            <button type="button" class="mode-tab is-active" data-view="public" aria-selected="true">Publik</button>
+            <button type="button" class="mode-tab" data-view="admin" aria-selected="false">Portal WO (Kanban)</button>
+          </div>
+          <a class="btn btn-burgundy" href="#planner" id="header-plan-cta">Cek Estimasi</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="public-view">
+    <section class="editorial-hero" id="top">
+      <div class="wrap">
+        <div class="hero-headline-row">
+          <h1 class="hero-title">Merangkai hari pernikahan yang <em>tenang, hangat,</em> dan terencana rapi.</h1>
+          <div class="hero-intro">
+            <p>Dari akad intim 80 tamu hingga resepsi ballroom 800 tamu, tim Loka menyusun rundown, koordinasi vendor, dan anggaran agar kedua keluarga cukup menikmati momennya.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <a class="btn btn-burgundy" href="#planner">Susun Estimasi Paket</a>
+              <a class="btn btn-outline" href="#galeri">Lihat Galeri</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-frame" style="margin:0;">
+          <div class="hero-frame-img">
+            <img src="images/wedding-hero.webp" alt="Resepsi pernikahan garden outdoor sore hari yang ditata oleh Loka Wedding Organizer" width="1280" height="680" decoding="async">
+          </div>
+          <figcaption class="hero-caption-strip">
+            <span><strong>Intimate Garden Reception · 220 Tamu</strong> — Baturraden Forest Pavilion</span>
+            <span class="mono">Full Planning · 14 Kru Hari-H</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-linen" id="galeri">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">01 / Lookbook &amp; Cerita Pernikahan</span>
+            <h2 class="sec-title">Konsep yang mengikuti karakter pasangan, bukan template seragam.</h2>
+          </div>
+        </div>
+
+        <div class="filter-strip" id="lookbook-filters" role="group" aria-label="Filter konsep pernikahan"></div>
+        <div class="lookbook-grid" id="lookbook-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">02 / Wedding Investment &amp; Scope Planner</span>
+            <h2 class="sec-title">Hitung perkiraan paket sesuai jumlah tamu dan kebutuhan vendor.</h2>
+          </div>
+        </div>
+
+        <div class="planner-grid">
+          <div class="planner-panel">
+            <div>
+              <span class="sec-kicker" style="margin-bottom:0.55rem;">Langkah 1 · Pilih Lingkup Pendampingan WO</span>
+              <div class="tier-toggle" id="tier-toggle">
+                <button type="button" class="tier-btn is-active" data-tier="hari-h">
+                  <strong>WO Hari-H (D-Day)</strong>
+                  <span>Tim kru inti, rundown detail, technical meeting H-14, &amp; gladi bersih.</span>
+                  <span class="mono">Mulai Rp 9.500.000</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="full">
+                  <strong>Full Planning &amp; Styling</strong>
+                  <span>Kurasi seluruh vendor, kontrol budget 6 bulan, moodboard, &amp; 14 kru hari-H.</span>
+                  <span class="mono">Mulai Rp 18.500.000</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="range-wrap">
+              <div class="range-head">
+                <label for="guest-slider">Langkah 2 · Perkiraan Jumlah Tamu Undangan</label>
+                <span class="range-val" id="guest-label">300 Tamu</span>
+              </div>
+              <input type="range" id="guest-slider" min="50" max="1000" step="50" value="300">
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);" class="mono">
+                <span>50 Intimate</span>
+                <span>500 Ballroom</span>
+                <span>1.000 Grand</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="sec-kicker" style="margin-bottom:0.55rem;">Langkah 3 · Tambahan Koordinasi Vendor (Opsional)</span>
+              <div class="addon-list" id="addon-list">
+                <label class="addon-item">
+                  <input type="checkbox" value="decor" data-price="18000000" data-label="Dekorasi Floral & Pelaminan">
+                  <div><strong>Dekorasi Floral &amp; Pelaminan</strong><span>+ Rp 18.000.000 (estimasi)</span></div>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" value="doc" data-price="8500000" data-label="Dokumentasi Foto & Video">
+                  <div><strong>Dokumentasi Foto &amp; Video</strong><span>+ Rp 8.500.000 (estimasi)</span></div>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" value="mua" data-price="9000000" data-label="MUA Pengantin & Busana">
+                  <div><strong>MUA Pengantin &amp; Busana</strong><span>+ Rp 9.000.000 (estimasi)</span></div>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" value="mc" data-price="4500000" data-label="MC & Live Acoustic Band">
+                  <div><strong>MC &amp; Live Acoustic Band</strong><span>+ Rp 4.500.000 (estimasi)</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <span class="sec-kicker" style="margin-bottom:0.55rem;">Langkah 4 · Data Singkat Calon Pengantin</span>
+              <div class="couple-fields">
+                <div class="field">
+                  <label for="c-names">Nama Pasangan</label>
+                  <input type="text" id="c-names" placeholder="Contoh: Raka & Nadya">
+                </div>
+                <div class="field">
+                  <label for="c-date">Rencana Tanggal Acara</label>
+                  <input type="date" id="c-date">
+                </div>
+                <div class="field">
+                  <label for="c-venue">Kota / Rencana Venue</label>
+                  <input type="text" id="c-venue" placeholder="Contoh: Purwokerto / Garden">
+                </div>
+                <div class="field">
+                  <label for="c-wa">Nomor WhatsApp</label>
+                  <input type="tel" id="c-wa" placeholder="0812xxxxxxxx">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="planner-summary">
+            <h3>Ringkasan Rencana Pernikahan</h3>
+            <div class="sum-lines" id="planner-summary-lines"></div>
+            <div class="sum-total">
+              <span>Estimasi Investasi</span>
+              <strong id="planner-total">Rp 11.500.000</strong>
+            </div>
+            <div class="sum-alert" id="planner-error" role="alert" hidden></div>
+            <button type="button" class="btn btn-burgundy" id="lock-qris-btn" style="width:100%;">Kunci Tanggal (Booking Fee QRIS Rp 1 Jt)</button>
+            <button type="button" class="btn btn-outline" id="send-wa-btn" style="width:100%;border-color:rgba(250,246,240,0.35);color:#FAF6F0;">Kirim Draft &amp; Tanya Jadwal via WA</button>
+            <p style="margin:0;font-size:0.76rem;color:#C4B6AC;">Booking Fee via QRIS otomatis mencatat pasangan ke Kanban Portal WO. Opsi WA langsung mengirim seluruh rincian tamu &amp; vendor di atas.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-linen" id="alur">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">03 / Alur Persiapan Bersama Loka</span>
+            <h2 class="sec-title">Terstruktur dari 6 bulan sebelum acara hingga selesai resepsi.</h2>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <article class="tl-cell">
+            <span class="tl-phase">H-6 BULAN</span>
+            <h3>Moodboard &amp; Kunci Venue</h3>
+            <p>Menyusun konsep warna, kisaran anggaran per pos, dan survei venue bersama calon pengantin.</p>
+          </article>
+          <article class="tl-cell">
+            <span class="tl-phase">H-3 BULAN</span>
+            <h3>Kurasi &amp; Sinkron Vendor</h3>
+            <p>Menyelaraskan jadwal katering, dekorasi, MUA, dokumentasi, serta syarat administrasi KUA/Gereja.</p>
+          </article>
+          <article class="tl-cell">
+            <span class="tl-phase">H-14 HARI</span>
+            <h3>Technical Meeting &amp; Rundown</h3>
+            <p>Rapat teknis final seluruh vendor dan perwakilan keluarga dengan buku panduan rundown per menit.</p>
+          </article>
+          <article class="tl-cell">
+            <span class="tl-phase">HARI-H</span>
+            <h3>Eksekusi Penuh 10-14 Kru</h3>
+            <p>Koordinasi stage manager, pendamping pengantin, keluarga VIP, dan serah terima seserahan hingga tuntas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secondary View: Kanban Couple Pipeline (Portal WO) -->
+  <section class="kanban-section" id="admin-view" hidden>
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:1.5rem;">
+        <div>
+          <span class="sec-kicker">Portal WO · Pipeline Calon Pengantin</span>
+          <h2 class="sec-title">Pantau progres setiap pasangan dari prospek hingga persiapan H-30.</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="export-wo-csv">Export Pipeline (.CSV)</button>
+      </div>
+      <div class="kanban-board" id="kanban-board"></div>
+    </div>
+  </section>
+
+  <!-- QRIS Booking Fee Modal -->
+  <div class="modal-backdrop" id="qris-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qris-modal-title">
+    <div class="modal-box">
+      <h3 id="qris-modal-title">Booking Fee Kunci Tanggal (Simulasi QRIS)</h3>
+      <p style="margin:0;font-size:0.86rem;color:var(--muted);" id="qris-couple-info"></p>
+      <div style="width:168px;height:168px;margin:0 auto;border:1px solid var(--line-strong);background:#FFFFFF;display:grid;place-items:center;" aria-hidden="true">
+        <svg width="136" height="136" viewBox="0 0 100 100" fill="#1F1715">
+          <rect x="6" y="6" width="26" height="26" fill="none" stroke="#1F1715" stroke-width="5"/>
+          <rect x="13" y="13" width="12" height="12"/>
+          <rect x="68" y="6" width="26" height="26" fill="none" stroke="#1F1715" stroke-width="5"/>
+          <rect x="75" y="13" width="12" height="12"/>
+          <rect x="6" y="68" width="26" height="26" fill="none" stroke="#1F1715" stroke-width="5"/>
+          <rect x="13" y="75" width="12" height="12"/>
+          <rect x="40" y="12" width="10" height="8"/><rect x="54" y="20" width="8" height="10"/>
+          <rect x="38" y="38" width="14" height="14"/><rect x="58" y="40" width="12" height="10"/>
+          <rect x="76" y="42" width="14" height="8"/><rect x="40" y="58" width="10" height="14"/>
+          <rect x="56" y="62" width="16" height="10"/><rect x="78" y="58" width="12" height="16"/>
+          <rect x="42" y="80" width="20" height="10"/><rect x="68" y="82" width="22" height="8"/>
+        </svg>
+      </div>
+      <div class="mono" style="font-size:1.15rem;font-weight:700;color:var(--burgundy);">Rp 1.000.000</div>
+      <button type="button" class="btn btn-burgundy" id="confirm-qris-wo">Simulasi Lunas &amp; Masuk Portal WO</button>
+      <button type="button" class="btn btn-outline" id="cancel-qris-wo">Batal</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span><strong>Loka Wedding Organizer</strong> · Demo Company Profile Wedding Organizer</span>
+      <span>Dibuat oleh <a href="https://www.rootup.click/" style="color:var(--burgundy);font-weight:600;">RootUp.dev</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const WA_NUMBER = "62895416598090";
+
+      const LOOKBOOK = [
+        { id: "garden", cat: "garden", span: "is-wide", tag: "Intimate Garden", guests: "220 Tamu", title: "Alya & Bagas — Twilight Forest Table", desc: "Meja panjang kayu, lilin taper ivory, dan aksen mawar burgundy di taman terbuka Baturraden.", img: "images/wedding-hero.webp" },
+        { id: "detail", cat: "detail", span: "is-tall", tag: "Styling & Detail", guests: "Editorial Suite", title: "Kain Linen, Undangan Katun & Buket Burgundy", desc: "Detail warna serasi dari buket pengantin, segel lilin undangan, hingga pita kursi keluarga.", img: "images/wedding-detail.webp" },
+        { id: "akad", cat: "akad", span: "is-tall", tag: "Akad Jawa Modern", guests: "150 Tamu", title: "Sekar & Dimas — Pendopo Anggrek Putih", desc: "Prosesi panggih dan akad nikah yang khidmat dengan drapery gading, melati segar, dan anggrek putih.", img: "images/wedding-akad.webp" },
+        { id: "ballroom", cat: "ballroom", span: "is-wide", tag: "Grand Ballroom", guests: "650 Tamu", title: "Clara & Reza — Champagne Rose Aisle", desc: "Lorong resepsi penuh mawar putih, pencahayaan hangat, dan alur salaman tertib untuk 650 tamu.", img: "images/wedding-ballroom.webp" }
+      ];
+
+      const STAGES = [
+        { id: "prospek", label: "Prospek Baru" },
+        { id: "survey", label: "Survey Venue" },
+        { id: "dp", label: "Deal & DP" },
+        { id: "h30", label: "Persiapan H-30" }
+      ];
+
+      let couples = [
+        { id: "LK-101", names: "Nadia & Fajar", date: "2027-02-14", venue: "Pendopo Purwokerto", guests: 300, pkg: "Full Planning", total: 36500000, stage: "dp" },
+        { id: "LK-102", names: "Putri & Aldi", date: "2027-04-10", venue: "Garden Resort Baturraden", guests: 200, pkg: "WO Hari-H", total: 19500000, stage: "survey" },
+        { id: "LK-103", names: "Siti & Kevin", date: "2027-01-18", venue: "Grand Ballroom Hotel", guests: 600, pkg: "Full Planning", total: 54000000, stage: "h30" },
+        { id: "LK-104", names: "Hana & Rizky", date: "2027-06-20", venue: "Villa Jogja Utara", guests: 150, pkg: "WO Hari-H", total: 11000000, stage: "prospek" }
+      ];
+
+      let activeLookCat = "all";
+      let activeTier = "hari-h";
+      let pendingCouple = null;
+
+      function rupiah(n) {
+        return "Rp " + Number(n || 0).toLocaleString("id-ID");
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      const isHosted = window.location.protocol !== "file:" && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
+      if (isHosted) {
+        const backEl = document.getElementById("back-portfolio-link");
+        if (backEl) backEl.setAttribute("href", "/demo?kategori=company-profile");
+      }
+
+      const defaultDate = new Date(Date.now() + 90 * 86400000);
+      document.getElementById("c-date").value = defaultDate.toISOString().slice(0, 10);
+
+      function renderLookbook() {
+        const filters = [
+          { id: "all", label: "Semua Konsep" },
+          { id: "garden", label: "Intimate Garden" },
+          { id: "akad", label: "Akad Jawa Modern" },
+          { id: "ballroom", label: "Grand Ballroom" },
+          { id: "detail", label: "Styling & Detail" }
+        ];
+        const fEl = document.getElementById("lookbook-filters");
+        fEl.innerHTML = filters.map(function (f) {
+          return '<button type="button" class="filter-chip' + (activeLookCat === f.id ? " is-active" : "") + '" data-cat="' + f.id + '" aria-pressed="' + (activeLookCat === f.id) + '">' + esc(f.label) + "</button>";
+        }).join("");
+        fEl.querySelectorAll("[data-cat]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeLookCat = btn.getAttribute("data-cat");
+            renderLookbook();
+          });
+        });
+
+        const items = activeLookCat === "all" ? LOOKBOOK : LOOKBOOK.filter(function (i) { return i.cat === activeLookCat; });
+        document.getElementById("lookbook-grid").innerHTML = items.map(function (item) {
+          return (
+            '<article class="look-card ' + (activeLookCat === "all" ? item.span : "") + '">' +
+            '  <div class="look-img"><img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" width="800" height="600" loading="lazy" decoding="async"></div>' +
+            '  <div class="look-meta">' +
+            '    <div class="look-tag-row"><span>' + esc(item.tag) + "</span><span>" + esc(item.guests) + "</span></div>" +
+            "    <h3>" + esc(item.title) + "</h3>" +
+            "    <p>" + esc(item.desc) + "</p>" +
+            "  </div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function computePlan() {
+        const guests = parseInt(document.getElementById("guest-slider").value, 10) || 300;
+        const base = activeTier === "full" ? 18500000 : 9500000;
+        const extraCrew = guests > 200 ? Math.ceil((guests - 200) / 150) * 1500000 : 0;
+        const addons = [];
+        let addonTotal = 0;
+        document.querySelectorAll("#addon-list input:checked").forEach(function (cb) {
+          const p = parseInt(cb.getAttribute("data-price"), 10) || 0;
+          addonTotal += p;
+          addons.push({ label: cb.getAttribute("data-label"), price: p });
+        });
+        return {
+          tierLabel: activeTier === "full" ? "Full Planning & Styling" : "WO Hari-H (D-Day)",
+          guests: guests,
+          base: base,
+          extraCrew: extraCrew,
+          addons: addons,
+          total: base + extraCrew + addonTotal
+        };
+      }
+
+      function renderPlannerSummary() {
+        const plan = computePlan();
+        document.getElementById("guest-label").textContent = plan.guests + " Tamu";
+        let html =
+          '<div class="sum-line"><span>' + esc(plan.tierLabel) + '</span><span class="mono">' + rupiah(plan.base) + "</span></div>" +
+          '<div class="sum-line"><span>Skala Tamu (' + plan.guests + ' org)</span><span class="mono">' + (plan.extraCrew > 0 ? "+ " + rupiah(plan.extraCrew) : "Termasuk") + "</span></div>";
+        plan.addons.forEach(function (a) {
+          html += '<div class="sum-line"><span>' + esc(a.label) + '</span><span class="mono">' + rupiah(a.price) + "</span></div>";
+        });
+        document.getElementById("planner-summary-lines").innerHTML = html;
+        document.getElementById("planner-total").textContent = rupiah(plan.total);
+      }
+
+      document.querySelectorAll("[data-tier]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeTier = btn.getAttribute("data-tier");
+          document.querySelectorAll("[data-tier]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          renderPlannerSummary();
+        });
+      });
+      document.getElementById("guest-slider").addEventListener("input", renderPlannerSummary);
+      document.querySelectorAll("#addon-list input").forEach(function (cb) {
+        cb.addEventListener("change", renderPlannerSummary);
+      });
+
+      function validateCouple() {
+        const names = document.getElementById("c-names").value.trim();
+        const date = document.getElementById("c-date").value;
+        const venue = document.getElementById("c-venue").value.trim() || "Belum ditentukan";
+        const wa = document.getElementById("c-wa").value.trim();
+        const err = document.getElementById("planner-error");
+        if (!names || wa.length < 8) {
+          err.textContent = "Mohon isi nama pasangan dan nomor WhatsApp aktif terlebih dahulu.";
+          err.hidden = false;
+          return null;
+        }
+        err.hidden = true;
+        return { names: names, date: date, venue: venue, wa: wa };
+      }
+
+      document.getElementById("send-wa-btn").addEventListener("click", function () {
+        const info = validateCouple();
+        if (!info) return;
+        const plan = computePlan();
+        const addonTxt = plan.addons.length ? plan.addons.map(function (a) { return a.label; }).join(", ") : "Hanya layanan WO";
+        const msg =
+          "[DEMO LOKA WEDDING ORGANIZER · RootUp.dev]\n" +
+          "Halo tim Loka Wedding, kami ingin konsultasi tanggal:\n" +
+          "- Pasangan: " + info.names + "\n" +
+          "- Rencana Tanggal: " + info.date + "\n" +
+          "- Kota / Venue: " + info.venue + "\n" +
+          "- Paket: " + plan.tierLabel + " (" + plan.guests + " tamu)\n" +
+          "- Tambahan Vendor: " + addonTxt + "\n" +
+          "- Estimasi Investasi: " + rupiah(plan.total);
+        window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      });
+
+      const qrisModal = document.getElementById("qris-modal");
+      document.getElementById("lock-qris-btn").addEventListener("click", function () {
+        const info = validateCouple();
+        if (!info) return;
+        const plan = computePlan();
+        pendingCouple = {
+          id: "LK-" + (101 + couples.length),
+          names: info.names,
+          date: info.date,
+          venue: info.venue,
+          guests: plan.guests,
+          pkg: plan.tierLabel,
+          total: plan.total,
+          stage: "dp"
+        };
+        document.getElementById("qris-couple-info").textContent =
+          pendingCouple.names + " · " + pendingCouple.date + " (" + pendingCouple.guests + " tamu)";
+        qrisModal.hidden = false;
+      });
+      document.getElementById("cancel-qris-wo").addEventListener("click", function () { qrisModal.hidden = true; });
+      document.getElementById("confirm-qris-wo").addEventListener("click", function () {
+        if (!pendingCouple) return;
+        couples.unshift(pendingCouple);
+        pendingCouple = null;
+        qrisModal.hidden = true;
+        switchView("admin");
+      });
+
+      function switchView(view) {
+        const isAdmin = view === "admin";
+        document.getElementById("public-view").hidden = isAdmin;
+        document.getElementById("admin-view").hidden = !isAdmin;
+        document.getElementById("public-nav-links").style.display = isAdmin ? "none" : "";
+        document.getElementById("header-plan-cta").style.display = isAdmin ? "none" : "";
+        document.querySelectorAll("[data-view]").forEach(function (b) {
+          const on = b.getAttribute("data-view") === view;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (isAdmin) renderKanban();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      document.querySelectorAll("[data-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchView(btn.getAttribute("data-view")); });
+      });
+
+      function renderKanban() {
+        const board = document.getElementById("kanban-board");
+        board.innerHTML = STAGES.map(function (st, sIdx) {
+          const items = couples.filter(function (c) { return c.stage === st.id; });
+          const nextStage = STAGES[sIdx + 1];
+          const cardsHtml = items.length
+            ? items.map(function (c) {
+                return (
+                  '<article class="couple-card">' +
+                  '  <span class="mono" style="font-size:0.7rem;color:var(--bronze);">' + esc(c.id) + " · " + esc(c.date) + "</span>" +
+                  "  <strong>" + esc(c.names) + "</strong>" +
+                  '  <span class="couple-card-meta">' + esc(c.venue) + " · " + c.guests + " tamu</span>" +
+                  '  <span class="couple-card-meta">' + esc(c.pkg) + "</span>" +
+                  '  <span class="couple-card-price">' + rupiah(c.total) + "</span>" +
+                  (nextStage
+                    ? '<button type="button" class="stage-btn" data-advance="' + esc(c.id) + '" data-next="' + esc(nextStage.id) + '">Pindah ke ' + esc(nextStage.label) + " &rarr;</button>"
+                    : '<span class="mono" style="font-size:0.72rem;color:var(--bronze);margin-top:0.25rem;">Siap Eksekusi Hari-H</span>') +
+                  "</article>"
+                );
+              }).join("")
+            : '<p style="margin:0;font-size:0.8rem;color:var(--muted);">Belum ada pasangan di tahap ini.</p>';
+
+          return (
+            '<div class="kanban-col">' +
+            '  <div class="kanban-col-head"><span>' + esc(st.label) + '</span><span class="kanban-count">' + items.length + "</span></div>" +
+            cardsHtml +
+            "</div>"
+          );
+        }).join("");
+
+        board.querySelectorAll("[data-advance]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-advance");
+            const next = btn.getAttribute("data-next");
+            const target = couples.find(function (c) { return c.id === id; });
+            if (target) {
+              target.stage = next;
+              renderKanban();
+            }
+          });
+        });
+      }
+
+      document.getElementById("export-wo-csv").addEventListener("click", function () {
+        const rows = [["Kode", "Pasangan", "Tanggal", "Venue", "Tamu", "Paket", "Estimasi", "Tahap"]];
+        couples.forEach(function (c) {
+          rows.push([c.id, c.names, c.date, c.venue, c.guests, c.pkg, c.total, c.stage]);
+        });
+        const csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "pipeline-loka-wedding.csv";
+        a.click();
+      });
+
+      renderLookbook();
+      renderPlannerSummary();
+    })();
+  </script>
+</body>
+</html>

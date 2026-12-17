@@ -135,12 +135,24 @@ window.ROOTUP_DATA = {
       projectsSection: {
         kicker: "02 / Contoh & Demo Sistem",
         title: "Coba dulu contoh sistemnya sebelum Anda memutuskan.",
-        lead: "Enam demo interaktif untuk jenis usaha berbeda, ditambah layanan pembuatan website custom sesuai alur toko Anda.",
-        cta: "Lihat semua demo",
+        lead: "Pilih kategori sistem dulu untuk melihat contoh jenis usahanya, lalu klik demo yang ingin dicoba langsung.",
+        cta: "Buka halaman demo",
         readCase: "Lihat Detail Fitur",
         openDemo: "Buka Demo Live",
         discussCustom: "Diskusikan via WA",
         photoDisclaimer: "*Catatan: Seluruh nama brand demo, foto menu, ruangan, dan produk di halaman ini adalah contoh ilustrasi untuk uji coba sistem."
+      },
+      demoHub: {
+        backBtn: "Semua Kategori",
+        viewGroupCta: "Lihat jenis demo",
+        viewAllFlat: "Lihat semua demo sekaligus",
+        backToCategories: "Kembali ke kelompok kategori",
+        demoCountSuffix: "Demo Live",
+        customLabel: "+ Custom",
+        stepHint: "Pilih kategori untuk melihat contoh jenis usaha & demo live-nya",
+        nicheLabel: "Cocok untuk jenis usaha:",
+        customBannerTitle: "Usaha Anda belum ada di contoh di atas?",
+        customBannerBtn: "Tanya Versi Usaha Anda"
       },
       whySection: {
         kicker: "03 / Kenapa Sistem Custom?",
@@ -294,8 +306,8 @@ window.ROOTUP_DATA = {
       },
       projectsPage: {
         kicker: "Demo & Contoh Karya",
-        title: "Contoh tampilan dan alur sistem yang bisa langsung Anda coba.",
-        lead: "Setiap demo dibuat mengikuti alur harian UMKM di Indonesia, mulai dari transaksi kasir Rupiah, booking jasa lewat WhatsApp, sampai toko online produk lokal.",
+        title: "Pilih kategori sistem, lalu coba demo sesuai jenis usaha Anda.",
+        lead: "Semua contoh demo kami kelompokkan per kategori supaya lebih rapi dicari di HP. Klik salah satu kategori untuk melihat jenis usaha dan mencoba demonya langsung.",
         filterAll: "Semua Demo",
         legendTitle: "Keterangan Status:",
         emptyTitle: "Belum ada demo pada kategori ini.",
@@ -497,12 +509,24 @@ window.ROOTUP_DATA = {
       projectsSection: {
         kicker: "02 / System Demos",
         title: "Try how the systems work before you commit.",
-        lead: "Six interactive demos built for different business types, plus custom website development matched to your own workflow.",
-        cta: "View all demos",
+        lead: "Pick a system category first to browse business types, then open the interactive demo you want to test.",
+        cta: "Open demo directory",
         readCase: "Inspect Features",
         openDemo: "Open Live Demo",
         discussCustom: "Discuss on WA",
         photoDisclaimer: "*Note: All demo brand names, menu items, interiors, and product photos shown here are fictional examples for testing."
+      },
+      demoHub: {
+        backBtn: "All Categories",
+        viewGroupCta: "Explore demos",
+        viewAllFlat: "View all demos at once",
+        backToCategories: "Back to category groups",
+        demoCountSuffix: "Live Demos",
+        customLabel: "+ Custom",
+        stepHint: "Select a category to browse business types & live demos",
+        nicheLabel: "Ideal business types:",
+        customBannerTitle: "Don't see your exact business type above?",
+        customBannerBtn: "Request Your Niche"
       },
       whySection: {
         kicker: "03 / Why Custom Software?",
@@ -656,8 +680,8 @@ window.ROOTUP_DATA = {
       },
       projectsPage: {
         kicker: "Demos & Work",
-        title: "Working examples of how we design and build SME systems.",
-        lead: "Each demo models a real Indonesian SME workflow: Rupiah POS checkout, WhatsApp booking, and local online stores.",
+        title: "Pick a system category, then try the demo for your business.",
+        lead: "Demos are grouped by system category so browsing on mobile stays clean. Tap a category to see business types and test the live demos.",
         filterAll: "All Demos",
         legendTitle: "Status Legend:",
         emptyTitle: "No demos match this category yet.",
@@ -760,9 +784,140 @@ window.ROOTUP_DATA = {
 
   categories: [
     { id: "company-profile", label: { id: "Company Profile", en: "Company Profile" } },
-    { id: "pos-kasir", label: { id: "Sistem Kasir (POS)", en: "POS Cashier" } },
-    { id: "ecommerce", label: { id: "Toko Online / E-Commerce", en: "Online Store / E-Commerce" } },
-    { id: "custom-system", label: { id: "Sistem Custom", en: "Custom System" } }
+    { id: "booking", label: { id: "Sistem Booking", en: "Booking System" } },
+    { id: "katering-po", label: { id: "Sistem Katering / Pre-Order (PO)", en: "Catering & Pre-Order (PO)" } },
+    { id: "live-tracking", label: { id: "Sistem Live Tracker", en: "Live Tracker System" } },
+    { id: "ecommerce", label: { id: "E-Commerce", en: "E-Commerce" } },
+    { id: "pos-kasir", label: { id: "Sistem Kasir (POS)", en: "POS Cashier" } }
+  ],
+
+  demoGroups: [
+    {
+      id: "company-profile",
+      num: "01",
+      title: { id: "Company Profile", en: "Company Profile" },
+      desc: {
+        id: "Website profil resmi untuk kredibilitas usaha, landing page iklan Meta/Google Ads, galeri proyek, dan konsultasi langsung ke WhatsApp.",
+        en: "Official business website for brand credibility, Meta/Google Ads landing pages, work galleries, and direct WhatsApp inquiries."
+      },
+      startPrice: { id: "Mulai Rp 899.000", en: "From IDR 899,000" },
+      priceNote: { id: "sekali bayar", en: "one-time" },
+      niches: {
+        id: ["Interior & Furnitur", "Klinik Kecantikan", "Wedding Organizer", "Jasa Lokal"],
+        en: ["Interior & Furniture", "Beauty Clinic", "Wedding Organizer", "Local Services"]
+      },
+      previewImage: "assets/videos/poster-ruang-karya-interior.webp?v=20261213z",
+      projectSlugs: ["ruang-karya-interior", "naya-clinic", "loka-wedding"],
+      customHint: {
+        id: "Butuh Company Profile untuk klinik, salon, butik baju, kontraktor, atau usaha jasa lainnya? Tampilan dan isinya kami sesuaikan 100% dengan brand Anda.",
+        en: "Need a Company Profile for a clinic, salon, apparel brand, contractor, or local service? We tailor layout and content 100% to your brand."
+      }
+    },
+    {
+      id: "booking",
+      num: "02",
+      title: { id: "Sistem Booking", en: "Booking System" },
+      desc: {
+        id: "Reservasi jadwal online anti-bentrok dengan pilihan unit/layanan, pembayaran QRIS atau DP untuk cegah batal sepihak, dan panel admin.",
+        en: "Conflict-free online scheduling with visual unit/service cards, QRIS or deposit checkout to prevent no-shows, and an admin panel."
+      },
+      startPrice: { id: "Mulai Rp 1.850.000", en: "From IDR 1,850,000" },
+      priceNote: { id: "sekali bayar", en: "one-time" },
+      niches: {
+        id: ["Villa & Hotel", "Lapangan Padel", "Foto Studio", "Klinik & Salon"],
+        en: ["Villas & Hotels", "Padel Courts", "Photo Studios", "Clinics & Salons"]
+      },
+      previewImage: "assets/videos/poster-selaras-booking.webp?v=20261213z",
+      projectSlugs: ["selaras-booking", "korta-padel", "ruang-lensa"],
+      customHint: {
+        id: "Ingin sistem booking khusus lapangan padel/futsal, klinik, salon, barbershop, atau penginapan? Slot jam, tarif, dan pembayaran kami atur sesuai aturan usaha Anda.",
+        en: "Want a tailored booking system for padel/futsal courts, clinics, salons, barbershops, or stays? We customize slots, pricing, and checkout rules."
+      }
+    },
+    {
+      id: "katering-po",
+      num: "03",
+      title: { id: "Sistem Katering / Pre-Order (PO)", en: "Catering & Pre-Order (PO)" },
+      desc: {
+        id: "Katalog paket & kalkulator Pre-Order otomatis untuk merapikan rekap pesanan WA, hitung diskon grosir, hingga cetak proposal penawaran PDF.",
+        en: "Interactive package & Pre-Order builder that replaces messy WhatsApp order recaps with live bulk pricing and printable PDF quotes."
+      },
+      startPrice: { id: "Mulai Rp 1.850.000", en: "From IDR 1,850,000" },
+      priceNote: { id: "sekali bayar", en: "one-time" },
+      niches: {
+        id: ["Katering & Nasi Kotak", "Bakery & Kue", "Hampers & Florist", "Katering Diet"],
+        en: ["Catering & Meal Boxes", "Bakery & Cakes", "Hampers & Florist", "Diet Meal Plans"]
+      },
+      previewImage: "assets/videos/poster-dapur-nusa.webp?v=20261213z",
+      projectSlugs: ["dapur-nusa-catering"],
+      customHint: {
+        id: "Cocok untuk katering harian/diet, bakery PO, hampers musiman, maupun florist custom warna & kartu ucapan agar pesanan masuk rapi tanpa salah rekap.",
+        en: "Ideal for daily/diet catering, bakery pre-orders, seasonal hampers, and custom florists so every order arrives structured without manual errors."
+      }
+    },
+    {
+      id: "live-tracking",
+      num: "04",
+      title: { id: "Sistem Live Tracker", en: "Live Tracker System" },
+      desc: {
+        id: "Halaman cek status pengerjaan realtime lewat kode nota atau nomor WA, lengkap dengan persetujuan biaya tambahan dan dashboard teknisi.",
+        en: "Real-time job status tracking by ticket code or WhatsApp number, complete with extra-cost approvals and a technician dashboard."
+      },
+      startPrice: { id: "Mulai Rp 1.750.000", en: "From IDR 1,750,000" },
+      priceNote: { id: "sekali bayar", en: "one-time" },
+      niches: {
+        id: ["Servis HP & Laptop", "Laundry Sepatu", "Bengkel", "Konveksi & Cetak"],
+        en: ["Phone & Laptop Repair", "Shoe Laundry", "Workshops", "Garment & Print"]
+      },
+      previewImage: "assets/videos/poster-garasi-raka.webp?v=20261213z",
+      projectSlugs: ["garasi-raka-tracking"],
+      customHint: {
+        id: "Tahap pengerjaan bisa disesuaikan 100% untuk laundry sepatu, servis gadget, bengkel motor/mobil, konveksi, hingga percetakan.",
+        en: "Tracking stages can be tailored 100% for shoe care, gadget repair, auto workshops, garment production, or print houses."
+      }
+    },
+    {
+      id: "ecommerce",
+      num: "05",
+      title: { id: "E-Commerce", en: "E-Commerce" },
+      desc: {
+        id: "Toko online atas nama brand sendiri untuk jalur jualan langsung tanpa potongan biaya admin marketplace, lengkap dengan varian, voucher, dan checkout.",
+        en: "Direct-to-consumer branded storefront with zero marketplace commissions, complete with variants, promo codes, and flexible checkout."
+      },
+      startPrice: { id: "Mulai Rp 1.890.000", en: "From IDR 1,890,000" },
+      priceNote: { id: "sekali bayar", en: "one-time" },
+      niches: {
+        id: ["Brand Fashion Lokal", "Skincare & Kosmetik", "Hampers & Gift", "Kuliner Kemasan"],
+        en: ["Local Fashion Labels", "Skincare & Beauty", "Gift Hampers", "Packaged F&B"]
+      },
+      previewImage: "assets/videos/poster-karsa-goods.webp?v=20261213z",
+      projectSlugs: ["karsa-goods"],
+      customHint: {
+        id: "Dirancang khusus untuk brand lokal yang sudah punya pelanggan tetap di IG/TikTok dan ingin menjaga margin penuh di website sendiri.",
+        en: "Built for local brands with loyal IG/TikTok buyers who want full profit margins on their own storefront."
+      }
+    },
+    {
+      id: "pos-kasir",
+      num: "06",
+      title: { id: "Sistem Kasir (POS)", en: "POS Cashier System" },
+      desc: {
+        id: "Aplikasi kasir web custom yang mengikuti alur operasional unik toko: transaksi tunai/QRIS, struk digital, pemotongan stok, dan laporan omzet.",
+        en: "Custom web POS built around unique shop operations: cash/QRIS checkout, digital receipts, stock deduction, and daily revenue dashboards."
+      },
+      startPrice: { id: "Mulai Rp 2.150.000", en: "From IDR 2,150,000" },
+      priceNote: { id: "sekali bayar", en: "one-time" },
+      niches: {
+        id: ["Kedai Kopi & Kafe", "Bakery & Resto", "Toko Ritel", "Operasional Khusus"],
+        en: ["Cafes & Coffee Shops", "Bakery & Dining", "Retail Stores", "Tailored Ops"]
+      },
+      previewImage: "assets/videos/poster-kopi-sanna-pos.webp?v=20261213z",
+      projectSlugs: ["kopi-sanna-pos"],
+      customHint: {
+        id: "Tepat jika kasir usaha Anda butuh alur khusus yang tidak bisa dilayani aplikasi kasir pasaran, atau perlu terhubung langsung ke stok bahan baku dan website.",
+        en: "Best when your counter needs custom workflows off-the-shelf POS apps cannot handle, or tight sync with raw-material stock and your website."
+      }
+    }
   ],
 
   statusTypes: {
@@ -1294,304 +1449,8 @@ window.ROOTUP_DATA = {
         ]
       },
       {
-        id: "pos-kasir",
-        tabLabel: { id: "Kasir POS & Stok", en: "POS & Inventory" },
-        demoName: "Kedai Morva POS",
-        demoUrl: "demos/kopi-sanna-pos/index.html",
-        summary: {
-          id: "Aplikasi kasir berbasis web untuk kedai kopi, restoran, bakery, dan toko ritel agar transaksi & stok tercatat otomatis.",
-          en: "Lightweight web POS for coffee shops, bakeries, and retail stores to automate checkout, stock tracking, and daily sales."
-        },
-        tiers: [
-          {
-            id: "ridge",
-            name: "Ridge",
-            featured: false,
-            level: { id: "Kasir Cepat", en: "Fast Cashier" },
-            normalPrice: "Rp 3.100.000",
-            promoPrice: "Rp 2.150.000",
-            savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
-            features: {
-              id: [
-                "Layar kasir ringan di HP, tablet, & laptop",
-                "Kategori menu/produk & pencarian cepat",
-                "Hitung total + kembalian otomatis (Tunai & QRIS)",
-                "Rekap riwayat transaksi & total omzet harian"
-              ],
-              en: [
-                "Fast cashier screen on phones, tablets & laptops",
-                "Product categories & instant search",
-                "Automatic change calculation (Cash & QRIS)",
-                "Daily sales summary & transaction log"
-              ]
-            },
-            benefits: {
-              id: [
-                "Antrean kasir jauh lebih cepat tanpa salah hitung manual",
-                "Omzet harian langsung ketahuan rapi di akhir shift"
-              ],
-              en: [
-                "Faster checkout lines with zero manual math errors",
-                "Instant daily revenue totals at closing time"
-              ]
-            },
-            limitations: {
-              id: [
-                "Belum termasuk pengurangan stok otomatis & alert stok menipis",
-                "Hanya 1 akun kasir/outlet dan belum ada laporan laba-rugi"
-              ],
-              en: [
-                "No automatic stock deduction or low-stock alerts yet",
-                "Single cashier account/outlet without profit-loss breakdown"
-              ]
-            }
-          },
-          {
-            id: "summit",
-            name: "Summit",
-            featured: true,
-            level: { id: "Kasir + Stok Realtime", en: "POS + Live Stock" },
-            normalPrice: "Rp 5.300.000",
-            promoPrice: "Rp 3.650.000",
-            savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
-            features: {
-              id: [
-                "Semua fitur Ridge + Manajemen stok berkurang otomatis tiap transaksi",
-                "Notifikasi visual stok menipis & menu habis",
-                "Alur QRIS masuk Dashboard Admin realtime + Tunai siap konfirmasi",
-                "Struk digital siap kirim WhatsApp / cetak thermal 58mm",
-                "Dashboard pemilik (omzet, menu terlaris, diskon & pajak)"
-              ],
-              en: [
-                "Everything in Ridge + Auto inventory deduction per sale",
-                "Low-stock & sold-out alerts on cashier screen",
-                "QRIS orders sync live to Owner Dashboard + Cash confirmation",
-                "Digital WhatsApp receipt / 58mm thermal print support",
-                "Owner analytics dashboard (top items, discounts, tax)"
-              ]
-            },
-            benefits: {
-              id: [
-                "Mengurangi kebocoran stok & selisih kas harian",
-                "Pemilik bisa pantau omzet dan sisa stok kapan saja langsung dari HP"
-              ],
-              en: [
-                "Cuts stock leakage and daily register discrepancies",
-                "Monitor live revenue and remaining stock anytime from your phone"
-              ]
-            },
-            limitations: {
-              id: [
-                "Dirancang untuk 1 cabang aktif (belum sinkronisasi multi-cabang)",
-                "Belum mencakup hitung modal bahan baku otomatis per porsi"
-              ],
-              en: [
-                "Built for a single active outlet (no multi-branch sync yet)",
-                "Does not include automated ingredient cost calculation per menu"
-              ]
-            }
-          },
-          {
-            id: "zenith",
-            name: "Zenith",
-            featured: false,
-            level: { id: "Multi-Shift & Skala Bisnis", en: "Multi-Shift & Scale" },
-            normalPrice: "Rp 9.600.000",
-            promoPrice: "Rp 6.750.000",
-            savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "4-6 minggu", en: "4-6 weeks" },
-            features: {
-              id: [
-                "Semua fitur Summit + Multi-kasir, manajemen shift & hak akses peran",
-                "Tracking bahan baku / HPP & laporan laba-rugi bersih",
-                "Export laporan otomatis ke Excel & PDF siap pembukuan",
-                "Dukungan multi-cabang atau integrasi langsung ke Toko Online",
-                "Revisi sampai klien setuju & pendampingan operasional penuh"
-              ],
-              en: [
-                "Everything in Summit + Multi-cashier shifts & role permissions",
-                "Raw material / COGS tracking & net profit-loss reporting",
-                "One-click Excel & PDF financial exports",
-                "Multi-branch support or live Online Store stock sync",
-                "Revisions until sign-off & full operational care"
-              ]
-            },
-            benefits: {
-              id: [
-                "Kontrol penuh keuangan, margin bersih, dan performa tiap shift/cabang",
-                "Siap dipakai ekspansi cabang tanpa ganti aplikasi lagi"
-              ],
-              en: [
-                "Full visibility into net margins and staff/branch performance",
-                "Scale to new branches without migrating software later"
-              ]
-            },
-            limitations: {
-              id: [
-                "Estimasi pengerjaan lebih panjang (4-6 minggu) karena arsitektur kompleks",
-                "Membutuhkan koneksi internet stabil & sesi onboarding karyawan"
-              ],
-              en: [
-                "Longer 4-6 week delivery due to multi-role architecture",
-                "Requires stable shop internet & structured staff onboarding"
-              ]
-            }
-          }
-        ]
-      },
-      {
-        id: "toko-online",
-        tabLabel: { id: "Toko Online", en: "Online Store" },
-        demoName: "Nuvra Goods",
-        demoUrl: "demos/karsa-goods/index.html",
-        summary: {
-          id: "Etalase e-commerce atas nama brand sendiri agar pembeli dari IG/TikTok checkout langsung tanpa potongan marketplace.",
-          en: "Your own branded online storefront turning IG/TikTok followers into direct buyers without marketplace fees."
-        },
-        tiers: [
-          {
-            id: "ridge",
-            name: "Ridge",
-            featured: false,
-            level: { id: "Katalog ke WA", en: "Catalog to WA" },
-            normalPrice: "Rp 2.750.000",
-            promoPrice: "Rp 1.890.000",
-            savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
-            features: {
-              id: [
-                "Etalase produk bersih dengan foto & filter kategori",
-                "Pilihan varian (ukuran, warna, paket) & keranjang belanja",
-                "Checkout otomatis merangkum pesanan ke chat WhatsApp admin",
-                "Tampilan ringan cepat dibuka dari link bio IG/TikTok"
-              ],
-              en: [
-                "Clean product catalog with category filtering",
-                "Variant picker (size, color, bundles) & shopping cart",
-                "Checkout compiles clean order summary straight to WhatsApp",
-                "Ultra-lightweight inside IG/TikTok in-app browsers"
-              ]
-            },
-            benefits: {
-              id: [
-                "Pelanggan tidak perlu tanya harga & varian berulang kali di chat",
-                "Bebas biaya admin marketplace untuk setiap transaksi"
-              ],
-              en: [
-                "Stops repetitive price & variant DMs from buyers",
-                "Keep 100% margin without marketplace commissions"
-              ]
-            },
-            limitations: {
-              id: [
-                "Belum ada Dashboard Admin untuk pantau pesanan QRIS & stok otomatis",
-                "Perhitungan ongkir masih dikonfirmasi manual lewat WA"
-              ],
-              en: [
-                "No real-time Admin Dashboard or automated stock updates yet",
-                "Shipping fees are confirmed manually over WhatsApp"
-              ]
-            }
-          },
-          {
-            id: "summit",
-            name: "Summit",
-            featured: true,
-            level: { id: "Toko + Dashboard Admin", en: "Store + Admin Hub" },
-            normalPrice: "Rp 5.200.000",
-            promoPrice: "Rp 3.590.000",
-            savings: { id: "Hemat 31%", en: "Save 31%" },
-            estimate: { id: "2-4 minggu", en: "2-4 weeks" },
-            features: {
-              id: [
-                "Semua fitur Ridge + Panel Admin tambah/edit produk, harga & stok mandiri",
-                "Pembayaran QRIS langsung masuk Dashboard Admin realtime (Tunai tetap ke WA)",
-                "Stok berkurang otomatis & kode voucher/diskon promo",
-                "Status pesanan (Diproses, Dikirim, Selesai) + riwayat omzet",
-                "Halaman produk mudah dicari di Google & siap sambung iklan IG/TikTok"
-              ],
-              en: [
-                "Everything in Ridge + Admin panel to manage products, pricing & stock",
-                "QRIS orders flow straight to live Admin Dashboard (Cash routes to WA)",
-                "Auto stock updates & promo voucher codes",
-                "Order status tracking (Processing, Shipped, Done) + sales log",
-                "Google-friendly product pages & ready for IG/TikTok ads"
-              ]
-            },
-            benefits: {
-              id: [
-                "Orderan masuk 24 jam tercatat rapi tanpa tenggelam di chat WA",
-                "Mudah dijalankan bersama iklan IG/TikTok karena data produk lengkap"
-              ],
-              en: [
-                "Captures 24/7 orders cleanly without losing track in DMs",
-                "Ad-ready landing experience for IG/TikTok campaigns"
-              ]
-            },
-            limitations: {
-              id: [
-                "Bukti bayar QRIS dicek di dashboard (belum cek mutasi bank otomatis)",
-                "Belum termasuk akun login member & hitung ongkir otomatis ekspedisi"
-              ],
-              en: [
-                "QRIS payments verified inside dashboard (no automatic bank verification yet)",
-                "Excludes customer accounts & automated courier shipping rates"
-              ]
-            }
-          },
-          {
-            id: "zenith",
-            name: "Zenith",
-            featured: false,
-            level: { id: "Full E-Commerce Otomatis", en: "Full Automated Store" },
-            normalPrice: "Rp 9.600.000",
-            promoPrice: "Rp 6.750.000",
-            savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "4-6 minggu", en: "4-6 weeks" },
-            features: {
-              id: [
-                "Semua fitur Summit + Pembayaran otomatis VA, QRIS & E-Wallet (Midtrans/Xendit)",
-                "Hitung ongkir otomatis multi-ekspedisi (JNE, J&T, SiCepat, dll)",
-                "Akun pelanggan (riwayat belanja, alamat tersimpan, poin/member)",
-                "Notifikasi status pesanan otomatis & laporan penjualan export Excel",
-                "Revisi sampai klien setuju & optimasi performa penuh"
-              ],
-              en: [
-                "Everything in Summit + Payment Gateway (Midtrans/Xendit auto-verify)",
-                "Automated shipping rates (JNE, J&T, SiCepat & more)",
-                "Customer accounts (order history, saved addresses, loyalty)",
-                "Automated order status alerts & Excel sales reports",
-                "Revisions until sign-off & full performance tuning"
-              ]
-            },
-            benefits: {
-              id: [
-                "Transaksi berjalan otomatis dari bayar sampai konfirmasi tanpa cek manual admin",
-                "Akun member dan riwayat belanja memudahkan pelanggan order ulang"
-              ],
-              en: [
-                "Automated checkout from payment confirmation to order status",
-                "Customer accounts and order history make repeat buying easier"
-              ]
-            },
-            limitations: {
-              id: [
-                "Biaya transaksi payment gateway (~0,7% sampai Rp 4rb) mengikuti tarif penyedia resmi",
-                "Butuh legalitas/verifikasi rekening usaha untuk aktivasi payment gateway"
-              ],
-              en: [
-                "Third-party gateway transaction fees apply per payment provider",
-                "Requires business bank/ID verification to activate live gateway"
-              ]
-            }
-          }
-        ]
-      },
-      {
         id: "booking",
-        tabLabel: { id: "Booking Villa & Hotel", en: "Villa & Hotel Booking" },
+        tabLabel: { id: "Sistem Booking", en: "Booking System" },
         demoName: "Soraia Villa & Suites",
         demoUrl: "demos/selaras-booking/index.html",
         summary: {
@@ -1738,8 +1597,156 @@ window.ROOTUP_DATA = {
         ]
       },
       {
+        id: "katering-proposal",
+        tabLabel: { id: "Katering / Pre-Order (PO)", en: "Catering & Pre-Order" },
+        demoName: "Dapur Nusa Catering",
+        demoUrl: "demos/dapur-nusa-catering/index.html",
+        summary: {
+          id: "Sistem katalog paket & Pre-Order (PO) untuk katering, bakery, hampers, florist, dan katering diet, lengkap dengan hitung harga otomatis dan proposal PDF.",
+          en: "Interactive package builder with live guest-count pricing and instant downloadable PDF proposals."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Kalkulator Paket", en: "Quote Builder" },
+            normalPrice: "Rp 2.650.000",
+            promoPrice: "Rp 1.850.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
+            features: {
+              id: [
+                "Katalog paket katering / event lengkap dengan foto menu",
+                "Kalkulator estimasi harga otomatis berdasarkan jumlah porsi",
+                "Pilihan tanggal acara & ringkasan order langsung ke WhatsApp",
+                "Desain rapi mudah dibuka oleh panitia acara/kantor di HP"
+              ],
+              en: [
+                "Visual catering/event menu packages with real food photos",
+                "Automatic total estimator based on portion/guest count",
+                "Event date picker & formatted quote sent to WhatsApp",
+                "Mobile-ready layout for corporate & event committees"
+              ]
+            },
+            benefits: {
+              id: [
+                "Calon klien bisa simulasi budget sendiri sebelum menghubungi admin",
+                "Menghemat waktu admin menghitung ulang penawaran berulang kali"
+              ],
+              en: [
+                "Clients self-calculate event budgets before messaging",
+                "Saves hours of repetitive manual quote math"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum ada fitur unduh Proposal Penawaran PDF bermerek otomatis",
+                "Belum ada Dashboard Admin untuk pantau DP & jadwal masak"
+              ],
+              en: [
+                "No branded auto-generated PDF proposal download yet",
+                "No Admin Dashboard for deposit & kitchen-date tracking"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Proposal PDF + Diskon Grosir", en: "PDF Quote + Volume Tiers" },
+            normalPrice: "Rp 4.700.000",
+            promoPrice: "Rp 3.290.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
+            features: {
+              id: [
+                "Semua fitur Ridge + Generator Proposal Penawaran PDF bermerek 1 klik",
+                "Diskon grosir otomatis (misal 100+ porsi hemat 5%, 250+ hemat 10%)",
+                "Pembayaran DP via QRIS masuk Dashboard Admin realtime (Tunai ke WA)",
+                "Panel Admin kelola menu, harga porsi, & kalender jadwal acara",
+                "Cocok untuk pengajuan ke HRD kantor, kampus, maupun wedding"
+              ],
+              en: [
+                "Everything in Ridge + 1-click branded PDF Proposal generator",
+                "Automatic volume tier discounts (100+ / 250+ portions)",
+                "QRIS deposit flows to live Admin Dashboard (Cash to WA)",
+                "Admin panel for menus, per-portion pricing & event dates",
+                "Tailored for corporate HR, campus & wedding approvals"
+              ]
+            },
+            benefits: {
+              id: [
+                "Panitia kantor/acara langsung punya file PDF rapi untuk diajukan ke atasan",
+                "Menutup deal katering besar jauh lebih cepat dibanding kirim teks WA biasa"
+              ],
+              en: [
+                "Event organizers get an instant formal PDF for boss approval",
+                "Closes larger catering deals far faster than plain text chats"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum mencakup pembagian tugas dapur (kitchen sheet) & surat jalan kurir",
+                "Pembayaran pelunasan akhir tetap dicatat manual oleh admin"
+              ],
+              en: [
+                "Excludes automated kitchen prep sheets & delivery manifests",
+                "Final balance settlements are updated manually by admin"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Katering & EO Skala Besar", en: "Full Catering Ops" },
+            normalPrice: "Rp 8.600.000",
+            promoPrice: "Rp 6.050.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "4-5 minggu", en: "4-5 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Kustomisasi susun menu bebas (custom prasmanan/box)",
+                "Invoice resmi + kwitansi DP/pelunasan otomatis & payment gateway",
+                "Kalender kapasitas harian dapur (auto-tutup tanggal jika kuota penuh)",
+                "Rekap belanja bahan, jadwal pengiriman & laporan margin per acara",
+                "Revisi sampai klien setuju & pendampingan operasional penuh"
+              ],
+              en: [
+                "Everything in Summit + Build-your-own custom buffet/box menus",
+                "Automated invoices, deposit/balance receipts & payment gateway",
+                "Daily kitchen capacity calendar (auto-closes full dates)",
+                "Prep sheets, delivery schedules & per-event margin analytics",
+                "Revisions until sign-off & full operational care"
+              ]
+            },
+            benefits: {
+              id: [
+                "Mencegah overbooking di musim ramai & menjaga profit setiap event",
+                "Seluruh dokumen penawaran, invoice, hingga jadwal dapur satu pintu"
+              ],
+              en: [
+                "Prevents peak-season overbooking and protects event margins",
+                "Unifies quotes, invoices, and kitchen schedules in one hub"
+              ]
+            },
+            limitations: {
+              id: [
+                "Butuh penyusunan daftar komponen menu & kapasitas dapur detail di awal",
+                "Estimasi pengerjaan 4-5 minggu agar kalkulasi & PDF teruji penuh"
+              ],
+              en: [
+                "Requires detailed upfront menu components & kitchen limits",
+                "4-5 week build timeline to test all pricing & PDF edge cases"
+              ]
+            }
+          }
+        ]
+      },
+      {
         id: "live-tracking",
-        tabLabel: { id: "Order & Tracking Servis", en: "Order & Live Tracking" },
+        tabLabel: { id: "Sistem Live Tracker", en: "Live Tracker System" },
         demoName: "Kora Fix Lab",
         demoUrl: "demos/garasi-raka-tracking/index.html",
         summary: {
@@ -1886,56 +1893,56 @@ window.ROOTUP_DATA = {
         ]
       },
       {
-        id: "katering-proposal",
-        tabLabel: { id: "Katering & Proposal PDF", en: "Catering & PDF Quote" },
-        demoName: "Dapur Nusa Catering",
-        demoUrl: "demos/dapur-nusa-catering/index.html",
+        id: "toko-online",
+        tabLabel: { id: "E-Commerce", en: "E-Commerce" },
+        demoName: "Nuvra Goods",
+        demoUrl: "demos/karsa-goods/index.html",
         summary: {
-          id: "Sistem susun paket, hitung harga otomatis sesuai jumlah porsi/tamu, hingga cetak proposal penawaran PDF.",
-          en: "Interactive package builder with live guest-count pricing and instant downloadable PDF proposals."
+          id: "Etalase e-commerce atas nama brand sendiri agar pembeli dari IG/TikTok checkout langsung tanpa potongan marketplace.",
+          en: "Your own branded online storefront turning IG/TikTok followers into direct buyers without marketplace fees."
         },
         tiers: [
           {
             id: "ridge",
             name: "Ridge",
             featured: false,
-            level: { id: "Kalkulator Paket", en: "Quote Builder" },
-            normalPrice: "Rp 2.650.000",
-            promoPrice: "Rp 1.850.000",
-            savings: { id: "Hemat 30%", en: "Save 30%" },
+            level: { id: "Katalog ke WA", en: "Catalog to WA" },
+            normalPrice: "Rp 2.750.000",
+            promoPrice: "Rp 1.890.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
             estimate: { id: "1-2 minggu", en: "1-2 weeks" },
             features: {
               id: [
-                "Katalog paket katering / event lengkap dengan foto menu",
-                "Kalkulator estimasi harga otomatis berdasarkan jumlah porsi",
-                "Pilihan tanggal acara & ringkasan order langsung ke WhatsApp",
-                "Desain rapi mudah dibuka oleh panitia acara/kantor di HP"
+                "Etalase produk bersih dengan foto & filter kategori",
+                "Pilihan varian (ukuran, warna, paket) & keranjang belanja",
+                "Checkout otomatis merangkum pesanan ke chat WhatsApp admin",
+                "Tampilan ringan cepat dibuka dari link bio IG/TikTok"
               ],
               en: [
-                "Visual catering/event menu packages with real food photos",
-                "Automatic total estimator based on portion/guest count",
-                "Event date picker & formatted quote sent to WhatsApp",
-                "Mobile-ready layout for corporate & event committees"
+                "Clean product catalog with category filtering",
+                "Variant picker (size, color, bundles) & shopping cart",
+                "Checkout compiles clean order summary straight to WhatsApp",
+                "Ultra-lightweight inside IG/TikTok in-app browsers"
               ]
             },
             benefits: {
               id: [
-                "Calon klien bisa simulasi budget sendiri sebelum menghubungi admin",
-                "Menghemat waktu admin menghitung ulang penawaran berulang kali"
+                "Pelanggan tidak perlu tanya harga & varian berulang kali di chat",
+                "Bebas biaya admin marketplace untuk setiap transaksi"
               ],
               en: [
-                "Clients self-calculate event budgets before messaging",
-                "Saves hours of repetitive manual quote math"
+                "Stops repetitive price & variant DMs from buyers",
+                "Keep 100% margin without marketplace commissions"
               ]
             },
             limitations: {
               id: [
-                "Belum ada fitur unduh Proposal Penawaran PDF bermerek otomatis",
-                "Belum ada Dashboard Admin untuk pantau DP & jadwal masak"
+                "Belum ada Dashboard Admin untuk pantau pesanan QRIS & stok otomatis",
+                "Perhitungan ongkir masih dikonfirmasi manual lewat WA"
               ],
               en: [
-                "No branded auto-generated PDF proposal download yet",
-                "No Admin Dashboard for deposit & kitchen-date tracking"
+                "No real-time Admin Dashboard or automated stock updates yet",
+                "Shipping fees are confirmed manually over WhatsApp"
               ]
             }
           },
@@ -1943,45 +1950,45 @@ window.ROOTUP_DATA = {
             id: "summit",
             name: "Summit",
             featured: true,
-            level: { id: "Proposal PDF + Diskon Grosir", en: "PDF Quote + Volume Tiers" },
-            normalPrice: "Rp 4.700.000",
-            promoPrice: "Rp 3.290.000",
-            savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
+            level: { id: "Toko + Dashboard Admin", en: "Store + Admin Hub" },
+            normalPrice: "Rp 5.200.000",
+            promoPrice: "Rp 3.590.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "2-4 minggu", en: "2-4 weeks" },
             features: {
               id: [
-                "Semua fitur Ridge + Generator Proposal Penawaran PDF bermerek 1 klik",
-                "Diskon grosir otomatis (misal 100+ porsi hemat 5%, 250+ hemat 10%)",
-                "Pembayaran DP via QRIS masuk Dashboard Admin realtime (Tunai ke WA)",
-                "Panel Admin kelola menu, harga porsi, & kalender jadwal acara",
-                "Cocok untuk pengajuan ke HRD kantor, kampus, maupun wedding"
+                "Semua fitur Ridge + Panel Admin tambah/edit produk, harga & stok mandiri",
+                "Pembayaran QRIS langsung masuk Dashboard Admin realtime (Tunai tetap ke WA)",
+                "Stok berkurang otomatis & kode voucher/diskon promo",
+                "Status pesanan (Diproses, Dikirim, Selesai) + riwayat omzet",
+                "Halaman produk mudah dicari di Google & siap sambung iklan IG/TikTok"
               ],
               en: [
-                "Everything in Ridge + 1-click branded PDF Proposal generator",
-                "Automatic volume tier discounts (100+ / 250+ portions)",
-                "QRIS deposit flows to live Admin Dashboard (Cash to WA)",
-                "Admin panel for menus, per-portion pricing & event dates",
-                "Tailored for corporate HR, campus & wedding approvals"
+                "Everything in Ridge + Admin panel to manage products, pricing & stock",
+                "QRIS orders flow straight to live Admin Dashboard (Cash routes to WA)",
+                "Auto stock updates & promo voucher codes",
+                "Order status tracking (Processing, Shipped, Done) + sales log",
+                "Google-friendly product pages & ready for IG/TikTok ads"
               ]
             },
             benefits: {
               id: [
-                "Panitia kantor/acara langsung punya file PDF rapi untuk diajukan ke atasan",
-                "Menutup deal katering besar jauh lebih cepat dibanding kirim teks WA biasa"
+                "Orderan masuk 24 jam tercatat rapi tanpa tenggelam di chat WA",
+                "Mudah dijalankan bersama iklan IG/TikTok karena data produk lengkap"
               ],
               en: [
-                "Event organizers get an instant formal PDF for boss approval",
-                "Closes larger catering deals far faster than plain text chats"
+                "Captures 24/7 orders cleanly without losing track in DMs",
+                "Ad-ready landing experience for IG/TikTok campaigns"
               ]
             },
             limitations: {
               id: [
-                "Belum mencakup pembagian tugas dapur (kitchen sheet) & surat jalan kurir",
-                "Pembayaran pelunasan akhir tetap dicatat manual oleh admin"
+                "Bukti bayar QRIS dicek di dashboard (belum cek mutasi bank otomatis)",
+                "Belum termasuk akun login member & hitung ongkir otomatis ekspedisi"
               ],
               en: [
-                "Excludes automated kitchen prep sheets & delivery manifests",
-                "Final balance settlements are updated manually by admin"
+                "QRIS payments verified inside dashboard (no automatic bank verification yet)",
+                "Excludes customer accounts & automated courier shipping rates"
               ]
             }
           },
@@ -1989,45 +1996,193 @@ window.ROOTUP_DATA = {
             id: "zenith",
             name: "Zenith",
             featured: false,
-            level: { id: "Katering & EO Skala Besar", en: "Full Catering Ops" },
-            normalPrice: "Rp 8.600.000",
-            promoPrice: "Rp 6.050.000",
+            level: { id: "Full E-Commerce Otomatis", en: "Full Automated Store" },
+            normalPrice: "Rp 9.600.000",
+            promoPrice: "Rp 6.750.000",
             savings: { id: "Hemat 30%", en: "Save 30%" },
-            estimate: { id: "4-5 minggu", en: "4-5 weeks" },
+            estimate: { id: "4-6 minggu", en: "4-6 weeks" },
             features: {
               id: [
-                "Semua fitur Summit + Kustomisasi susun menu bebas (custom prasmanan/box)",
-                "Invoice resmi + kwitansi DP/pelunasan otomatis & payment gateway",
-                "Kalender kapasitas harian dapur (auto-tutup tanggal jika kuota penuh)",
-                "Rekap belanja bahan, jadwal pengiriman & laporan margin per acara",
+                "Semua fitur Summit + Pembayaran otomatis VA, QRIS & E-Wallet (Midtrans/Xendit)",
+                "Hitung ongkir otomatis multi-ekspedisi (JNE, J&T, SiCepat, dll)",
+                "Akun pelanggan (riwayat belanja, alamat tersimpan, poin/member)",
+                "Notifikasi status pesanan otomatis & laporan penjualan export Excel",
+                "Revisi sampai klien setuju & optimasi performa penuh"
+              ],
+              en: [
+                "Everything in Summit + Payment Gateway (Midtrans/Xendit auto-verify)",
+                "Automated shipping rates (JNE, J&T, SiCepat & more)",
+                "Customer accounts (order history, saved addresses, loyalty)",
+                "Automated order status alerts & Excel sales reports",
+                "Revisions until sign-off & full performance tuning"
+              ]
+            },
+            benefits: {
+              id: [
+                "Transaksi berjalan otomatis dari bayar sampai konfirmasi tanpa cek manual admin",
+                "Akun member dan riwayat belanja memudahkan pelanggan order ulang"
+              ],
+              en: [
+                "Automated checkout from payment confirmation to order status",
+                "Customer accounts and order history make repeat buying easier"
+              ]
+            },
+            limitations: {
+              id: [
+                "Biaya transaksi payment gateway (~0,7% sampai Rp 4rb) mengikuti tarif penyedia resmi",
+                "Butuh legalitas/verifikasi rekening usaha untuk aktivasi payment gateway"
+              ],
+              en: [
+                "Third-party gateway transaction fees apply per payment provider",
+                "Requires business bank/ID verification to activate live gateway"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: "pos-kasir",
+        tabLabel: { id: "Sistem Kasir (POS)", en: "POS Cashier" },
+        demoName: "Kedai Morva POS",
+        demoUrl: "demos/kopi-sanna-pos/index.html",
+        summary: {
+          id: "Aplikasi kasir berbasis web untuk kedai kopi, restoran, bakery, dan toko ritel agar transaksi & stok tercatat otomatis.",
+          en: "Lightweight web POS for coffee shops, bakeries, and retail stores to automate checkout, stock tracking, and daily sales."
+        },
+        tiers: [
+          {
+            id: "ridge",
+            name: "Ridge",
+            featured: false,
+            level: { id: "Kasir Cepat", en: "Fast Cashier" },
+            normalPrice: "Rp 3.100.000",
+            promoPrice: "Rp 2.150.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "1-2 minggu", en: "1-2 weeks" },
+            features: {
+              id: [
+                "Layar kasir ringan di HP, tablet, & laptop",
+                "Kategori menu/produk & pencarian cepat",
+                "Hitung total + kembalian otomatis (Tunai & QRIS)",
+                "Rekap riwayat transaksi & total omzet harian"
+              ],
+              en: [
+                "Fast cashier screen on phones, tablets & laptops",
+                "Product categories & instant search",
+                "Automatic change calculation (Cash & QRIS)",
+                "Daily sales summary & transaction log"
+              ]
+            },
+            benefits: {
+              id: [
+                "Antrean kasir jauh lebih cepat tanpa salah hitung manual",
+                "Omzet harian langsung ketahuan rapi di akhir shift"
+              ],
+              en: [
+                "Faster checkout lines with zero manual math errors",
+                "Instant daily revenue totals at closing time"
+              ]
+            },
+            limitations: {
+              id: [
+                "Belum termasuk pengurangan stok otomatis & alert stok menipis",
+                "Hanya 1 akun kasir/outlet dan belum ada laporan laba-rugi"
+              ],
+              en: [
+                "No automatic stock deduction or low-stock alerts yet",
+                "Single cashier account/outlet without profit-loss breakdown"
+              ]
+            }
+          },
+          {
+            id: "summit",
+            name: "Summit",
+            featured: true,
+            level: { id: "Kasir + Stok Realtime", en: "POS + Live Stock" },
+            normalPrice: "Rp 5.300.000",
+            promoPrice: "Rp 3.650.000",
+            savings: { id: "Hemat 31%", en: "Save 31%" },
+            estimate: { id: "2-3 minggu", en: "2-3 weeks" },
+            features: {
+              id: [
+                "Semua fitur Ridge + Manajemen stok berkurang otomatis tiap transaksi",
+                "Notifikasi visual stok menipis & menu habis",
+                "Alur QRIS masuk Dashboard Admin realtime + Tunai siap konfirmasi",
+                "Struk digital siap kirim WhatsApp / cetak thermal 58mm",
+                "Dashboard pemilik (omzet, menu terlaris, diskon & pajak)"
+              ],
+              en: [
+                "Everything in Ridge + Auto inventory deduction per sale",
+                "Low-stock & sold-out alerts on cashier screen",
+                "QRIS orders sync live to Owner Dashboard + Cash confirmation",
+                "Digital WhatsApp receipt / 58mm thermal print support",
+                "Owner analytics dashboard (top items, discounts, tax)"
+              ]
+            },
+            benefits: {
+              id: [
+                "Mengurangi kebocoran stok & selisih kas harian",
+                "Pemilik bisa pantau omzet dan sisa stok kapan saja langsung dari HP"
+              ],
+              en: [
+                "Cuts stock leakage and daily register discrepancies",
+                "Monitor live revenue and remaining stock anytime from your phone"
+              ]
+            },
+            limitations: {
+              id: [
+                "Dirancang untuk 1 cabang aktif (belum sinkronisasi multi-cabang)",
+                "Belum mencakup hitung modal bahan baku otomatis per porsi"
+              ],
+              en: [
+                "Built for a single active outlet (no multi-branch sync yet)",
+                "Does not include automated ingredient cost calculation per menu"
+              ]
+            }
+          },
+          {
+            id: "zenith",
+            name: "Zenith",
+            featured: false,
+            level: { id: "Multi-Shift & Skala Bisnis", en: "Multi-Shift & Scale" },
+            normalPrice: "Rp 9.600.000",
+            promoPrice: "Rp 6.750.000",
+            savings: { id: "Hemat 30%", en: "Save 30%" },
+            estimate: { id: "4-6 minggu", en: "4-6 weeks" },
+            features: {
+              id: [
+                "Semua fitur Summit + Multi-kasir, manajemen shift & hak akses peran",
+                "Tracking bahan baku / HPP & laporan laba-rugi bersih",
+                "Export laporan otomatis ke Excel & PDF siap pembukuan",
+                "Dukungan multi-cabang atau integrasi langsung ke Toko Online",
                 "Revisi sampai klien setuju & pendampingan operasional penuh"
               ],
               en: [
-                "Everything in Summit + Build-your-own custom buffet/box menus",
-                "Automated invoices, deposit/balance receipts & payment gateway",
-                "Daily kitchen capacity calendar (auto-closes full dates)",
-                "Prep sheets, delivery schedules & per-event margin analytics",
+                "Everything in Summit + Multi-cashier shifts & role permissions",
+                "Raw material / COGS tracking & net profit-loss reporting",
+                "One-click Excel & PDF financial exports",
+                "Multi-branch support or live Online Store stock sync",
                 "Revisions until sign-off & full operational care"
               ]
             },
             benefits: {
               id: [
-                "Mencegah overbooking di musim ramai & menjaga profit setiap event",
-                "Seluruh dokumen penawaran, invoice, hingga jadwal dapur satu pintu"
+                "Kontrol penuh keuangan, margin bersih, dan performa tiap shift/cabang",
+                "Siap dipakai ekspansi cabang tanpa ganti aplikasi lagi"
               ],
               en: [
-                "Prevents peak-season overbooking and protects event margins",
-                "Unifies quotes, invoices, and kitchen schedules in one hub"
+                "Full visibility into net margins and staff/branch performance",
+                "Scale to new branches without migrating software later"
               ]
             },
             limitations: {
               id: [
-                "Butuh penyusunan daftar komponen menu & kapasitas dapur detail di awal",
-                "Estimasi pengerjaan 4-5 minggu agar kalkulasi & PDF teruji penuh"
+                "Estimasi pengerjaan lebih panjang (4-6 minggu) karena arsitektur kompleks",
+                "Membutuhkan koneksi internet stabil & sesi onboarding karyawan"
               ],
               en: [
-                "Requires detailed upfront menu components & kitchen limits",
-                "4-5 week build timeline to test all pricing & PDF edge cases"
+                "Longer 4-6 week delivery due to multi-role architecture",
+                "Requires stable shop internet & structured staff onboarding"
               ]
             }
           }
@@ -2267,83 +2422,6 @@ window.ROOTUP_DATA = {
 
   projects: [
     {
-      slug: "kopi-sanna-pos",
-      featured: false,
-      previewType: "pos",
-      name: "Kedai Morva POS",
-      category: "pos-kasir",
-      filterKeys: ["pos-kasir"],
-      status: "demo",
-      year: "2026",
-      clientType: { id: "Kedai Kopi, Bakery & Toko Ritel", en: "Coffee Shop, Bakery & Local Retail" },
-      teamRole: { id: "Sistem Kasir Custom, Stok & Dashboard Omzet", en: "Custom POS Cashier, Stock & Revenue Dashboard" },
-      techStack: ["Web POS", "Hitung Kembalian & QRIS", "Struk Digital", "Alert Stok Menipis"],
-      liveUrl: "demos/kopi-sanna-pos/index.html",
-      metrics: {
-        performance: 94,
-        accessibility: 100,
-        bestPractices: 100,
-        seo: 100,
-        loadTime: "3.0s",
-        cls: "0.00"
-      },
-      video: "assets/videos/demo-kopi-sanna-pos.mp4",
-      videoWebm: "assets/videos/demo-kopi-sanna-pos.webm",
-      poster: "assets/videos/poster-kopi-sanna-pos.webp?v=20261213z",
-      summary: {
-        id: "Rancangan sistem kasir (POS) berbasis web untuk kafe dan toko ritel agar pencatatan penjualan, pembayaran tunai/QRIS, struk digital, dan pemantauan stok harian berjalan cepat tanpa selisih.",
-        en: "A web-based POS cashier system blueprint for cafes and retail shops designed to speed up checkout, cash/QRIS payments, digital receipts, and daily inventory control."
-      },
-      contributionNote: {
-        id: "Status: Demo Interaktif. Buka demo untuk mencoba transaksi kasir, hitung kembalian, cetak struk digital, hingga restok di dashboard pemilik.",
-        en: "Status: Live Demo. Open the demo directly to test cashier checkout, change calculation, digital receipts, and owner stock updates."
-      },
-      caseStudy: {
-        overview: {
-          id: "Kedai Morva POS adalah contoh sistem kasir berbasis web yang ringan dibuka di tablet maupun HP untuk menggantikan nota kertas atau aplikasi kasir yang kaku.",
-          en: "Kedai Morva POS is a web-based cashier system built for tablets and phones, replacing paper receipts or bloated subscription apps."
-        },
-        background: {
-          id: "Banyak pemilik kafe dan toko ritel kesulitan mencocokkan uang di laci dengan catatan buku di akhir hari. Di sisi lain, aplikasi kasir pasaran sering terlalu rumit bagi karyawan baru atau membebankan biaya langganan tinggi untuk fitur yang jarang dipakai.",
-          en: "Many cafe and shop owners struggle to reconcile cash drawers against paper notes at closing time, while off-the-shelf POS apps often overwhelm staff or lock basic reports behind expensive monthly tiers."
-        },
-        challenges: {
-          id: [
-            "Antrean melambat saat jam ramai karena kasir harus menghitung manual dan menulis nota satu per satu.",
-            "Pemilik toko baru sadar bahan atau produk best-seller habis ketika pelanggan sudah memesan.",
-            "Rekap omzet harian dan perbandingan pembayaran Tunai vs QRIS memakan waktu berjam-jam tiap minggu."
-          ],
-          en: [
-            "Peak-hour queues slow down when cashiers calculate totals and write receipts manually.",
-            "Owners only discover best-selling items are out of stock after customers ask for them.",
-            "Reconciling daily cash versus QRIS totals takes hours of manual work every week."
-          ]
-        },
-        solutions: {
-          id: "Kami merancang antarmuka dua fokus: layar kasir super ringkas (pilih menu/varian dalam 2 ketukan, hitung kembalian tunai atau QRIS otomatis, cetak/kirim struk digital) serta dashboard pemilik untuk memantau omzet harian dan peringatan stok menipis secara real-time.",
-          en: "We structured two focused views: a clutter-free cashier screen (select item/variant in two taps, automated cash change or QRIS checkout, digital receipt) and an owner dashboard surfacing live daily revenue and low-stock alerts."
-        },
-        features: {
-          id: [
-            "Layar kasir cepat dengan kategori menu, varian ukuran/topping, dan keranjang live",
-            "Metode bayar Tunai (kalkulator kembalian otomatis), QRIS, dan Transfer Bank",
-            "Pratinjau struk digital siap cetak printer thermal atau kirim ke WhatsApp pelanggan",
-            "Dashboard pemilik: omzet hari ini, jumlah transaksi, menu terlaris, dan alert stok menipis"
-          ],
-          en: [
-            "Fast cashier grid with categories, size/add-on variants, and live order cart",
-            "Cash (automated change calculator), QRIS, and Bank Transfer payment recording",
-            "Digital receipt preview ready for thermal printing or WhatsApp sharing",
-            "Owner dashboard showing today's revenue, transaction count, top sellers, and low-stock alerts"
-          ]
-        },
-        result: {
-          id: "Memberikan kendali penuh atas arus kas dan stok toko harian dalam tampilan sederhana yang bisa dipelajari kasir baru dalam hitungan menit.",
-          en: "Gives shop owners immediate visibility over daily cash flow and inventory in a clean interface new cashiers can learn in minutes."
-        }
-      }
-    },
-    {
       slug: "ruang-karya-interior",
       featured: false,
       previewType: "company-profile",
@@ -2417,6 +2495,538 @@ window.ROOTUP_DATA = {
         result: {
           id: "Membantu bisnis jasa tampil jauh lebih profesional saat dicari di Google sekaligus membuat pesan masuk dari calon klien jauh lebih jelas dan siap ditindaklanjuti.",
           en: "Positions local service firms credibly on Google while ensuring incoming client inquiries arrive structured and ready to quote."
+        }
+      }
+    },
+    {
+      slug: "naya-clinic",
+      featured: false,
+      previewType: "company-profile",
+      name: "Naya Aesthetic Clinic",
+      category: "company-profile",
+      categoryLabel: { id: "Company Profile · Klinik Kecantikan", en: "Company Profile · Beauty Clinic" },
+      filterKeys: ["company-profile"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Klinik Kecantikan, Dermatologi & Aesthetic Studio", en: "Beauty Clinic, Dermatology & Aesthetic Studio" },
+      teamRole: { id: "Company Profile Klinik, Menu Perawatan & Reservasi Dokter", en: "Clinic Company Profile, Treatment Menu & Doctor Reservation" },
+      techStack: ["Pemilih Masalah Kulit", "Menu Harga Medis", "Reservasi QRIS / WA", "Panel Klinik CMS"],
+      liveUrl: "demos/naya-clinic/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-naya-clinic.webp?v=20261217a",
+      summary: {
+        id: "Contoh website company profile klinik kecantikan dengan pemilih masalah kulit interaktif, daftar harga perawatan medis transparan, profil tim dokter, drawer reservasi konsultasi QRIS/WA, dan Panel Klinik.",
+        en: "A beauty and aesthetic clinic company profile demo with an interactive skin-concern matcher, transparent treatment menu, doctor credentials, QRIS/WhatsApp consultation drawer, and live Clinic CMS."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Filter keluhan kulit untuk melihat rekomendasi perawatan, coba reservasi konsultasi (QRIS masuk Panel Klinik, Tunai ke WA), lalu ubah harga perawatan langsung di tab Panel Klinik.",
+        en: "Status: Live Demo. Filter by skin concern to explore treatments, test consultation booking (QRIS to Clinic Panel, Cash to WA), and edit treatment prices live inside Panel Klinik."
+      },
+      caseStudy: {
+        overview: {
+          id: "Naya Aesthetic Clinic adalah contoh company profile khusus klinik kecantikan dan dermatologi yang mengutamakan kesan bersih, tepercaya, dan memudahkan pasien mengecek perawatan sebelum datang.",
+          en: "Naya Aesthetic Clinic is a tailored company profile for beauty and dermatology clinics combining calm clinical credibility with self-serve treatment discovery."
+        },
+        background: {
+          id: "Calon pasien klinik kecantikan sering ragu datang atau bertanya berulang lewat DM karena daftar perawatan, kisaran harga, waktu pemulihan (downtime), dan jadwal dokter tidak tersedia terbuka.",
+          en: "Prospective aesthetic clinic patients hesitate or send repetitive DMs when treatment prices, expected downtime, and doctor profiles are hard to find."
+        },
+        challenges: {
+          id: [
+            "Pasien bingung membedakan perawatan yang cocok untuk keluhan jerawat, flek, atau anti-aging.",
+            "Admin klinik kewalahan membalas pertanyaan harga perawatan satu per satu di WhatsApp.",
+            "Klinik kesulitan memperbarui tarif promo musiman tanpa menghubungi pembuat website."
+          ],
+          en: [
+            "Patients struggle to match acne, pigmentation, or anti-aging concerns to the right treatment.",
+            "Clinic admins spend hours answering repetitive treatment pricing questions on WhatsApp.",
+            "Staff cannot update seasonal treatment rates without contacting a developer."
+          ]
+        },
+        solutions: {
+          id: "Kami merancang tampilan klinis bergaya editorial dengan filter keluhan kulit interaktif, daftar perawatan lengkap dengan durasi dan downtime, drawer reservasi konsultasi QRIS/WA, serta Panel Klinik untuk antrean dan edit harga mandiri.",
+          en: "We built a calm clinical editorial layout with an interactive skin-concern matcher, transparent duration and downtime specs, a slide-over QRIS/WA reservation drawer, and a self-serve Clinic Panel."
+        },
+        features: {
+          id: [
+            "Filter keluhan kulit (Jerawat, Flek, Skin Booster, Anti-Aging) yang langsung menyaring daftar perawatan",
+            "Profil dokter bersertifikasi lengkap dengan spesialisasi penanganan",
+            "Drawer reservasi konsultasi 2 jalur: DP QRIS langsung masuk Panel Klinik atau bayar di klinik via WA",
+            "Panel Klinik untuk ubah status antrean pasien, edit harga perawatan secara langsung, dan export CSV"
+          ],
+          en: [
+            "Skin-concern filter (Acne, Pigmentation, Skin Booster, Anti-Aging) dynamically sorting treatments",
+            "Certified doctor profiles highlighting clinical specialties",
+            "Dual-path reservation drawer: instant QRIS deposit to Clinic Panel or pay-at-clinic via WhatsApp",
+            "Clinic Panel to update patient queue status, edit treatment prices live, and export CSV schedules"
+          ]
+        },
+        result: {
+          id: "Meningkatkan kepercayaan calon pasien baru sejak klik pertama dari iklan Instagram/Google dan memangkas chat tanya harga berulang di admin.",
+          en: "Builds instant clinical trust from Instagram or Google Ads clicks while cutting repetitive pricing chats."
+        }
+      }
+    },
+    {
+      slug: "loka-wedding",
+      featured: false,
+      previewType: "company-profile",
+      name: "Loka Wedding Organizer",
+      category: "company-profile",
+      categoryLabel: { id: "Company Profile · Wedding Organizer", en: "Company Profile · Wedding Organizer" },
+      filterKeys: ["company-profile"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Wedding Organizer, Event Planner & Dekorasi Acara", en: "Wedding Organizer, Event Planner & Styling Studio" },
+      teamRole: { id: "Company Profile WO, Lookbook Pernikahan & Planner Estimasi", en: "WO Company Profile, Editorial Lookbook & Investment Planner" },
+      techStack: ["Lookbook Editorial", "Planner Tamu & Vendor", "Kunci Tanggal QRIS / WA", "Kanban Portal WO"],
+      liveUrl: "demos/loka-wedding/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-loka-wedding.webp?v=20261217a",
+      summary: {
+        id: "Contoh website company profile wedding organizer bergaya majalah editorial lengkap dengan galeri konsep pernikahan, kalkulator estimasi tamu & vendor, kunci tanggal via QRIS/WA, serta Kanban Portal WO.",
+        en: "An editorial magazine-style wedding organizer company profile featuring a filterable wedding lookbook, interactive guest & vendor investment planner, QRIS/WA date locking, and a Kanban client pipeline."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Geser jumlah tamu dan pilih paket WO/vendor pada Planner untuk melihat estimasi otomatis, coba kunci tanggal via QRIS atau WA, lalu kelola progres pasangan di Kanban Portal WO.",
+        en: "Status: Live Demo. Adjust guest counts and vendor add-ons in the interactive planner, lock a date via QRIS or WhatsApp, and advance couples across the Kanban Portal WO."
+      },
+      caseStudy: {
+        overview: {
+          id: "Loka Wedding Organizer dirancang sebagai etalase resmi wedding organizer yang memadukan galeri visual berkelas dengan kalkulator estimasi agar calon pengantin bisa menyusun gambaran acara sebelum rapat pertama.",
+          en: "Loka Wedding Organizer pairs refined editorial wedding storytelling with an interactive scope planner so couples arrive informed before their first consultation."
+        },
+        background: {
+          id: "Calon pengantin sering menghubungi banyak WO sekaligus hanya untuk menanyakan kisaran harga paket 300 atau 500 tamu, sementara tim WO kewalahan melacak status prospek di chat yang bertumpuk.",
+          en: "Engaged couples message multiple planners just to gauge 300- or 500-guest pricing, while WO teams struggle to track prospect stages inside crowded chat threads."
+        },
+        challenges: {
+          id: [
+            "Portofolio foto pernikahan hanya tercecer di Instagram tanpa keterangan skala tamu dan konsep acara.",
+            "Admin WO harus menghitung ulang kisaran paket WO Hari-H vs Full Planning berulang kali untuk setiap chat.",
+            "Tidak ada papan progres sederhana untuk memantau pasangan mana yang baru survey venue atau sudah DP."
+          ],
+          en: [
+            "Wedding portfolios sit scattered on Instagram without guest-count or concept context.",
+            "Admins repeatedly calculate D-Day vs Full Planning estimates manually per inquiry.",
+            "Teams lack a clean pipeline view to track couples from initial inquiry to venue survey and deposit."
+          ]
+        },
+        solutions: {
+          id: "Kami menyusun company profile bergaya masthead majalah: lookbook konsep (Intimate Garden, Akad Jawa, Ballroom), Wedding Planner interaktif dengan slider jumlah tamu dan pilihan vendor, tombol kunci tanggal QRIS/WA, serta Portal WO berbentuk Kanban 4 tahap.",
+          en: "We crafted an editorial masthead site featuring a filterable lookbook, a guest-slider and vendor investment planner, QRIS/WA date reservation, and a 4-stage Kanban couple pipeline."
+        },
+        features: {
+          id: [
+            "Galeri lookbook pernikahan dengan filter konsep (Intimate Garden, Akad Jawa, Grand Ballroom, Styling)",
+            "Kalkulator interaktif pilihan WO Hari-H / Full Planning, slider 50-1.000 tamu, dan add-on vendor",
+            "Kirim draft rencana pernikahan otomatis ke WhatsApp atau kunci tanggal lewat DP QRIS",
+            "Kanban Portal WO 4 tahap (Prospek Baru, Survey Venue, Deal & DP, Persiapan H-30) + export CSV"
+          ],
+          en: [
+            "Filterable wedding lookbook across Intimate Garden, Javanese Akad, Grand Ballroom, and Styling",
+            "Interactive D-Day / Full Planning calculator with 50-1,000 guest slider and vendor add-ons",
+            "One-tap structured wedding draft to WhatsApp or instant QRIS booking fee lock",
+            "4-column Kanban WO Portal (New Lead, Venue Survey, Deposit Paid, H-30 Prep) with CSV export"
+          ]
+        },
+        result: {
+          id: "Calon pengantin yang masuk ke WhatsApp sudah membawa tanggal, skala tamu, dan gambaran anggaran sehingga proses closing lebih cepat.",
+          en: "Couples reach WhatsApp with clear dates, guest counts, and budget alignment, speeding up closing."
+        }
+      }
+    },
+    {
+      slug: "selaras-booking",
+      featured: false,
+      previewType: "custom-system",
+      name: "Soraia Villa & Suites",
+      category: "custom-system",
+      categoryLabel: { id: "Sistem Booking", en: "Booking System" },
+      filterKeys: ["custom-system"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Villa, Hotel, Penginapan & Jasa Reservasi", en: "Villas, Boutique Hotels & Reservation Services" },
+      teamRole: { id: "Sistem Reservasi Kamar & Villa dengan Foto, Fasilitas & Resepsionis Live", en: "Custom Villa & Hotel Booking System with Room Photos, Facilities & Front-Desk Panel" },
+      techStack: ["Foto & Fasilitas Unit", "QRIS & Tunai WA", "Reschedule Mandiri", "Dashboard Resepsionis"],
+      liveUrl: "demos/selaras-booking/index.html",
+      metrics: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.5s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-selaras-booking.webp?v=20261213z",
+      summary: {
+        id: "Contoh sistem reservasi villa, hotel, dan penginapan (Edisi Zenith) yang menampilkan foto asli serta fasilitas tiap unit, pilihan add-on, reschedule mandiri, pembayaran QRIS/Tunai WA, dan dashboard resepsionis.",
+        en: "A Zenith-edition villa and boutique hotel reservation demo showcasing unit photos and included amenities, optional add-ons, self-service rescheduling, QRIS/Cash WhatsApp flows, and a front-desk dashboard."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif (Edisi Zenith). Pilih tipe villa atau kamar beserta fasilitasnya, coba pembayaran QRIS (langsung masuk Dashboard Admin) atau Tunai via WhatsApp, serta uji Reschedule Mandiri.",
+        en: "Status: Live Demo (Zenith Edition). Pick a villa or suite with its amenities, test QRIS checkout straight to the Front-Desk Dashboard or Cash via WhatsApp, and try self-service rescheduling."
+      },
+      caseStudy: {
+        overview: {
+          id: "Soraia Villa & Suites menyatukan katalog kamar & villa berfoto lengkap, fasilitas per unit, portal reschedule tamu, dan dashboard resepsionis dalam satu sistem ringan.",
+          en: "Soraia Villa & Suites unifies visual room and villa catalogs, included amenities, a guest rescheduling portal, and a live front-desk dashboard in one lightweight web app."
+        },
+        background: {
+          id: "Banyak pengelola villa, homestay, dan hotel butik lokal masih menerima pesanan lewat chat WhatsApp manual sehingga harus berulang kali mengirim foto kamar, daftar fasilitas, dan mengecek ketersediaan tanggal satu per satu.",
+          en: "Many local villas, guesthouses, and boutique hotels still take bookings manually over WhatsApp, repeatedly sending room photos, amenity lists, and checking room availability by hand."
+        },
+        challenges: {
+          id: [
+            "Calon tamu sering bolak-balik chat hanya untuk melihat foto kamar, kapasitas tamu, dan fasilitas yang didapat.",
+            "Jadwal check-in dan sisa unit rawan bentrok saat akhir pekan karena dicatat manual.",
+            "Resepsionis kesulitan memantau okupansi per tipe kamar dan status check-in tamu secara langsung."
+          ],
+          en: [
+            "Prospective guests repeatedly message just to see room photos, capacity, and included facilities.",
+            "Weekend check-in schedules and remaining units risk double-booking when tracked manually.",
+            "Front-desk teams lack live visibility into occupancy by unit type and guest check-in states."
+          ]
+        },
+        solutions: {
+          id: "Kami merancang sistem reservasi lengkap Edisi Zenith: setiap pilihan villa/kamar menampilkan foto, luas ruangan, kapasitas tamu, dan daftar fasilitas jelas, terhubung ke pembayaran QRIS otomatis atau Tunai via WA, portal reschedule mandiri, dan dashboard resepsionis multi-cabang.",
+          en: "We built a complete Zenith-edition booking system: each villa and suite displays clear photos, room specs, guest capacity, and included facilities, wired into instant QRIS or Cash WhatsApp checkout, a self-service reschedule portal, and a multi-branch front-desk dashboard."
+        },
+        features: {
+          id: [
+            "Kartu pilihan villa & kamar lengkap dengan foto, sisa unit realtime, kapasitas tamu, dan daftar fasilitas",
+            "Kalkulator durasi inap, jam check-in, dan tambahan fasilitas (Floating Breakfast, Extra Bed, BBQ)",
+            "Pembayaran QRIS (langsung kunci unit & masuk Dashboard Admin) atau Tunai (langsung buka WA Resepsionis)",
+            "Portal Tamu untuk reschedule mandiri + Dashboard Resepsionis dengan status check-in, okupansi & export CSV"
+          ],
+          en: [
+            "Service picker with clear duration, estimated fee, and staff selection",
+            "Conflict-free time slot grid that locks automatically upon confirmation",
+            "Instant queue ticket generation with WhatsApp confirmation handoff",
+            "Receptionist dashboard with live status controls (Waiting / Serving / Done) and WhatsApp reminders"
+          ]
+        },
+        result: {
+          id: "Jadwal dan antrean harian jadi lebih tertib, mudah dipelajari staf baru, dan bisa disesuaikan dengan jenis layanan usaha Anda.",
+          en: "Keeps daily schedules and queues organized in an interface new staff learn quickly."
+        }
+      }
+    },
+    {
+      slug: "korta-padel",
+      featured: false,
+      previewType: "custom-system",
+      name: "Korta Padel Club",
+      category: "booking",
+      categoryLabel: { id: "Sistem Booking · Lapangan Padel", en: "Booking System · Padel Courts" },
+      filterKeys: ["booking"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Lapangan Padel, Futsal, Badminton & Arena Olahraga", en: "Padel Courts, Futsal, Badminton & Sports Arenas" },
+      teamRole: { id: "Matriks Slot Jam Kosong, Pilih Court & Pelatih, serta Konfirmasi DP", en: "Live Court Schedule Matrix, Coach Picker & Deposit Checkout" },
+      techStack: ["Matriks Slot Anti-Bentrok", "Pilih Lapangan & Coach", "Konfirmasi DP QRIS / WA", "Panel Club"],
+      liveUrl: "demos/korta-padel/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-korta-padel.webp?v=20261217b",
+      summary: {
+        id: "Contoh sistem booking lapangan padel dengan matriks slot jam kosong lintas 3 lapangan (anti-bentrok), pilihan pelatih/sparring, sewa raket & bola, konfirmasi DP 50% via QRIS/WA, dan Panel Club.",
+        en: "A padel court booking system demo featuring a live 3-court schedule matrix, optional coach/sparring selection, racket rentals, 50% QRIS/WhatsApp deposit checkout, and Club Operations Panel."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Ketuk 1-3 slot jam kosong di matriks lapangan, pilih pelatih (opsional), lalu uji konfirmasi DP 50% via QRIS (langsung mengunci slot dan masuk Panel Club) atau lewat WhatsApp.",
+        en: "Status: Live Demo. Tap 1-3 available time slots in the court matrix, pick an optional coach, and test 50% DP via QRIS (locks slots straight to Panel Club) or WhatsApp."
+      },
+      caseStudy: {
+        overview: {
+          id: "Korta Padel Club adalah contoh sistem booking langsung untuk arena olahraga (padel, futsal, mini soccer, badminton) agar pengelola bisa menerima booking tanpa potongan komisi agregator.",
+          en: "Korta Padel Club models direct court scheduling for padel, futsal, and sports venues without per-booking third-party aggregator commissions."
+        },
+        background: {
+          id: "Admin lapangan olahraga sering kewalahan menjawab pertanyaan 'jam 7 malam kosong nggak kak?' satu per satu di WhatsApp, sekaligus menghadapi pembatalan sepihak tanpa DP.",
+          en: "Sports venue admins lose hours answering repetitive availability chats on WhatsApp and dealing with unpaid no-shows."
+        },
+        challenges: {
+          id: [
+            "Pemain tidak bisa langsung melihat jam kosong di tiap lapangan pada tanggal tertentu.",
+            "Tarif pagi, siang, dan jam ramai (prime time) sering salah hitung jika dicatat manual.",
+            "Booking tanpa DP membuat slot terbuang saat tim mendadak batal main."
+          ],
+          en: [
+            "Players cannot self-check open slots across courts on a given date.",
+            "Morning, midday, and prime-time rates are prone to manual calculation errors.",
+            "Unpaid reservations cause lost revenue when groups cancel last minute."
+          ]
+        },
+        solutions: {
+          id: "Kami menyajikan matriks jadwal lapangan realtime (Court 01-03 × 07.00-21.00) dengan tarif otomatis, pilihan pelatih/sparring, serta konfirmasi DP 50% via QRIS yang langsung mengunci slot dan mencatat ke Panel Club.",
+          en: "We built a live court-by-hour schedule matrix with automatic time-tier rates, coach selection, and 50% QRIS or WhatsApp deposit confirmation synced to Panel Club."
+        },
+        features: {
+          id: [
+            "Matriks slot jam kosong lintas 3 lapangan dengan indikator Tersedia, Dipilih, dan Terisi",
+            "Pilihan pelatih / sparring partner serta sewa raket dan bola padel",
+            "Konfirmasi DP 50% via QRIS (otomatis mengunci slot & masuk Panel Club) atau via WhatsApp",
+            "Panel Club untuk memantau DP masuk, ubah status (DP Lunas / Sedang Main / Selesai), dan export CSV"
+          ],
+          en: [
+            "3-court live schedule matrix showing Open, Selected, and Booked slots",
+            "Optional coach/sparring selection plus racket and ball rental add-ons",
+            "50% deposit via QRIS (auto-locks slots & updates Panel Club) or WhatsApp handoff",
+            "Club Panel tracking deposits, live match status dropdowns, and CSV exports"
+          ]
+        },
+        result: {
+          id: "Memotong chat tanya jadwal kosong, mencegah batal sepihak berkat sistem DP, dan menjaga margin 100% di website milik club sendiri.",
+          en: "Eliminates manual schedule chats, prevents no-shows with deposits, and keeps 100% booking revenue in-house."
+        }
+      }
+    },
+    {
+      slug: "ruang-lensa",
+      featured: false,
+      previewType: "custom-system",
+      name: "Ruang Lensa Studio",
+      category: "booking",
+      categoryLabel: { id: "Sistem Booking · Foto Studio", en: "Booking System · Photo Studio" },
+      filterKeys: ["booking"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Foto Studio, Self-Photo Studio & Creative Space", en: "Photo Studios, Self-Photo Rooms & Creative Spaces" },
+      teamRole: { id: "Wizard Booking 4 Tahap: Ruangan, Fotografer, Slot Jam & Konfirmasi DP", en: "4-Step Studio Wizard: Room, Photographer, Time Slot & DP Confirmation" },
+      techStack: ["Pilih Ruangan Studio", "Pilih Fotografer / Self-Photo", "Slot Jam Anti-Bentrok", "Konfirmasi DP + Panel Studio"],
+      liveUrl: "demos/ruang-lensa/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-ruang-lensa.webp?v=20261217b",
+      summary: {
+        id: "Contoh sistem booking foto studio & self-photo berbentuk wizard 4 tahap: pilih jenis ruangan berfoto, pilih fotografer/pengarah gaya, pilih slot jam kosong anti-bentrok, konfirmasi DP QRIS/WA, dan Panel Studio.",
+        en: "A 4-step photo studio & self-photo booking wizard: pick a studio room with photos, choose a photographer or self-photo mode, select open time slots, confirm 50% DP via QRIS/WA, and track editing in Panel Studio."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Ikuti 4 langkah di sidebar (Ruangan → Fotografer → Slot Jam → Konfirmasi DP), coba kunci sesi via QRIS atau WhatsApp, lalu pantau status sesi dan editing di Panel Studio.",
+        en: "Status: Live Demo. Step through Room → Photographer → Time Slot → DP Confirmation, test QRIS or WhatsApp checkout, and manage session & editing status in Panel Studio."
+      },
+      caseStudy: {
+        overview: {
+          id: "Ruang Lensa Studio memperlihatkan alur reservasi rapi untuk foto studio, self-photo studio, maupun ruang sewa kreatif dengan pilihan ruangan dan fotografer dalam satu antarmuka bersih.",
+          en: "Ruang Lensa Studio demonstrates a focused booking experience for photo studios and self-photo spaces with clear room visuals, photographer selection, and conflict-free slots."
+        },
+        background: {
+          id: "Calon klien studio foto sering bingung melihat perbedaan ruangan, tarif per jam, serta ketersediaan fotografer, sehingga admin harus mengirim banyak foto dan mengecek jadwal manual.",
+          en: "Studio clients often ask repeatedly for room photos, hourly rates, and photographer availability, forcing admins to reply manually across chat threads."
+        },
+        challenges: {
+          id: [
+            "Jadwal pemakaian ruangan rawan bentrok saat akhir pekan atau musim wisuda.",
+            "Klien butuh fleksibilitas memilih sewa ruangan saja (self-photo) atau tambah fotografer & retouch.",
+            "Tim studio perlu melacak status pengerjaan mulai dari DP, sesi foto, tahap editing, hingga file terkirim."
+          ],
+          en: [
+            "Room bookings risk overlapping during busy weekends and graduation seasons.",
+            "Clients need flexibility between self-photo room rentals and in-house photographers.",
+            "Studios need clear status tracking from deposit and shoot day through photo editing delivery."
+          ]
+        },
+        solutions: {
+          id: "Kami membangun wizard 4 tahap dengan rail ringkasan biaya live: pilih ruangan studio berfoto, pilih fotografer/self-photo, pilih slot jam kosong & durasi, lalu konfirmasi DP 50% via QRIS (masuk Panel Studio) atau WhatsApp.",
+          en: "We designed a 4-step booking wizard with a live sidebar receipt: room picker, photographer selector, open slot & duration chooser, and 50% DP checkout via QRIS or WhatsApp synced to Panel Studio."
+        },
+        features: {
+          id: [
+            "Katalog 3 jenis ruangan studio berfoto (Cyclorama Putih, Daylight Editorial, Self-Photo & Couple)",
+            "Pilihan Self-Photo (gratis fotografer) atau fotografer in-house sesuai gaya foto",
+            "Grid slot jam kosong anti-bentrok per ruangan & tanggal + diskon otomatis durasi 2-4 jam",
+            "Panel Studio untuk ubah status (DP Terkonfirmasi → Sesi Foto → Tahap Editing → File Terkirim) + export CSV"
+          ],
+          en: [
+            "Visual catalog of 3 studio rooms (White Cyclorama, Daylight Editorial, Self-Photo & Couple)",
+            "Self-Photo option or in-house photographer selection matched by specialty",
+            "Conflict-free room/date slot picker with automatic 2-4 hour bundle discounts",
+            "Studio Panel with live shoot & editing status controls plus CSV export"
+          ]
+        },
+        result: {
+          id: "Jadwal studio tetap teratur di musim ramai, DP terkumpul rapi di awal, dan klien bisa booking mandiri kapan saja lewat link bio Instagram.",
+          en: "Keeps studio rooms conflict-free during peak seasons, collects deposits upfront, and lets clients self-book 24/7 from Instagram bio."
+        }
+      }
+    },
+    {
+      slug: "dapur-nusa-catering",
+      featured: false,
+      previewType: "ecommerce",
+      name: "Dapur Nusa Catering",
+      category: "custom-system",
+      categoryLabel: { id: "Sistem Katering & Proposal", en: "Catering & Quote Builder" },
+      filterKeys: ["custom-system", "company-profile"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Katering Harian, Nasi Kotak, Tumpeng & Kuliner Acara", en: "Catering, Meal Boxes, Event Buffets & Food Brands" },
+      teamRole: { id: "Custom Menu Box Builder & Proposal Penawaran PDF", en: "Custom Meal Box Builder & Printable PDF Quote System" },
+      techStack: ["Susun Menu Box Sendiri", "Kalkulator Grosir 5-10%", "Cetak Proposal PDF", "Order Rinci ke WA"],
+      liveUrl: "demos/dapur-nusa-catering/index.html",
+      metrics: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.5s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-dapur-nusa.webp?v=20261213z",
+      summary: {
+        id: "Sistem perencana menu katering acara (berbeda dari toko online ritel): panitia bisa memilih paket siap saji atau menyusun sendiri lauk per box, menghitung diskon grosir otomatis, lalu mencetak Proposal Penawaran Resmi (PDF).",
+        en: "An interactive event catering planner distinct from retail e-commerce: organizers either pick ready-made packages or build custom meal boxes step-by-step, compute bulk discounts, and print a formal PDF quotation."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Coba pindah ke mode 'Susun Menu Box Sendiri' untuk meracik isi kotak acara, atur jumlah porsi (diskon 5%-10% otomatis), lalu klik 'Lihat & Cetak Proposal Penawaran (PDF)'.",
+        en: "Status: Live Demo. Switch to 'Susun Menu Box Sendiri' to build a custom meal box, adjust portion tiers (automatic 5%-10% bulk discount), and preview or print the PDF quotation."
+      },
+      caseStudy: {
+        overview: {
+          id: "Dapur Nusa Catering mengganti brosur gambar WhatsApp yang sulit dibaca dengan katalog interaktif, sehingga panitia acara bisa langsung menghitung budget dan mencetak proposal PDF sendiri.",
+          en: "Dapur Nusa Catering replaces scattered menu images with an interactive catalog where event organizers calculate budgets and print PDF quotes right away."
+        },
+        background: {
+          id: "Calon pemesan katering kantor atau syukuran sering membandingkan beberapa vendor sekaligus. Jika harus menunggu admin menghitung manual estimasi 120 porsi plus buah dan air mineral, pelanggan sering berpindah ke vendor lain yang lebih cepat.",
+          en: "Corporate and family event buyers often compare multiple caterers at once. Waiting hours for a manual quote on 120 portions plus add-ons often costs the booking."
+        },
+        challenges: {
+          id: [
+            "Menu brosur gambar sulit dibaca di HP dan harganya sering tidak diperbarui.",
+            "Admin menghabiskan banyak waktu menghitung ulang estimasi saat klien mengganti jumlah porsi atau menu tambahan.",
+            "Format pesanan di chat sering kurang lengkap (lupa tanggal acara, area kirim, atau jumlah porsi)."
+          ],
+          en: [
+            "Static brochure images are hard to read on mobile and go out of date quickly.",
+            "Admins spend hours recalculating quotes whenever buyers tweak portion counts or add-ons.",
+            "Chat inquiries frequently miss essential details like event date, delivery area, or headcount."
+          ]
+        },
+        solutions: {
+          id: "Kami menggabungkan katalog paket menu dengan Kalkulator Paket Acara interaktif: pembeli pilih paket, atur jumlah porsi (diskon 5% dan 10% aktif otomatis), centang tambahan opsional, lalu kirim ringkasan pesanan ke WhatsApp.",
+          en: "We paired clear menu cards with an interactive Event Package Calculator: buyers pick a package, adjust portions with automatic 5% and 10% bulk tiers, select add-ons, and send a complete order summary to WhatsApp."
+        },
+        features: {
+          id: [
+            "Katalog paket katering dengan filter kategori (Nasi Kotak, Prasmanan, Tumpeng, Coffee Break)",
+            "Kalkulator porsi live dengan batas minimum order per paket dan diskon grosir otomatis (100+ & 250+ porsi)",
+            "Pilihan tambahan per porsi maupun biaya flat (air mineral, buah, pudding, peralatan prasmanan)",
+            "Ringkasan penawaran siap salin dan format pesan WhatsApp otomatis lengkap dengan tanggal & lokasi"
+          ],
+          en: [
+            "Catering catalog with category filters (Meal Boxes, Buffets, Tumpeng, Coffee Breaks)",
+            "Live portion calculator respecting per-package minimums with automatic bulk discounts (100+ & 250+)",
+            "Per-portion and flat-fee add-on checkboxes (bottled water, fresh fruit, pudding, buffet setup)",
+            "Copyable quote summary and structured WhatsApp booking handoff with event date and area"
+          ]
+        },
+        result: {
+          id: "Mempercepat pembuatan penawaran dari hitungan jam menjadi hitungan detik agar panitia acara bisa langsung memutuskan.",
+          en: "Cuts quoting time from hours to seconds so event buyers can decide faster."
+        }
+      }
+    },
+    {
+      slug: "garasi-raka-tracking",
+      featured: false,
+      previewType: "custom-system",
+      name: "Kora Fix Lab: Reparasi HP & Laptop",
+      category: "custom-system",
+      categoryLabel: { id: "Order & Tracking Servis", en: "Order & Live Tracking" },
+      filterKeys: ["custom-system"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Servis HP/Laptop, Cuci Sepatu, Laundry & Percetakan", en: "Phone/Laptop Repair, Shoe Care, Laundry & Print Shops" },
+      teamRole: { id: "Order Mandiri, Approval Sparepart, Tracking & Dashboard Admin", en: "Self-Order, Extra-Cost Approval, Live Tracking & Admin Panel" },
+      techStack: ["Order QRIS / Tunai", "Cek Nota via WA", "Persetujuan Biaya Tambahan", "Dashboard Teknisi"],
+      liveUrl: "demos/garasi-raka-tracking/index.html",
+      metrics: {
+        performance: 100,
+        accessibility: 96,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.5s",
+        cls: "0.01"
+      },
+      poster: "assets/videos/poster-garasi-raka.webp?v=20261213z",
+      summary: {
+        id: "Sistem order dan tracking servis untuk reparasi HP/laptop (juga cocok untuk cuci sepatu dan laundry): pelanggan pilih layanan, bayar QRIS atau Tunai, setujui tambahan sparepart di HP, dan pantau 4 tahap pengerjaan live.",
+        en: "An order and live tracking system for phone and laptop repair (also suited for shoe care and laundries): customers pick a service, pay via QRIS or Cash, approve extra parts on mobile, and track 4 repair stages live."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Coba pesan servis baru (QRIS masuk Dashboard Admin, Tunai ke WA), lalu buka tab Lacak Nota (#KF-201 sampai #KF-203) untuk mencoba tombol Setujui Tambahan Sparepart.",
+        en: "Status: Live Demo. Place a new repair order (QRIS routes to Admin Dashboard, Cash to WA), then open Track Ticket (#KF-201 to #KF-203) to test extra-part approval."
+      },
+      caseStudy: {
+        overview: {
+          id: "Kora Fix Lab adalah contoh sistem order dan tracking nota untuk usaha servis HP, laptop, cuci sepatu, atau laundry. Pelanggan bisa memesan layanan, menyetujui biaya tambahan, dan mengecek progres unit sendiri.",
+          en: "Kora Fix Lab is an order and ticket tracking example for phone/laptop repair, shoe care, and laundry shops. Customers book services, approve extra repair costs, and check unit progress on their own."
+        },
+        background: {
+          id: "Admin tempat servis HP/laptop dan cuci sepatu sering kewalahan membalas chat 'sudah selesai belum?', sementara temuan kerusakan atau sparepart tambahan sering memicu salah paham saat pengambilan unit.",
+          en: "Repair shop and shoe-care admins spend hours answering repetitive status chats, while unexpected extra parts often cause misunderstandings at pickup."
+        },
+        challenges: {
+          id: [
+            "Pelanggan sering bertanya berulang lewat WhatsApp karena tidak tahu unitnya sudah sampai tahap apa.",
+            "Tambahan biaya sparepart atau treatment baru diketahui saat pengambilan sehingga memicu komplain.",
+            "Pencatatan nota kertas dan konfirmasi transfer manual mudah terselip saat antrean ramai."
+          ],
+          en: [
+            "Customers repeatedly message WhatsApp because they have no visibility into repair progress.",
+            "Extra parts or treatment costs are only revealed at pickup, causing disputes.",
+            "Paper tickets and manual payment tracking easily get misplaced during busy hours."
+          ]
+        },
+        solutions: {
+          id: "Kami menyusun tiga tab terpadu: Pesan Servis (pilih layanan, Drop-Off/Kurir, bayar QRIS langsung ke Dashboard atau Tunai ke WA), Lacak Nota (cek lewat kode atau nomor WA, timeline 4 tahap, dan tombol persetujuan sparepart tambahan), serta Dashboard Teknisi untuk menggeser progres dalam 1 klik.",
+          en: "We built three connected tabs: Book Repair (pick service, Drop-Off/Courier, pay QRIS to Admin Dashboard or Cash to WA), Track Ticket (lookup by code or phone, 4-stage timeline, and extra-part approval), and Technician Dashboard to advance stages in one tap."
+        },
+        features: {
+          id: [
+            "Order mandiri dengan pilihan layanan HP/laptop, serah terima Drop-Off/Kurir, dan pembayaran QRIS atau Tunai",
+            "Pelacakan nota pakai kode nota atau nomor WA lengkap dengan 4 tahap pengerjaan",
+            "Kartu persetujuan biaya sparepart tambahan langsung di layar pelanggan sebelum teknisi memasang",
+            "Dashboard Teknisi dengan KPI omzet QRIS, tombol geser status 1 klik, dan kirim update ke WA pelanggan"
+          ],
+          en: [
+            "Self-service ordering with device repair services, Drop-Off/Courier pickup, and QRIS or Cash payment",
+            "Ticket lookup by code or WhatsApp number with a clear 4-stage repair timeline",
+            "In-page extra-part approval prompt for customers before technicians proceed",
+            "Technician Dashboard with QRIS revenue KPIs, one-click stage updates, and WhatsApp progress alerts"
+          ]
+        },
+        result: {
+          id: "Mengurangi chat berulang ke admin, menghilangkan salah paham soal biaya tambahan, dan merapikan antrean servis harian.",
+          en: "Cuts repetitive admin chats, prevents billing surprises on extra parts, and keeps daily repair queues organized."
         }
       }
     },
@@ -2498,230 +3108,79 @@ window.ROOTUP_DATA = {
       }
     },
     {
-      slug: "selaras-booking",
+      slug: "kopi-sanna-pos",
       featured: false,
-      previewType: "custom-system",
-      name: "Soraia Villa & Suites",
-      category: "custom-system",
-      categoryLabel: { id: "Sistem Booking", en: "Booking System" },
-      filterKeys: ["custom-system"],
+      previewType: "pos",
+      name: "Kedai Morva POS",
+      category: "pos-kasir",
+      filterKeys: ["pos-kasir"],
       status: "demo",
       year: "2026",
-      clientType: { id: "Villa, Hotel, Penginapan & Jasa Reservasi", en: "Villas, Boutique Hotels & Reservation Services" },
-      teamRole: { id: "Sistem Reservasi Kamar & Villa dengan Foto, Fasilitas & Resepsionis Live", en: "Custom Villa & Hotel Booking System with Room Photos, Facilities & Front-Desk Panel" },
-      techStack: ["Foto & Fasilitas Unit", "QRIS & Tunai WA", "Reschedule Mandiri", "Dashboard Resepsionis"],
-      liveUrl: "demos/selaras-booking/index.html",
+      clientType: { id: "Kedai Kopi, Bakery & Toko Ritel", en: "Coffee Shop, Bakery & Local Retail" },
+      teamRole: { id: "Sistem Kasir Custom, Stok & Dashboard Omzet", en: "Custom POS Cashier, Stock & Revenue Dashboard" },
+      techStack: ["Web POS", "Hitung Kembalian & QRIS", "Struk Digital", "Alert Stok Menipis"],
+      liveUrl: "demos/kopi-sanna-pos/index.html",
       metrics: {
-        performance: 100,
+        performance: 94,
         accessibility: 100,
         bestPractices: 100,
         seo: 100,
-        loadTime: "1.5s",
+        loadTime: "3.0s",
         cls: "0.00"
       },
-      poster: "assets/videos/poster-selaras-booking.webp?v=20261213z",
+      video: "assets/videos/demo-kopi-sanna-pos.mp4",
+      videoWebm: "assets/videos/demo-kopi-sanna-pos.webm",
+      poster: "assets/videos/poster-kopi-sanna-pos.webp?v=20261213z",
       summary: {
-        id: "Contoh sistem reservasi villa, hotel, dan penginapan (Edisi Zenith) yang menampilkan foto asli serta fasilitas tiap unit, pilihan add-on, reschedule mandiri, pembayaran QRIS/Tunai WA, dan dashboard resepsionis.",
-        en: "A Zenith-edition villa and boutique hotel reservation demo showcasing unit photos and included amenities, optional add-ons, self-service rescheduling, QRIS/Cash WhatsApp flows, and a front-desk dashboard."
+        id: "Rancangan sistem kasir (POS) berbasis web untuk kafe dan toko ritel agar pencatatan penjualan, pembayaran tunai/QRIS, struk digital, dan pemantauan stok harian berjalan cepat tanpa selisih.",
+        en: "A web-based POS cashier system blueprint for cafes and retail shops designed to speed up checkout, cash/QRIS payments, digital receipts, and daily inventory control."
       },
       contributionNote: {
-        id: "Status: Demo Interaktif (Edisi Zenith). Pilih tipe villa atau kamar beserta fasilitasnya, coba pembayaran QRIS (langsung masuk Dashboard Admin) atau Tunai via WhatsApp, serta uji Reschedule Mandiri.",
-        en: "Status: Live Demo (Zenith Edition). Pick a villa or suite with its amenities, test QRIS checkout straight to the Front-Desk Dashboard or Cash via WhatsApp, and try self-service rescheduling."
+        id: "Status: Demo Interaktif. Buka demo untuk mencoba transaksi kasir, hitung kembalian, cetak struk digital, hingga restok di dashboard pemilik.",
+        en: "Status: Live Demo. Open the demo directly to test cashier checkout, change calculation, digital receipts, and owner stock updates."
       },
       caseStudy: {
         overview: {
-          id: "Soraia Villa & Suites menyatukan katalog kamar & villa berfoto lengkap, fasilitas per unit, portal reschedule tamu, dan dashboard resepsionis dalam satu sistem ringan.",
-          en: "Soraia Villa & Suites unifies visual room and villa catalogs, included amenities, a guest rescheduling portal, and a live front-desk dashboard in one lightweight web app."
+          id: "Kedai Morva POS adalah contoh sistem kasir berbasis web yang ringan dibuka di tablet maupun HP untuk menggantikan nota kertas atau aplikasi kasir yang kaku.",
+          en: "Kedai Morva POS is a web-based cashier system built for tablets and phones, replacing paper receipts or bloated subscription apps."
         },
         background: {
-          id: "Banyak pengelola villa, homestay, dan hotel butik lokal masih menerima pesanan lewat chat WhatsApp manual sehingga harus berulang kali mengirim foto kamar, daftar fasilitas, dan mengecek ketersediaan tanggal satu per satu.",
-          en: "Many local villas, guesthouses, and boutique hotels still take bookings manually over WhatsApp, repeatedly sending room photos, amenity lists, and checking room availability by hand."
+          id: "Banyak pemilik kafe dan toko ritel kesulitan mencocokkan uang di laci dengan catatan buku di akhir hari. Di sisi lain, aplikasi kasir pasaran sering terlalu rumit bagi karyawan baru atau membebankan biaya langganan tinggi untuk fitur yang jarang dipakai.",
+          en: "Many cafe and shop owners struggle to reconcile cash drawers against paper notes at closing time, while off-the-shelf POS apps often overwhelm staff or lock basic reports behind expensive monthly tiers."
         },
         challenges: {
           id: [
-            "Calon tamu sering bolak-balik chat hanya untuk melihat foto kamar, kapasitas tamu, dan fasilitas yang didapat.",
-            "Jadwal check-in dan sisa unit rawan bentrok saat akhir pekan karena dicatat manual.",
-            "Resepsionis kesulitan memantau okupansi per tipe kamar dan status check-in tamu secara langsung."
+            "Antrean melambat saat jam ramai karena kasir harus menghitung manual dan menulis nota satu per satu.",
+            "Pemilik toko baru sadar bahan atau produk best-seller habis ketika pelanggan sudah memesan.",
+            "Rekap omzet harian dan perbandingan pembayaran Tunai vs QRIS memakan waktu berjam-jam tiap minggu."
           ],
           en: [
-            "Prospective guests repeatedly message just to see room photos, capacity, and included facilities.",
-            "Weekend check-in schedules and remaining units risk double-booking when tracked manually.",
-            "Front-desk teams lack live visibility into occupancy by unit type and guest check-in states."
+            "Peak-hour queues slow down when cashiers calculate totals and write receipts manually.",
+            "Owners only discover best-selling items are out of stock after customers ask for them.",
+            "Reconciling daily cash versus QRIS totals takes hours of manual work every week."
           ]
         },
         solutions: {
-          id: "Kami merancang sistem reservasi lengkap Edisi Zenith: setiap pilihan villa/kamar menampilkan foto, luas ruangan, kapasitas tamu, dan daftar fasilitas jelas, terhubung ke pembayaran QRIS otomatis atau Tunai via WA, portal reschedule mandiri, dan dashboard resepsionis multi-cabang.",
-          en: "We built a complete Zenith-edition booking system: each villa and suite displays clear photos, room specs, guest capacity, and included facilities, wired into instant QRIS or Cash WhatsApp checkout, a self-service reschedule portal, and a multi-branch front-desk dashboard."
+          id: "Kami merancang antarmuka dua fokus: layar kasir super ringkas (pilih menu/varian dalam 2 ketukan, hitung kembalian tunai atau QRIS otomatis, cetak/kirim struk digital) serta dashboard pemilik untuk memantau omzet harian dan peringatan stok menipis secara real-time.",
+          en: "We structured two focused views: a clutter-free cashier screen (select item/variant in two taps, automated cash change or QRIS checkout, digital receipt) and an owner dashboard surfacing live daily revenue and low-stock alerts."
         },
         features: {
           id: [
-            "Kartu pilihan villa & kamar lengkap dengan foto, sisa unit realtime, kapasitas tamu, dan daftar fasilitas",
-            "Kalkulator durasi inap, jam check-in, dan tambahan fasilitas (Floating Breakfast, Extra Bed, BBQ)",
-            "Pembayaran QRIS (langsung kunci unit & masuk Dashboard Admin) atau Tunai (langsung buka WA Resepsionis)",
-            "Portal Tamu untuk reschedule mandiri + Dashboard Resepsionis dengan status check-in, okupansi & export CSV"
+            "Layar kasir cepat dengan kategori menu, varian ukuran/topping, dan keranjang live",
+            "Metode bayar Tunai (kalkulator kembalian otomatis), QRIS, dan Transfer Bank",
+            "Pratinjau struk digital siap cetak printer thermal atau kirim ke WhatsApp pelanggan",
+            "Dashboard pemilik: omzet hari ini, jumlah transaksi, menu terlaris, dan alert stok menipis"
           ],
           en: [
-            "Service picker with clear duration, estimated fee, and staff selection",
-            "Conflict-free time slot grid that locks automatically upon confirmation",
-            "Instant queue ticket generation with WhatsApp confirmation handoff",
-            "Receptionist dashboard with live status controls (Waiting / Serving / Done) and WhatsApp reminders"
+            "Fast cashier grid with categories, size/add-on variants, and live order cart",
+            "Cash (automated change calculator), QRIS, and Bank Transfer payment recording",
+            "Digital receipt preview ready for thermal printing or WhatsApp sharing",
+            "Owner dashboard showing today's revenue, transaction count, top sellers, and low-stock alerts"
           ]
         },
         result: {
-          id: "Jadwal dan antrean harian jadi lebih tertib, mudah dipelajari staf baru, dan bisa disesuaikan dengan jenis layanan usaha Anda.",
-          en: "Keeps daily schedules and queues organized in an interface new staff learn quickly."
-        }
-      }
-    },
-    {
-      slug: "garasi-raka-tracking",
-      featured: false,
-      previewType: "custom-system",
-      name: "Kora Fix Lab: Reparasi HP & Laptop",
-      category: "custom-system",
-      categoryLabel: { id: "Order & Tracking Servis", en: "Order & Live Tracking" },
-      filterKeys: ["custom-system"],
-      status: "demo",
-      year: "2026",
-      clientType: { id: "Servis HP/Laptop, Cuci Sepatu, Laundry & Percetakan", en: "Phone/Laptop Repair, Shoe Care, Laundry & Print Shops" },
-      teamRole: { id: "Order Mandiri, Approval Sparepart, Tracking & Dashboard Admin", en: "Self-Order, Extra-Cost Approval, Live Tracking & Admin Panel" },
-      techStack: ["Order QRIS / Tunai", "Cek Nota via WA", "Persetujuan Biaya Tambahan", "Dashboard Teknisi"],
-      liveUrl: "demos/garasi-raka-tracking/index.html",
-      metrics: {
-        performance: 100,
-        accessibility: 96,
-        bestPractices: 100,
-        seo: 100,
-        loadTime: "1.5s",
-        cls: "0.01"
-      },
-      poster: "assets/videos/poster-garasi-raka.webp?v=20261213z",
-      summary: {
-        id: "Sistem order dan tracking servis untuk reparasi HP/laptop (juga cocok untuk cuci sepatu dan laundry): pelanggan pilih layanan, bayar QRIS atau Tunai, setujui tambahan sparepart di HP, dan pantau 4 tahap pengerjaan live.",
-        en: "An order and live tracking system for phone and laptop repair (also suited for shoe care and laundries): customers pick a service, pay via QRIS or Cash, approve extra parts on mobile, and track 4 repair stages live."
-      },
-      contributionNote: {
-        id: "Status: Demo Interaktif. Coba pesan servis baru (QRIS masuk Dashboard Admin, Tunai ke WA), lalu buka tab Lacak Nota (#KF-201 sampai #KF-203) untuk mencoba tombol Setujui Tambahan Sparepart.",
-        en: "Status: Live Demo. Place a new repair order (QRIS routes to Admin Dashboard, Cash to WA), then open Track Ticket (#KF-201 to #KF-203) to test extra-part approval."
-      },
-      caseStudy: {
-        overview: {
-          id: "Kora Fix Lab adalah contoh sistem order dan tracking nota untuk usaha servis HP, laptop, cuci sepatu, atau laundry. Pelanggan bisa memesan layanan, menyetujui biaya tambahan, dan mengecek progres unit sendiri.",
-          en: "Kora Fix Lab is an order and ticket tracking example for phone/laptop repair, shoe care, and laundry shops. Customers book services, approve extra repair costs, and check unit progress on their own."
-        },
-        background: {
-          id: "Admin tempat servis HP/laptop dan cuci sepatu sering kewalahan membalas chat 'sudah selesai belum?', sementara temuan kerusakan atau sparepart tambahan sering memicu salah paham saat pengambilan unit.",
-          en: "Repair shop and shoe-care admins spend hours answering repetitive status chats, while unexpected extra parts often cause misunderstandings at pickup."
-        },
-        challenges: {
-          id: [
-            "Pelanggan sering bertanya berulang lewat WhatsApp karena tidak tahu unitnya sudah sampai tahap apa.",
-            "Tambahan biaya sparepart atau treatment baru diketahui saat pengambilan sehingga memicu komplain.",
-            "Pencatatan nota kertas dan konfirmasi transfer manual mudah terselip saat antrean ramai."
-          ],
-          en: [
-            "Customers repeatedly message WhatsApp because they have no visibility into repair progress.",
-            "Extra parts or treatment costs are only revealed at pickup, causing disputes.",
-            "Paper tickets and manual payment tracking easily get misplaced during busy hours."
-          ]
-        },
-        solutions: {
-          id: "Kami menyusun tiga tab terpadu: Pesan Servis (pilih layanan, Drop-Off/Kurir, bayar QRIS langsung ke Dashboard atau Tunai ke WA), Lacak Nota (cek lewat kode atau nomor WA, timeline 4 tahap, dan tombol persetujuan sparepart tambahan), serta Dashboard Teknisi untuk menggeser progres dalam 1 klik.",
-          en: "We built three connected tabs: Book Repair (pick service, Drop-Off/Courier, pay QRIS to Admin Dashboard or Cash to WA), Track Ticket (lookup by code or phone, 4-stage timeline, and extra-part approval), and Technician Dashboard to advance stages in one tap."
-        },
-        features: {
-          id: [
-            "Order mandiri dengan pilihan layanan HP/laptop, serah terima Drop-Off/Kurir, dan pembayaran QRIS atau Tunai",
-            "Pelacakan nota pakai kode nota atau nomor WA lengkap dengan 4 tahap pengerjaan",
-            "Kartu persetujuan biaya sparepart tambahan langsung di layar pelanggan sebelum teknisi memasang",
-            "Dashboard Teknisi dengan KPI omzet QRIS, tombol geser status 1 klik, dan kirim update ke WA pelanggan"
-          ],
-          en: [
-            "Self-service ordering with device repair services, Drop-Off/Courier pickup, and QRIS or Cash payment",
-            "Ticket lookup by code or WhatsApp number with a clear 4-stage repair timeline",
-            "In-page extra-part approval prompt for customers before technicians proceed",
-            "Technician Dashboard with QRIS revenue KPIs, one-click stage updates, and WhatsApp progress alerts"
-          ]
-        },
-        result: {
-          id: "Mengurangi chat berulang ke admin, menghilangkan salah paham soal biaya tambahan, dan merapikan antrean servis harian.",
-          en: "Cuts repetitive admin chats, prevents billing surprises on extra parts, and keeps daily repair queues organized."
-        }
-      }
-    },
-    {
-      slug: "dapur-nusa-catering",
-      featured: false,
-      previewType: "ecommerce",
-      name: "Dapur Nusa Catering",
-      category: "custom-system",
-      categoryLabel: { id: "Sistem Katering & Proposal", en: "Catering & Quote Builder" },
-      filterKeys: ["custom-system", "company-profile"],
-      status: "demo",
-      year: "2026",
-      clientType: { id: "Katering Harian, Nasi Kotak, Tumpeng & Kuliner Acara", en: "Catering, Meal Boxes, Event Buffets & Food Brands" },
-      teamRole: { id: "Custom Menu Box Builder & Proposal Penawaran PDF", en: "Custom Meal Box Builder & Printable PDF Quote System" },
-      techStack: ["Susun Menu Box Sendiri", "Kalkulator Grosir 5-10%", "Cetak Proposal PDF", "Order Rinci ke WA"],
-      liveUrl: "demos/dapur-nusa-catering/index.html",
-      metrics: {
-        performance: 100,
-        accessibility: 100,
-        bestPractices: 100,
-        seo: 100,
-        loadTime: "1.5s",
-        cls: "0.00"
-      },
-      poster: "assets/videos/poster-dapur-nusa.webp?v=20261213z",
-      summary: {
-        id: "Sistem perencana menu katering acara (berbeda dari toko online ritel): panitia bisa memilih paket siap saji atau menyusun sendiri lauk per box, menghitung diskon grosir otomatis, lalu mencetak Proposal Penawaran Resmi (PDF).",
-        en: "An interactive event catering planner distinct from retail e-commerce: organizers either pick ready-made packages or build custom meal boxes step-by-step, compute bulk discounts, and print a formal PDF quotation."
-      },
-      contributionNote: {
-        id: "Status: Demo Interaktif. Coba pindah ke mode 'Susun Menu Box Sendiri' untuk meracik isi kotak acara, atur jumlah porsi (diskon 5%-10% otomatis), lalu klik 'Lihat & Cetak Proposal Penawaran (PDF)'.",
-        en: "Status: Live Demo. Switch to 'Susun Menu Box Sendiri' to build a custom meal box, adjust portion tiers (automatic 5%-10% bulk discount), and preview or print the PDF quotation."
-      },
-      caseStudy: {
-        overview: {
-          id: "Dapur Nusa Catering mengganti brosur gambar WhatsApp yang sulit dibaca dengan katalog interaktif, sehingga panitia acara bisa langsung menghitung budget dan mencetak proposal PDF sendiri.",
-          en: "Dapur Nusa Catering replaces scattered menu images with an interactive catalog where event organizers calculate budgets and print PDF quotes right away."
-        },
-        background: {
-          id: "Calon pemesan katering kantor atau syukuran sering membandingkan beberapa vendor sekaligus. Jika harus menunggu admin menghitung manual estimasi 120 porsi plus buah dan air mineral, pelanggan sering berpindah ke vendor lain yang lebih cepat.",
-          en: "Corporate and family event buyers often compare multiple caterers at once. Waiting hours for a manual quote on 120 portions plus add-ons often costs the booking."
-        },
-        challenges: {
-          id: [
-            "Menu brosur gambar sulit dibaca di HP dan harganya sering tidak diperbarui.",
-            "Admin menghabiskan banyak waktu menghitung ulang estimasi saat klien mengganti jumlah porsi atau menu tambahan.",
-            "Format pesanan di chat sering kurang lengkap (lupa tanggal acara, area kirim, atau jumlah porsi)."
-          ],
-          en: [
-            "Static brochure images are hard to read on mobile and go out of date quickly.",
-            "Admins spend hours recalculating quotes whenever buyers tweak portion counts or add-ons.",
-            "Chat inquiries frequently miss essential details like event date, delivery area, or headcount."
-          ]
-        },
-        solutions: {
-          id: "Kami menggabungkan katalog paket menu dengan Kalkulator Paket Acara interaktif: pembeli pilih paket, atur jumlah porsi (diskon 5% dan 10% aktif otomatis), centang tambahan opsional, lalu kirim ringkasan pesanan ke WhatsApp.",
-          en: "We paired clear menu cards with an interactive Event Package Calculator: buyers pick a package, adjust portions with automatic 5% and 10% bulk tiers, select add-ons, and send a complete order summary to WhatsApp."
-        },
-        features: {
-          id: [
-            "Katalog paket katering dengan filter kategori (Nasi Kotak, Prasmanan, Tumpeng, Coffee Break)",
-            "Kalkulator porsi live dengan batas minimum order per paket dan diskon grosir otomatis (100+ & 250+ porsi)",
-            "Pilihan tambahan per porsi maupun biaya flat (air mineral, buah, pudding, peralatan prasmanan)",
-            "Ringkasan penawaran siap salin dan format pesan WhatsApp otomatis lengkap dengan tanggal & lokasi"
-          ],
-          en: [
-            "Catering catalog with category filters (Meal Boxes, Buffets, Tumpeng, Coffee Breaks)",
-            "Live portion calculator respecting per-package minimums with automatic bulk discounts (100+ & 250+)",
-            "Per-portion and flat-fee add-on checkboxes (bottled water, fresh fruit, pudding, buffet setup)",
-            "Copyable quote summary and structured WhatsApp booking handoff with event date and area"
-          ]
-        },
-        result: {
-          id: "Mempercepat pembuatan penawaran dari hitungan jam menjadi hitungan detik agar panitia acara bisa langsung memutuskan.",
-          en: "Cuts quoting time from hours to seconds so event buyers can decide faster."
+          id: "Memberikan kendali penuh atas arus kas dan stok toko harian dalam tampilan sederhana yang bisa dipelajari kasir baru dalam hitungan menit.",
+          en: "Gives shop owners immediate visibility over daily cash flow and inventory in a clean interface new cashiers can learn in minutes."
         }
       }
     },
