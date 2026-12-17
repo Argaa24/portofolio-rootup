@@ -3158,8 +3158,12 @@
 
   const CLEAN_DEMO_MAP = {
     "demos/selaras-booking": "/demo/soraia-villa/",
+    "demos/korta-padel": "/demo/korta-padel/",
+    "demos/ruang-lensa": "/demo/ruang-lensa/",
     "demos/kopi-sanna-pos": "/demo/kedai-morva/",
     "demos/ruang-karya-interior": "/demo/teras-vora/",
+    "demos/naya-clinic": "/demo/naya-clinic/",
+    "demos/loka-wedding": "/demo/loka-wedding/",
     "demos/karsa-goods": "/demo/nuvra-goods/",
     "demos/garasi-raka-tracking": "/demo/kora-fix/",
     "demos/dapur-nusa-catering": "/demo/dapur-nusa/"

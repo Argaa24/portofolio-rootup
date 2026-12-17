@@ -145,7 +145,7 @@ window.ROOTUP_DATA = {
       demoHub: {
         backBtn: "Semua Kategori",
         viewGroupCta: "Lihat jenis demo",
-        viewAllFlat: "Lihat semua 6 demo sekaligus",
+        viewAllFlat: "Lihat semua demo sekaligus",
         backToCategories: "Kembali ke kelompok kategori",
         demoCountSuffix: "Demo Live",
         customLabel: "+ Custom",
@@ -519,7 +519,7 @@ window.ROOTUP_DATA = {
       demoHub: {
         backBtn: "All Categories",
         viewGroupCta: "Explore demos",
-        viewAllFlat: "View all 6 demos at once",
+        viewAllFlat: "View all demos at once",
         backToCategories: "Back to category groups",
         demoCountSuffix: "Live Demos",
         customLabel: "+ Custom",
@@ -803,11 +803,11 @@ window.ROOTUP_DATA = {
       startPrice: { id: "Mulai Rp 899.000", en: "From IDR 899,000" },
       priceNote: { id: "sekali bayar", en: "one-time" },
       niches: {
-        id: ["Interior & Furnitur", "Klinik & Jasa", "Kontraktor", "Brand Lokal"],
-        en: ["Interior & Furniture", "Clinics & Services", "Contractors", "Local Brands"]
+        id: ["Interior & Furnitur", "Klinik Kecantikan", "Wedding Organizer", "Jasa Lokal"],
+        en: ["Interior & Furniture", "Beauty Clinic", "Wedding Organizer", "Local Services"]
       },
       previewImage: "assets/videos/poster-ruang-karya-interior.webp?v=20261213z",
-      projectSlugs: ["ruang-karya-interior"],
+      projectSlugs: ["ruang-karya-interior", "naya-clinic", "loka-wedding"],
       customHint: {
         id: "Butuh Company Profile untuk klinik, salon, butik baju, kontraktor, atau usaha jasa lainnya? Tampilan dan isinya kami sesuaikan 100% dengan brand Anda.",
         en: "Need a Company Profile for a clinic, salon, apparel brand, contractor, or local service? We tailor layout and content 100% to your brand."
@@ -824,11 +824,11 @@ window.ROOTUP_DATA = {
       startPrice: { id: "Mulai Rp 1.850.000", en: "From IDR 1,850,000" },
       priceNote: { id: "sekali bayar", en: "one-time" },
       niches: {
-        id: ["Villa & Hotel", "Lapangan Padel / Olahraga", "Klinik & Salon", "Studio & Jasa"],
-        en: ["Villas & Hotels", "Padel / Sports Courts", "Clinics & Salons", "Studios & Services"]
+        id: ["Villa & Hotel", "Lapangan Padel", "Foto Studio", "Klinik & Salon"],
+        en: ["Villas & Hotels", "Padel Courts", "Photo Studios", "Clinics & Salons"]
       },
       previewImage: "assets/videos/poster-selaras-booking.webp?v=20261213z",
-      projectSlugs: ["selaras-booking"],
+      projectSlugs: ["selaras-booking", "korta-padel", "ruang-lensa"],
       customHint: {
         id: "Ingin sistem booking khusus lapangan padel/futsal, klinik, salon, barbershop, atau penginapan? Slot jam, tarif, dan pembayaran kami atur sesuai aturan usaha Anda.",
         en: "Want a tailored booking system for padel/futsal courts, clinics, salons, barbershops, or stays? We customize slots, pricing, and checkout rules."
@@ -2499,6 +2499,158 @@ window.ROOTUP_DATA = {
       }
     },
     {
+      slug: "naya-clinic",
+      featured: false,
+      previewType: "company-profile",
+      name: "Naya Aesthetic Clinic",
+      category: "company-profile",
+      categoryLabel: { id: "Company Profile · Klinik Kecantikan", en: "Company Profile · Beauty Clinic" },
+      filterKeys: ["company-profile"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Klinik Kecantikan, Dermatologi & Aesthetic Studio", en: "Beauty Clinic, Dermatology & Aesthetic Studio" },
+      teamRole: { id: "Company Profile Klinik, Menu Perawatan & Reservasi Dokter", en: "Clinic Company Profile, Treatment Menu & Doctor Reservation" },
+      techStack: ["Pemilih Masalah Kulit", "Menu Harga Medis", "Reservasi QRIS / WA", "Panel Klinik CMS"],
+      liveUrl: "demos/naya-clinic/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-naya-clinic.webp?v=20261217a",
+      summary: {
+        id: "Contoh website company profile klinik kecantikan dengan pemilih masalah kulit interaktif, daftar harga perawatan medis transparan, profil tim dokter, drawer reservasi konsultasi QRIS/WA, dan Panel Klinik.",
+        en: "A beauty and aesthetic clinic company profile demo with an interactive skin-concern matcher, transparent treatment menu, doctor credentials, QRIS/WhatsApp consultation drawer, and live Clinic CMS."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Filter keluhan kulit untuk melihat rekomendasi perawatan, coba reservasi konsultasi (QRIS masuk Panel Klinik, Tunai ke WA), lalu ubah harga perawatan langsung di tab Panel Klinik.",
+        en: "Status: Live Demo. Filter by skin concern to explore treatments, test consultation booking (QRIS to Clinic Panel, Cash to WA), and edit treatment prices live inside Panel Klinik."
+      },
+      caseStudy: {
+        overview: {
+          id: "Naya Aesthetic Clinic adalah contoh company profile khusus klinik kecantikan dan dermatologi yang mengutamakan kesan bersih, tepercaya, dan memudahkan pasien mengecek perawatan sebelum datang.",
+          en: "Naya Aesthetic Clinic is a tailored company profile for beauty and dermatology clinics combining calm clinical credibility with self-serve treatment discovery."
+        },
+        background: {
+          id: "Calon pasien klinik kecantikan sering ragu datang atau bertanya berulang lewat DM karena daftar perawatan, kisaran harga, waktu pemulihan (downtime), dan jadwal dokter tidak tersedia terbuka.",
+          en: "Prospective aesthetic clinic patients hesitate or send repetitive DMs when treatment prices, expected downtime, and doctor profiles are hard to find."
+        },
+        challenges: {
+          id: [
+            "Pasien bingung membedakan perawatan yang cocok untuk keluhan jerawat, flek, atau anti-aging.",
+            "Admin klinik kewalahan membalas pertanyaan harga perawatan satu per satu di WhatsApp.",
+            "Klinik kesulitan memperbarui tarif promo musiman tanpa menghubungi pembuat website."
+          ],
+          en: [
+            "Patients struggle to match acne, pigmentation, or anti-aging concerns to the right treatment.",
+            "Clinic admins spend hours answering repetitive treatment pricing questions on WhatsApp.",
+            "Staff cannot update seasonal treatment rates without contacting a developer."
+          ]
+        },
+        solutions: {
+          id: "Kami merancang tampilan klinis bergaya editorial dengan filter keluhan kulit interaktif, daftar perawatan lengkap dengan durasi dan downtime, drawer reservasi konsultasi QRIS/WA, serta Panel Klinik untuk antrean dan edit harga mandiri.",
+          en: "We built a calm clinical editorial layout with an interactive skin-concern matcher, transparent duration and downtime specs, a slide-over QRIS/WA reservation drawer, and a self-serve Clinic Panel."
+        },
+        features: {
+          id: [
+            "Filter keluhan kulit (Jerawat, Flek, Skin Booster, Anti-Aging) yang langsung menyaring daftar perawatan",
+            "Profil dokter bersertifikasi lengkap dengan spesialisasi penanganan",
+            "Drawer reservasi konsultasi 2 jalur: DP QRIS langsung masuk Panel Klinik atau bayar di klinik via WA",
+            "Panel Klinik untuk ubah status antrean pasien, edit harga perawatan secara langsung, dan export CSV"
+          ],
+          en: [
+            "Skin-concern filter (Acne, Pigmentation, Skin Booster, Anti-Aging) dynamically sorting treatments",
+            "Certified doctor profiles highlighting clinical specialties",
+            "Dual-path reservation drawer: instant QRIS deposit to Clinic Panel or pay-at-clinic via WhatsApp",
+            "Clinic Panel to update patient queue status, edit treatment prices live, and export CSV schedules"
+          ]
+        },
+        result: {
+          id: "Meningkatkan kepercayaan calon pasien baru sejak klik pertama dari iklan Instagram/Google dan memangkas chat tanya harga berulang di admin.",
+          en: "Builds instant clinical trust from Instagram or Google Ads clicks while cutting repetitive pricing chats."
+        }
+      }
+    },
+    {
+      slug: "loka-wedding",
+      featured: false,
+      previewType: "company-profile",
+      name: "Loka Wedding Organizer",
+      category: "company-profile",
+      categoryLabel: { id: "Company Profile · Wedding Organizer", en: "Company Profile · Wedding Organizer" },
+      filterKeys: ["company-profile"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Wedding Organizer, Event Planner & Dekorasi Acara", en: "Wedding Organizer, Event Planner & Styling Studio" },
+      teamRole: { id: "Company Profile WO, Lookbook Pernikahan & Planner Estimasi", en: "WO Company Profile, Editorial Lookbook & Investment Planner" },
+      techStack: ["Lookbook Editorial", "Planner Tamu & Vendor", "Kunci Tanggal QRIS / WA", "Kanban Portal WO"],
+      liveUrl: "demos/loka-wedding/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-loka-wedding.webp?v=20261217a",
+      summary: {
+        id: "Contoh website company profile wedding organizer bergaya majalah editorial lengkap dengan galeri konsep pernikahan, kalkulator estimasi tamu & vendor, kunci tanggal via QRIS/WA, serta Kanban Portal WO.",
+        en: "An editorial magazine-style wedding organizer company profile featuring a filterable wedding lookbook, interactive guest & vendor investment planner, QRIS/WA date locking, and a Kanban client pipeline."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Geser jumlah tamu dan pilih paket WO/vendor pada Planner untuk melihat estimasi otomatis, coba kunci tanggal via QRIS atau WA, lalu kelola progres pasangan di Kanban Portal WO.",
+        en: "Status: Live Demo. Adjust guest counts and vendor add-ons in the interactive planner, lock a date via QRIS or WhatsApp, and advance couples across the Kanban Portal WO."
+      },
+      caseStudy: {
+        overview: {
+          id: "Loka Wedding Organizer dirancang sebagai etalase resmi wedding organizer yang memadukan galeri visual berkelas dengan kalkulator estimasi agar calon pengantin bisa menyusun gambaran acara sebelum rapat pertama.",
+          en: "Loka Wedding Organizer pairs refined editorial wedding storytelling with an interactive scope planner so couples arrive informed before their first consultation."
+        },
+        background: {
+          id: "Calon pengantin sering menghubungi banyak WO sekaligus hanya untuk menanyakan kisaran harga paket 300 atau 500 tamu, sementara tim WO kewalahan melacak status prospek di chat yang bertumpuk.",
+          en: "Engaged couples message multiple planners just to gauge 300- or 500-guest pricing, while WO teams struggle to track prospect stages inside crowded chat threads."
+        },
+        challenges: {
+          id: [
+            "Portofolio foto pernikahan hanya tercecer di Instagram tanpa keterangan skala tamu dan konsep acara.",
+            "Admin WO harus menghitung ulang kisaran paket WO Hari-H vs Full Planning berulang kali untuk setiap chat.",
+            "Tidak ada papan progres sederhana untuk memantau pasangan mana yang baru survey venue atau sudah DP."
+          ],
+          en: [
+            "Wedding portfolios sit scattered on Instagram without guest-count or concept context.",
+            "Admins repeatedly calculate D-Day vs Full Planning estimates manually per inquiry.",
+            "Teams lack a clean pipeline view to track couples from initial inquiry to venue survey and deposit."
+          ]
+        },
+        solutions: {
+          id: "Kami menyusun company profile bergaya masthead majalah: lookbook konsep (Intimate Garden, Akad Jawa, Ballroom), Wedding Planner interaktif dengan slider jumlah tamu dan pilihan vendor, tombol kunci tanggal QRIS/WA, serta Portal WO berbentuk Kanban 4 tahap.",
+          en: "We crafted an editorial masthead site featuring a filterable lookbook, a guest-slider and vendor investment planner, QRIS/WA date reservation, and a 4-stage Kanban couple pipeline."
+        },
+        features: {
+          id: [
+            "Galeri lookbook pernikahan dengan filter konsep (Intimate Garden, Akad Jawa, Grand Ballroom, Styling)",
+            "Kalkulator interaktif pilihan WO Hari-H / Full Planning, slider 50-1.000 tamu, dan add-on vendor",
+            "Kirim draft rencana pernikahan otomatis ke WhatsApp atau kunci tanggal lewat DP QRIS",
+            "Kanban Portal WO 4 tahap (Prospek Baru, Survey Venue, Deal & DP, Persiapan H-30) + export CSV"
+          ],
+          en: [
+            "Filterable wedding lookbook across Intimate Garden, Javanese Akad, Grand Ballroom, and Styling",
+            "Interactive D-Day / Full Planning calculator with 50-1,000 guest slider and vendor add-ons",
+            "One-tap structured wedding draft to WhatsApp or instant QRIS booking fee lock",
+            "4-column Kanban WO Portal (New Lead, Venue Survey, Deposit Paid, H-30 Prep) with CSV export"
+          ]
+        },
+        result: {
+          id: "Calon pengantin yang masuk ke WhatsApp sudah membawa tanggal, skala tamu, dan gambaran anggaran sehingga proses closing lebih cepat.",
+          en: "Couples reach WhatsApp with clear dates, guest counts, and budget alignment, speeding up closing."
+        }
+      }
+    },
+    {
       slug: "selaras-booking",
       featured: false,
       previewType: "custom-system",
@@ -2571,6 +2723,158 @@ window.ROOTUP_DATA = {
         result: {
           id: "Jadwal dan antrean harian jadi lebih tertib, mudah dipelajari staf baru, dan bisa disesuaikan dengan jenis layanan usaha Anda.",
           en: "Keeps daily schedules and queues organized in an interface new staff learn quickly."
+        }
+      }
+    },
+    {
+      slug: "korta-padel",
+      featured: false,
+      previewType: "custom-system",
+      name: "Korta Padel Club",
+      category: "booking",
+      categoryLabel: { id: "Sistem Booking · Lapangan Padel", en: "Booking System · Padel Courts" },
+      filterKeys: ["booking"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Lapangan Padel, Futsal, Badminton & Arena Olahraga", en: "Padel Courts, Futsal, Badminton & Sports Arenas" },
+      teamRole: { id: "Matriks Slot Jam Kosong, Pilih Court & Pelatih, serta Konfirmasi DP", en: "Live Court Schedule Matrix, Coach Picker & Deposit Checkout" },
+      techStack: ["Matriks Slot Anti-Bentrok", "Pilih Lapangan & Coach", "Konfirmasi DP QRIS / WA", "Panel Club"],
+      liveUrl: "demos/korta-padel/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-korta-padel.webp?v=20261217b",
+      summary: {
+        id: "Contoh sistem booking lapangan padel dengan matriks slot jam kosong lintas 3 lapangan (anti-bentrok), pilihan pelatih/sparring, sewa raket & bola, konfirmasi DP 50% via QRIS/WA, dan Panel Club.",
+        en: "A padel court booking system demo featuring a live 3-court schedule matrix, optional coach/sparring selection, racket rentals, 50% QRIS/WhatsApp deposit checkout, and Club Operations Panel."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Ketuk 1-3 slot jam kosong di matriks lapangan, pilih pelatih (opsional), lalu uji konfirmasi DP 50% via QRIS (langsung mengunci slot dan masuk Panel Club) atau lewat WhatsApp.",
+        en: "Status: Live Demo. Tap 1-3 available time slots in the court matrix, pick an optional coach, and test 50% DP via QRIS (locks slots straight to Panel Club) or WhatsApp."
+      },
+      caseStudy: {
+        overview: {
+          id: "Korta Padel Club adalah contoh sistem booking langsung untuk arena olahraga (padel, futsal, mini soccer, badminton) agar pengelola bisa menerima booking tanpa potongan komisi agregator.",
+          en: "Korta Padel Club models direct court scheduling for padel, futsal, and sports venues without per-booking third-party aggregator commissions."
+        },
+        background: {
+          id: "Admin lapangan olahraga sering kewalahan menjawab pertanyaan 'jam 7 malam kosong nggak kak?' satu per satu di WhatsApp, sekaligus menghadapi pembatalan sepihak tanpa DP.",
+          en: "Sports venue admins lose hours answering repetitive availability chats on WhatsApp and dealing with unpaid no-shows."
+        },
+        challenges: {
+          id: [
+            "Pemain tidak bisa langsung melihat jam kosong di tiap lapangan pada tanggal tertentu.",
+            "Tarif pagi, siang, dan jam ramai (prime time) sering salah hitung jika dicatat manual.",
+            "Booking tanpa DP membuat slot terbuang saat tim mendadak batal main."
+          ],
+          en: [
+            "Players cannot self-check open slots across courts on a given date.",
+            "Morning, midday, and prime-time rates are prone to manual calculation errors.",
+            "Unpaid reservations cause lost revenue when groups cancel last minute."
+          ]
+        },
+        solutions: {
+          id: "Kami menyajikan matriks jadwal lapangan realtime (Court 01-03 × 07.00-21.00) dengan tarif otomatis, pilihan pelatih/sparring, serta konfirmasi DP 50% via QRIS yang langsung mengunci slot dan mencatat ke Panel Club.",
+          en: "We built a live court-by-hour schedule matrix with automatic time-tier rates, coach selection, and 50% QRIS or WhatsApp deposit confirmation synced to Panel Club."
+        },
+        features: {
+          id: [
+            "Matriks slot jam kosong lintas 3 lapangan dengan indikator Tersedia, Dipilih, dan Terisi",
+            "Pilihan pelatih / sparring partner serta sewa raket dan bola padel",
+            "Konfirmasi DP 50% via QRIS (otomatis mengunci slot & masuk Panel Club) atau via WhatsApp",
+            "Panel Club untuk memantau DP masuk, ubah status (DP Lunas / Sedang Main / Selesai), dan export CSV"
+          ],
+          en: [
+            "3-court live schedule matrix showing Open, Selected, and Booked slots",
+            "Optional coach/sparring selection plus racket and ball rental add-ons",
+            "50% deposit via QRIS (auto-locks slots & updates Panel Club) or WhatsApp handoff",
+            "Club Panel tracking deposits, live match status dropdowns, and CSV exports"
+          ]
+        },
+        result: {
+          id: "Memotong chat tanya jadwal kosong, mencegah batal sepihak berkat sistem DP, dan menjaga margin 100% di website milik club sendiri.",
+          en: "Eliminates manual schedule chats, prevents no-shows with deposits, and keeps 100% booking revenue in-house."
+        }
+      }
+    },
+    {
+      slug: "ruang-lensa",
+      featured: false,
+      previewType: "custom-system",
+      name: "Ruang Lensa Studio",
+      category: "booking",
+      categoryLabel: { id: "Sistem Booking · Foto Studio", en: "Booking System · Photo Studio" },
+      filterKeys: ["booking"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Foto Studio, Self-Photo Studio & Creative Space", en: "Photo Studios, Self-Photo Rooms & Creative Spaces" },
+      teamRole: { id: "Wizard Booking 4 Tahap: Ruangan, Fotografer, Slot Jam & Konfirmasi DP", en: "4-Step Studio Wizard: Room, Photographer, Time Slot & DP Confirmation" },
+      techStack: ["Pilih Ruangan Studio", "Pilih Fotografer / Self-Photo", "Slot Jam Anti-Bentrok", "Konfirmasi DP + Panel Studio"],
+      liveUrl: "demos/ruang-lensa/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.4s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-ruang-lensa.webp?v=20261217b",
+      summary: {
+        id: "Contoh sistem booking foto studio & self-photo berbentuk wizard 4 tahap: pilih jenis ruangan berfoto, pilih fotografer/pengarah gaya, pilih slot jam kosong anti-bentrok, konfirmasi DP QRIS/WA, dan Panel Studio.",
+        en: "A 4-step photo studio & self-photo booking wizard: pick a studio room with photos, choose a photographer or self-photo mode, select open time slots, confirm 50% DP via QRIS/WA, and track editing in Panel Studio."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Ikuti 4 langkah di sidebar (Ruangan → Fotografer → Slot Jam → Konfirmasi DP), coba kunci sesi via QRIS atau WhatsApp, lalu pantau status sesi dan editing di Panel Studio.",
+        en: "Status: Live Demo. Step through Room → Photographer → Time Slot → DP Confirmation, test QRIS or WhatsApp checkout, and manage session & editing status in Panel Studio."
+      },
+      caseStudy: {
+        overview: {
+          id: "Ruang Lensa Studio memperlihatkan alur reservasi rapi untuk foto studio, self-photo studio, maupun ruang sewa kreatif dengan pilihan ruangan dan fotografer dalam satu antarmuka bersih.",
+          en: "Ruang Lensa Studio demonstrates a focused booking experience for photo studios and self-photo spaces with clear room visuals, photographer selection, and conflict-free slots."
+        },
+        background: {
+          id: "Calon klien studio foto sering bingung melihat perbedaan ruangan, tarif per jam, serta ketersediaan fotografer, sehingga admin harus mengirim banyak foto dan mengecek jadwal manual.",
+          en: "Studio clients often ask repeatedly for room photos, hourly rates, and photographer availability, forcing admins to reply manually across chat threads."
+        },
+        challenges: {
+          id: [
+            "Jadwal pemakaian ruangan rawan bentrok saat akhir pekan atau musim wisuda.",
+            "Klien butuh fleksibilitas memilih sewa ruangan saja (self-photo) atau tambah fotografer & retouch.",
+            "Tim studio perlu melacak status pengerjaan mulai dari DP, sesi foto, tahap editing, hingga file terkirim."
+          ],
+          en: [
+            "Room bookings risk overlapping during busy weekends and graduation seasons.",
+            "Clients need flexibility between self-photo room rentals and in-house photographers.",
+            "Studios need clear status tracking from deposit and shoot day through photo editing delivery."
+          ]
+        },
+        solutions: {
+          id: "Kami membangun wizard 4 tahap dengan rail ringkasan biaya live: pilih ruangan studio berfoto, pilih fotografer/self-photo, pilih slot jam kosong & durasi, lalu konfirmasi DP 50% via QRIS (masuk Panel Studio) atau WhatsApp.",
+          en: "We designed a 4-step booking wizard with a live sidebar receipt: room picker, photographer selector, open slot & duration chooser, and 50% DP checkout via QRIS or WhatsApp synced to Panel Studio."
+        },
+        features: {
+          id: [
+            "Katalog 3 jenis ruangan studio berfoto (Cyclorama Putih, Daylight Editorial, Self-Photo & Couple)",
+            "Pilihan Self-Photo (gratis fotografer) atau fotografer in-house sesuai gaya foto",
+            "Grid slot jam kosong anti-bentrok per ruangan & tanggal + diskon otomatis durasi 2-4 jam",
+            "Panel Studio untuk ubah status (DP Terkonfirmasi → Sesi Foto → Tahap Editing → File Terkirim) + export CSV"
+          ],
+          en: [
+            "Visual catalog of 3 studio rooms (White Cyclorama, Daylight Editorial, Self-Photo & Couple)",
+            "Self-Photo option or in-house photographer selection matched by specialty",
+            "Conflict-free room/date slot picker with automatic 2-4 hour bundle discounts",
+            "Studio Panel with live shoot & editing status controls plus CSV export"
+          ]
+        },
+        result: {
+          id: "Jadwal studio tetap teratur di musim ramai, DP terkumpul rapi di awal, dan klien bisa booking mandiri kapan saja lewat link bio Instagram.",
+          en: "Keeps studio rooms conflict-free during peak seasons, collects deposits upfront, and lets clients self-book 24/7 from Instagram bio."
         }
       }
     },

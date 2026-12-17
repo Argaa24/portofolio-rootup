@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korta Padel Club | Demo Sistem Booking Lapangan Padel — RootUp.dev</title>
+  <meta name="description" content="Demo sistem booking lapangan padel oleh RootUp.dev: jadwal matriks slot jam kosong anti-bentrok, pilih lapangan & pelatih/sparring, konfirmasi DP QRIS/WA, dan Panel Club.">
+  <meta name="theme-color" content="#0E151B">
+  <link rel="canonical" href="https://www.rootup.click/demo/korta-padel/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Korta Padel Club · Demo RootUp.dev">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.rootup.click/demo/korta-padel/">
+  <meta property="og:title" content="Korta Padel Club | Sistem Booking Lapangan Padel">
+  <meta property="og:description" content="Demo sistem booking lapangan padel dengan matriks slot jam kosong anti-bentrok, pilihan lapangan & coach, serta konfirmasi DP via QRIS atau WhatsApp.">
+  <meta property="og:image" content="https://www.rootup.click/demo/korta-padel/og-banner.jpg?v=20261217">
+  <meta property="og:image:secure_url" content="https://www.rootup.click/demo/korta-padel/og-banner.jpg?v=20261217">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pratinjau Demo Sistem Booking Lapangan Padel Korta Padel Club oleh RootUp.dev">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Korta Padel Club | Sistem Booking Lapangan Padel">
+  <meta name="twitter:description" content="Matriks slot jam kosong, pilih lapangan & coach, dan konfirmasi DP QRIS/WA buatan RootUp.dev.">
+  <meta name="twitter:image" content="https://www.rootup.click/demo/korta-padel/og-banner.jpg?v=20261217">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --arena: #0E151B;
+      --surface: #16202A;
+      --surface-2: #1D2A36;
+      --ink: #F4F7FA;
+      --muted: #A7B7C7;
+      --lime: #B8F230;
+      --lime-hover: #A6DF20;
+      --mint: #7BE495;
+      --sky: #7DD3FC;
+      --line: rgba(244, 247, 250, 0.11);
+      --line-strong: rgba(244, 247, 250, 0.22);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--arena);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+      padding-bottom: 5.5rem;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    .demo-ribbon {
+      background: #070B0F;
+      border-bottom: 1px solid var(--line);
+      padding: 0.5rem 1.25rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .demo-ribbon strong { color: var(--ink); }
+    .demo-ribbon a { color: var(--lime); font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .wrap { max-width: 1220px; margin: 0 auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+
+    /* Arena Header Bar */
+    .arena-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 21, 27, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-row {
+      min-height: 68px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-block: 0.45rem;
+    }
+    .club-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .club-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--lime);
+      color: var(--arena);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .club-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: block;
+      line-height: 1.1;
+    }
+    .club-meta { font-size: 0.75rem; color: var(--muted); }
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      min-height: 38px;
+      padding: 0.35rem 0.95rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 160ms, color 160ms;
+    }
+    .mode-tab.is-active {
+      background: var(--lime);
+      color: var(--arena);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: background 160ms, border-color 160ms, transform 160ms;
+    }
+    .btn-lime { background: var(--lime); color: var(--arena); }
+    .btn-lime:hover { background: var(--lime-hover); transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--lime); }
+
+    /* Compact Visual Court Strip */
+    .courts-strip {
+      padding-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .court-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .court-photo {
+      position: relative;
+      aspect-ratio: 16 / 8.5;
+      background: #0A1015;
+      overflow: hidden;
+    }
+    .court-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .court-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(14, 21, 27, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .court-info {
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .court-info h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .court-specs { font-size: 0.78rem; color: var(--muted); }
+
+    /* Booking Controls Bar: Date + Coach/Sparring Selector */
+    .controls-bar {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+      gap: 1rem 1.5rem;
+      align-items: end;
+    }
+    .ctrl-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .date-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 16px;
+      color-scheme: dark;
+    }
+    .coach-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .coach-btn {
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      text-align: left;
+      min-height: 44px;
+      transition: border-color 160ms, background 160ms;
+    }
+    .coach-btn.is-active {
+      border-color: var(--lime);
+      background: rgba(184, 242, 48, 0.1);
+    }
+    .coach-btn strong { display: block; font-size: 0.82rem; color: var(--ink); }
+    .coach-btn span { display: block; font-size: 0.73rem; color: var(--muted); }
+
+    /* Interactive Court × Hour Schedule Matrix */
+    .matrix-section { margin-top: 1.25rem; }
+    .matrix-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .matrix-head h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+    .matrix-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+    }
+    .matrix-table th {
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .matrix-table td {
+      padding: 0.45rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .matrix-table tr:last-child td { border-bottom: 0; }
+    .time-cell {
+      padding-left: 0.9rem !important;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .time-tier {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .slot-cell-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid rgba(123, 228, 149, 0.25);
+      background: rgba(123, 228, 149, 0.07);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 140ms, border-color 140ms;
+    }
+    .slot-cell-btn:hover:not(:disabled) {
+      border-color: var(--lime);
+      background: rgba(184, 242, 48, 0.14);
+    }
+    .slot-cell-btn .slot-state { color: var(--mint); font-size: 0.74rem; }
+    .slot-cell-btn.is-picked {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--arena);
+    }
+    .slot-cell-btn.is-picked .slot-state { color: var(--arena); font-weight: 700; }
+    .slot-cell-btn:disabled {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.06);
+      color: #64748B;
+      cursor: not-allowed;
+    }
+    .slot-cell-btn:disabled .slot-state { color: #64748B; }
+
+    /* Floating Bottom Booking Dock */
+    .booking-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(14, 21, 27, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-strong);
+      padding: 0.75rem 1.25rem;
+    }
+    .dock-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+    .dock-summary strong { display: block; font-size: 0.92rem; }
+    .dock-summary span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Slide-Over DP Confirmation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 13, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(460px, 100%);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--line-strong);
+      overflow-y: auto;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.28rem; }
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .field input {
+      min-height: 44px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--arena);
+      color: var(--ink);
+      font-size: 16px;
+    }
+    .addon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .addon-row input { width: 18px; height: 18px; accent-color: var(--lime); }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .pay-card {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--arena);
+      text-align: left;
+    }
+    .pay-card.is-active { border-color: var(--lime); background: rgba(184, 242, 48, 0.1); }
+    .pay-card strong { display: block; font-size: 0.84rem; }
+    .pay-card span { font-size: 0.74rem; color: var(--muted); }
+    .receipt-box {
+      padding: 0.95rem;
+      border-radius: 12px;
+      background: var(--arena);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+    }
+    .rec-row { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .rec-dp {
+      margin-top: 0.35rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--line-strong);
+      font-weight: 700;
+      color: var(--lime);
+      font-size: 0.96rem;
+    }
+    .err-box {
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FECACA;
+      font-size: 0.82rem;
+    }
+
+    /* Admin View: Panel Club */
+    .admin-wrap { padding-block: 1.75rem 3rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-box {
+      padding: 1.1rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .kpi-box span { font-size: 0.76rem; color: var(--muted); display: block; }
+    .kpi-box strong { font-family: var(--font-mono); font-size: 1.3rem; color: var(--ink); display: block; margin-top: 0.2rem; }
+    .admin-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .admin-card-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .admin-row {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .admin-row:last-child { border-bottom: 0; }
+    .status-sel {
+      min-height: 40px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      background: var(--arena);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .courts-strip { grid-template-columns: 1fr; }
+      .controls-bar { grid-template-columns: 1fr; }
+      .coach-pills { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .pay-grid { grid-template-columns: 1fr; }
+      .dock-inner .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Sistem Booking · Lapangan Padel</strong> oleh <strong>RootUp.dev</strong></span>
+    <div class="demo-ribbon-links">
+      <a href="../../projects.html?kategori=booking" id="back-portfolio-link">&larr; Kembali ke Portfolio</a>
+      <a href="https://wa.me/62895416598090?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Sistem%20Booking%20Lapangan%20Padel%20(Korta%20Padel%20Club)%20dan%20ingin%20tanya%20pembuatan%20untuk%20lapangan%20saya." target="_blank" rel="noopener noreferrer">Ingin Sistem Booking Seperti Ini?</a>
+    </div>
+  </div>
+
+  <header class="arena-header">
+    <div class="wrap header-row">
+      <div class="club-brand">
+        <span class="club-logo" aria-hidden="true">K</span>
+        <div>
+          <span class="club-name">Korta Padel Club</span>
+          <span class="club-meta">3 Semi-Indoor Glass Courts · 07.00 - 22.00 WIB</span>
+        </div>
+      </div>
+      <div class="mode-tabs" role="tablist" aria-label="Mode sistem">
+        <button type="button" class="mode-tab is-active" data-view="public" aria-selected="true">Jadwal &amp; Booking</button>
+        <button type="button" class="mode-tab" data-view="admin" aria-selected="false">Panel Club</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="public-view" class="wrap">
+    <section class="courts-strip" aria-label="Daftar lapangan Korta Padel">
+      <article class="court-card">
+        <div class="court-photo">
+          <img src="images/padel-blue.webp" alt="Court 01 Panoramic Blue lapangan padel semi-indoor" width="640" height="340" decoding="async">
+          <span class="court-badge">Court 01 · Royal Blue</span>
+        </div>
+        <div class="court-info">
+          <h2>Panoramic Blue <span class="mono" style="color:var(--sky);font-size:0.84rem;">Mulai 100K</span></h2>
+          <span class="court-specs">Atap Membrane 12m · Lampu LED Turnamen · Kaca Panoramic</span>
+        </div>
+      </article>
+      <article class="court-card">
+        <div class="court-photo">
+          <img src="images/padel-green.webp" alt="Court 02 Emerald Indoor lapangan padel hijau" width="640" height="340" decoding="async">
+          <span class="court-badge">Court 02 · Emerald Turf</span>
+        </div>
+        <div class="court-info">
+          <h2>Emerald Indoor <span class="mono" style="color:var(--mint);font-size:0.84rem;">Mulai 100K</span></h2>
+          <span class="court-specs">Full Indoor Anti-Hujan · Bench Kayu · Dekat Shower &amp; Locker</span>
+        </div>
+      </article>
+      <article class="court-card">
+        <div class="court-photo">
+          <img src="images/padel-lounge.webp" alt="Court 03 Center Glass lapangan padel dengan lounge penonton" width="640" height="340" decoding="async">
+          <span class="court-badge">Court 03 · Center Arena</span>
+        </div>
+        <div class="court-info">
+          <h2>Center Glass Arena <span class="mono" style="color:var(--lime);font-size:0.84rem;">Mulai 115K</span></h2>
+          <span class="court-specs">Akses Viewing Lounge · Cocok Mabar &amp; Mini Turnamen</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="controls-bar" aria-label="Pilih tanggal dan pelatih">
+      <div>
+        <label class="ctrl-label" for="play-date">1. Pilih Tanggal Main</label>
+        <input type="date" id="play-date" class="date-input">
+      </div>
+      <div>
+        <span class="ctrl-label">2. Pilih Pelatih / Sparring (Opsional)</span>
+        <div class="coach-pills" id="coach-pills"></div>
+      </div>
+    </section>
+
+    <section class="matrix-section" aria-label="Matriks slot jam lapangan padel">
+      <div class="matrix-head">
+        <h1>3. Ketuk Slot Jam Kosong pada Lapangan Pilihan</h1>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:rgba(123,228,149,0.45);border:1px solid #7BE495;"></span>Tersedia</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#B8F230;"></span>Dipilih</span>
+          <span class="leg-item"><span class="leg-dot" style="background:rgba(255,255,255,0.12);"></span>Terisi</span>
+        </div>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th style="width:120px;">Jam Main</th>
+              <th>Court 01 · Panoramic Blue</th>
+              <th>Court 02 · Emerald Indoor</th>
+              <th>Court 03 · Center Glass</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="booking-dock" id="booking-dock">
+    <div class="dock-inner">
+      <div class="dock-summary" id="dock-summary">
+        <strong>Belum ada slot dipilih</strong>
+        <span>Ketuk 1 sampai 3 slot jam kosong di matriks lapangan untuk mengunci jadwal.</span>
+      </div>
+      <button type="button" class="btn btn-lime" id="open-dp-drawer" disabled>Lanjut Konfirmasi DP &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Slide-Over DP Confirmation Drawer -->
+  <div class="drawer-backdrop" id="dp-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dp-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="dp-title">Konfirmasi DP Lapangan</h2>
+        <button type="button" class="close-btn" id="close-dp-btn" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div id="dp-form-step" style="display:grid;gap:0.9rem;">
+        <div class="field">
+          <label for="p-name">Nama Pemain / Tim Mabar</label>
+          <input type="text" id="p-name" placeholder="Contoh: Arga & Tim Padel">
+        </div>
+        <div class="field">
+          <label for="p-wa">Nomor WhatsApp Aktif</label>
+          <input type="tel" id="p-wa" placeholder="0812xxxxxxxx">
+        </div>
+        <div style="display:grid;gap:0.45rem;">
+          <span class="ctrl-label" style="margin:0;">Sewa Perlengkapan (Opsional)</span>
+          <label class="addon-row">
+            <span><input type="checkbox" value="racket" data-price="30000" data-label="Sewa 2 Raket Padel"> Sewa 2 Raket Padel</span>
+            <strong class="mono">+Rp 30.000</strong>
+          </label>
+          <label class="addon-row">
+            <span><input type="checkbox" value="balls" data-price="25000" data-label="1 Tube Bola Padel (3 pcs)"> 1 Tube Bola Padel (3 pcs)</span>
+            <strong class="mono">+Rp 25.000</strong>
+          </label>
+        </div>
+
+        <div>
+          <span class="ctrl-label">Jalur Konfirmasi DP (50% Kunci Slot)</span>
+          <div class="pay-grid">
+            <button type="button" class="pay-card is-active" data-pay="qris">
+              <strong>DP via QRIS (Instan)</strong>
+              <span>Slot langsung terkunci &amp; masuk Panel Club</span>
+            </button>
+            <button type="button" class="pay-card" data-pay="wa">
+              <strong>Konfirmasi via WA</strong>
+              <span>Kirim rincian &amp; transfer ke WA Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="receipt-box" id="dp-receipt"></div>
+        <div class="err-box" id="dp-error" role="alert" hidden></div>
+        <button type="button" class="btn btn-lime" id="submit-dp-btn" style="width:100%;">Bayar DP via QRIS</button>
+      </div>
+
+      <div id="dp-qris-step" hidden style="text-align:center;display:grid;gap:0.9rem;">
+        <strong style="font-family:var(--font-display);font-size:1.15rem;">Scan QRIS DP Korta Padel (Simulasi)</strong>
+        <div style="width:172px;height:172px;margin:0 auto;border-radius:12px;background:#FFFFFF;display:grid;place-items:center;" aria-hidden="true">
+          <svg width="140" height="140" viewBox="0 0 100 100" fill="#0E151B">
+            <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0E151B" stroke-width="5"/>
+            <rect x="13" y="13" width="12" height="12"/>
+            <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0E151B" stroke-width="5"/>
+            <rect x="75" y="13" width="12" height="12"/>
+            <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0E151B" stroke-width="5"/>
+            <rect x="13" y="75" width="12" height="12"/>
+            <rect x="42" y="10" width="8" height="10"/><rect x="54" y="18" width="8" height="8"/>
+            <rect x="40" y="38" width="14" height="14"/><rect x="60" y="42" width="10" height="10"/>
+            <rect x="76" y="42" width="14" height="8"/><rect x="40" y="60" width="10" height="12"/>
+            <rect x="56" y="64" width="14" height="10"/><rect x="76" y="60" width="12" height="16"/>
+            <rect x="44" y="80" width="18" height="10"/><rect x="68" y="82" width="22" height="8"/>
+          </svg>
+        </div>
+        <div class="mono" style="font-size:1.2rem;font-weight:700;color:var(--lime);" id="qris-dp-val">Rp 0</div>
+        <button type="button" class="btn btn-lime" id="confirm-qris-padel">Simulasi DP QRIS Lunas</button>
+        <button type="button" class="btn btn-ghost" id="back-qris-padel">Kembali</button>
+      </div>
+
+      <div id="dp-success-step" hidden style="display:grid;gap:0.85rem;">
+        <span class="mono" style="color:var(--mint);font-size:0.78rem;font-weight:700;">SLOT TERKUNCI · DP QRIS LUNAS</span>
+        <strong style="font-family:var(--font-display);font-size:1.4rem;" id="padel-voucher-code">#KP-504</strong>
+        <p style="margin:0;font-size:0.86rem;color:var(--muted);" id="padel-voucher-detail"></p>
+        <button type="button" class="btn btn-lime" id="goto-club-panel">Lihat di Panel Club</button>
+        <button type="button" class="btn btn-ghost" id="done-padel-btn">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin View: Panel Club -->
+  <section id="admin-view" class="wrap admin-wrap" hidden>
+    <div class="matrix-head" style="margin-bottom:1.25rem;">
+      <div>
+        <h2 style="margin:0;font-family:var(--font-display);font-size:1.55rem;">Panel Operasional Korta Padel Club</h2>
+        <span style="font-size:0.86rem;color:var(--muted);">Semua booking DP QRIS otomatis mengunci slot matriks dan masuk ke antrean lapangan di bawah.</span>
+      </div>
+      <button type="button" class="btn btn-ghost" id="export-padel-csv">Export Jadwal (.CSV)</button>
+    </div>
+    <div class="kpi-grid" id="club-kpis"></div>
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <strong>Daftar Booking Lapangan Masuk</strong>
+        <span class="mono" style="font-size:0.78rem;color:var(--muted);" id="club-count">0 booking</span>
+      </div>
+      <div id="club-booking-list"></div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+      const WA_NUMBER = "62895416598090";
+
+      const COURTS = [
+        { id: "c1", name: "Court 01 · Panoramic Blue", bonus: 0 },
+        { id: "c2", name: "Court 02 · Emerald Indoor", bonus: 0 },
+        { id: "c3", name: "Court 03 · Center Glass", bonus: 15000 }
+      ];
+
+      const COACHES = [
+        { id: "none", name: "Main Bebas (Tanpa Coach)", meta: "Termasuk akses court", fee: 0 },
+        { id: "bagas", name: "Coach Bagas (Basic & Drill)", meta: "+Rp 150K / sesi", fee: 150000 },
+        { id: "marco", name: "Coach Marco (Sparring Pro)", meta: "+Rp 220K / sesi", fee: 220000 }
+      ];
+
+      const HOURS = ["07:00", "08:00", "09:00", "10:00", "14:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"];
+
+      function hourBasePrice(h) {
+        const hr = parseInt(h.slice(0, 2), 10);
+        if (hr < 10) return { price: 100000, tier: "Morning" };
+        if (hr < 16) return { price: 120000, tier: "Midday" };
+        return { price: 150000, tier: "Prime" };
+      }
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const dateInput = document.getElementById("play-date");
+      dateInput.value = todayStr;
+
+      let activeCoach = "none";
+      let payMethod = "qris";
+      let selectedSlots = []; // [{courtId, hour}]
+      let bookedKeys = new Set([
+        todayStr + "|c1|18:00",
+        todayStr + "|c1|19:00",
+        todayStr + "|c2|17:00",
+        todayStr + "|c3|19:00",
+        todayStr + "|c3|20:00"
+      ]);
+
+      let bookings = [
+        { code: "#KP-501", name: "Dimas & Mabar PWT", wa: "0812-3310-8911", date: todayStr, court: "Court 01 · Panoramic Blue", slots: "18:00, 19:00", coach: "Main Bebas", total: 300000, dp: 150000, status: "DP Lunas" },
+        { code: "#KP-502", name: "Rani Padel Squad", wa: "0857-2910-4412", date: todayStr, court: "Court 02 · Emerald Indoor", slots: "17:00", coach: "Coach Bagas", total: 300000, dp: 150000, status: "Sedang Main" },
+        { code: "#KP-503", name: "Bima & Partner", wa: "0813-7740-1188", date: todayStr, court: "Court 03 · Center Glass", slots: "19:00, 20:00", coach: "Main Bebas", total: 330000, dp: 165000, status: "DP Lunas" }
+      ];
+      let pendingOrder = null;
+
+      function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+      const isHosted = window.location.protocol !== "file:" && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
+      if (isHosted) {
+        const backEl = document.getElementById("back-portfolio-link");
+        if (backEl) backEl.setAttribute("href", "/demo?kategori=booking");
+      }
+
+      function renderCoaches() {
+        const el = document.getElementById("coach-pills");
+        el.innerHTML = COACHES.map(function (c) {
+          return '<button type="button" class="coach-btn' + (activeCoach === c.id ? " is-active" : "") + '" data-coach="' + c.id + '"><strong>' + esc(c.name) + "</strong><span>" + esc(c.meta) + "</span></button>";
+        }).join("");
+        el.querySelectorAll("[data-coach]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeCoach = btn.getAttribute("data-coach");
+            renderCoaches();
+            updateDock();
+          });
+        });
+      }
+
+      function renderMatrix() {
+        const dateVal = dateInput.value || todayStr;
+        const tbody = document.getElementById("matrix-body");
+        tbody.innerHTML = HOURS.map(function (hr) {
+          const info = hourBasePrice(hr);
+          const cols = COURTS.map(function (c) {
+            const key = dateVal + "|" + c.id + "|" + hr;
+            const isTaken = bookedKeys.has(key);
+            const isPicked = selectedSlots.some(function (s) { return s.courtId === c.id && s.hour === hr; });
+            const price = info.price + c.bonus;
+            return (
+              "<td>" +
+              '  <button type="button" class="slot-cell-btn' + (isPicked ? " is-picked" : "") + '" data-court="' + c.id + '" data-hour="' + hr + '"' + (isTaken ? " disabled" : "") + ">" +
+              '    <span class="mono">' + (price / 1000) + "K</span>" +
+              '    <span class="slot-state">' + (isTaken ? "Terisi" : isPicked ? "Dipilih" : "Kosong") + "</span>" +
+              "  </button>" +
+              "</td>"
+            );
+          }).join("");
+          return '<tr><td class="time-cell">' + hr + '<span class="time-tier">' + info.tier + "</span></td>" + cols + "</tr>";
+        }).join("");
+
+        tbody.querySelectorAll("[data-court]:not(:disabled)").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const cId = btn.getAttribute("data-court");
+            const hr = btn.getAttribute("data-hour");
+            const existingIdx = selectedSlots.findIndex(function (s) { return s.courtId === cId && s.hour === hr; });
+            if (existingIdx !== -1) {
+              selectedSlots.splice(existingIdx, 1);
+            } else {
+              // Keep selections on one court for clean booking
+              if (selectedSlots.length && selectedSlots[0].courtId !== cId) {
+                selectedSlots = [];
+              }
+              if (selectedSlots.length < 3) {
+                selectedSlots.push({ courtId: cId, hour: hr });
+              }
+            }
+            selectedSlots.sort(function (a, b) { return a.hour.localeCompare(b.hour); });
+            renderMatrix();
+            updateDock();
+          });
+        });
+      }
+
+      function computeTotals() {
+        const coach = COACHES.find(function (c) { return c.id === activeCoach; }) || COACHES[0];
+        let courtTotal = 0;
+        selectedSlots.forEach(function (s) {
+          const c = COURTS.find(function (x) { return x.id === s.courtId; }) || COURTS[0];
+          courtTotal += hourBasePrice(s.hour).price + c.bonus;
+        });
+        let addonTotal = 0;
+        const addons = [];
+        document.querySelectorAll("#dp-drawer input[type='checkbox']:checked").forEach(function (cb) {
+          const p = parseInt(cb.getAttribute("data-price"), 10) || 0;
+          addonTotal += p;
+          addons.push(cb.getAttribute("data-label"));
+        });
+        const total = courtTotal + coach.fee + addonTotal;
+        const dp = Math.round(total * 0.5);
+        const courtObj = selectedSlots.length ? COURTS.find(function (x) { return x.id === selectedSlots[0].courtId; }) : null;
+        return { coach: coach, courtObj: courtObj, courtTotal: courtTotal, addonTotal: addonTotal, addons: addons, total: total, dp: dp };
+      }
+
+      function updateDock() {
+        const sumEl = document.getElementById("dock-summary");
+        const btn = document.getElementById("open-dp-drawer");
+        if (!selectedSlots.length) {
+          sumEl.innerHTML = "<strong>Belum ada slot dipilih</strong><span>Ketuk 1 sampai 3 slot jam kosong di matriks lapangan untuk mengunci jadwal.</span>";
+          btn.disabled = true;
+          return;
+        }
+        const t = computeTotals();
+        const hoursTxt = selectedSlots.map(function (s) { return s.hour; }).join(", ");
+        sumEl.innerHTML =
+          "<strong>" + esc(t.courtObj.name) + " · " + hoursTxt + " (" + selectedSlots.length + " Jam)</strong>" +
+          '<span>Total ' + rupiah(t.total) + ' · <strong style="display:inline;color:var(--lime);">DP 50%: ' + rupiah(t.dp) + "</strong></span>";
+        btn.disabled = false;
+      }
+
+      function updateDrawerReceipt() {
+        const t = computeTotals();
+        const hoursTxt = selectedSlots.map(function (s) { return s.hour; }).join(", ");
+        document.getElementById("dp-receipt").innerHTML =
+          '<div class="rec-row"><span>Lapangan</span><strong>' + esc(t.courtObj ? t.courtObj.name : "-") + "</strong></div>" +
+          '<div class="rec-row"><span>Tanggal &amp; Jam</span><span class="mono">' + esc(dateInput.value) + " · " + hoursTxt + "</span></div>" +
+          '<div class="rec-row"><span>Pelatih / Sparring</span><span>' + esc(t.coach.name) + "</span></div>" +
+          '<div class="rec-row"><span>Total Estimasi</span><span class="mono">' + rupiah(t.total) + "</span></div>" +
+          '<div class="rec-row rec-dp"><span>DP Kunci Slot (50%)</span><span class="mono">' + rupiah(t.dp) + "</span></div>";
+        document.getElementById("submit-dp-btn").textContent =
+          payMethod === "qris" ? "Bayar DP via QRIS (" + rupiah(t.dp) + ")" : "Konfirmasi DP via WhatsApp";
+      }
+
+      const drawer = document.getElementById("dp-drawer");
+      document.getElementById("open-dp-drawer").addEventListener("click", function () {
+        document.getElementById("dp-form-step").hidden = false;
+        document.getElementById("dp-qris-step").hidden = true;
+        document.getElementById("dp-success-step").hidden = true;
+        document.getElementById("dp-error").hidden = true;
+        updateDrawerReceipt();
+        drawer.hidden = false;
+      });
+      function closeDrawer() { drawer.hidden = true; }
+      document.getElementById("close-dp-btn").addEventListener("click", closeDrawer);
+      document.getElementById("done-padel-btn").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", function (e) { if (e.target === drawer) closeDrawer(); });
+      document.querySelectorAll("#dp-drawer input[type='checkbox']").forEach(function (cb) {
+        cb.addEventListener("change", updateDrawerReceipt);
+      });
+      document.querySelectorAll("[data-pay]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          payMethod = btn.getAttribute("data-pay");
+          document.querySelectorAll("[data-pay]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          updateDrawerReceipt();
+        });
+      });
+
+      document.getElementById("submit-dp-btn").addEventListener("click", function () {
+        const name = document.getElementById("p-name").value.trim();
+        const wa = document.getElementById("p-wa").value.trim();
+        const err = document.getElementById("dp-error");
+        if (!name || wa.length < 8) {
+          err.textContent = "Mohon isi nama pemain dan nomor WhatsApp aktif.";
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        const t = computeTotals();
+        const hoursTxt = selectedSlots.map(function (s) { return s.hour; }).join(", ");
+        if (payMethod === "wa") {
+          const msg =
+            "[DEMO KORTA PADEL CLUB · RootUp.dev]\n" +
+            "Halo Admin Korta Padel, saya ingin konfirmasi DP booking:\n" +
+            "- Pemain/Tim: " + name + "\n" +
+            "- Lapangan: " + t.courtObj.name + "\n" +
+            "- Tanggal & Jam: " + dateInput.value + " (" + hoursTxt + " WIB)\n" +
+            "- Pelatih: " + t.coach.name + "\n" +
+            "- Tambahan: " + (t.addons.length ? t.addons.join(", ") : "Tidak ada") + "\n" +
+            "- Total: " + rupiah(t.total) + " | DP 50%: " + rupiah(t.dp);
+          window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+          closeDrawer();
+          return;
+        }
+        pendingOrder = {
+          code: "#KP-" + (501 + bookings.length),
+          name: name,
+          wa: wa,
+          date: dateInput.value,
+          court: t.courtObj.name,
+          courtId: t.courtObj.id,
+          slotHours: selectedSlots.map(function (s) { return s.hour; }),
+          slots: hoursTxt,
+          coach: t.coach.name,
+          total: t.total,
+          dp: t.dp,
+          status: "DP Lunas"
+        };
+        document.getElementById("qris-dp-val").textContent = rupiah(t.dp);
+        document.getElementById("dp-form-step").hidden = true;
+        document.getElementById("dp-qris-step").hidden = false;
+      });
+
+      document.getElementById("back-qris-padel").addEventListener("click", function () {
+        document.getElementById("dp-qris-step").hidden = true;
+        document.getElementById("dp-form-step").hidden = false;
+      });
+
+      document.getElementById("confirm-qris-padel").addEventListener("click", function () {
+        if (!pendingOrder) return;
+        pendingOrder.slotHours.forEach(function (hr) {
+          bookedKeys.add(pendingOrder.date + "|" + pendingOrder.courtId + "|" + hr);
+        });
+        bookings.unshift(pendingOrder);
+        document.getElementById("padel-voucher-code").textContent = pendingOrder.code;
+        document.getElementById("padel-voucher-detail").textContent =
+          pendingOrder.name + " · " + pendingOrder.court + " pada " + pendingOrder.date + " (" + pendingOrder.slots + " WIB). DP " + rupiah(pendingOrder.dp) + " lunas & tercatat di Panel Club.";
+        selectedSlots = [];
+        renderMatrix();
+        updateDock();
+        renderClubPanel();
+        document.getElementById("dp-qris-step").hidden = true;
+        document.getElementById("dp-success-step").hidden = false;
+      });
+
+      function switchView(v) {
+        const isAdmin = v === "admin";
+        document.getElementById("public-view").hidden = isAdmin;
+        document.getElementById("booking-dock").hidden = isAdmin;
+        document.getElementById("admin-view").hidden = !isAdmin;
+        document.querySelectorAll("[data-view]").forEach(function (b) {
+          const on = b.getAttribute("data-view") === v;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (isAdmin) renderClubPanel();
+      }
+      document.querySelectorAll("[data-view]").forEach(function (b) {
+        b.addEventListener("click", function () { switchView(b.getAttribute("data-view")); });
+      });
+      document.getElementById("goto-club-panel").addEventListener("click", function () {
+        closeDrawer();
+        switchView("admin");
+      });
+
+      function renderClubPanel() {
+        const dpSum = bookings.reduce(function (a, b) { return a + b.dp; }, 0);
+        const totSum = bookings.reduce(function (a, b) { return a + b.total; }, 0);
+        const playing = bookings.filter(function (b) { return b.status === "Sedang Main"; }).length;
+        document.getElementById("club-kpis").innerHTML =
+          '<div class="kpi-box"><span>Total Booking</span><strong>' + bookings.length + " Sesi</strong></div>" +
+          '<div class="kpi-box"><span>DP QRIS Terkumpul</span><strong style="color:var(--lime);">' + rupiah(dpSum) + "</strong></div>" +
+          '<div class="kpi-box"><span>Total Nilai Sewa</span><strong>' + rupiah(totSum) + "</strong></div>" +
+          '<div class="kpi-box"><span>Aktif di Lapangan</span><strong>' + playing + " Court</strong></div>";
+        document.getElementById("club-count").textContent = bookings.length + " booking";
+        document.getElementById("club-booking-list").innerHTML = bookings.map(function (b, idx) {
+          return (
+            '<div class="admin-row">' +
+            "  <div>" +
+            '    <strong><span class="mono" style="color:var(--lime);">' + esc(b.code) + "</span> · " + esc(b.name) + "</strong>" +
+            '    <div style="font-size:0.8rem;color:var(--muted);">' + esc(b.court) + " · " + esc(b.date) + " (" + esc(b.slots) + " WIB) · " + esc(b.coach) + "</div>" +
+            '    <div style="font-size:0.78rem;color:var(--mint);">DP Lunas: ' + rupiah(b.dp) + " dari " + rupiah(b.total) + "</div>" +
+            "  </div>" +
+            '  <select class="status-sel" data-st="' + idx + '">' +
+            '    <option value="DP Lunas"' + (b.status === "DP Lunas" ? " selected" : "") + ">DP Lunas</option>" +
+            '    <option value="Sedang Main"' + (b.status === "Sedang Main" ? " selected" : "") + ">Sedang Main</option>" +
+            '    <option value="Selesai"' + (b.status === "Selesai" ? " selected" : "") + ">Selesai</option>" +
+            "  </select>" +
+            "</div>"
+          );
+        }).join("");
+        document.querySelectorAll("[data-st]").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            bookings[parseInt(sel.getAttribute("data-st"), 10)].status = sel.value;
+            renderClubPanel();
+          });
+        });
+      }
+
+      document.getElementById("export-padel-csv").addEventListener("click", function () {
+        const rows = [["Kode", "Pemain", "WA", "Tanggal", "Lapangan", "Jam", "Pelatih", "DP", "Total", "Status"]];
+        bookings.forEach(function (b) { rows.push([b.code, b.name, b.wa, b.date, b.court, b.slots, b.coach, b.dp, b.total, b.status]); });
+        const csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = "jadwal-korta-padel.csv";
+        a.click();
+      });
+
+      dateInput.addEventListener("change", function () {
+        selectedSlots = [];
+        renderMatrix();
+        updateDock();
+      });
+
+      renderCoaches();
+      renderMatrix();
+      updateDock();
+    })();
+  </script>
+</body>
+</html>

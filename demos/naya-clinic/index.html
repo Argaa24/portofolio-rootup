@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naya Aesthetic Clinic | Demo Company Profile Klinik Kecantikan — RootUp.dev</title>
+  <meta name="description" content="Demo website company profile klinik kecantikan oleh RootUp.dev: pemilih masalah kulit, menu perawatan medis, profil dokter, reservasi konsultasi QRIS/WA, dan Panel Klinik.">
+  <meta name="theme-color" content="#122723">
+  <link rel="canonical" href="https://www.rootup.click/demo/naya-clinic/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naya Aesthetic Clinic · Demo RootUp.dev">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.rootup.click/demo/naya-clinic/">
+  <meta property="og:title" content="Naya Aesthetic Clinic | Company Profile Klinik Kecantikan">
+  <meta property="og:description" content="Contoh website company profile klinik kecantikan dengan pemilih masalah kulit, daftar perawatan medis, profil dokter, dan reservasi konsultasi QRIS / WhatsApp.">
+  <meta property="og:image" content="https://www.rootup.click/demo/naya-clinic/og-banner.jpg?v=20261217">
+  <meta property="og:image:secure_url" content="https://www.rootup.click/demo/naya-clinic/og-banner.jpg?v=20261217">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pratinjau Demo Company Profile Klinik Kecantikan Naya Aesthetic Clinic oleh RootUp.dev">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Naya Aesthetic Clinic | Company Profile Klinik Kecantikan">
+  <meta name="twitter:description" content="Demo website company profile klinik kecantikan dengan reservasi konsultasi & Panel Klinik buatan RootUp.dev.">
+  <meta name="twitter:image" content="https://www.rootup.click/demo/naya-clinic/og-banner.jpg?v=20261217">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --porcelain: #FAFBF9;
+      --mist: #EBF1EE;
+      --white: #FFFFFF;
+      --ink: #122723;
+      --muted: #4A5E58;
+      --sage: #245247;
+      --sage-hover: #1A3E35;
+      --sage-ink: #1E473D;
+      --rosewood: #834C3E;
+      --rosewood-soft: #F6ECE9;
+      --rosewood-ink: #733F32;
+      --line: rgba(18, 39, 35, 0.12);
+      --line-strong: rgba(18, 39, 35, 0.24);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--porcelain);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    /* RootUp Demo Ribbon */
+    .demo-ribbon {
+      background: #0D1C19;
+      color: #F4F7F5;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .demo-ribbon a { color: #A8C7BA; font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    /* Floating Pill Navigation Shell (Distinct Architecture) */
+    .nav-shell {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 40;
+      padding-inline: clamp(1rem, 3vw, 2rem);
+      margin-top: 0.75rem;
+    }
+    .nav-pill {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.55rem 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 8px 28px rgba(18, 39, 35, 0.06);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--porcelain);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .brand-sub {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .mode-pill {
+      display: inline-flex;
+      background: var(--mist);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 180ms, color 180ms;
+    }
+    .mode-btn.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      transition: background 180ms, border-color 180ms, transform 180ms;
+    }
+    .btn-primary { background: var(--sage); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--sage-hover); transform: translateY(-1px); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: #1D3A34; }
+    .btn-outline { border-color: var(--line-strong); background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--mist); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(1.15rem, 3vw, 2.25rem); }
+
+    /* Full-Bleed Split-Viewport Hero */
+    .split-hero {
+      max-width: 1280px;
+      margin: 1.25rem auto 0;
+      padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+    .split-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--white);
+      min-height: 540px;
+    }
+    .hero-copy {
+      padding: clamp(2rem, 4.5vw, 3.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.15rem;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage-ink);
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--sage);
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+    .hero-trust-row {
+      margin-top: 1rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .trust-cell strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .trust-cell span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .hero-media {
+      position: relative;
+      background: var(--mist);
+      min-height: 360px;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-media-caption {
+      position: absolute;
+      left: 1.15rem;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 14px;
+      background: rgba(18, 39, 35, 0.84);
+      backdrop-filter: blur(8px);
+      color: #FAFBF9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+    .hero-media-caption span { color: #C2D8CE; font-size: 0.76rem; display: block; }
+
+    /* Sections */
+    .section { padding-block: clamp(3.5rem, 6vw, 5.25rem); }
+    .section-mist { background: var(--mist); border-block: 1px solid var(--line); }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage-ink);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.4rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    .sec-lead {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      max-width: 56ch;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Skin Concern Matcher + Hairline Treatment Ledger */
+    .concern-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .concern-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 180ms, color 180ms, border-color 180ms;
+    }
+    .concern-btn:hover { border-color: var(--sage); color: var(--sage-ink); }
+    .concern-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .treatment-ledger {
+      border-top: 1px solid var(--line-strong);
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .treatment-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr) minmax(0, 0.75fr) auto;
+      gap: 1rem 1.5rem;
+      align-items: center;
+      padding: 1.2rem 1.45rem;
+      border-bottom: 1px solid var(--line);
+      transition: background 160ms;
+    }
+    .treatment-row:last-child { border-bottom: 0; }
+    .treatment-row:hover { background: #F6F9F7; }
+    .tr-name {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tr-badge {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: var(--rosewood-soft);
+      color: var(--rosewood-ink);
+    }
+    .tr-desc { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .tr-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .tr-specs strong { color: var(--ink); font-weight: 600; }
+    .tr-price {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+    .tr-price span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Arch-Topped Editorial Doctors & Clinical Room Showcase */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.5vw, 2rem);
+    }
+    .arch-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .arch-frame {
+      aspect-ratio: 4 / 4.6;
+      border-radius: 999px 999px 16px 16px;
+      overflow: hidden;
+      background: #DCE6E0;
+      border: 1px solid var(--line);
+    }
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .arch-meta h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+    .arch-role {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--sage-ink);
+      display: block;
+      margin: 0.2rem 0 0.4rem;
+    }
+    .arch-meta p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Clinic Protocol Strip (Visual 2-col Editorial) */
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(1.75rem, 4vw, 3.25rem);
+      align-items: center;
+    }
+    .protocol-photo {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 4 / 3;
+      background: var(--mist);
+    }
+    .protocol-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .protocol-steps {
+      display: grid;
+      gap: 1rem;
+    }
+    .p-step {
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+    .p-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--mist);
+      color: var(--sage-ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p-step h3 { margin: 0 0 0.25rem; font-size: 1rem; font-weight: 600; }
+    .p-step p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* Location & Closing Band */
+    .clinic-cta {
+      background: var(--ink);
+      color: var(--porcelain);
+      border-radius: 24px;
+      padding: clamp(2rem, 4.5vw, 3.25rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 1.5rem 2.5rem;
+      align-items: center;
+    }
+    .clinic-cta h2 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .clinic-cta p { margin: 0; color: #C2D8CE; font-size: 0.95rem; }
+    .clinic-cta-info {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.86rem;
+    }
+    .clinic-cta-info strong { color: #FFFFFF; display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+
+    /* Slide-Over Consultation & Reservation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 28, 25, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(480px, 100%);
+      height: 100%;
+      background: var(--porcelain);
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+    .icon-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      font-size: 16px;
+    }
+    .pay-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .pay-opt {
+      padding: 0.8rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--white);
+      text-align: left;
+      transition: border-color 160ms, background 160ms;
+    }
+    .pay-opt.is-active {
+      border-color: var(--sage);
+      background: var(--mist);
+    }
+    .pay-opt strong { display: block; font-size: 0.86rem; }
+    .pay-opt span { font-size: 0.76rem; color: var(--muted); }
+    .summary-box {
+      padding: 1rem;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #FAFBF9;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; gap: 0.75rem; }
+    .summary-total {
+      padding-top: 0.55rem;
+      margin-top: 0.25rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.25);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .form-alert {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: var(--rosewood-soft);
+      color: var(--rosewood-ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .qris-card {
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      text-align: center;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .qris-box {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--porcelain);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Admin View (Panel Klinik — Queue + Live Price Editor) */
+    .admin-section { padding-block: 2.25rem 4rem; }
+    .admin-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .kpi-card {
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+    .kpi-card span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .kpi-card strong { font-family: var(--font-mono); font-size: 1.35rem; color: var(--ink); display: block; margin-top: 0.25rem; }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .admin-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .admin-box-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .admin-box-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.18rem; font-weight: 500; }
+    .queue-item {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.75rem 1rem;
+      align-items: center;
+    }
+    .queue-item:last-child { border-bottom: 0; }
+    .queue-item strong { display: block; font-size: 0.94rem; }
+    .queue-meta { font-size: 0.8rem; color: var(--muted); }
+    .status-select {
+      min-height: 40px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--porcelain);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .cms-price-row {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .cms-price-row:last-child { border-bottom: 0; }
+    .cms-price-row input {
+      width: 132px;
+      min-height: 40px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      text-align: right;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-block: 1.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .split-hero-grid,
+      .protocol-grid,
+      .clinic-cta,
+      .admin-grid { grid-template-columns: 1fr; }
+      .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .treatment-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .tr-specs { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1rem; }
+      .tr-price { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-pill { border-radius: 18px; flex-wrap: wrap; padding: 0.6rem 0.85rem; }
+      .nav-actions { width: 100%; justify-content: space-between; }
+      .arch-grid { grid-template-columns: 1fr; }
+      .hero-trust-row { grid-template-columns: 1fr; }
+      .treatment-row { grid-template-columns: 1fr; }
+      .pay-choice-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .mode-btn, .concern-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Company Profile · Klinik Kecantikan</strong> oleh <strong>RootUp.dev</strong> (Data &amp; jadwal simulasi)</span>
+    <div class="demo-ribbon-links">
+      <a href="../../projects.html?kategori=company-profile" id="back-portfolio-link">&larr; Kembali ke Portfolio</a>
+      <a href="https://wa.me/62895416598090?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Company%20Profile%20Klinik%20Kecantikan%20(Naya%20Aesthetic%20Clinic)%20dan%20ingin%20tanya%20pembuatan%20untuk%20klinik%20saya." target="_blank" rel="noopener noreferrer">Ingin Website Klinik Seperti Ini?</a>
+    </div>
+  </div>
+
+  <header class="nav-shell">
+    <nav class="nav-pill" aria-label="Navigasi Naya Aesthetic Clinic">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>
+          Naya Clinic
+          <span class="brand-sub" style="display:block;line-height:1.1;">Aesthetic &amp; Dermatology</span>
+        </span>
+      </a>
+      <div class="nav-links" id="public-nav-links">
+        <a href="#perawatan">Perawatan</a>
+        <a href="#dokter">Tim Dokter</a>
+        <a href="#standar">Standar Medis</a>
+        <a href="#lokasi">Lokasi</a>
+      </div>
+      <div class="nav-actions">
+        <div class="mode-pill" role="tablist" aria-label="Mode tampilan">
+          <button type="button" class="mode-btn is-active" data-view="public" aria-selected="true">Publik</button>
+          <button type="button" class="mode-btn" data-view="admin" aria-selected="false">Panel Klinik</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="open-drawer-nav">Reservasi</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="public-view">
+    <section class="split-hero" id="top">
+      <div class="split-hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">Klinik Dermatologi &amp; Estetika Medis</span>
+          <h1 class="hero-title">Perawatan kulit berbasis diagnosis dokter, tenang dan terukur.</h1>
+          <p class="hero-desc">Setiap sesi di Naya Aesthetic Clinic dimulai dengan pemindaian kulit 3D dan konsultasi dokter Sp.D.V.E. agar tindakan tepat sasaran tanpa prosedur berlebihan.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="open-drawer-hero">Jadwalkan Konsultasi</button>
+            <a class="btn btn-outline" href="#perawatan">Lihat Menu Perawatan</a>
+          </div>
+          <div class="hero-trust-row">
+            <div class="trust-cell">
+              <strong>3 Dokter Aktif</strong>
+              <span>STR &amp; SIP Resmi Terverifikasi</span>
+            </div>
+            <div class="trust-cell">
+              <strong>BPOM &amp; FDA</strong>
+              <span>Alat laser &amp; serum medis</span>
+            </div>
+            <div class="trust-cell">
+              <strong>09.00 - 20.00</strong>
+              <span>Buka Selasa - Minggu</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/clinic-hero.webp" alt="Ruang resepsionis dan lounge Naya Aesthetic Clinic bernuansa hangat dan bersih" width="1200" height="750" decoding="async">
+          <div class="hero-media-caption">
+            <div>
+              <strong>Ruang Privat &amp; Steril</strong>
+              <span>Jl. Jenderal Sudirman No. 88 · Purwokerto</span>
+            </div>
+            <span class="mono" style="color:#FAFBF9;font-weight:600;">4.9 Google</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="perawatan">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">01 / Pemilih Masalah Kulit &amp; Daftar Harga</span>
+            <h2 class="sec-title">Pilih keluhan kulit Anda untuk melihat protokol yang sesuai.</h2>
+            <p class="sec-lead">Harga dan durasi perawatan tertera terbuka sejak awal. Klik tombol reservasi di samping perawatan untuk mengunci jadwal konsultasi.</p>
+          </div>
+        </div>
+
+        <div class="concern-tabs" id="concern-tabs" role="group" aria-label="Filter masalah kulit"></div>
+        <div class="treatment-ledger" id="treatment-ledger"></div>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="dokter">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">02 / Tim Dokter &amp; Pengalaman Pasien</span>
+            <h2 class="sec-title">Ditangani langsung oleh dokter bersertifikasi.</h2>
+            <p class="sec-lead">Pasien dapat memilih dokter sesuai fokus kulit sebelum datang sehingga tidak perlu antre lama di ruang tunggu.</p>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-frame">
+              <img src="images/clinic-consult.webp" alt="dr. Naya Prameswari sedang menjelaskan hasil analisis kulit kepada pasien" width="600" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="arch-meta">
+              <h3>dr. Naya Prameswari, Sp.D.V.E.</h3>
+              <span class="arch-role">Lead Dermatologist · Acne &amp; Pigmentasi</span>
+              <p>Berpengalaman 9 tahun menangani kasus jerawat membandel, melasma, dan pemulihan skin barrier sensitif.</p>
+            </div>
+          </article>
+          <article class="arch-card">
+            <div class="arch-frame">
+              <img src="images/clinic-glow.webp" alt="Hasil perawatan kulit sehat bercahaya alami di Naya Aesthetic Clinic" width="600" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="arch-meta">
+              <h3>dr. Alya Kusuma, Dipl.AAAM</h3>
+              <span class="arch-role">Aesthetic Doctor · Skin Booster &amp; Glow</span>
+              <p>Fokus pada injeksi skin booster, eksosom, dan perawatan tekstur pori dengan hasil natural tanpa efek kaku.</p>
+            </div>
+          </article>
+          <article class="arch-card">
+            <div class="arch-frame">
+              <img src="images/clinic-treatment.webp" alt="Ruang tindakan laser dan facial medis privat di Naya Aesthetic Clinic" width="600" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="arch-meta">
+              <h3>dr. Raka Wijaya, M.Biomed (AAM)</h3>
+              <span class="arch-role">Laser &amp; Contouring Specialist</span>
+              <p>Menangani protokol Pico Laser, HIFU lifting non-bedah, serta perawatan bekas jerawat (acne scar).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="standar">
+      <div class="wrap">
+        <div class="protocol-grid">
+          <div class="protocol-photo">
+            <img src="images/clinic-treatment.webp" alt="Ruang perawatan steril dan alat medis modern di Naya Aesthetic Clinic" width="800" height="600" loading="lazy" decoding="async">
+          </div>
+          <div>
+            <span class="sec-eyebrow">03 / Alur Kunjungan Klinik</span>
+            <h2 class="sec-title">Empat langkah sederhana dari reservasi hingga perawatan.</h2>
+            <div class="protocol-steps" style="margin-top:1.35rem;">
+              <div class="p-step">
+                <span class="p-num">01</span>
+                <div>
+                  <h3>Pilih Keluhan &amp; Slot Jadwal Online</h3>
+                  <p>Kunci jam kunjungan langsung dari HP lewat DP QRIS atau konfirmasi tunai di klinik via WhatsApp.</p>
+                </div>
+              </div>
+              <div class="p-step">
+                <span class="p-num">02</span>
+                <div>
+                  <h3>Skin Analyzer &amp; Diagnosis Dokter</h3>
+                  <p>Kondisi pori, hidrasi, dan pigmen dipetakan terlebih dahulu sebelum tindakan dipilih bersama dokter.</p>
+                </div>
+              </div>
+              <div class="p-step">
+                <span class="p-num">03</span>
+                <div>
+                  <h3>Tindakan di Ruang Privat Steril</h3>
+                  <p>Setiap ruang tindakan disterilkan antar-pasien dengan perangkat sekali pakai untuk bahan kontak kulit.</p>
+                </div>
+              </div>
+              <div class="p-step">
+                <span class="p-num">04</span>
+                <div>
+                  <h3>Panduan After-Care via WhatsApp</h3>
+                  <p>Setelah tindakan, perawat mengirimkan ringkasan perawatan rumah dan jadwal kontrol langsung ke WA Anda.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lokasi" style="padding-top:0;">
+      <div class="wrap">
+        <div class="clinic-cta">
+          <div>
+            <h2>Belum yakin perawatan mana yang paling cocok untuk kulit Anda?</h2>
+            <p>Mulai dari sesi Konsultasi Dokter + 3D Skin Analyzer dulu. Biaya konsultasi bisa dipotong langsung jika lanjut tindakan di hari yang sama.</p>
+            <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button type="button" class="btn btn-primary" id="open-drawer-bottom">Jadwalkan Sekarang</button>
+              <a class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:#FAFBF9;" href="https://wa.me/62895416598090?text=Halo%20Naya%20Clinic%20(Demo%20RootUp)%2C%20saya%20ingin%20konsultasi%20masalah%20kulit." target="_blank" rel="noopener noreferrer">Tanya Admin via WA</a>
+            </div>
+          </div>
+          <div class="clinic-cta-info">
+            <div><strong>Alamat Klinik (Contoh)</strong>Jl. Jenderal Sudirman No. 88, Purwokerto Timur</div>
+            <div><strong>Jam Operasional</strong>Selasa - Minggu · 09.00 - 20.00 WIB (Senin Tutup)</div>
+            <div><strong>Kontak Demo</strong>WhatsApp Simulasi via RootUp.dev (0895-4165-98090)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secondary View: Panel Klinik (Appointment Queue + Live Price CMS) -->
+  <section class="admin-section" id="admin-view" hidden>
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:1.5rem;">
+        <div>
+          <span class="sec-eyebrow">Panel Klinik · CMS &amp; Antrean Reservasi</span>
+          <h2 class="sec-title">Kelola reservasi masuk &amp; ubah harga perawatan secara langsung.</h2>
+          <p class="sec-lead">Ubah harga di kolom kanan lalu kembali ke tab Publik untuk melihat daftar harga langsung terbarui.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="export-csv-btn">Export Jadwal (.CSV)</button>
+      </div>
+
+      <div class="admin-kpis" id="admin-kpis"></div>
+
+      <div class="admin-grid">
+        <div class="admin-box">
+          <div class="admin-box-head">
+            <h3>Daftar Reservasi Pasien</h3>
+            <span class="mono" style="font-size:0.78rem;color:var(--muted);" id="queue-count-label">0 jadwal</span>
+          </div>
+          <div id="admin-queue-list"></div>
+        </div>
+
+        <div class="admin-box">
+          <div class="admin-box-head">
+            <h3>Editor Harga Perawatan (Live CMS)</h3>
+          </div>
+          <div id="admin-price-editor"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Consultation & Reservation Drawer -->
+  <div class="drawer-backdrop" id="booking-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Reservasi Konsultasi &amp; Tindakan</h2>
+        <button type="button" class="icon-close" id="close-drawer-btn" aria-label="Tutup panel reservasi">&times;</button>
+      </div>
+
+      <div id="drawer-form-step">
+        <div style="display:grid;gap:0.9rem;">
+          <div class="field">
+            <label for="f-treatment">Pilih Perawatan</label>
+            <select id="f-treatment"></select>
+          </div>
+          <div class="field">
+            <label for="f-doctor">Pilih Dokter</label>
+            <select id="f-doctor">
+              <option value="dr. Naya Prameswari, Sp.D.V.E.">dr. Naya Prameswari, Sp.D.V.E. (Acne &amp; Pigmentasi)</option>
+              <option value="dr. Alya Kusuma, Dipl.AAAM">dr. Alya Kusuma, Dipl.AAAM (Skin Booster &amp; Glow)</option>
+              <option value="dr. Raka Wijaya, M.Biomed (AAM)">dr. Raka Wijaya, M.Biomed (Laser &amp; Contouring)</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;">
+            <div class="field">
+              <label for="f-date">Tanggal Kunjungan</label>
+              <input type="date" id="f-date">
+            </div>
+            <div class="field">
+              <label for="f-time">Jam Kunjungan</label>
+              <select id="f-time">
+                <option value="10:00">10:00 WIB</option>
+                <option value="11:30">11:30 WIB</option>
+                <option value="13:30">13:30 WIB</option>
+                <option value="15:00">15:00 WIB</option>
+                <option value="17:00">17:00 WIB</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-name">Nama Pasien</label>
+            <input type="text" id="f-name" placeholder="Contoh: Nadia Larasati">
+          </div>
+          <div class="field">
+            <label for="f-wa">Nomor WhatsApp</label>
+            <input type="tel" id="f-wa" placeholder="0812xxxxxxxx">
+          </div>
+          <div class="field">
+            <label>Metode Konfirmasi / Pembayaran</label>
+            <div class="pay-choice-grid">
+              <button type="button" class="pay-opt is-active" data-pay="qris">
+                <strong>DP via QRIS (Instan)</strong>
+                <span>Slot terkunci &amp; masuk Panel Klinik</span>
+              </button>
+              <button type="button" class="pay-opt" data-pay="cash">
+                <strong>Bayar di Klinik (WA)</strong>
+                <span>Kirim rincian langsung ke WA Admin</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="summary-box" id="drawer-summary"></div>
+          <div class="form-alert" id="drawer-error" role="alert" hidden></div>
+
+          <button type="button" class="btn btn-primary" id="submit-booking-btn" style="width:100%;">Lanjutkan Reservasi</button>
+        </div>
+      </div>
+
+      <div id="drawer-qris-step" hidden>
+        <div class="qris-card">
+          <strong style="font-family:var(--font-display);font-size:1.2rem;">Scan QRIS DP Reservasi (Simulasi)</strong>
+          <div class="qris-box" aria-hidden="true">
+            <svg width="136" height="136" viewBox="0 0 100 100" fill="#122723">
+              <rect x="6" y="6" width="26" height="26" rx="3" fill="none" stroke="#122723" stroke-width="5"/>
+              <rect x="13" y="13" width="12" height="12"/>
+              <rect x="68" y="6" width="26" height="26" rx="3" fill="none" stroke="#122723" stroke-width="5"/>
+              <rect x="75" y="13" width="12" height="12"/>
+              <rect x="6" y="68" width="26" height="26" rx="3" fill="none" stroke="#122723" stroke-width="5"/>
+              <rect x="13" y="75" width="12" height="12"/>
+              <rect x="42" y="10" width="8" height="8"/><rect x="54" y="18" width="8" height="8"/>
+              <rect x="40" y="38" width="14" height="14"/><rect x="60" y="42" width="10" height="10"/>
+              <rect x="76" y="42" width="14" height="8"/><rect x="40" y="60" width="10" height="12"/>
+              <rect x="56" y="64" width="14" height="10"/><rect x="76" y="60" width="12" height="16"/>
+              <rect x="44" y="80" width="18" height="10"/><rect x="68" y="82" width="22" height="8"/>
+            </svg>
+          </div>
+          <div class="mono" style="font-size:1.05rem;font-weight:700;" id="qris-amount">Rp 100.000</div>
+          <p style="margin:0;font-size:0.82rem;color:var(--muted);">DP Rp 100.000 memotong total biaya perawatan di klinik. Klik konfirmasi di bawah untuk simulasi lunas langsung masuk Panel Klinik.</p>
+          <button type="button" class="btn btn-primary" id="confirm-qris-btn">Simulasi Pembayaran QRIS Berhasil</button>
+          <button type="button" class="btn btn-outline" id="back-qris-btn">Kembali ke Form</button>
+        </div>
+      </div>
+
+      <div id="drawer-success-step" hidden>
+        <div class="qris-card" style="text-align:left;">
+          <span class="tr-badge" style="width:fit-content;background:var(--mist);color:var(--sage-ink);">Reservasi Tercatat · Lunas DP QRIS</span>
+          <strong style="font-family:var(--font-display);font-size:1.3rem;" id="success-code">#NY-405</strong>
+          <p style="margin:0;font-size:0.88rem;color:var(--muted);" id="success-detail"></p>
+          <div style="display:grid;gap:0.55rem;margin-top:0.5rem;">
+            <button type="button" class="btn btn-dark" id="goto-admin-btn">Lihat di Panel Klinik</button>
+            <button type="button" class="btn btn-outline" id="done-close-btn">Selesai</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span><strong>Naya Aesthetic Clinic</strong> · Demo Company Profile Klinik Kecantikan</span>
+      <span>Dibuat oleh <a href="https://www.rootup.click/" style="color:var(--sage-ink);font-weight:600;">RootUp.dev</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const WA_NUMBER = "62895416598090";
+
+      const CONCERNS = [
+        { id: "all", label: "Semua Perawatan" },
+        { id: "acne", label: "Jerawat & Bekas" },
+        { id: "pigment", label: "Flek & Kusam" },
+        { id: "glow", label: "Skin Booster & Glow" },
+        { id: "lifting", label: "Anti-Aging & Lifting" }
+      ];
+
+      let treatments = [
+        { id: "tr-consult", concern: "acne", name: "Konsultasi Dokter + 3D Skin Analyzer", badge: "Paling Populer", desc: "Pemetaan pori, kelembapan, dan pigmentasi mendalam bersama dokter Sp.D.V.E.", duration: "30 mnt", downtime: "Tanpa downtime", doctor: "dr. Naya Prameswari", price: 150000 },
+        { id: "tr-acne", concern: "acne", name: "Medical Acne Peel & Blue LED", badge: "Bestseller", desc: "Eksfoliasi medis lembut untuk meredakan jerawat aktif dan mengontrol sebum berlebih.", duration: "45 mnt", downtime: "Ringan 1-2 hari", doctor: "dr. Naya Prameswari", price: 385000 },
+        { id: "tr-pico", concern: "pigment", name: "Pico Toning Brightening Laser", badge: "Laser Medis", desc: "Menyamarkan flek hitam, bekas jerawat kecokelatan (PIH), dan meratakan warna kulit.", duration: "40 mnt", downtime: "Minimal 2-4 jam", doctor: "dr. Raka Wijaya", price: 950000 },
+        { id: "tr-booster", concern: "glow", name: "Salmon DNA Skin Booster", badge: "Favorit Pasien", desc: "Hidrasi mendalam untuk memperkuat skin barrier, mengecilkan pori, dan efek glass skin.", duration: "60 mnt", downtime: "Bintik halus 1-2 hari", doctor: "dr. Alya Kusuma", price: 1450000 },
+        { id: "tr-hydra", concern: "glow", name: "Hydra Dermabration Silk Facial", badge: "No Downtime", desc: "Pembersihan komedo vakum lembut dipadu infusi serum antioksidan untuk kulit langsung segar.", duration: "60 mnt", downtime: "Tanpa downtime", doctor: "dr. Alya Kusuma", price: 420000 },
+        { id: "tr-hifu", concern: "lifting", name: "HIFU Full Face Non-Surgical Lifting", badge: "Anti-Aging", desc: "Mengencangkan garis rahang, pipi, dan leher dengan gelombang ultrasound terfokus tanpa bedah.", duration: "75 mnt", downtime: "Tanpa downtime", doctor: "dr. Raka Wijaya", price: 2350000 }
+      ];
+
+      let bookings = [
+        { code: "#NY-401", name: "Salsa Rahmawati", wa: "0812-2771-4401", treatment: "Pico Toning Brightening Laser", doctor: "dr. Raka Wijaya, M.Biomed", date: "2026-12-18", time: "10:00", total: 950000, dp: 100000, method: "QRIS", status: "Konsultasi" },
+        { code: "#NY-402", name: "Dinda Pratiwi", wa: "0813-9021-8812", treatment: "Salmon DNA Skin Booster", doctor: "dr. Alya Kusuma, Dipl.AAAM", date: "2026-12-18", time: "13:30", total: 1450000, dp: 100000, method: "QRIS", status: "Menunggu" },
+        { code: "#NY-403", name: "Fina Kusumawati", wa: "0857-4410-1290", treatment: "Medical Acne Peel & Blue LED", doctor: "dr. Naya Prameswari, Sp.D.V.E.", date: "2026-12-18", time: "15:00", total: 385000, dp: 100000, method: "QRIS", status: "Selesai" }
+      ];
+
+      let activeConcern = "all";
+      let payMethod = "qris";
+      let pendingBooking = null;
+
+      function rupiah(n) {
+        return "Rp " + Number(n || 0).toLocaleString("id-ID");
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      const isHosted = window.location.protocol !== "file:" && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
+      if (isHosted) {
+        const backEl = document.getElementById("back-portfolio-link");
+        if (backEl) backEl.setAttribute("href", "/demo?kategori=company-profile");
+      }
+
+      const dateInput = document.getElementById("f-date");
+      const tomorrow = new Date(Date.now() + 86400000);
+      dateInput.value = tomorrow.toISOString().slice(0, 10);
+
+      function renderConcernTabs() {
+        const el = document.getElementById("concern-tabs");
+        el.innerHTML = CONCERNS.map(function (c) {
+          return '<button type="button" class="concern-btn' + (activeConcern === c.id ? " is-active" : "") + '" data-concern="' + c.id + '" aria-pressed="' + (activeConcern === c.id) + '">' + esc(c.label) + "</button>";
+        }).join("");
+        el.querySelectorAll("[data-concern]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeConcern = btn.getAttribute("data-concern");
+            renderConcernTabs();
+            renderTreatments();
+          });
+        });
+      }
+
+      function renderTreatments() {
+        const list = activeConcern === "all" ? treatments : treatments.filter(function (t) { return t.concern === activeConcern; });
+        const el = document.getElementById("treatment-ledger");
+        el.innerHTML = list.map(function (t) {
+          return (
+            '<article class="treatment-row">' +
+            '  <div>' +
+            '    <h3 class="tr-name">' + esc(t.name) + ' <span class="tr-badge">' + esc(t.badge) + "</span></h3>" +
+            '    <p class="tr-desc">' + esc(t.desc) + "</p>" +
+            "  </div>" +
+            '  <div class="tr-specs">' +
+            '    <span><strong>Durasi:</strong> ' + esc(t.duration) + "</span>" +
+            '    <span><strong>Downtime:</strong> ' + esc(t.downtime) + "</span>" +
+            "  </div>" +
+            '  <div class="tr-price">' + rupiah(t.price) + "<span>per sesi</span></div>" +
+            '  <button type="button" class="btn btn-outline" data-pick-tr="' + esc(t.id) + '">Jadwalkan</button>' +
+            "</article>"
+          );
+        }).join("");
+
+        el.querySelectorAll("[data-pick-tr]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openDrawer(btn.getAttribute("data-pick-tr"));
+          });
+        });
+      }
+
+      function populateTreatmentSelect(selectedId) {
+        const sel = document.getElementById("f-treatment");
+        sel.innerHTML = treatments.map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.name) + " (" + rupiah(t.price) + ")</option>";
+        }).join("");
+        if (selectedId) sel.value = selectedId;
+        updateDrawerSummary();
+      }
+
+      function updateDrawerSummary() {
+        const selId = document.getElementById("f-treatment").value;
+        const tr = treatments.find(function (t) { return t.id === selId; }) || treatments[0];
+        const dpVal = payMethod === "qris" ? Math.min(100000, tr.price) : 0;
+        document.getElementById("drawer-summary").innerHTML =
+          '<div class="summary-row"><span>Perawatan</span><strong>' + esc(tr.name) + "</strong></div>" +
+          '<div class="summary-row"><span>Estimasi Total</span><span class="mono">' + rupiah(tr.price) + "</span></div>" +
+          '<div class="summary-row summary-total"><span>' + (payMethod === "qris" ? "DP Kunci Jadwal (QRIS)" : "Bayar di Klinik") + '</span><span class="mono">' + (payMethod === "qris" ? rupiah(dpVal) : rupiah(tr.price)) + "</span></div>";
+        document.getElementById("submit-booking-btn").textContent =
+          payMethod === "qris" ? "Lanjut Bayar DP via QRIS" : "Konfirmasi Jadwal via WhatsApp";
+      }
+
+      const drawer = document.getElementById("booking-drawer");
+      function openDrawer(trId) {
+        populateTreatmentSelect(trId || treatments[0].id);
+        document.getElementById("drawer-form-step").hidden = false;
+        document.getElementById("drawer-qris-step").hidden = true;
+        document.getElementById("drawer-success-step").hidden = true;
+        document.getElementById("drawer-error").hidden = true;
+        drawer.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+      function closeDrawer() {
+        drawer.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      ["open-drawer-nav", "open-drawer-hero", "open-drawer-bottom"].forEach(function (id) {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener("click", function () { openDrawer(); });
+      });
+      document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+      document.getElementById("done-close-btn").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", function (e) { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !drawer.hidden) closeDrawer(); });
+      document.getElementById("f-treatment").addEventListener("change", updateDrawerSummary);
+
+      document.querySelectorAll("[data-pay]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          payMethod = btn.getAttribute("data-pay");
+          document.querySelectorAll("[data-pay]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          updateDrawerSummary();
+        });
+      });
+
+      document.getElementById("submit-booking-btn").addEventListener("click", function () {
+        const name = document.getElementById("f-name").value.trim();
+        const wa = document.getElementById("f-wa").value.trim();
+        const errEl = document.getElementById("drawer-error");
+        if (!name || wa.length < 8) {
+          errEl.textContent = "Mohon lengkapi nama pasien dan nomor WhatsApp aktif terlebih dahulu.";
+          errEl.hidden = false;
+          return;
+        }
+        errEl.hidden = true;
+        const tr = treatments.find(function (t) { return t.id === document.getElementById("f-treatment").value; }) || treatments[0];
+        const doctor = document.getElementById("f-doctor").value;
+        const date = document.getElementById("f-date").value;
+        const time = document.getElementById("f-time").value;
+        const dpVal = Math.min(100000, tr.price);
+
+        if (payMethod === "cash") {
+          const msg =
+            "[DEMO NAYA AESTHETIC CLINIC · RootUp.dev]\n" +
+            "Halo Admin Naya Clinic, saya ingin reservasi:\n" +
+            "- Nama: " + name + "\n" +
+            "- WA: " + wa + "\n" +
+            "- Perawatan: " + tr.name + " (" + rupiah(tr.price) + ")\n" +
+            "- Dokter: " + doctor + "\n" +
+            "- Jadwal: " + date + " pukul " + time + " WIB\n" +
+            "- Pembayaran: Tunai di Klinik";
+          window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+          closeDrawer();
+          return;
+        }
+
+        pendingBooking = {
+          code: "#NY-" + (401 + bookings.length),
+          name: name,
+          wa: wa,
+          treatment: tr.name,
+          doctor: doctor,
+          date: date,
+          time: time,
+          total: tr.price,
+          dp: dpVal,
+          method: "QRIS",
+          status: "Menunggu"
+        };
+        document.getElementById("qris-amount").textContent = rupiah(dpVal);
+        document.getElementById("drawer-form-step").hidden = true;
+        document.getElementById("drawer-qris-step").hidden = false;
+      });
+
+      document.getElementById("back-qris-btn").addEventListener("click", function () {
+        document.getElementById("drawer-qris-step").hidden = true;
+        document.getElementById("drawer-form-step").hidden = false;
+      });
+
+      document.getElementById("confirm-qris-btn").addEventListener("click", function () {
+        if (!pendingBooking) return;
+        bookings.unshift(pendingBooking);
+        document.getElementById("success-code").textContent = pendingBooking.code;
+        document.getElementById("success-detail").textContent =
+          pendingBooking.name + " · " + pendingBooking.treatment + " bersama " + pendingBooking.doctor + " pada " + pendingBooking.date + " pukul " + pendingBooking.time + " WIB. Jadwal otomatis masuk ke Panel Klinik.";
+        document.getElementById("drawer-qris-step").hidden = true;
+        document.getElementById("drawer-success-step").hidden = false;
+        renderAdmin();
+      });
+
+      function switchView(view) {
+        const isAdmin = view === "admin";
+        document.getElementById("public-view").hidden = isAdmin;
+        document.getElementById("admin-view").hidden = !isAdmin;
+        document.getElementById("public-nav-links").style.display = isAdmin ? "none" : "";
+        document.querySelectorAll("[data-view]").forEach(function (b) {
+          const on = b.getAttribute("data-view") === view;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (isAdmin) renderAdmin();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      document.querySelectorAll("[data-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchView(btn.getAttribute("data-view")); });
+      });
+      document.getElementById("goto-admin-btn").addEventListener("click", function () {
+        closeDrawer();
+        switchView("admin");
+      });
+
+      function renderAdmin() {
+        const totalDp = bookings.reduce(function (acc, b) { return acc + (b.dp || 0); }, 0);
+        const totalEst = bookings.reduce(function (acc, b) { return acc + (b.total || 0); }, 0);
+        const waiting = bookings.filter(function (b) { return b.status === "Menunggu"; }).length;
+        document.getElementById("admin-kpis").innerHTML =
+          '<div class="kpi-card"><span>Total Reservasi</span><strong>' + bookings.length + " Pasien</strong></div>" +
+          '<div class="kpi-card"><span>DP QRIS Masuk</span><strong>' + rupiah(totalDp) + "</strong></div>" +
+          '<div class="kpi-card"><span>Estimasi Tindakan</span><strong>' + rupiah(totalEst) + "</strong></div>" +
+          '<div class="kpi-card"><span>Antrean Menunggu</span><strong>' + waiting + " Jadwal</strong></div>";
+
+        document.getElementById("queue-count-label").textContent = bookings.length + " jadwal";
+        document.getElementById("admin-queue-list").innerHTML = bookings.map(function (b, idx) {
+          return (
+            '<div class="queue-item">' +
+            "  <div>" +
+            '    <strong><span class="mono">' + esc(b.code) + "</span> · " + esc(b.name) + "</strong>" +
+            '    <div class="queue-meta">' + esc(b.treatment) + " · " + esc(b.doctor) + "</div>" +
+            '    <div class="queue-meta">' + esc(b.date) + " " + esc(b.time) + " WIB · DP " + rupiah(b.dp) + " (" + esc(b.method) + ")</div>" +
+            "  </div>" +
+            '  <select class="status-select" data-status-idx="' + idx + '" aria-label="Status antrean ' + esc(b.code) + '">' +
+            '    <option value="Menunggu"' + (b.status === "Menunggu" ? " selected" : "") + ">Menunggu</option>" +
+            '    <option value="Konsultasi"' + (b.status === "Konsultasi" ? " selected" : "") + ">Konsultasi</option>" +
+            '    <option value="Selesai"' + (b.status === "Selesai" ? " selected" : "") + ">Selesai</option>" +
+            "  </select>" +
+            "</div>"
+          );
+        }).join("");
+
+        document.querySelectorAll("[data-status-idx]").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            const idx = parseInt(sel.getAttribute("data-status-idx"), 10);
+            bookings[idx].status = sel.value;
+            renderAdmin();
+          });
+        });
+
+        document.getElementById("admin-price-editor").innerHTML = treatments.map(function (t, idx) {
+          return (
+            '<div class="cms-price-row">' +
+            '  <div style="font-size:0.84rem;font-weight:600;line-height:1.3;">' + esc(t.name) + "</div>" +
+            '  <input type="number" step="5000" min="50000" value="' + t.price + '" data-price-idx="' + idx + '" aria-label="Harga ' + esc(t.name) + '">' +
+            "</div>"
+          );
+        }).join("");
+
+        document.querySelectorAll("[data-price-idx]").forEach(function (inp) {
+          inp.addEventListener("change", function () {
+            const idx = parseInt(inp.getAttribute("data-price-idx"), 10);
+            const val = parseInt(inp.value, 10);
+            if (!isNaN(val) && val >= 50000) {
+              treatments[idx].price = val;
+              renderTreatments();
+            }
+          });
+        });
+      }
+
+      document.getElementById("export-csv-btn").addEventListener("click", function () {
+        const rows = [["Kode", "Pasien", "WA", "Perawatan", "Dokter", "Tanggal", "Jam", "DP", "Total", "Status"]];
+        bookings.forEach(function (b) {
+          rows.push([b.code, b.name, b.wa, b.treatment, b.doctor, b.date, b.time, b.dp, b.total, b.status]);
+        });
+        const csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "jadwal-naya-clinic.csv";
+        a.click();
+      });
+
+      renderConcernTabs();
+      renderTreatments();
+    })();
+  </script>
+</body>
+</html>
