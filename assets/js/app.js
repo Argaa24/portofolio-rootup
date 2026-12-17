@@ -17,7 +17,8 @@
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   let currentLang = getInitialLang();
-  let currentFilter = "all";
+  let currentFilter = null;
+  let homeDemoCategory = null;
   let activeHeroTab = "custom-system";
   let activeSolutionIdx = 0;
   let marqueePaused = prefersReducedMotion;
@@ -1421,15 +1422,8 @@
     renderMarquee();
     renderEditorialSolutions();
 
-    // Selected Projects / Showcases
-    const projectsEl = document.getElementById("home-projects-grid");
-    if (projectsEl) {
-      projectsEl.innerHTML = DATA.projects
-        .map(function (p, idx) {
-          return renderProjectCard(p, true, idx);
-        })
-        .join("");
-    }
+    // Selected Projects / Showcases (2-Level Category Hub → Sub-Demos)
+    renderHomeDemoHub(false);
 
     // Why Custom Pillars
     const whyEl = document.getElementById("home-why-pillars");
@@ -2218,38 +2212,383 @@
       .join("");
   }
 
-  function renderProjectsPage() {
-    const filterEl = document.getElementById("projects-filter-tabs");
-    const legendEl = document.getElementById("projects-status-legend");
-    const gridEl = document.getElementById("projects-listing-grid");
+  function getDemoGroupIcon(groupId) {
+    if (groupId === "company-profile") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>';
+    }
+    if (groupId === "booking") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>';
+    }
+    if (groupId === "katering-po") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>';
+    }
+    if (groupId === "live-tracking") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M12 3v1"/><path d="M21 12h-1"/></svg>';
+    }
+    if (groupId === "ecommerce") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+    }
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h4"/></svg>';
+  }
 
-    if (filterEl) {
-      const buttons = [
-        '<button type="button" class="filter-btn" data-filter="all" aria-pressed="' +
-          (currentFilter === "all" ? "true" : "false") +
-          '">' +
-          escapeHtml(t("projectsPage.filterAll")) +
-          "</button>"
-      ];
-      DATA.categories.forEach(function (cat) {
-        buttons.push(
-          '<button type="button" class="filter-btn" data-filter="' +
-            escapeHtml(cat.id) +
-            '" aria-pressed="' +
-            (currentFilter === cat.id ? "true" : "false") +
-            '">' +
-            escapeHtml(cat.label[currentLang]) +
-            "</button>"
-        );
-      });
-      filterEl.innerHTML = buttons.join("");
-
-      filterEl.querySelectorAll("[data-filter]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          currentFilter = btn.getAttribute("data-filter");
-          renderProjectsPage();
-          enhanceMotionPrimitives();
+  function getDemoGroupProjects(group) {
+    if (!group || !Array.isArray(group.projectSlugs)) return [];
+    return group.projectSlugs
+      .map(function (slug) {
+        return DATA.projects.find(function (p) {
+          return p.slug === slug;
         });
+      })
+      .filter(Boolean);
+  }
+
+  function renderDemoCategoryExplorer(container, options) {
+    if (!container || !Array.isArray(DATA.demoGroups)) return;
+    const opts = options || {};
+    const activeGroupId = opts.activeGroupId || null;
+    const isFlatAll = activeGroupId === "all";
+    const isDark = Boolean(opts.isDark);
+    const onSelectGroup = opts.onSelectGroup;
+
+    const arrowSvg =
+      '<svg class="demo-cat-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+    const backArrowSvg =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
+
+    if (!activeGroupId) {
+      const cardsHtml = DATA.demoGroups
+        .map(function (group, idx) {
+          const groupProjects = getDemoGroupProjects(group);
+          const liveCount = groupProjects.filter(function (p) {
+            return Boolean(p.liveUrl);
+          }).length;
+          const hasCustom = groupProjects.some(function (p) {
+            return Boolean(p.isCustomOffer);
+          });
+          const countText =
+            liveCount +
+            " " +
+            (liveCount === 1 && currentLang === "en" ? "Live Demo" : t("demoHub.demoCountSuffix")) +
+            (hasCustom ? " " + t("demoHub.customLabel") : "");
+
+          const nichesHtml = (group.niches[currentLang] || [])
+            .map(function (niche) {
+              return '<span class="demo-cat-niche">' + escapeHtml(niche) + "</span>";
+            })
+            .join("");
+
+          return (
+            '<button type="button" class="demo-cat-card stagger-item" data-demo-group="' +
+            escapeHtml(group.id) +
+            '" style="--stagger:' +
+            idx +
+            '" aria-label="' +
+            escapeHtml(group.title[currentLang] + " — " + t("demoHub.viewGroupCta")) +
+            '">' +
+            '  <div class="demo-cat-preview">' +
+            '    <img src="' +
+            escapeHtml(group.previewImage) +
+            '" alt="" width="640" height="320" loading="lazy" decoding="async">' +
+            '    <span class="demo-cat-preview-scrim" aria-hidden="true"></span>' +
+            '    <span class="demo-cat-index">' +
+            escapeHtml(group.num) +
+            "</span>" +
+            '    <span class="demo-cat-count"><span class="demo-cat-dot" aria-hidden="true"></span>' +
+            escapeHtml(countText) +
+            "</span>" +
+            "  </div>" +
+            '  <div class="demo-cat-body">' +
+            '    <div class="demo-cat-head">' +
+            '      <span class="demo-cat-icon">' +
+            getDemoGroupIcon(group.id) +
+            "</span>" +
+            '      <h3 class="demo-cat-title">' +
+            escapeHtml(group.title[currentLang]) +
+            "</h3>" +
+            "    </div>" +
+            '    <p class="demo-cat-desc">' +
+            escapeHtml(group.desc[currentLang]) +
+            "</p>" +
+            '    <div class="demo-cat-niches" aria-label="' +
+            escapeHtml(t("demoHub.nicheLabel")) +
+            '">' +
+            nichesHtml +
+            "</div>" +
+            '    <div class="demo-cat-foot">' +
+            '      <div class="demo-cat-price-wrap">' +
+            '        <strong class="demo-cat-price">' +
+            escapeHtml(group.startPrice[currentLang]) +
+            "</strong>" +
+            '        <span class="demo-cat-price-note">' +
+            escapeHtml(group.priceNote[currentLang]) +
+            "</span>" +
+            "      </div>" +
+            '      <span class="demo-cat-cta">' +
+            escapeHtml(t("demoHub.viewGroupCta")) +
+            arrowSvg +
+            "</span>" +
+            "    </div>" +
+            "  </div>" +
+            "</button>"
+          );
+        })
+        .join("");
+
+      const flatToggleHtml = opts.allowFlatToggle
+        ? '<div class="demo-hub-foot-bar">' +
+          '  <button type="button" class="demo-flat-toggle" data-demo-group="all">' +
+          escapeHtml(t("demoHub.viewAllFlat")) +
+          arrowSvg +
+          "</button>" +
+          "</div>"
+        : "";
+
+      const customBannerHtml =
+        '<div class="demo-niche-callout' +
+        (isDark ? " is-dark-surface" : "") +
+        '">' +
+        "  <div>" +
+        "    <strong>" +
+        escapeHtml(
+          currentLang === "id"
+            ? "Butuh sistem custom di luar 6 kategori di atas?"
+            : "Need a custom system beyond these 6 categories?"
+        ) +
+        "</strong>" +
+        "    <p>" +
+        escapeHtml(
+          currentLang === "id"
+            ? "Ceritakan alur operasional usaha Anda lewat WhatsApp, mulai dari portal reseller, manajemen jadwal internal, sampai integrasi stok khusus."
+            : "Tell us your operational workflow on WhatsApp, from reseller portals and internal scheduling to tailored inventory sync."
+        ) +
+        "</p>" +
+        "  </div>" +
+        '  <a class="btn btn-primary" href="' +
+        escapeHtml(buildWhatsAppUrl()) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(t("projectsSection.discussCustom")) +
+        "</a>" +
+        "</div>";
+
+      container.innerHTML =
+        '<div class="demo-cat-grid' +
+        (isDark ? " is-dark" : "") +
+        '">' +
+        cardsHtml +
+        "</div>" +
+        customBannerHtml +
+        flatToggleHtml;
+    } else if (isFlatAll) {
+      const switcherHtml = DATA.demoGroups
+        .map(function (g) {
+          return (
+            '<button type="button" class="demo-switch-pill" data-demo-group="' +
+            escapeHtml(g.id) +
+            '">' +
+            '<span class="demo-switch-num">' +
+            escapeHtml(g.num) +
+            "</span>" +
+            escapeHtml(g.title[currentLang]) +
+            "</button>"
+          );
+        })
+        .join("");
+
+      const cardsHtml = DATA.projects
+        .map(function (p, idx) {
+          return renderProjectCard(p, true, idx);
+        })
+        .join("");
+
+      container.innerHTML =
+        '<div class="demo-drilldown is-entering' +
+        (isDark ? " is-dark" : "") +
+        '">' +
+        '  <div class="demo-drilldown-bar">' +
+        '    <button type="button" class="demo-back-btn" data-demo-group="">' +
+        backArrowSvg +
+        "<span>" +
+        escapeHtml(t("demoHub.backToCategories")) +
+        "</span></button>" +
+        '    <div class="demo-switcher-pills" role="group" aria-label="Pilih kategori demo">' +
+        switcherHtml +
+        "    </div>" +
+        "  </div>" +
+        '  <div class="projects-grid demo-sub-grid">' +
+        cardsHtml +
+        "  </div>" +
+        "</div>";
+    } else {
+      const activeGroup =
+        DATA.demoGroups.find(function (g) {
+          return g.id === activeGroupId;
+        }) || DATA.demoGroups[0];
+      const subProjects = getDemoGroupProjects(activeGroup);
+
+      const switcherHtml = DATA.demoGroups
+        .map(function (g) {
+          const selected = g.id === activeGroup.id;
+          return (
+            '<button type="button" class="demo-switch-pill' +
+            (selected ? " is-active" : "") +
+            '" data-demo-group="' +
+            escapeHtml(g.id) +
+            '" aria-pressed="' +
+            (selected ? "true" : "false") +
+            '">' +
+            '<span class="demo-switch-num">' +
+            escapeHtml(g.num) +
+            "</span>" +
+            escapeHtml(g.title[currentLang]) +
+            "</button>"
+          );
+        })
+        .join("");
+
+      const cardsHtml = subProjects
+        .map(function (p, idx) {
+          return renderProjectCard(p, false, idx);
+        })
+        .join("");
+
+      const waCustomMsg =
+        currentLang === "id"
+          ? "Halo tim RootUp, saya tertarik dengan kategori " +
+            activeGroup.title.id +
+            " dan ingin tanya contoh/pembuatan untuk jenis usaha saya."
+          : "Hello RootUp team, I am interested in the " +
+            activeGroup.title.en +
+            " category and would like to ask about a custom version for my business.";
+
+      container.innerHTML =
+        '<div class="demo-drilldown is-entering' +
+        (isDark ? " is-dark" : "") +
+        '">' +
+        '  <div class="demo-drilldown-bar">' +
+        '    <button type="button" class="demo-back-btn" data-demo-group="">' +
+        backArrowSvg +
+        "<span>" +
+        escapeHtml(t("demoHub.backBtn")) +
+        "</span></button>" +
+        '    <div class="demo-switcher-pills" role="group" aria-label="Pilih kategori demo">' +
+        switcherHtml +
+        "    </div>" +
+        "  </div>" +
+        '  <div class="demo-drilldown-head">' +
+        '    <div class="demo-drilldown-title-row">' +
+        '      <span class="demo-drilldown-num">' +
+        escapeHtml(activeGroup.num) +
+        "</span>" +
+        '      <h3 class="demo-drilldown-title">' +
+        escapeHtml(activeGroup.title[currentLang]) +
+        "</h3>" +
+        '      <span class="demo-drilldown-price">' +
+        escapeHtml(activeGroup.startPrice[currentLang]) +
+        " &middot; " +
+        escapeHtml(activeGroup.priceNote[currentLang]) +
+        "</span>" +
+        "    </div>" +
+        '    <p class="demo-drilldown-desc">' +
+        escapeHtml(activeGroup.desc[currentLang]) +
+        "</p>" +
+        "  </div>" +
+        '  <div class="projects-grid demo-sub-grid' +
+        (subProjects.length === 1 ? " is-single" : "") +
+        '">' +
+        cardsHtml +
+        "  </div>" +
+        '  <div class="demo-niche-callout">' +
+        "    <div>" +
+        "      <strong>" +
+        escapeHtml(t("demoHub.customBannerTitle")) +
+        "</strong>" +
+        "      <p>" +
+        escapeHtml(activeGroup.customHint[currentLang]) +
+        "</p>" +
+        "    </div>" +
+        '    <a class="btn btn-primary" href="' +
+        escapeHtml(buildWhatsAppUrl(waCustomMsg)) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(t("demoHub.customBannerBtn")) +
+        "</a>" +
+        "  </div>" +
+        "</div>";
+    }
+
+    container.querySelectorAll("[data-demo-group]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const nextId = btn.getAttribute("data-demo-group") || null;
+        if (typeof onSelectGroup === "function") {
+          onSelectGroup(nextId);
+        }
+      });
+    });
+
+    normalizeTopLevelLinks();
+    enhanceMotionPrimitives();
+  }
+
+  function renderHomeDemoHub(shouldScroll) {
+    const projectsEl = document.getElementById("home-projects-grid");
+    if (!projectsEl) return;
+
+    renderDemoCategoryExplorer(projectsEl, {
+      activeGroupId: homeDemoCategory,
+      isDark: true,
+      allowFlatToggle: false,
+      onSelectGroup: function (nextId) {
+        homeDemoCategory = nextId;
+        renderHomeDemoHub(true);
+      }
+    });
+
+    if (shouldScroll) {
+      const sec = document.getElementById("projects");
+      if (sec) {
+        const top = sec.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  function renderProjectsPage() {
+    const hubEl = document.getElementById("projects-hub-mount");
+    const legendEl = document.getElementById("projects-status-legend");
+
+    const params = new URLSearchParams(window.location.search);
+    const urlCat = params.get("kategori");
+    const validGroupIds = (DATA.demoGroups || []).map(function (g) {
+      return g.id;
+    });
+    if (urlCat === "all" || validGroupIds.indexOf(urlCat) !== -1) {
+      currentFilter = urlCat;
+    } else {
+      currentFilter = null;
+    }
+
+    if (hubEl) {
+      renderDemoCategoryExplorer(hubEl, {
+        activeGroupId: currentFilter,
+        isDark: false,
+        allowFlatToggle: true,
+        onSelectGroup: function (nextId) {
+          currentFilter = nextId;
+          try {
+            const nextUrl = new URL(window.location.href);
+            if (nextId) {
+              nextUrl.searchParams.set("kategori", nextId);
+            } else {
+              nextUrl.searchParams.delete("kategori");
+            }
+            window.history.pushState({ spa: true }, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+          } catch (_) {}
+          renderProjectsPage();
+          const sec = hubEl.closest("section");
+          if (sec) {
+            const top = sec.getBoundingClientRect().top + window.scrollY - 76;
+            window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? "auto" : "smooth" });
+          }
+        }
       });
     }
 
@@ -2276,33 +2615,6 @@
             );
           })
           .join("");
-    }
-
-    if (gridEl) {
-      const filtered =
-        currentFilter === "all"
-          ? DATA.projects
-          : DATA.projects.filter(function (p) {
-              return p.category === currentFilter || p.filterKeys.indexOf(currentFilter) !== -1;
-            });
-
-      if (filtered.length === 0) {
-        gridEl.innerHTML =
-          '<div class="empty-state" style="grid-column:1/-1;">' +
-          "  <h3>" +
-          escapeHtml(t("projectsPage.emptyTitle")) +
-          "</h3>" +
-          '  <p class="muted-text" style="margin-top:0.5rem;">' +
-          escapeHtml(t("projectsPage.emptyDesc")) +
-          "</p>" +
-          "</div>";
-      } else {
-        gridEl.innerHTML = filtered
-          .map(function (p, idx) {
-            return renderProjectCard(p, currentFilter === "all", idx);
-          })
-          .join("");
-      }
     }
   }
 
