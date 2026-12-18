@@ -20,6 +20,7 @@
     { "source": "/demos/loka-wedding/index.html", "destination": "/demo/loka-wedding/", "permanent": true },
     { "source": "/demos/karsa-goods/index.html", "destination": "/demo/nuvra-goods/", "permanent": true },
     { "source": "/demos/garasi-raka-tracking/index.html", "destination": "/demo/kora-fix/", "permanent": true },
+    { "source": "/demos/tapak-lab/index.html", "destination": "/demo/tapak-lab/", "permanent": true },
     { "source": "/demos/dapur-nusa-catering/index.html", "destination": "/demo/dapur-nusa/", "permanent": true },
     { "source": "/demo/soraia-villa", "destination": "/demo/soraia-villa/", "permanent": true },
     { "source": "/demo/korta-padel", "destination": "/demo/korta-padel/", "permanent": true },
@@ -30,6 +31,7 @@
     { "source": "/demo/loka-wedding", "destination": "/demo/loka-wedding/", "permanent": true },
     { "source": "/demo/nuvra-goods", "destination": "/demo/nuvra-goods/", "permanent": true },
     { "source": "/demo/kora-fix", "destination": "/demo/kora-fix/", "permanent": true },
+    { "source": "/demo/tapak-lab", "destination": "/demo/tapak-lab/", "permanent": true },
     { "source": "/demo/dapur-nusa", "destination": "/demo/dapur-nusa/", "permanent": true }
   ],
   "rewrites": [
@@ -56,6 +58,8 @@
     { "source": "/demo/nuvra-goods/:path*", "destination": "/demos/karsa-goods/:path*" },
     { "source": "/demo/kora-fix/", "destination": "/demos/garasi-raka-tracking/index.html" },
     { "source": "/demo/kora-fix/:path*", "destination": "/demos/garasi-raka-tracking/:path*" },
+    { "source": "/demo/tapak-lab/", "destination": "/demos/tapak-lab/index.html" },
+    { "source": "/demo/tapak-lab/:path*", "destination": "/demos/tapak-lab/:path*" },
     { "source": "/demo/dapur-nusa/", "destination": "/demos/dapur-nusa-catering/index.html" },
     { "source": "/demo/dapur-nusa/:path*", "destination": "/demos/dapur-nusa-catering/:path*" }
   ],
