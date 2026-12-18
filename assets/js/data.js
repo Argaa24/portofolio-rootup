@@ -17,8 +17,8 @@ window.ROOTUP_DATA = {
       id: "Website & Sistem Bisnis Custom untuk UMKM dan Toko",
       en: "Custom Websites & Business Systems for Growing SMEs"
     },
-    whatsappNumber: "62895416598090",
-    whatsappDisplay: "0895-4165-98090",
+    whatsappNumber: "6285135926283",
+    whatsappDisplay: "0851-3592-6283",
     email: "rootup.dev@gmail.com",
     siteUrl: "https://www.rootup.click",
     location: "Purwokerto, Jawa Tengah, Indonesia",
@@ -870,7 +870,7 @@ window.ROOTUP_DATA = {
         en: ["Phone & Laptop Repair", "Shoe Laundry", "Workshops", "Garment & Print"]
       },
       previewImage: "assets/videos/poster-garasi-raka.webp?v=20261213z",
-      projectSlugs: ["garasi-raka-tracking"],
+      projectSlugs: ["garasi-raka-tracking", "tapak-lab"],
       customHint: {
         id: "Tahap pengerjaan bisa disesuaikan 100% untuk laundry sepatu, servis gadget, bengkel motor/mobil, konveksi, hingga percetakan.",
         en: "Tracking stages can be tailored 100% for shoe care, gadget repair, auto workshops, garment production, or print houses."
@@ -3027,6 +3027,82 @@ window.ROOTUP_DATA = {
         result: {
           id: "Mengurangi chat berulang ke admin, menghilangkan salah paham soal biaya tambahan, dan merapikan antrean servis harian.",
           en: "Cuts repetitive admin chats, prevents billing surprises on extra parts, and keeps daily repair queues organized."
+        }
+      }
+    },
+    {
+      slug: "tapak-lab",
+      featured: false,
+      previewType: "custom-system",
+      name: "Tapak Lab: Cuci Sepatu",
+      category: "live-tracking",
+      categoryLabel: { id: "Sistem Live Tracker · Cuci Sepatu", en: "Live Tracker · Shoe Care" },
+      filterKeys: ["live-tracking"],
+      status: "demo",
+      year: "2026",
+      clientType: { id: "Laundry Sepatu, Sneaker Care & Tas", en: "Shoe Laundry, Sneaker Care & Bag Spa" },
+      teamRole: { id: "Cek Status Nota 4 Tahap (Nota / HP), Drop-Off & Panel Workshop", en: "4-Stage Ticket Tracker (Code / Phone), Drop-Off & Workshop Board" },
+      techStack: ["Cek Nota / Nomor HP", "4 Tahap Progres Live", "Drop-Off QRIS / Tunai", "Panel Workshop 1-Klik"],
+      liveUrl: "demos/tapak-lab/index.html",
+      metrics: {
+        performance: 99,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        loadTime: "1.3s",
+        cls: "0.00"
+      },
+      poster: "assets/videos/poster-tapak-lab.webp?v=20261217c",
+      summary: {
+        id: "Contoh sistem live tracker untuk usaha cuci sepatu: pelanggan cukup masukkan nomor nota atau nomor HP untuk memantau status bertahap (Diterima → Diproses → Quality Check → Siap Ambil), dilengkapi order drop-off dan Panel Workshop 4 kolom.",
+        en: "A sneaker care live tracker demo where customers enter a ticket number or phone number to check 4 progress stages (Received → Cleaning → Quality Check → Ready for Pickup), complete with drop-off ordering and a 4-column Workshop Board."
+      },
+      contributionNote: {
+        id: "Status: Demo Interaktif. Ketik nomor nota (#TL-101 sampai #TL-104) atau nomor HP untuk melihat 4 tahap progres, lalu buka tab Panel Workshop untuk menggeser tahap pengerjaan secara realtime.",
+        en: "Status: Live Demo. Look up ticket codes (#TL-101 to #TL-104) or phone numbers to view the 4-stage tracker, then open Panel Workshop to advance orders live."
+      },
+      caseStudy: {
+        overview: {
+          id: "Tapak Lab menghadirkan halaman cek status nota cuci sepatu yang instan dibuka dari link bio Instagram, menggantikan kebiasaan pelanggan menanyakan progres sepatu lewat chat berulang.",
+          en: "Tapak Lab delivers an instant shoe-care ticket tracker accessible straight from Instagram bio links, replacing repetitive WhatsApp status checks."
+        },
+        background: {
+          id: "Usaha cuci sepatu dan bag spa sering menangani puluhan pasang sepatu sekaligus. Admin habis waktu mencari nota kertas setiap kali pelanggan bertanya apakah sepatunya sudah kering atau siap diambil.",
+          en: "Shoe-care workshops juggle dozens of pairs at once, and staff waste hours flipping through paper tickets every time customers ask if their shoes are ready."
+        },
+        challenges: {
+          id: [
+            "Pelanggan sering lupa nomor nota dan hanya ingat nomor HP miliknya.",
+            "Status pengerjaan tidak transparan sehingga pelanggan terus menanyakan jadwal ambil.",
+            "Tim workshop butuh cara cepat menggeser tahap cucian ke Quality Check dan mengabari pelanggan saat selesai."
+          ],
+          en: [
+            "Customers frequently misplace ticket codes and only remember their phone number.",
+            "Lack of progress visibility triggers repetitive status messages.",
+            "Workshop staff need a fast board to move pairs through QC and notify buyers upon pickup readiness."
+          ]
+        },
+        solutions: {
+          id: "Kami menempatkan kolom cek nomor nota/HP langsung di bagian paling atas halaman, menampilkan kartu klaim 4 tahap (Diterima → Diproses → Quality Check → Siap Ambil), ditambah tab Order Drop-Off dan Panel Workshop 4 kolom dengan tombol WA Siap Ambil.",
+          en: "We put ticket/phone lookup front and center above a 4-stage claim card (Received → Processing → Quality Check → Ready), paired with Drop-Off Ordering and a 4-column Workshop Board with one-tap WhatsApp pickup alerts."
+        },
+        features: {
+          id: [
+            "Pencarian nota ganda: ketik nomor nota (#TL-102) maupun nomor HP pelanggan",
+            "Stepper 4 tahap jelas: Diterima → Diproses → Quality Check → Siap Ambil beserta catatan QC",
+            "Form Order Drop-Off baru dengan QRIS (langsung terbit nota live) atau Tunai di Workshop via WA",
+            "Panel Workshop 4 kolom untuk geser tahap 1-klik, kirim notifikasi WA Siap Ambil, dan export CSV"
+          ],
+          en: [
+            "Dual lookup supporting either ticket number (#TL-102) or customer phone number",
+            "Clear 4-stage stepper: Received → Processing → Quality Check → Ready with QC notes",
+            "New Drop-Off ordering with instant QRIS ticket creation or Pay-at-Workshop via WhatsApp",
+            "4-column Workshop Board with 1-click stage advancement, WA pickup alerts, and CSV export"
+          ]
+        },
+        result: {
+          id: "Pelanggan merasa tenang melihat transparansi perawatan sepatunya, sementara admin workshop menghemat banyak waktu balasan chat harian.",
+          en: "Reassures sneaker owners with full transparency while freeing workshop staff from repetitive status chats."
         }
       }
     },

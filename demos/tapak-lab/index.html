@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tapak Lab | Demo Live Tracker Cuci Sepatu — RootUp.dev</title>
+  <meta name="description" content="Demo sistem live tracker cuci sepatu oleh RootUp.dev: cek status nota lewat nomor nota atau HP (Diterima, Diproses, Quality Check, Siap Ambil), drop-off order, dan Panel Workshop.">
+  <meta name="theme-color" content="#1A1917">
+  <link rel="canonical" href="https://www.rootup.click/demo/tapak-lab/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tapak Lab · Demo RootUp.dev">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.rootup.click/demo/tapak-lab/">
+  <meta property="og:title" content="Tapak Lab | Sistem Live Tracker Cuci Sepatu">
+  <meta property="og:description" content="Demo sistem cek status nota cuci sepatu lewat nomor nota atau HP (Diterima, Diproses, Quality Check, Siap Ambil) dengan Panel Workshop realtime.">
+  <meta property="og:image" content="https://www.rootup.click/demo/tapak-lab/og-banner.jpg?v=20261217">
+  <meta property="og:image:secure_url" content="https://www.rootup.click/demo/tapak-lab/og-banner.jpg?v=20261217">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pratinjau Demo Sistem Live Tracker Cuci Sepatu Tapak Lab oleh RootUp.dev">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tapak Lab | Sistem Live Tracker Cuci Sepatu">
+  <meta name="twitter:description" content="Cek status nota cuci sepatu lewat nomor nota atau HP (Diterima, Diproses, Quality Check, Siap Ambil) buatan RootUp.dev.">
+  <meta name="twitter:image" content="https://www.rootup.click/demo/tapak-lab/og-banner.jpg?v=20261217">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --kraft: #F7F4EE;
+      --paper: #FFFFFF;
+      --stone: #EDE8DE;
+      --ink: #1A1917;
+      --muted: #57534E;
+      --cobalt: #1E40AF;
+      --cobalt-hover: #17338C;
+      --cobalt-tint: #EFF6FF;
+      --amber: #9A4809;
+      --amber-tint: #FEF3C7;
+      --ready: #166534;
+      --ready-tint: #DCFCE7;
+      --line: rgba(26, 25, 23, 0.13);
+      --line-strong: rgba(26, 25, 23, 0.28);
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--kraft);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    .demo-ribbon {
+      background: #141311;
+      color: #F7F4EE;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .demo-ribbon a { color: #93C5FD; font-weight: 600; }
+    .demo-ribbon a:hover { text-decoration: underline; }
+    .demo-ribbon-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(1rem, 3vw, 2.25rem); }
+
+    /* Streetwear Workshop Topbar */
+    .workshop-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .nav-row {
+      min-height: 66px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-block: 0.45rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--kraft);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; display: block; line-height: 1.05; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+
+    .nav-tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+      background: var(--stone);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      min-height: 40px;
+      padding: 0.35rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 150ms, color 150ms;
+    }
+    .tab-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      transition: background 150ms, border-color 150ms;
+    }
+    .btn-cobalt { background: var(--cobalt); color: #FFFFFF; }
+    .btn-cobalt:hover { background: var(--cobalt-hover); }
+    .btn-ink { background: var(--ink); color: #FFFFFF; }
+    .btn-outline { border-color: var(--line-strong); background: var(--paper); color: var(--ink); }
+    .btn-outline:hover { background: var(--stone); }
+
+    /* Tracker Hero Banner (Direct Lookup First!) */
+    .tracker-hero {
+      padding-block: clamp(1.75rem, 3.5vw, 2.75rem) 1.5rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .lookup-panel {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: clamp(1.35rem, 3vw, 2.1rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .lookup-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      font-weight: 700;
+    }
+    .lookup-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .lookup-lead { margin: 0; font-size: 0.94rem; color: var(--muted); }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.6rem;
+    }
+    .search-input {
+      min-height: 48px;
+      padding: 0.6rem 0.95rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--kraft);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .sample-chip {
+      min-height: 36px;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--kraft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sample-chip.is-active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .workshop-photo-card {
+      position: relative;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      overflow: hidden;
+      background: var(--stone);
+      min-height: 240px;
+    }
+    .workshop-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-tag {
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(26, 25, 23, 0.88);
+      color: #F7F4EE;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Perforated Claim Ticket Result Card */
+    .ticket-wrap { padding-bottom: 3.5rem; }
+    .claim-ticket {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-top: 6px solid var(--ink);
+      border-radius: 12px;
+      padding: clamp(1.35rem, 3vw, 2rem);
+      display: grid;
+      gap: 1.5rem;
+    }
+    .ticket-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1.5px dashed var(--line-strong);
+    }
+    .ticket-code {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      display: block;
+      line-height: 1.1;
+    }
+    .ticket-shoe {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.3rem;
+      display: block;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .status-pill.st-0 { background: var(--stone); color: var(--ink); }
+    .status-pill.st-1 { background: var(--cobalt-tint); color: var(--cobalt); }
+    .status-pill.st-2 { background: var(--amber-tint); color: var(--amber); }
+    .status-pill.st-3 { background: var(--ready-tint); color: var(--ready); }
+
+    /* 4-Stage Stepper: Diterima → Diproses → Quality Check → Siap Ambil */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .stage-node {
+      position: relative;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--kraft);
+      display: grid;
+      gap: 0.35rem;
+    }
+    .stage-node.is-done {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+    .stage-node.is-current {
+      border-color: var(--cobalt);
+      background: var(--cobalt-tint);
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.14);
+    }
+    .stage-node.is-ready-current {
+      border-color: var(--ready);
+      background: var(--ready-tint);
+      box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.14);
+    }
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stage-node.is-current .stage-head { color: var(--cobalt); }
+    .stage-node.is-ready-current .stage-head { color: var(--ready); }
+    .stage-node strong { font-family: var(--font-display); font-size: 1rem; }
+    .stage-node span { font-size: 0.78rem; color: var(--muted); }
+
+    .ticket-details {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: var(--kraft);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .td-cell span { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .td-cell strong { display: block; margin-top: 0.15rem; font-weight: 700; }
+
+    .ticket-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .qc-note { font-size: 0.86rem; color: var(--muted); max-width: 60ch; }
+    .qc-note strong { color: var(--ink); }
+
+    /* Drop-Off / Order View */
+    .order-wrap { padding-block: 1.75rem 3.5rem; }
+    .order-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .panel-box {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+    .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+    .svc-card {
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--kraft);
+      text-align: left;
+      display: grid;
+      gap: 0.2rem;
+    }
+    .svc-card.is-picked { border-color: var(--cobalt); background: var(--cobalt-tint); }
+    .svc-card strong { font-size: 0.9rem; }
+    .svc-card span { font-size: 0.76rem; color: var(--muted); }
+    .svc-card .mono { color: var(--cobalt); font-weight: 700; margin-top: 0.25rem; }
+    .fields-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label { font-size: 0.8rem; font-weight: 700; }
+    .field input, .field select {
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      font-size: 16px;
+    }
+    .summary-dark {
+      background: var(--ink);
+      color: var(--kraft);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .sum-r { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.86rem; }
+    .sum-t {
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(247, 244, 238, 0.28);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Admin 4-Stage Workshop Board */
+    .board-wrap { padding-block: 1.75rem 3.5rem; }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      align-items: start;
+    }
+    .board-col {
+      background: var(--stone);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+    .board-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.55rem;
+      border-bottom: 1.5px solid var(--line-strong);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .col-cnt {
+      font-family: var(--font-mono);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+    }
+    .ws-card {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 0.85rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+    }
+    .ws-card strong { font-size: 0.92rem; }
+    .adv-btn {
+      margin-top: 0.35rem;
+      min-height: 38px;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--kraft);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .adv-btn:hover { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+    .wa-ready-btn {
+      margin-top: 0.35rem;
+      min-height: 38px;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      background: var(--ready);
+      color: #FFFFFF;
+      border: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .err-msg {
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      background: #FEE2E2;
+      color: #991B1B;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .order-grid { grid-template-columns: 1fr; }
+      .stepper, .ticket-details, .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .search-row, .stepper, .ticket-details, .svc-grid, .fields-2, .board-grid { grid-template-columns: 1fr; }
+      .nav-tabs { width: 100%; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>Live Demo Sistem Live Tracker · Cuci Sepatu</strong> oleh <strong>RootUp.dev</strong></span>
+    <div class="demo-ribbon-links">
+      <a href="../../projects.html?kategori=live-tracking" id="back-portfolio-link">&larr; Kembali ke Portfolio</a>
+      <a href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Live%20Tracker%20Cuci%20Sepatu%20(Tapak%20Lab)%20dan%20ingin%20tanya%20pembuatan%20untuk%20laundry%20sepatu%20saya." target="_blank" rel="noopener noreferrer">Ingin Sistem Tracker Seperti Ini?</a>
+    </div>
+  </div>
+
+  <header class="workshop-nav">
+    <div class="wrap nav-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">TL</span>
+        <div>
+          <span class="brand-title">Tapak Lab</span>
+          <span class="brand-sub">SNEAKER CARE &amp; LIVE TRACKER</span>
+        </div>
+      </div>
+      <div class="nav-tabs" role="tablist" aria-label="Menu Tapak Lab">
+        <button type="button" class="tab-btn is-active" data-tab="track" aria-selected="true">Lacak Sepatu</button>
+        <button type="button" class="tab-btn" data-tab="order" aria-selected="false">Order Drop-Off</button>
+        <button type="button" class="tab-btn" data-tab="admin" aria-selected="false">Panel Workshop</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB 1: Lacak Sepatu (Default Landing — Input Nomor Nota / HP) -->
+  <main id="tab-track">
+    <section class="tracker-hero">
+      <div class="wrap hero-grid">
+        <div class="lookup-panel">
+          <span class="lookup-kicker">Cek Progres Sepatu Realtime · Tanpa Chat Admin</span>
+          <h1 class="lookup-title">Masukkan nomor nota atau nomor HP Anda.</h1>
+          <p class="lookup-lead">Pantau status sepatu secara bertahap dari <strong>Diterima &rarr; Diproses &rarr; Quality Check &rarr; Siap Ambil</strong> kapan saja dari HP.</p>
+
+          <form class="search-row" id="track-form">
+            <input type="text" id="track-input" class="search-input" placeholder="Ketik #TL-102 atau 0812..." value="#TL-102" aria-label="Nomor nota atau nomor HP">
+            <button type="submit" class="btn btn-cobalt">Cek Status</button>
+          </form>
+
+          <div class="sample-chips" id="sample-chips">
+            <span>Coba contoh nota:</span>
+          </div>
+        </div>
+
+        <div class="workshop-photo-card">
+          <img src="images/workshop-hero.webp" alt="Sepatu kulit putih dan suede bersih beserta sikat kayu di meja workshop Tapak Lab" width="960" height="540" decoding="async">
+          <div class="photo-tag">
+            <span><strong>Tapak Lab Workshop</strong> · Purwokerto</span>
+            <span class="mono">09.00 - 20.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticket-wrap">
+      <div class="wrap" id="ticket-result"></div>
+    </section>
+  </main>
+
+  <!-- TAB 2: Order / Drop-Off Baru -->
+  <section id="tab-order" class="wrap order-wrap" hidden>
+    <div class="order-grid">
+      <div class="panel-box">
+        <div>
+          <span class="lookup-kicker">Order Cuci Sepatu Baru</span>
+          <h2 style="margin:0.2rem 0 0;font-family:var(--font-display);font-size:1.55rem;">Pilih treatment lalu terbitkan nomor nota otomatis.</h2>
+        </div>
+
+        <div class="svc-grid" id="svc-grid"></div>
+
+        <div class="fields-2">
+          <div class="field">
+            <label for="o-shoe">Merek &amp; Tipe Sepatu</label>
+            <input type="text" id="o-shoe" placeholder="Contoh: Nike Dunk Low Panda">
+          </div>
+          <div class="field">
+            <label for="o-pickup">Metode Serah Terima</label>
+            <select id="o-pickup">
+              <option value="Drop-Off Workshop">Antar ke Workshop (Gratis)</option>
+              <option value="Pickup Kurir (+Rp 15.000)">Pickup Kurir Area Kota (+Rp 15.000)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="o-name">Nama Pemilik</label>
+            <input type="text" id="o-name" placeholder="Contoh: Raka Pratama">
+          </div>
+          <div class="field">
+            <label for="o-hp">Nomor HP / WhatsApp</label>
+            <input type="tel" id="o-hp" placeholder="0812xxxxxxxx">
+          </div>
+        </div>
+        <div class="err-msg" id="order-err" role="alert" hidden></div>
+      </div>
+
+      <aside class="summary-dark">
+        <strong style="font-family:var(--font-display);font-size:1.25rem;">Ringkasan Nota</strong>
+        <div id="order-summary"></div>
+        <button type="button" class="btn btn-cobalt" id="order-qris-btn" style="width:100%;">Bayar QRIS &amp; Terbitkan Nota Live</button>
+        <button type="button" class="btn btn-outline" id="order-wa-btn" style="width:100%;background:transparent;color:#F7F4EE;border-color:rgba(247,244,238,0.35);">Bayar Tunai di Workshop (WA)</button>
+        <p style="margin:0;font-size:0.76rem;color:#C4BEB4;">Opsi QRIS langsung membuat nomor nota baru pada tahap <strong>Diterima</strong> yang langsung muncul di halaman Lacak Sepatu &amp; Panel Workshop.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 3: Panel Workshop (4-Stage Board) -->
+  <section id="tab-admin" class="wrap board-wrap" hidden>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.35rem;">
+      <div>
+        <span class="lookup-kicker">Panel Workshop · Ubah Status Pengerjaan 1-Klik</span>
+        <h2 style="margin:0.2rem 0 0;font-family:var(--font-display);font-size:1.55rem;">Geser progres sepatu untuk update status di HP pelanggan.</h2>
+      </div>
+      <button type="button" class="btn btn-outline" id="export-shoe-csv">Export Rekap (.CSV)</button>
+    </div>
+    <div class="board-grid" id="workshop-board"></div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+      const WA_NUMBER = "6285135926283";
+      const STAGES = [
+        { idx: 0, name: "Diterima", desc: "Sepatu tercatat & cek kondisi awal di workshop." },
+        { idx: 1, name: "Diproses", desc: "Pencucian upper, midsole, insole & pengeringan." },
+        { idx: 2, name: "Quality Check", desc: "Cek kebersihan noda, parfum anti-bakteri & packing." },
+        { idx: 3, name: "Siap Ambil", desc: "Sepatu selesai, siap diambil atau diantar kurir." }
+      ];
+
+      const SERVICES = [
+        { id: "fast", name: "Fast Clean", eta: "1 hari", desc: "Midsole & upper luar, cocok sepatu harian.", price: 45000 },
+        { id: "deep", name: "Deep Clean Full", eta: "2-3 hari", desc: "Upper, midsole, outsole, insole & tali menyeluruh.", price: 65000 },
+        { id: "suede", name: "Suede & Leather Care", eta: "3 hari", desc: "Dry clean khusus bahan suede, nubuck, atau kulit.", price: 85000 },
+        { id: "unyellow", name: "Deep Clean + Unyellowing", eta: "3-4 hari", desc: "Angkat noda menguning pada midsole karet putih.", price: 115000 }
+      ];
+
+      let tickets = [
+        { code: "#TL-101", name: "Andi Saputra", hp: "081228101101", shoe: "Adidas Samba OG White", service: "Fast Clean", price: 45000, stage: 0, pay: "Lunas · QRIS", eta: "Besok 16:00 WIB", note: "Kondisi awal: noda tanah ringan di midsole kanan, aman tanpa sobek.", updated: "Hari ini 10:15" },
+        { code: "#TL-102", name: "Nadia Putri", hp: "081399202202", shoe: "New Balance 530 Suede", service: "Suede & Leather Care", price: 85000, stage: 1, pay: "Lunas · QRIS", eta: "Lusa 17:00 WIB", note: "Sedang tahap brushing lembut suede & pengeringan ruang suhu stabil.", updated: "Hari ini 11:40" },
+        { code: "#TL-103", name: "Bima Kusuma", hp: "085741003303", shoe: "Nike Air Force 1 Low", service: "Deep Clean + Unyellowing", price: 115000, stage: 2, pay: "Lunas · QRIS", eta: "Hari ini 18:00 WIB", note: "Midsole sudah cerah kembali, sedang cek ulang detail jahitan & tali.", updated: "Hari ini 13:10" },
+        { code: "#TL-104", name: "Sinta Rahma", hp: "081900404404", shoe: "Converse Chuck 70 Parchment", service: "Deep Clean Full", price: 65000, stage: 3, pay: "Lunas · QRIS", eta: "Sudah Selesai", note: "QC lulus 100%, sudah disemprot anti-bakteri & masuk dustbag siap ambil.", updated: "Hari ini 14:05" }
+      ];
+
+      let activeQuery = "#TL-102";
+      let pickedSvc = "deep";
+
+      function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+      const isHosted = window.location.protocol !== "file:" && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
+      if (isHosted) {
+        const backEl = document.getElementById("back-portfolio-link");
+        if (backEl) backEl.setAttribute("href", "/demo?kategori=live-tracking");
+      }
+
+      function findTicket(q) {
+        const clean = String(q || "").trim().toLowerCase().replace(/\s+/g, "");
+        if (!clean) return null;
+        return tickets.find(function (t) {
+          const codeNorm = t.code.toLowerCase();
+          const codePlain = codeNorm.replace("#", "");
+          const hpClean = t.hp.replace(/\D/g, "");
+          const qDigits = clean.replace(/\D/g, "");
+          return codeNorm === clean || codePlain === clean || (qDigits.length >= 6 && hpClean.indexOf(qDigits) !== -1);
+        }) || null;
+      }
+
+      function renderSampleChips() {
+        const el = document.getElementById("sample-chips");
+        el.innerHTML =
+          "<span>Coba contoh nota:</span>" +
+          tickets.slice(0, 5).map(function (t) {
+            const on = activeQuery.toUpperCase() === t.code.toUpperCase();
+            return '<button type="button" class="sample-chip' + (on ? " is-active" : "") + '" data-sample="' + esc(t.code) + '">' + esc(t.code) + " (" + esc(STAGES[t.stage].name) + ")</button>";
+          }).join("");
+        el.querySelectorAll("[data-sample]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeQuery = btn.getAttribute("data-sample");
+            document.getElementById("track-input").value = activeQuery;
+            renderSampleChips();
+            renderTicketResult();
+          });
+        });
+      }
+
+      function renderTicketResult() {
+        const box = document.getElementById("ticket-result");
+        const t = findTicket(activeQuery);
+        if (!t) {
+          box.innerHTML =
+            '<div class="claim-ticket" style="text-align:center;">' +
+            '  <strong style="font-family:var(--font-display);font-size:1.25rem;">Nota tidak ditemukan</strong>' +
+            '  <p style="margin:0;color:var(--muted);">Pastikan nomor nota (contoh: <span class="mono">#TL-102</span>) atau nomor HP benar, lalu coba lagi.</p>' +
+            "</div>";
+          return;
+        }
+        const stObj = STAGES[t.stage];
+        const stepperHtml = STAGES.map(function (s) {
+          const isDone = s.idx < t.stage;
+          const isCur = s.idx === t.stage;
+          const cls = isCur ? (t.stage === 3 ? " is-ready-current" : " is-current") : isDone ? " is-done" : "";
+          const badge = isDone ? "Selesai" : isCur ? "Tahap Ini" : "Berikutnya";
+          return (
+            '<div class="stage-node' + cls + '">' +
+            '  <div class="stage-head"><span>0' + (s.idx + 1) + "</span><span>" + badge + "</span></div>" +
+            "  <strong>" + esc(s.name) + "</strong>" +
+            "  <span>" + esc(s.desc) + "</span>" +
+            "</div>"
+          );
+        }).join("");
+
+        const waMsg =
+          "[DEMO TAPAK LAB · RootUp.dev]\n" +
+          "Halo Admin Tapak Lab, saya pemilik nota " + t.code + " (" + t.shoe + "). Saya ingin konfirmasi pengambilan / kirim kurir.";
+
+        box.innerHTML =
+          '<article class="claim-ticket">' +
+          '  <div class="ticket-top">' +
+          "    <div>" +
+          '      <span class="ticket-code">' + esc(t.code) + "</span>" +
+          '      <span class="ticket-shoe">' + esc(t.shoe) + " · " + esc(t.service) + "</span>" +
+          "    </div>" +
+          '    <span class="status-pill st-' + t.stage + '">' + esc(stObj.name) + "</span>" +
+          "  </div>" +
+          '  <div class="stepper" aria-label="Progres 4 tahap cuci sepatu">' + stepperHtml + "</div>" +
+          '  <div class="ticket-details">' +
+          '    <div class="td-cell"><span>Pemilik</span><strong>' + esc(t.name) + "</strong></div>" +
+          '    <div class="td-cell"><span>Estimasi Selesai</span><strong>' + esc(t.eta) + "</strong></div>" +
+          '    <div class="td-cell"><span>Pembayaran</span><strong>' + esc(t.pay) + " (" + rupiah(t.price) + ")</strong></div>" +
+          '    <div class="td-cell"><span>Update Terakhir</span><strong class="mono">' + esc(t.updated) + "</strong></div>" +
+          "  </div>" +
+          '  <div class="ticket-foot">' +
+          '    <div class="qc-note"><strong>Catatan Workshop / QC:</strong> ' + esc(t.note) + "</div>" +
+          '    <a class="btn ' + (t.stage === 3 ? "btn-cobalt" : "btn-outline") + '" href="https://wa.me/' + WA_NUMBER + "?text=" + encodeURIComponent(waMsg) + '" target="_blank" rel="noopener noreferrer">' +
+          (t.stage === 3 ? "Konfirmasi Ambil / Kurir via WA" : "Tanya Workshop via WA") +
+          "</a>" +
+          "  </div>" +
+          "</article>";
+      }
+
+      document.getElementById("track-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        activeQuery = document.getElementById("track-input").value.trim();
+        renderSampleChips();
+        renderTicketResult();
+      });
+
+      function renderServices() {
+        const el = document.getElementById("svc-grid");
+        el.innerHTML = SERVICES.map(function (s) {
+          return (
+            '<button type="button" class="svc-card' + (pickedSvc === s.id ? " is-picked" : "") + '" data-svc="' + s.id + '">' +
+            "  <strong>" + esc(s.name) + "</strong>" +
+            "  <span>" + esc(s.desc) + " (" + esc(s.eta) + ")</span>" +
+            '  <span class="mono">' + rupiah(s.price) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+        el.querySelectorAll("[data-svc]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            pickedSvc = btn.getAttribute("data-svc");
+            renderServices();
+            renderOrderSummary();
+          });
+        });
+      }
+
+      function renderOrderSummary() {
+        const s = SERVICES.find(function (x) { return x.id === pickedSvc; }) || SERVICES[0];
+        const pickup = document.getElementById("o-pickup").value;
+        const kurir = pickup.indexOf("15.000") !== -1 ? 15000 : 0;
+        const total = s.price + kurir;
+        document.getElementById("order-summary").innerHTML =
+          '<div class="sum-r"><span>Treatment</span><strong>' + esc(s.name) + "</strong></div>" +
+          '<div class="sum-r"><span>Serah Terima</span><span>' + esc(pickup) + "</span></div>" +
+          '<div class="sum-r sum-t"><span>Total</span><span class="mono">' + rupiah(total) + "</span></div>";
+      }
+      document.getElementById("o-pickup").addEventListener("change", renderOrderSummary);
+
+      function submitNewOrder(isQris) {
+        const shoe = document.getElementById("o-shoe").value.trim();
+        const name = document.getElementById("o-name").value.trim();
+        const hp = document.getElementById("o-hp").value.trim();
+        const err = document.getElementById("order-err");
+        if (!shoe || !name || hp.length < 8) {
+          err.textContent = "Mohon isi merek sepatu, nama pemilik, dan nomor HP aktif terlebih dahulu.";
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        const s = SERVICES.find(function (x) { return x.id === pickedSvc; }) || SERVICES[0];
+        const pickup = document.getElementById("o-pickup").value;
+        const total = s.price + (pickup.indexOf("15.000") !== -1 ? 15000 : 0);
+
+        if (!isQris) {
+          const msg =
+            "[DEMO TAPAK LAB · RootUp.dev]\n" +
+            "Halo Admin Tapak Lab, saya ingin cuci sepatu:\n" +
+            "- Nama: " + name + "\n" +
+            "- Sepatu: " + shoe + "\n" +
+            "- Treatment: " + s.name + "\n" +
+            "- Metode: " + pickup + "\n" +
+            "- Total: " + rupiah(total) + " (Tunai di Workshop)";
+          window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+          return;
+        }
+
+        const newCode = "#TL-" + (101 + tickets.length);
+        tickets.unshift({
+          code: newCode,
+          name: name,
+          hp: hp.replace(/\D/g, ""),
+          shoe: shoe,
+          service: s.name,
+          price: total,
+          stage: 0,
+          pay: "Lunas · QRIS",
+          eta: s.eta,
+          note: "Nota baru diterima via QRIS (" + pickup + "), menunggu antrean cuci.",
+          updated: "Baru saja"
+        });
+        activeQuery = newCode;
+        document.getElementById("track-input").value = newCode;
+        switchTab("track");
+      }
+
+      document.getElementById("order-qris-btn").addEventListener("click", function () { submitNewOrder(true); });
+      document.getElementById("order-wa-btn").addEventListener("click", function () { submitNewOrder(false); });
+
+      function renderWorkshopBoard() {
+        const board = document.getElementById("workshop-board");
+        board.innerHTML = STAGES.map(function (st) {
+          const list = tickets.filter(function (t) { return t.stage === st.idx; });
+          const nextSt = STAGES[st.idx + 1];
+          const cards = list.length
+            ? list.map(function (t) {
+                const waReady =
+                  "[DEMO TAPAK LAB · RootUp.dev]\nHalo Kak " + t.name + ", sepatu " + t.shoe + " (" + t.code + ") sudah melewati Quality Check dan SIAP DIAMBIL di Tapak Lab.";
+                return (
+                  '<article class="ws-card">' +
+                  '  <span class="mono" style="font-size:0.72rem;color:var(--cobalt);font-weight:700;">' + esc(t.code) + " · " + rupiah(t.price) + "</span>" +
+                  "  <strong>" + esc(t.shoe) + "</strong>" +
+                  '  <span style="color:var(--muted);">' + esc(t.name) + " · " + esc(t.service) + "</span>" +
+                  (nextSt
+                    ? '<button type="button" class="adv-btn" data-adv="' + esc(t.code) + '">Geser ke ' + esc(nextSt.name) + " &rarr;</button>"
+                    : '<a class="wa-ready-btn" href="https://wa.me/' + WA_NUMBER + "?text=" + encodeURIComponent(waReady) + '" target="_blank" rel="noopener noreferrer">Kirim WA Siap Ambil</a>') +
+                  "</article>"
+                );
+              }).join("")
+            : '<p style="margin:0;font-size:0.78rem;color:var(--muted);">Kosong.</p>';
+          return (
+            '<div class="board-col">' +
+            '  <div class="board-col-head"><span>' + esc(st.name) + '</span><span class="col-cnt">' + list.length + "</span></div>" +
+            cards +
+            "</div>"
+          );
+        }).join("");
+
+        board.querySelectorAll("[data-adv]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const code = btn.getAttribute("data-adv");
+            const item = tickets.find(function (x) { return x.code === code; });
+            if (item && item.stage < 3) {
+              item.stage += 1;
+              item.updated = "Baru diperbarui";
+              item.note = STAGES[item.stage].desc;
+              renderWorkshopBoard();
+              renderSampleChips();
+              renderTicketResult();
+            }
+          });
+        });
+      }
+
+      document.getElementById("export-shoe-csv").addEventListener("click", function () {
+        const rows = [["Nota", "Pemilik", "HP", "Sepatu", "Treatment", "Harga", "Tahap", "Pembayaran"]];
+        tickets.forEach(function (t) { rows.push([t.code, t.name, t.hp, t.shoe, t.service, t.price, STAGES[t.stage].name, t.pay]); });
+        const csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = "rekap-tapak-lab.csv";
+        a.click();
+      });
+
+      function switchTab(tab) {
+        ["track", "order", "admin"].forEach(function (k) {
+          document.getElementById("tab-" + k).hidden = k !== tab;
+        });
+        document.querySelectorAll("[data-tab]").forEach(function (b) {
+          const on = b.getAttribute("data-tab") === tab;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (tab === "track") { renderSampleChips(); renderTicketResult(); }
+        if (tab === "order") { renderServices(); renderOrderSummary(); }
+        if (tab === "admin") { renderWorkshopBoard(); }
+      }
+      document.querySelectorAll("[data-tab]").forEach(function (b) {
+        b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+      });
+
+      renderSampleChips();
+      renderTicketResult();
+      renderServices();
+      renderOrderSummary();
+    })();
+  </script>
+</body>
+</html>

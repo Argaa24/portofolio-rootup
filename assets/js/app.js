@@ -3166,6 +3166,7 @@
     "demos/loka-wedding": "/demo/loka-wedding/",
     "demos/karsa-goods": "/demo/nuvra-goods/",
     "demos/garasi-raka-tracking": "/demo/kora-fix/",
+    "demos/tapak-lab": "/demo/tapak-lab/",
     "demos/dapur-nusa-catering": "/demo/dapur-nusa/"
   };
 
