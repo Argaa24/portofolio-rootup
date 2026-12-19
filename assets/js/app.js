@@ -19,7 +19,7 @@
   let currentLang = getInitialLang();
   let currentFilter = null;
   let homeDemoCategory = null;
-  let activeHeroTab = "custom-system";
+  let activeHeroTab = "company-profile";
   let activeSolutionIdx = 0;
   let marqueePaused = prefersReducedMotion;
   let heroAutoTimer = null;
@@ -1219,8 +1219,39 @@
     }
 
     const heroDemoLink = document.getElementById("hero-open-demo");
-    if (heroDemoLink && activeScene && activeScene.liveUrl) {
-      heroDemoLink.setAttribute("href", mapCleanDemoHref(activeScene.liveUrl));
+    const cleanUrl = activeScene && activeScene.liveUrl ? mapCleanDemoHref(activeScene.liveUrl) : "";
+    if (heroDemoLink && cleanUrl) {
+      heroDemoLink.setAttribute("href", cleanUrl);
+    }
+
+    // Update Floating Live UI Card
+    if (activeScene) {
+      const cardUrlEl = document.getElementById("hero-card-url");
+      const cardImgEl = document.getElementById("hero-card-img");
+      const cardTitleEl = document.getElementById("hero-card-title");
+      const cardBadgeEl = document.getElementById("hero-card-badge");
+      const cardScreenLink = document.getElementById("hero-card-screen-link");
+      const cardCtaLink = document.getElementById("hero-card-cta");
+      const liveCard = document.getElementById("hero-live-card");
+
+      if (cardUrlEl) cardUrlEl.textContent = activeScene.displayUrl || "rootup.click";
+      if (cardTitleEl) cardTitleEl.textContent = activeScene.demoName || activeScene.label;
+      if (cardBadgeEl) cardBadgeEl.textContent = activeScene.badge || "";
+      if (cardScreenLink && cleanUrl) cardScreenLink.setAttribute("href", cleanUrl);
+      if (cardCtaLink && cleanUrl) cardCtaLink.setAttribute("href", cleanUrl);
+      if (cardImgEl && activeScene.poster) {
+        if (animateStage && liveCard && !prefersReducedMotion) {
+          liveCard.classList.add("is-swapping");
+          window.setTimeout(function () {
+            cardImgEl.src = activeScene.poster;
+            cardImgEl.alt = "Pratinjau demo " + (activeScene.demoName || activeScene.label);
+            liveCard.classList.remove("is-swapping");
+          }, 130);
+        } else {
+          cardImgEl.src = activeScene.poster;
+          cardImgEl.alt = "Pratinjau demo " + (activeScene.demoName || activeScene.label);
+        }
+      }
     }
 
     tabsEl.innerHTML = tabs
