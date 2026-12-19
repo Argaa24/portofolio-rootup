@@ -824,14 +824,14 @@ window.ROOTUP_DATA = {
       startPrice: { id: "Mulai Rp 1.850.000", en: "From IDR 1,850,000" },
       priceNote: { id: "sekali bayar", en: "one-time" },
       niches: {
-        id: ["Villa & Hotel", "Lapangan Padel", "Foto Studio", "Klinik & Salon"],
-        en: ["Villas & Hotels", "Padel Courts", "Photo Studios", "Clinics & Salons"]
+        id: ["Villa & Hotel", "Studio Pilates", "Foto Studio", "Klinik & Salon"],
+        en: ["Villas & Hotels", "Pilates Studios", "Photo Studios", "Clinics & Salons"]
       },
       previewImage: "assets/videos/poster-selaras-booking.webp?v=20261213z",
-      projectSlugs: ["selaras-booking", "korta-padel", "ruang-lensa"],
+      projectSlugs: ["selaras-booking", "kovara-pilates", "ruang-lensa"],
       customHint: {
-        id: "Ingin sistem booking khusus lapangan padel/futsal, klinik, salon, barbershop, atau penginapan? Slot jam, tarif, dan pembayaran kami atur sesuai aturan usaha Anda.",
-        en: "Want a tailored booking system for padel/futsal courts, clinics, salons, barbershops, or stays? We customize slots, pricing, and checkout rules."
+        id: "Ingin sistem booking khusus studio pilates/yoga, klinik, salon, barbershop, atau penginapan? Slot alat/jam, kuota paket, dan aturan reschedule kami atur sesuai operasional usaha Anda.",
+        en: "Want a tailored booking system for pilates/yoga studios, clinics, salons, barbershops, or stays? We customize slots, session packages, and cancellation rules."
       }
     },
     {
@@ -2727,78 +2727,76 @@ window.ROOTUP_DATA = {
       }
     },
     {
-      slug: "korta-padel",
+      slug: "kovara-pilates",
       featured: false,
       previewType: "custom-system",
-      name: "Korta Padel Club",
+      name: "Kovara Pilates Studio",
       category: "booking",
-      categoryLabel: { id: "Sistem Booking · Lapangan Padel", en: "Booking System · Padel Courts" },
+      categoryLabel: { id: "Sistem Booking · Studio Pilates", en: "Booking System · Pilates Studio" },
       filterKeys: ["booking"],
       status: "demo",
       year: "2026",
-      clientType: { id: "Lapangan Padel, Futsal, Badminton & Arena Olahraga", en: "Padel Courts, Futsal, Badminton & Sports Arenas" },
-      teamRole: { id: "Matriks Slot Jam Kosong, Pilih Court & Pelatih, serta Konfirmasi DP", en: "Live Court Schedule Matrix, Coach Picker & Deposit Checkout" },
-      techStack: ["Matriks Slot Anti-Bentrok", "Pilih Lapangan & Coach", "Konfirmasi DP QRIS / WA", "Panel Club"],
-      liveUrl: "demos/korta-padel/index.html",
+      clientType: { id: "Studio Pilates, Yoga, Barre & Wellness Class", en: "Pilates Studios, Yoga, Barre & Wellness Classes" },
+      teamRole: { id: "Booking Kelas 4 Langkah, Slot Alat Real-Time, Potong Paket 5x/10x & Dashboard Admin", en: "4-Step Class Booking, Real-Time Equipment Slots, 5x/10x Package Deduction & Studio Admin" },
+      techStack: ["Slot Alat Real-Time", "Potong Paket 5x / 10x", "E-Ticket + Aturan H-12", "Absensi & Catatan Cedera"],
+      liveUrl: "demos/kovara-pilates/index.html",
       metrics: {
         performance: 99,
         accessibility: 100,
         bestPractices: 100,
         seo: 100,
-        loadTime: "1.4s",
+        loadTime: "1.3s",
         cls: "0.00"
       },
-      poster: "assets/videos/poster-korta-padel.webp?v=20261217b",
+      poster: "assets/videos/poster-kovara-pilates.webp?v=20261219b",
       summary: {
-        id: "Contoh sistem booking lapangan padel dengan matriks slot jam kosong lintas 3 lapangan (anti-bentrok), pilihan pelatih/sparring, sewa raket & bola, konfirmasi DP 50% via QRIS/WA, dan Panel Club.",
-        en: "A padel court booking system demo featuring a live 3-court schedule matrix, optional coach/sparring selection, racket rentals, 50% QRIS/WhatsApp deposit checkout, and Club Operations Panel."
+        id: "Sistem booking studio pilates mobile-first untuk trafik IG: pilih Group Reformer/Semi-Private/Private, cek sisa alat real-time, bayar single visit (QRIS/Transfer) atau potong kuota paket 5x/10x, terbit e-ticket WA + aturan H-12 jam, dan Dashboard Admin.",
+        en: "A mobile-first pilates booking demo built for IG traffic: pick Group Reformer/Semi-Private/Private, check real-time equipment availability, pay single visit or deduct 5x/10x packages, get WhatsApp e-ticket with H-12h rules, and manage schedules/attendance/quotas in Admin."
       },
       contributionNote: {
-        id: "Status: Demo Interaktif. Ketuk 1-3 slot jam kosong di matriks lapangan, pilih pelatih (opsional), lalu uji konfirmasi DP 50% via QRIS (langsung mengunci slot dan masuk Panel Club) atau lewat WhatsApp.",
-        en: "Status: Live Demo. Tap 1-3 available time slots in the court matrix, pick an optional coach, and test 50% DP via QRIS (locks slots straight to Panel Club) or WhatsApp."
+        id: "Status: Demo Interaktif. Uji alur 4 langkah pelanggan (pilih kelas → cek sisa alat mingguan → isi catatan cedera, pilih QRIS/potong paket 5x/10x & centang aturan H-12 jam → E-Ticket & simulasi WA), lalu cek sinkronisasinya di Dashboard Admin.",
+        en: "Status: Live Demo. Test the 4-step member booking flow (class → live weekly equipment slots → injury notes, QRIS or 5x/10x package deduction & H-12h policy checkbox → E-Ticket & WA simulation), then verify live sync in Studio Admin."
       },
       caseStudy: {
         overview: {
-          id: "Korta Padel Club adalah contoh sistem booking langsung untuk arena olahraga (padel, futsal, mini soccer, badminton) agar pengelola bisa menerima booking tanpa potongan komisi agregator.",
-          en: "Korta Padel Club models direct court scheduling for padel, futsal, and sports venues without per-booking third-party aggregator commissions."
+          id: "Kovara Pilates Studio adalah rancangan sistem booking mobile-first untuk studio pilates, yoga, dan wellness berbasis alat terbatas (Reformer/Cadillac) agar calon peserta dari Instagram bisa langsung booking mandiri tanpa bolak-balik chat admin.",
+          en: "Kovara Pilates Studio models a mobile-first class booking system for equipment-limited reformer pilates and wellness studios receiving bookings directly from Instagram."
         },
         background: {
-          id: "Admin lapangan olahraga sering kewalahan menjawab pertanyaan 'jam 7 malam kosong nggak kak?' satu per satu di WhatsApp, sekaligus menghadapi pembatalan sepihak tanpa DP.",
-          en: "Sports venue admins lose hours answering repetitive availability chats on WhatsApp and dealing with unpaid no-shows."
+          id: "Studio pilates sering kewalahan memantau sisa alat Reformer per jam, mencatat sisa kuota paket member (5x/10x sesi) secara manual di spreadsheet, dan menghadapi pembatalan mendadak (no-show) tanpa persetujuan aturan reschedule yang tegas.",
+          en: "Pilates studios struggle tracking limited reformer equipment slots per hour, manually updating 5x/10x member session packs in spreadsheets, and handling last-minute no-shows."
         },
         challenges: {
           id: [
-            "Pemain tidak bisa langsung melihat jam kosong di tiap lapangan pada tanggal tertentu.",
-            "Tarif pagi, siang, dan jam ramai (prime time) sering salah hitung jika dicatat manual.",
-            "Booking tanpa DP membuat slot terbuang saat tim mendadak batal main."
+            "Calon peserta dari link bio Instagram butuh alur booking sangat cepat dan rapi di layar HP.",
+            "Sisa alat Reformer sering bentrok jika admin masih mengecek jadwal manual lewat chat WhatsApp.",
+            "Kuota paket 5x/10x member rawan salah hitung, dan instruktur perlu tahu catatan cedera peserta sebelum kelas dimulai."
           ],
           en: [
-            "Players cannot self-check open slots across courts on a given date.",
-            "Morning, midday, and prime-time rates are prone to manual calculation errors.",
-            "Unpaid reservations cause lost revenue when groups cancel last minute."
+            "Instagram visitors need a fast, thumb-friendly mobile booking flow.",
+            "Limited reformer machines get overbooked when slots are tracked manually via chat.",
+            "5x/10x member session credits are error-prone in manual logs, and instructors need injury notes ahead of class."
           ]
         },
         solutions: {
-          id: "Kami menyajikan matriks jadwal lapangan realtime (Court 01-03 × 07.00-21.00) dengan tarif otomatis, pilihan pelatih/sparring, serta konfirmasi DP 50% via QRIS yang langsung mengunci slot dan mencatat ke Panel Club.",
-          en: "We built a live court-by-hour schedule matrix with automatic time-tier rates, coach selection, and 50% QRIS or WhatsApp deposit confirmation synced to Panel Club."
+          id: "Kami merancang alur 4 langkah mobile-first dengan palet netral-hangat: Pilih Kelas (Group Reformer, Semi-Private, Private), Kalender Mingguan & Sisa Alat real-time, Checkout dengan catatan cedera + pilihan Single Visit/Potong Paket 5x/10x + checkbox wajib aturan H-12 jam, serta E-Ticket + simulasi notifikasi WA yang tersinkron langsung ke 3 tab Dashboard Admin.",
+          en: "We built a warm-neutral, mobile-first 4-step flow (Class → Weekly Live Equipment Slots → Checkout with injury notes, Single Visit or 5x/10x package deduction & mandatory H-12h cancellation checkbox → E-Ticket + WA simulation) synced live to a 3-tab Studio Admin Dashboard."
         },
         features: {
           id: [
-            "Matriks slot jam kosong lintas 3 lapangan dengan indikator Tersedia, Dipilih, dan Terisi",
-            "Pilihan pelatih / sparring partner serta sewa raket dan bola padel",
-            "Konfirmasi DP 50% via QRIS (otomatis mengunci slot & masuk Panel Club) atau via WhatsApp",
-            "Panel Club untuk memantau DP masuk, ubah status (DP Lunas / Sedang Main / Selesai), dan export CSV"
+            "Alur 4 langkah pelanggan: Pilih Kelas (Group Reformer, Semi-Private, Private), Kalender Mingguan & sisa slot alat real-time, Checkout (QRIS/Transfer atau potong kuota paket 5x/10x), dan E-Ticket + simulasi notifikasi WA",
+            "Checkbox wajib aturan pembatalan & reschedule maks. H-12 jam sebelum bayar untuk mencegah no-show",
+            "Dashboard Admin 3 fitur kunci: Jadwal & Kuota (atur jam, instruktur, batas maksimal alat), Absensi Harian (status bayar & sorotan catatan cedera), dan Sisa Paket Member yang otomatis berkurang saat member booking"
           ],
           en: [
-            "3-court live schedule matrix showing Open, Selected, and Booked slots",
-            "Optional coach/sparring selection plus racket and ball rental add-ons",
-            "50% deposit via QRIS (auto-locks slots & updates Panel Club) or WhatsApp handoff",
-            "Club Panel tracking deposits, live match status dropdowns, and CSV exports"
+            "4-step member booking: Class picker, live weekly equipment availability, checkout (QRIS/Transfer or auto-deduct 5x/10x package), and E-Ticket with WhatsApp notification preview",
+            "Mandatory H-12h cancellation & reschedule policy checkbox prior to checkout to reduce no-shows",
+            "3-tab Studio Admin: Schedule & Equipment Capacity editor, Daily Attendance with highlighted injury/physical notes, and automatic Member Session Package tracker"
           ]
         },
         result: {
-          id: "Memotong chat tanya jadwal kosong, mencegah batal sepihak berkat sistem DP, dan menjaga margin 100% di website milik club sendiri.",
-          en: "Eliminates manual schedule chats, prevents no-shows with deposits, and keeps 100% booking revenue in-house."
+          id: "Mempercepat konversi pengunjung dari Instagram ke booking terkonfirmasi, menghilangkan salah hitung kuota paket 5x/10x, serta membuat instruktur lebih siap menghadapi peserta dengan kondisi fisik khusus.",
+          en: "Speeds up Instagram-to-booking conversion, eliminates 5x/10x package quota errors, and prepares instructors with clear physical/injury alerts before every class."
         }
       }
     },
