@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kovara Pilates Studio | Demo Sistem Booking Kelas Pilates — RootUp.dev</title>
+  <meta name="description" content="Demo sistem booking studio pilates mobile-first buatan RootUp.dev: pilih kelas Reformer/Semi-Private/Private, cek slot alat real-time, bayar single visit atau potong kuota paket 5x/10x, e-ticket + notifikasi WA, serta Dashboard Admin.">
+  <meta name="theme-color" content="#2A1F24">
+  <link rel="canonical" href="https://www.rootup.click/demo/kovara-pilates/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kovara Pilates Studio · Demo RootUp.dev">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.rootup.click/demo/kovara-pilates/">
+  <meta property="og:title" content="Kovara Pilates Studio | Sistem Booking Kelas &amp; Kuota Paket">
+  <meta property="og:description" content="Booking kelas Group Reformer, Semi-Private &amp; Private dengan slot alat real-time, potong paket 5x/10x, e-ticket WA, dan Dashboard Admin Studio.">
+  <meta property="og:image" content="https://www.rootup.click/demo/kovara-pilates/og-banner.jpg?v=20261219b">
+  <meta property="og:image:secure_url" content="https://www.rootup.click/demo/kovara-pilates/og-banner.jpg?v=20261219b">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pratinjau Demo Sistem Booking Studio Pilates Kovara Pilates Studio oleh RootUp.dev">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kovara Pilates Studio | Sistem Booking Kelas &amp; Kuota Paket">
+  <meta name="twitter:description" content="Booking kelas Pilates mobile-first dengan slot alat real-time, potong kuota paket 5x/10x, aturan H-12 jam, dan Dashboard Admin buatan RootUp.dev.">
+  <meta name="twitter:image" content="https://www.rootup.click/demo/kovara-pilates/og-banner.jpg?v=20261219b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --canvas: #F8F4F2;
+      --paper: #FFFFFF;
+      --sand: #EFE8E5;
+      --sand-deep: #E2D7D3;
+      --espresso: #2A1F24;
+      --espresso-soft: #43323A;
+      --muted: #5F5056;
+      --clay: #864E5C;
+      --clay-hover: #6D3B48;
+      --clay-tint: #F5EAED;
+      --sage: #3B6155;
+      --sage-tint: #E8F1EE;
+      --amber: #8E5419;
+      --amber-tint: #FAF0E2;
+      --danger: #9B2C2C;
+      --danger-tint: #FBEAEA;
+      --line: rgba(42, 31, 36, 0.12);
+      --line-strong: rgba(42, 31, 36, 0.24);
+      --shadow-soft: 0 12px 32px rgba(42, 31, 36, 0.08);
+      --shadow-card: 0 2px 10px rgba(42, 31, 36, 0.045);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--espresso);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: clip;
+      padding-bottom: 84px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button:not(:disabled), a[href], select, label { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.48; }
+    :focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* RootUp Demo Top Ribbon */
+    .demo-ribbon {
+      background: var(--espresso);
+      color: #F4EFE8;
+      padding: 0.5rem 1rem;
+      font-size: 0.76rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .demo-ribbon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .demo-ribbon a {
+      color: #E7BFC9;
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+    .demo-ribbon a:hover { text-decoration: underline; }
+
+    /* Boutique App Masthead */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 244, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--espresso);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      min-width: 0;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 0.64rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.4rem 0.68rem;
+      min-height: 36px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .mode-btn.is-active {
+      background: var(--espresso);
+      color: #FCFBF8;
+    }
+
+    @media (max-width: 440px) {
+      .brand-sub { display: none; }
+      .mode-btn { padding: 0.38rem 0.6rem; font-size: 0.72rem; }
+    }
+
+    /* Main Container */
+    .app-shell {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 0.85rem 2rem;
+    }
+    .hero-card > *, .class-grid > *, .checkout-layout > *, .confirm-grid > *, .admin-kpis > * {
+      min-width: 0;
+    }
+
+    /* Warm Editorial Hero Banner (Compact Mobile-First) */
+    .hero-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .hero-media {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      overflow: hidden;
+      background: var(--sand);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-media-tag {
+      position: absolute;
+      left: 0.85rem;
+      bottom: 0.85rem;
+      background: rgba(42, 31, 36, 0.88);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .hero-copy {
+      padding: 1.1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      line-height: 1.08;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.75rem;
+      color: var(--espresso-soft);
+      font-weight: 600;
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--sand);
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    /* 4-Step Progress Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.45rem;
+    }
+    .step-pill {
+      border: 0;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.4rem;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      text-align: center;
+      color: var(--muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .step-pill-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--sand);
+      color: var(--muted);
+    }
+    .step-pill-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .step-pill.is-active {
+      background: var(--espresso);
+      color: #FCFBF8;
+    }
+    .step-pill.is-active .step-pill-num {
+      background: var(--clay);
+      color: #FCFBF8;
+    }
+    .step-pill.is-done {
+      background: var(--sage-tint);
+      color: var(--sage);
+    }
+    .step-pill.is-done .step-pill-num {
+      background: var(--sage);
+      color: #FCFBF8;
+    }
+
+    /* Section Heading */
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+    .stage-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clay);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .stage-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 4.2vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .stage-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Step 1: Class Cards (Arch-Top Photography Composition) */
+    .class-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .class-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-card);
+    }
+    .class-card:hover {
+      border-color: var(--clay);
+      box-shadow: var(--shadow-soft);
+    }
+    .class-card.is-selected {
+      border-color: var(--espresso);
+      box-shadow: 0 0 0 1px var(--espresso), var(--shadow-soft);
+    }
+    .class-arch-wrap {
+      position: relative;
+      border-radius: 110px 110px 14px 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--sand);
+    }
+    .class-arch-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .class-cap-badge {
+      position: absolute;
+      right: 0.7rem;
+      bottom: 0.7rem;
+      background: rgba(252, 251, 248, 0.94);
+      color: var(--espresso);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .class-top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .class-name {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .class-dur {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .class-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .class-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .soft-tag {
+      background: var(--sand);
+      color: var(--espresso-soft);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+    .class-pricing {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .price-main {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--espresso);
+      display: block;
+    }
+    .price-sub {
+      font-size: 0.74rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.7rem 1.25rem;
+      min-height: 44px;
+      border: 1.5px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--espresso);
+      color: #FCFBF8;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--espresso-soft); }
+    .btn-clay {
+      background: var(--clay);
+      color: #FCFBF8;
+    }
+    .btn-clay:hover:not(:disabled) { background: var(--clay-hover); }
+    .btn-outline {
+      background: var(--paper);
+      color: var(--espresso);
+      border-color: var(--line-strong);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--sand); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 0.5rem 0.85rem;
+      min-height: 40px;
+    }
+    .btn-ghost:hover { background: var(--sand); color: var(--espresso); }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.78rem;
+    }
+    .btn-block { width: 100%; }
+
+    /* Step 2: Weekly Strip & Timetable */
+    .context-chip-bar {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+    .context-chip-info {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .context-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .context-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: block;
+    }
+    .context-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .week-strip {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+      scrollbar-width: none;
+    }
+    .week-strip::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 72px;
+      min-height: 68px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      padding: 0.5rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1rem;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .day-pill-dow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .day-pill-date {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .day-pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .day-pill.is-active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FCFBF8;
+    }
+    .day-pill.is-active .day-pill-dow { color: #D7CBBF; }
+    .day-pill.is-active .day-pill-count { color: #D8E6DC; }
+
+    .schedule-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .toggle-all-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--espresso);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      min-height: 36px;
+    }
+    .toggle-all-btn.is-on {
+      background: var(--clay-tint);
+      border-color: var(--clay);
+      color: var(--clay-hover);
+    }
+
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .session-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .session-card:hover:not(.is-full) {
+      border-color: var(--clay);
+      box-shadow: var(--shadow-card);
+    }
+    .session-card.is-selected {
+      border-color: var(--espresso);
+      background: #FFFDF9;
+      box-shadow: 0 0 0 1px var(--espresso);
+    }
+    .session-card.is-full {
+      opacity: 0.62;
+      background: var(--sand);
+    }
+    .session-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .session-time-col {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .session-time {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+    .session-class-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--espresso-soft);
+    }
+    .session-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0.25rem 0 0.15rem;
+    }
+    .session-instructor {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .inst-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--clay-tint);
+      color: var(--clay-hover);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Visual Reformer Equipment Slot Meter */
+    .slot-meter-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--line);
+    }
+    .slot-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .slot-box {
+      width: 18px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1.5px solid var(--sage);
+      background: var(--sage-tint);
+    }
+    .slot-box.is-taken {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      opacity: 0.3;
+    }
+    .slot-box.is-low {
+      border-color: var(--amber);
+      background: var(--amber-tint);
+    }
+    .slot-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+    .slot-status.is-open { background: var(--sage-tint); color: var(--sage); }
+    .slot-status.is-low { background: var(--amber-tint); color: var(--amber); }
+    .slot-status.is-full { background: var(--sand-deep); color: var(--muted); }
+
+    /* Step 3: Checkout Layout */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .field {
+      margin-bottom: 0.9rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--espresso);
+    }
+    .field-opt {
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.85rem;
+      min-height: 44px;
+      color: var(--espresso);
+      transition: border-color 0.15s ease;
+    }
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--clay);
+    }
+    .injury-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .injury-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--canvas);
+      color: var(--espresso-soft);
+      border-radius: 999px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      min-height: 32px;
+    }
+    .injury-chip.is-picked {
+      background: var(--amber-tint);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Payment Method Switcher */
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .pay-tab {
+      border: 1.5px solid var(--line-strong);
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.8rem;
+      text-align: left;
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.15rem;
+    }
+    .pay-tab strong { font-size: 0.86rem; }
+    .pay-tab span { font-size: 0.74rem; color: var(--muted); }
+    .pay-tab.is-active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FCFBF8;
+    }
+    .pay-tab.is-active span { color: #D7CBBF; }
+
+    .pay-sub-box {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .sub-radio-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .sub-radio-btn {
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 44px;
+    }
+    .sub-radio-btn.is-active {
+      border-color: var(--clay);
+      background: var(--clay-tint);
+      color: var(--clay-hover);
+    }
+
+    .qris-box {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+    }
+    .qris-svg {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px;
+    }
+    .transfer-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .rek-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--canvas);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    /* Package Member Selector */
+    .member-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .member-opt {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      text-align: left;
+      min-height: 54px;
+    }
+    .member-opt.is-active {
+      border-color: var(--sage);
+      background: var(--sage-tint);
+    }
+    .member-opt:disabled {
+      opacity: 0.5;
+    }
+    .quota-preview {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      background: var(--sage-tint);
+      border: 1px solid rgba(63, 89, 71, 0.25);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--sage);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Anti No-Show Cancellation Policy Checkbox */
+    .policy-box {
+      background: var(--amber-tint);
+      border: 1.5px solid rgba(138, 83, 22, 0.35);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .policy-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--espresso);
+    }
+    .policy-check-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--espresso);
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .policy-list {
+      margin: 0.55rem 0 0 2rem;
+      padding: 0;
+      font-size: 0.78rem;
+      color: var(--espresso-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .form-error {
+      color: var(--danger);
+      background: var(--danger-tint);
+      border: 1px solid rgba(155, 44, 44, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Summary Card */
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+    .summary-row:last-child { border-bottom: 0; }
+    .summary-row span:first-child { color: var(--muted); }
+    .summary-row strong { text-align: right; }
+    .summary-total {
+      margin-top: 0.65rem;
+      padding-top: 0.7rem;
+      border-top: 1.5px solid var(--espresso);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+    }
+    .summary-total .mono { font-size: 1.15rem; }
+
+    /* Step 4: Perforated E-Ticket + WA Simulation */
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .eticket {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .eticket-head {
+      background: var(--espresso);
+      color: #FCFBF8;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .eticket-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #D8C4AE;
+      display: block;
+    }
+    .eticket-class {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0;
+      line-height: 1.1;
+    }
+    .eticket-code-badge {
+      background: rgba(252, 251, 248, 0.12);
+      border: 1px solid rgba(252, 251, 248, 0.25);
+      color: #FCFBF8;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .eticket-body {
+      padding: 1.15rem 1.25rem;
+    }
+    .eticket-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+    .eticket-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .eticket-cell strong {
+      font-size: 0.9rem;
+      display: block;
+      margin-top: 0.1rem;
+    }
+    .eticket-perf {
+      position: relative;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      padding: 0 1.25rem;
+    }
+    .eticket-perf::before, .eticket-perf::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--canvas);
+      border: 1px solid var(--line-strong);
+      top: 1px;
+    }
+    .eticket-perf::before { left: -12px; }
+    .eticket-perf::after { right: -12px; }
+    .eticket-perf-line {
+      width: 100%;
+      border-top: 1.5px dashed var(--line-strong);
+    }
+    .eticket-foot {
+      padding: 0.85rem 1.25rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .reschedule-alert {
+      background: var(--amber-tint);
+      border: 1px solid rgba(138, 83, 22, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--espresso);
+    }
+    .reschedule-alert strong { color: var(--amber); }
+
+    /* WhatsApp Notification Simulation Card */
+    .wa-sim-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .wa-sim-bar {
+      background: #2C4034;
+      color: #FCFBF8;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+    .wa-sim-canvas {
+      background: #EFEAE2;
+      padding: 1rem;
+      flex: 1;
+    }
+    .wa-bubble {
+      background: #FFFFFF;
+      border-radius: 4px 14px 14px 14px;
+      padding: 0.85rem 0.95rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #1F1D1B;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      white-space: pre-line;
+    }
+    .wa-bubble-meta {
+      margin-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--sage);
+      text-align: right;
+    }
+    .wa-sim-actions {
+      padding: 0.9rem 1rem;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* Sticky Bottom Mobile Action Bar */
+    .mobile-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(252, 251, 248, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line-strong);
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .mobile-dock-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .mobile-dock .btn {
+      flex-shrink: 0;
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+    }
+    .mobile-dock-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: block;
+    }
+    .mobile-dock-val {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    /* ================= ADMIN DASHBOARD ================= */
+    .admin-head-card {
+      background: var(--espresso);
+      color: #FCFBF8;
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .admin-head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .admin-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .admin-sub {
+      font-size: 0.82rem;
+      color: #D5C8BB;
+      margin: 0.2rem 0 0;
+    }
+    .admin-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .kpi-box {
+      background: rgba(252, 251, 248, 0.08);
+      border: 1px solid rgba(252, 251, 248, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+    }
+    .kpi-label {
+      font-size: 0.7rem;
+      color: #D5C8BB;
+      display: block;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.1rem;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .admin-tab {
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.5rem;
+      min-height: 48px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .admin-tab.is-active {
+      background: var(--clay);
+      border-color: var(--clay);
+      color: #FCFBF8;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .f-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--espresso-soft);
+      border-radius: 999px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      min-height: 36px;
+    }
+    .f-pill.is-active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FCFBF8;
+    }
+
+    /* Admin Cards & Rows */
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .admin-row-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      box-shadow: var(--shadow-card);
+    }
+    .admin-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-sage { background: var(--sage-tint); color: var(--sage); }
+    .badge-amber { background: var(--amber-tint); color: var(--amber); }
+    .badge-danger { background: var(--danger-tint); color: var(--danger); }
+    .badge-sand { background: var(--sand); color: var(--espresso-soft); }
+
+    .cap-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--canvas);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .cap-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--paper);
+      color: var(--espresso);
+      font-weight: 700;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+    }
+    .cap-btn:hover:not(:disabled) { background: var(--sand-deep); }
+
+    .injury-alert-strip {
+      background: var(--amber-tint);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--espresso);
+    }
+    .injury-alert-strip strong { color: var(--amber); }
+
+    .status-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .st-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--canvas);
+      color: var(--espresso-soft);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      min-height: 36px;
+    }
+    .st-chip.is-hadir { background: var(--sage); border-color: var(--sage); color: #FCFBF8; }
+    .st-chip.is-belum { background: var(--espresso); border-color: var(--espresso); color: #FCFBF8; }
+    .st-chip.is-noshow { background: var(--danger); border-color: var(--danger); color: #FCFBF8; }
+
+    /* Member Quota Progress */
+    .quota-bar-track {
+      height: 8px;
+      background: var(--sand);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .quota-bar-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .quota-bar-fill.is-low { background: var(--amber); }
+    .quota-bar-fill.is-empty { background: var(--danger); }
+
+    .inline-form-drawer {
+      background: var(--sand);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .inline-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      background: var(--espresso);
+      color: #FCFBF8;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      z-index: 60;
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+
+    /* Tablet & Desktop Reflow */
+    @media (min-width: 680px) {
+      .class-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .week-strip {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        overflow-x: visible;
+      }
+      .day-pill { min-width: 0; }
+      .admin-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .inline-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 920px) {
+      body { padding-bottom: 2.5rem; }
+      .mobile-dock { display: none; }
+      .toast { bottom: 28px; }
+      .hero-card {
+        grid-template-columns: 1.05fr 1fr;
+      }
+      .hero-media {
+        height: auto;
+        min-height: 255px;
+      }
+      .hero-copy {
+        padding: 1.65rem 1.85rem;
+      }
+      .class-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .checkout-layout {
+        grid-template-columns: 1.35fr 0.85fr;
+        align-items: start;
+      }
+      .sticky-desk {
+        position: sticky;
+        top: 84px;
+      }
+      .confirm-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+      .session-card {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+      .slot-meter-wrap {
+        border-top: 0;
+        padding-top: 0;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- RootUp Demo Ribbon -->
+  <div class="demo-ribbon">
+    <span>Live Demo · Sistem Booking Studio Pilates oleh <strong>RootUp.dev</strong></span>
+    <div class="demo-ribbon-links">
+      <a href="../../projects.html">&larr; Kembali ke Demo RootUp</a>
+      <a href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Sistem%20Booking%20Studio%20Pilates%20(Kovara%20Pilates)%20dan%20ingin%20tanya%20pembuatan%20untuk%20studio%20saya." target="_blank" rel="noopener noreferrer">Ingin Sistem Pilates Seperti Ini?</a>
+    </div>
+  </div>
+
+  <!-- Studio Masthead -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Kovara Pilates Studio">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M16 48V28C16 19.163 23.163 12 32 12C40.837 12 48 19.163 48 28V48" stroke="#E0CED3" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M24 46V31C24 26.582 27.582 23 32 23C36.418 23 40 26.582 40 31V46" stroke="#C58898" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="34" r="4" fill="#F8F4F2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Kovara Pilates</span>
+          <span class="brand-sub">Reformer Studio · Kemang</span>
+        </div>
+      </a>
+
+      <nav class="mode-switch" aria-label="Pilih mode tampilan">
+        <button type="button" class="mode-btn is-active" id="btn-mode-customer" aria-pressed="true">Booking Kelas</button>
+        <button type="button" class="mode-btn" id="btn-mode-admin" aria-pressed="false">Admin Studio</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-shell" id="top">
+
+    <!-- ================= CUSTOMER BOOKING FLOW ================= -->
+    <div id="view-customer">
+
+      <!-- Warm Editorial Intro (Hidden on Step 4 to keep E-Ticket focused) -->
+      <section class="hero-card" id="customer-hero" aria-label="Ringkasan Studio">
+        <div class="hero-media">
+          <img src="images/group-reformer.webp" alt="Ruang studio Reformer Pilates Kovara dengan enam alat reformer kayu oak dan cahaya alami" width="1200" height="675">
+          <span class="hero-media-tag">Buka 06.30 – 20.30 WIB · Live Slot Alat</span>
+        </div>
+        <div class="hero-copy">
+          <h1 class="hero-title">Gerak tenang, slot alat langsung terkunci.</h1>
+          <p class="hero-desc">Pilih kelas Reformer, cek sisa alat secara real-time, lalu bayar single visit atau potong kuota paket 5x/10x langsung dari HP tanpa antre chat admin.</p>
+          <div class="hero-meta-row">
+            <span class="hero-meta-item">Maks. 6 Reformer / sesi</span>
+            <span class="hero-meta-item">Paket 5x &amp; 10x otomatis terpotong</span>
+            <span class="hero-meta-item">Reschedule gratis maks. H-12 jam</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Step Progress Stepper -->
+      <div class="stepper" role="tablist" aria-label="Langkah booking kelas">
+        <button type="button" class="step-pill is-active" data-step-nav="1" id="stepper-1">
+          <span class="step-pill-num">1</span>
+          <span class="step-pill-label">Kelas</span>
+        </button>
+        <button type="button" class="step-pill" data-step-nav="2" id="stepper-2" disabled>
+          <span class="step-pill-num">2</span>
+          <span class="step-pill-label">Jadwal</span>
+        </button>
+        <button type="button" class="step-pill" data-step-nav="3" id="stepper-3" disabled>
+          <span class="step-pill-num">3</span>
+          <span class="step-pill-label">Checkout</span>
+        </button>
+        <button type="button" class="step-pill" data-step-nav="4" id="stepper-4" disabled>
+          <span class="step-pill-num">4</span>
+          <span class="step-pill-label">E-Ticket</span>
+        </button>
+      </div>
+
+      <!-- STEP 1: PILIH KELAS -->
+      <section id="step-1" aria-labelledby="step-1-heading">
+        <div class="stage-head">
+          <div>
+            <span class="stage-kicker">Langkah 01 / 04</span>
+            <h2 class="stage-title" id="step-1-heading">Pilih Tipe Kelas Pilates</h2>
+            <p class="stage-sub">Setiap kelas menggunakan alat kayu oak Balanced Body dengan batas kapasitas ketat agar koreksi postur tetap personal.</p>
+          </div>
+        </div>
+        <div class="class-grid" id="class-grid"></div>
+      </section>
+
+      <!-- STEP 2: PILIH JADWAL -->
+      <section id="step-2" hidden aria-labelledby="step-2-heading">
+        <div class="stage-head">
+          <div>
+            <span class="stage-kicker">Langkah 02 / 04</span>
+            <h2 class="stage-title" id="step-2-heading">Pilih Jadwal &amp; Cek Sisa Alat</h2>
+            <p class="stage-sub">Kalender mingguan terhubung langsung dengan Dashboard Admin. Sisa alat otomatis berubah begitu ada peserta booking.</p>
+          </div>
+        </div>
+
+        <div class="context-chip-bar" id="step2-context"></div>
+
+        <div class="week-strip" id="week-strip" role="tablist" aria-label="Pilih hari dalam seminggu"></div>
+
+        <div class="schedule-filter-row">
+          <span id="schedule-day-caption">Menampilkan jadwal tersedia</span>
+          <button type="button" class="toggle-all-btn" id="btn-toggle-all-classes">Tampilkan semua tipe kelas</button>
+        </div>
+
+        <div class="session-list" id="session-list"></div>
+
+        <div style="margin-top:1rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="btn-back-to-1">&larr; Ganti Kelas</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: CHECKOUT -->
+      <section id="step-3" hidden aria-labelledby="step-3-heading">
+        <div class="stage-head">
+          <div>
+            <span class="stage-kicker">Langkah 03 / 04</span>
+            <h2 class="stage-title" id="step-3-heading">Data Peserta, Catatan Fisik &amp; Pembayaran</h2>
+            <p class="stage-sub">Informasikan kondisi fisik/cedera agar instruktur bisa menyiapkan modifikasi gerakan sejak awal sesi.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-back-to-2">&larr; Ubah Jadwal</button>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="panel">
+            <h3 class="panel-title">1. Data Diri &amp; Kondisi Fisik</h3>
+
+            <div class="field">
+              <label for="inp-name">Nama Lengkap</label>
+              <input class="input" id="inp-name" type="text" placeholder="Contoh: Nadia Kusuma" autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="inp-wa">Nomor WhatsApp Aktif <span class="field-opt">(untuk kirim e-ticket &amp; pengingat H-12)</span></label>
+              <input class="input" id="inp-wa" type="tel" placeholder="0812-3456-7890" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="inp-injury">Catatan Kondisi Fisik / Cedera <span class="field-opt">(opsional, tampil di absensi instruktur)</span></label>
+              <textarea class="textarea" id="inp-injury" placeholder="Misal: Nyeri punggung bawah, pemulihan lutut kiri, prenatal trimester 2, atau pemula..."></textarea>
+              <div class="injury-chips" id="injury-chips">
+                <button type="button" class="injury-chip" data-injury="Nyeri punggung bawah (lower back)">Nyeri punggung bawah</button>
+                <button type="button" class="injury-chip" data-injury="Pemulihan cedera lutut">Pemulihan lutut</button>
+                <button type="button" class="injury-chip" data-injury="Bahu &amp; leher tegang">Bahu/leher tegang</button>
+                <button type="button" class="injury-chip" data-injury="Prenatal / Pasca melahirkan">Prenatal / Postnatal</button>
+                <button type="button" class="injury-chip" data-injury="Pemula pertama kali coba Reformer">Pemula Reformer</button>
+              </div>
+            </div>
+
+            <h3 class="panel-title" style="margin-top:1.35rem;">2. Metode Pembayaran</h3>
+
+            <div class="pay-tabs" role="tablist" aria-label="Pilih cara bayar">
+              <button type="button" class="pay-tab is-active" id="pay-tab-single" data-pay-mode="single">
+                <strong>Single Visit</strong>
+                <span>QRIS atau Transfer Bank</span>
+              </button>
+              <button type="button" class="pay-tab" id="pay-tab-package" data-pay-mode="package">
+                <strong>Potong Kuota Paket</strong>
+                <span>Paket 5x / 10x Sesi Member</span>
+              </button>
+            </div>
+
+            <!-- Single Visit Sub-panel -->
+            <div class="pay-sub-box" id="pay-panel-single">
+              <div class="sub-radio-row">
+                <button type="button" class="sub-radio-btn is-active" id="sub-qris" data-single-method="QRIS">QRIS Instan</button>
+                <button type="button" class="sub-radio-btn" id="sub-transfer" data-single-method="Transfer Bank">Transfer Bank</button>
+              </div>
+
+              <div id="box-qris" class="qris-box">
+                <svg class="qris-svg" viewBox="0 0 100 100" aria-label="Simulasi QRIS Kovara Pilates">
+                  <rect width="100" height="100" fill="#FFFFFF"/>
+                  <rect x="6" y="6" width="26" height="26" fill="none" stroke="#2A1F24" stroke-width="5"/>
+                  <rect x="13" y="13" width="12" height="12" fill="#2A1F24"/>
+                  <rect x="68" y="6" width="26" height="26" fill="none" stroke="#2A1F24" stroke-width="5"/>
+                  <rect x="75" y="13" width="12" height="12" fill="#2A1F24"/>
+                  <rect x="6" y="68" width="26" height="26" fill="none" stroke="#2A1F24" stroke-width="5"/>
+                  <rect x="13" y="75" width="12" height="12" fill="#2A1F24"/>
+                  <rect x="40" y="10" width="8" height="8" fill="#2A1F24"/>
+                  <rect x="52" y="18" width="8" height="14" fill="#2A1F24"/>
+                  <rect x="38" y="38" width="24" height="24" rx="4" fill="#864E5C"/>
+                  <rect x="45" y="45" width="10" height="10" fill="#FFFFFF"/>
+                  <rect x="12" y="44" width="16" height="8" fill="#2A1F24"/>
+                  <rect x="70" y="44" width="18" height="8" fill="#2A1F24"/>
+                  <rect x="42" y="70" width="10" height="22" fill="#2A1F24"/>
+                  <rect x="60" y="68" width="12" height="10" fill="#2A1F24"/>
+                  <rect x="76" y="72" width="16" height="18" fill="#2A1F24"/>
+                  <rect x="58" y="84" width="14" height="8" fill="#2A1F24"/>
+                </svg>
+                <div>
+                  <strong style="font-size:0.86rem;display:block;">QRIS · Kovara Pilates Studio</strong>
+                  <p style="margin:0.2rem 0 0;font-size:0.78rem;color:var(--muted);">Scan lewat BCA, Mandiri, GoPay, OVO, atau ShopeePay. Di mode demo ini, klik tombol konfirmasi di bawah untuk simulasi bayar lunas otomatis.</p>
+                </div>
+              </div>
+
+              <div id="box-transfer" class="transfer-box" hidden>
+                <strong style="font-size:0.84rem;">Transfer Bank BCA · a.n. PT Kovara Gerak Studio</strong>
+                <div class="rek-row">
+                  <span class="mono" style="font-weight:600;font-size:0.92rem;">541-0829-114</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-rek">Salin</button>
+                </div>
+                <span style="font-size:0.76rem;color:var(--muted);">Setelah klik konfirmasi, e-ticket &amp; rincian transfer otomatis masuk ke absensi harian admin untuk verifikasi cepat.</span>
+              </div>
+            </div>
+
+            <!-- Package Quota Sub-panel -->
+            <div class="pay-sub-box" id="pay-panel-package" hidden>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.65rem;">
+                <strong style="font-size:0.84rem;">Pilih Akun Member Paket Aktif</strong>
+                <span class="mono" style="font-size:0.72rem;color:var(--sage);">Otomatis -1 sesi</span>
+              </div>
+              <div class="member-option-list" id="checkout-member-list"></div>
+              <div class="quota-preview" id="checkout-quota-preview"></div>
+            </div>
+
+            <!-- Mandatory Anti-No-Show Cancellation Checkbox -->
+            <div class="policy-box">
+              <label class="policy-check-label" for="chk-policy">
+                <input type="checkbox" id="chk-policy">
+                <span><strong>Saya menyetujui aturan pembatalan &amp; reschedule Kovara Pilates</strong> sebelum menyelesaikan booking ini.</span>
+              </label>
+              <ul class="policy-list">
+                <li>Reschedule atau pembatalan gratis maksimal <strong>H-12 jam</strong> sebelum jadwal kelas dimulai.</li>
+                <li>Pembatalan kurang dari 12 jam atau tidak hadir (<em>no-show</em>) otomatis memotong <strong>1 kuota sesi</strong> / menghanguskan pembayaran single visit.</li>
+                <li>Harap datang 10 menit sebelum kelas dengan kaos kaki anti-slip (<em>grip socks</em>).</li>
+              </ul>
+            </div>
+
+            <div class="form-error" id="checkout-error" hidden></div>
+
+            <button type="button" class="btn btn-clay btn-block" id="btn-submit-booking" disabled>
+              Konfirmasi &amp; Terbitkan E-Ticket
+            </button>
+            <p id="policy-hint" style="margin:0.45rem 0 0;font-size:0.76rem;color:var(--muted);text-align:center;">
+              Centang persetujuan aturan pembatalan H-12 jam di atas untuk mengaktifkan tombol konfirmasi.
+            </p>
+          </div>
+
+          <!-- Sticky Booking Summary -->
+          <aside class="panel sticky-desk" id="checkout-summary" aria-label="Ringkasan Booking"></aside>
+        </div>
+      </section>
+
+      <!-- STEP 4: KONFIRMASI (E-TICKET + SIMULASI WA + H-12 REMINDER) -->
+      <section id="step-4" hidden aria-labelledby="step-4-heading">
+        <div class="stage-head">
+          <div>
+            <span class="stage-kicker">Langkah 04 / 04 · Terkonfirmasi</span>
+            <h2 class="stage-title" id="step-4-heading">E-Ticket &amp; Simulasi Notifikasi WhatsApp</h2>
+            <p class="stage-sub">Alat sudah terkunci di jadwal studio, absensi harian terisi, dan sisa kuota member (jika memakai paket) otomatis terpotong.</p>
+          </div>
+        </div>
+
+        <div class="confirm-grid">
+          <div class="eticket" id="eticket-card"></div>
+          <div class="wa-sim-card" id="wa-sim-card"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================= ADMIN STUDIO DASHBOARD ================= -->
+    <div id="view-admin" hidden>
+      <section class="admin-head-card" aria-label="Ringkasan Operasional Studio">
+        <div class="admin-head-top">
+          <div>
+            <h1 class="admin-title">Dashboard Admin Kovara Pilates</h1>
+            <p class="admin-sub">Semua perubahan jadwal, kapasitas alat, absensi, dan kuota paket langsung sinkron ke halaman booking pelanggan.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-admin-to-customer" style="background:rgba(252,251,248,0.12);color:#FCFBF8;border-color:rgba(252,251,248,0.28);">&larr; Uji Halaman Pelanggan</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-reset-demo" style="background:transparent;color:#E2C6AE;border-color:rgba(226,198,174,0.35);">Reset Data Demo</button>
+          </div>
+        </div>
+        <div class="admin-kpis" id="admin-kpis"></div>
+      </section>
+
+      <!-- 3 Key Admin Tabs -->
+      <div class="admin-tabs" role="tablist" aria-label="Fitur Dashboard Admin">
+        <button type="button" class="admin-tab is-active" data-admin-tab="schedule" id="atab-schedule">1. Jadwal &amp; Kuota</button>
+        <button type="button" class="admin-tab" data-admin-tab="attendance" id="atab-attendance">2. Absensi Harian</button>
+        <button type="button" class="admin-tab" data-admin-tab="members" id="atab-members">3. Sisa Paket Member</button>
+      </div>
+
+      <!-- ADMIN TAB 1: JADWAL & KUOTA -->
+      <section id="admin-panel-schedule">
+        <div class="admin-toolbar">
+          <div class="filter-pills" id="admin-day-filters"></div>
+          <button type="button" class="btn btn-clay btn-sm" id="btn-open-add-session">+ Tambah Sesi Kelas</button>
+        </div>
+
+        <div class="inline-form-drawer" id="drawer-add-session" hidden>
+          <strong style="display:block;margin-bottom:0.7rem;font-size:0.9rem;">Tambah Jadwal Kelas Baru</strong>
+          <div class="inline-form-grid">
+            <div class="field" style="margin:0;">
+              <label for="new-sess-class">Tipe Kelas</label>
+              <select class="select" id="new-sess-class">
+                <option value="group">Group Reformer</option>
+                <option value="semi">Semi-Private (Duo)</option>
+                <option value="private">Private 1-on-1</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-sess-day">Hari</label>
+              <select class="select" id="new-sess-day"></select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-sess-time">Jam Mulai (WIB)</label>
+              <input class="input" id="new-sess-time" type="time" value="18:30">
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-sess-inst">Nama Instruktur</label>
+              <input class="input" id="new-sess-inst" type="text" value="Coach Nadia R.">
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-sess-focus">Fokus Kelas</label>
+              <input class="input" id="new-sess-focus" type="text" value="Evening Flow &amp; Stretch">
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-sess-cap">Batas Maksimal Alat</label>
+              <input class="input" id="new-sess-cap" type="number" min="1" max="10" value="6">
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.8rem;justify-content:flex-end;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-add-session">Batal</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-add-session">Simpan Jadwal</button>
+          </div>
+        </div>
+
+        <div class="admin-list" id="admin-schedule-list"></div>
+      </section>
+
+      <!-- ADMIN TAB 2: ABSENSI HARIAN -->
+      <section id="admin-panel-attendance" hidden>
+        <div class="admin-toolbar">
+          <div class="filter-pills" id="admin-att-day-filters"></div>
+          <div class="filter-pills" id="admin-att-status-filters">
+            <button type="button" class="f-pill is-active" data-att-filter="all">Semua</button>
+            <button type="button" class="f-pill" data-att-filter="injury">Ada Catatan Cedera</button>
+            <button type="button" class="f-pill" data-att-filter="Hadir">Hadir</button>
+            <button type="button" class="f-pill" data-att-filter="Belum Hadir">Belum Hadir</button>
+          </div>
+        </div>
+        <div class="admin-list" id="admin-attendance-list"></div>
+      </section>
+
+      <!-- ADMIN TAB 3: SISA PAKET MEMBER -->
+      <section id="admin-panel-members" hidden>
+        <div class="admin-toolbar">
+          <div class="filter-pills" id="admin-member-filters">
+            <button type="button" class="f-pill is-active" data-mem-filter="all">Semua Member</button>
+            <button type="button" class="f-pill" data-mem-filter="10">Paket 10x</button>
+            <button type="button" class="f-pill" data-mem-filter="5">Paket 5x</button>
+            <button type="button" class="f-pill" data-mem-filter="low">Sisa &le; 2 Sesi</button>
+          </div>
+          <button type="button" class="btn btn-clay btn-sm" id="btn-open-add-member">+ Tambah Member Paket</button>
+        </div>
+
+        <div class="inline-form-drawer" id="drawer-add-member" hidden>
+          <strong style="display:block;margin-bottom:0.7rem;font-size:0.9rem;">Daftarkan Paket Member Baru</strong>
+          <div class="inline-form-grid">
+            <div class="field" style="margin:0;">
+              <label for="new-mem-name">Nama Member</label>
+              <input class="input" id="new-mem-name" type="text" placeholder="Contoh: Shinta Pramesti">
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-mem-wa">No. WhatsApp</label>
+              <input class="input" id="new-mem-wa" type="tel" placeholder="0813-xxxx-xxxx">
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-mem-pack">Pilihan Paket</label>
+              <select class="select" id="new-mem-pack">
+                <option value="5">Paket 5x Sesi (Berlaku 45 hari)</option>
+                <option value="10">Paket 10x Sesi (Berlaku 90 hari)</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="new-mem-note">Catatan Fisik Default (Opsional)</label>
+              <input class="input" id="new-mem-note" type="text" placeholder="Misal: Fokus kekuatan core">
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.8rem;justify-content:flex-end;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-add-member">Batal</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-add-member">Aktifkan Paket</button>
+          </div>
+        </div>
+
+        <div class="admin-list" id="admin-members-list"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="mobile-dock" id="mobile-dock" aria-label="Aksi cepat booking">
+    <div class="mobile-dock-info">
+      <span class="mobile-dock-label" id="dock-label">Langkah 1 dari 4</span>
+      <span class="mobile-dock-val" id="dock-val">Pilih tipe kelas</span>
+    </div>
+    <button type="button" class="btn btn-clay" id="dock-cta">Lanjut &rarr;</button>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      const WA_NUMBER = "6285135926283";
+      const STORAGE_KEY = "rootup_kovara_pilates_v1";
+
+      const CLASS_TYPES = [
+        {
+          id: "group",
+          name: "Group Reformer",
+          subtitle: "Maks. 6 Alat Reformer",
+          duration: "50 menit",
+          defaultCap: 6,
+          price: 265000,
+          packNote: "Atau potong 1 kuota paket 5x / 10x",
+          image: "images/group-reformer.webp",
+          alt: "Enam mesin Reformer Pilates kayu oak di ruang utama Kovara Pilates Studio",
+          desc: "Latihan full-body terarah dalam kelompok kecil untuk kekuatan core, postur tegak, dan fleksibilitas sendi.",
+          tags: ["All Levels", "6 Reformer Oak", "Core & Posture"]
+        },
+        {
+          id: "semi",
+          name: "Semi-Private (Duo)",
+          subtitle: "Maks. 2 Alat Reformer",
+          duration: "55 menit",
+          defaultCap: 2,
+          price: 420000,
+          packNote: "Atau potong 1 kuota paket 5x / 10x",
+          image: "images/semi-private.webp",
+          alt: "Dua alat Reformer Pilates kayu oak berdampingan di sudut studio semi-private",
+          desc: "Sesi intim maksimal dua peserta dengan penyesuaian beban pegas dan koreksi alignment lebih detail.",
+          tags: ["Duo / 2 Orang", "Koreksi Mendalam", "Reformer + Ring"]
+        },
+        {
+          id: "private",
+          name: "Private 1-on-1",
+          subtitle: "1 Suite Cadillac & Reformer",
+          duration: "60 menit",
+          defaultCap: 1,
+          price: 680000,
+          packNote: "Atau potong 1 kuota paket 5x / 10x",
+          image: "images/private-suite.webp",
+          alt: "Ruang privat Pilates dengan alat Cadillac Trapeze dan jendela tinggi",
+          desc: "Program khusus 1 instruktur untuk 1 peserta. Ideal untuk pemulihan cedera, skoliosis, atau prenatal/postnatal.",
+          tags: ["1-on-1 Eksklusif", "Cadillac + Tower", "Rehab & Prenatal"]
+        }
+      ];
+
+      const WEEK_DAYS = [
+        { id: "2026-12-19", dow: "Sab", dateNum: "19", label: "Sabtu, 19 Des 2026" },
+        { id: "2026-12-20", dow: "Min", dateNum: "20", label: "Minggu, 20 Des 2026" },
+        { id: "2026-12-21", dow: "Sen", dateNum: "21", label: "Senin, 21 Des 2026" },
+        { id: "2026-12-22", dow: "Sel", dateNum: "22", label: "Selasa, 22 Des 2026" },
+        { id: "2026-12-23", dow: "Rab", dateNum: "23", label: "Rabu, 23 Des 2026" },
+        { id: "2026-12-24", dow: "Kam", dateNum: "24", label: "Kamis, 24 Des 2026" },
+        { id: "2026-12-25", dow: "Jum", dateNum: "25", label: "Jumat, 25 Des 2026" }
+      ];
+
+      function buildInitialState() {
+        return {
+          sessions: [
+            // Sabtu 19 Des
+            { id: "S01", dayId: "2026-12-19", classId: "group", time: "07:30", focus: "Morning Core & Alignment", instructor: "Coach Nadia R.", cert: "STOTT Certified", maxCap: 6, booked: 4, active: true },
+            { id: "S02", dayId: "2026-12-19", classId: "group", time: "09:00", focus: "Glutes & Lengthen Flow", instructor: "Coach Clara W.", cert: "Pre/Postnatal", maxCap: 6, booked: 5, active: true },
+            { id: "S03", dayId: "2026-12-19", classId: "semi", time: "10:30", focus: "Duo Posture Precision", instructor: "Coach Tara M.", cert: "Spine Rehab", maxCap: 2, booked: 1, active: true },
+            { id: "S04", dayId: "2026-12-19", classId: "private", time: "13:00", focus: "Cadillac Mobility & Spine", instructor: "Coach Tara M.", cert: "Spine Rehab", maxCap: 1, booked: 0, active: true },
+            { id: "S05", dayId: "2026-12-19", classId: "group", time: "16:30", focus: "Sunset Reformer Sculpt", instructor: "Coach Bima A.", cert: "Athletic Reformer", maxCap: 6, booked: 6, active: true },
+            { id: "S06", dayId: "2026-12-19", classId: "semi", time: "18:00", focus: "Evening Duo Decompress", instructor: "Coach Nadia R.", cert: "STOTT Certified", maxCap: 2, booked: 0, active: true },
+            // Minggu 20 Des
+            { id: "S07", dayId: "2026-12-20", classId: "group", time: "08:00", focus: "Sunday Slow Burn Reformer", instructor: "Coach Clara W.", cert: "Pre/Postnatal", maxCap: 6, booked: 3, active: true },
+            { id: "S08", dayId: "2026-12-20", classId: "semi", time: "10:00", focus: "Duo Balance & Breath", instructor: "Coach Nadia R.", cert: "STOTT Certified", maxCap: 2, booked: 1, active: true },
+            { id: "S09", dayId: "2026-12-20", classId: "private", time: "14:00", focus: "1-on-1 Rehab & Alignment", instructor: "Coach Tara M.", cert: "Spine Rehab", maxCap: 1, booked: 0, active: true },
+            // Senin 21 Des
+            { id: "S10", dayId: "2026-12-21", classId: "group", time: "07:00", focus: "Early Bird Core Wakeup", instructor: "Coach Bima A.", cert: "Athletic Reformer", maxCap: 6, booked: 2, active: true },
+            { id: "S11", dayId: "2026-12-21", classId: "group", time: "18:30", focus: "After-Work Spine Release", instructor: "Coach Nadia R.", cert: "STOTT Certified", maxCap: 6, booked: 4, active: true },
+            { id: "S12", dayId: "2026-12-21", classId: "private", time: "11:00", focus: "Prenatal Gentle Suite", instructor: "Coach Clara W.", cert: "Pre/Postnatal", maxCap: 1, booked: 0, active: true },
+            // Selasa 22 Des
+            { id: "S13", dayId: "2026-12-22", classId: "group", time: "08:30", focus: "Foundation Reformer", instructor: "Coach Nadia R.", cert: "STOTT Certified", maxCap: 6, booked: 3, active: true },
+            { id: "S14", dayId: "2026-12-22", classId: "semi", time: "17:00", focus: "Duo Strength & Control", instructor: "Coach Bima A.", cert: "Athletic Reformer", maxCap: 2, booked: 0, active: true },
+            // Rabu 23 Des
+            { id: "S15", dayId: "2026-12-23", classId: "group", time: "09:00", focus: "Midweek Reformer Tone", instructor: "Coach Clara W.", cert: "Pre/Postnatal", maxCap: 6, booked: 4, active: true },
+            { id: "S16", dayId: "2026-12-23", classId: "private", time: "15:00", focus: "Scoliosis & Posture 1-on-1", instructor: "Coach Tara M.", cert: "Spine Rehab", maxCap: 1, booked: 0, active: true },
+            // Kamis 24 Des
+            { id: "S17", dayId: "2026-12-24", classId: "group", time: "08:00", focus: "Full Body Reformer Flow", instructor: "Coach Nadia R.", cert: "STOTT Certified", maxCap: 6, booked: 2, active: true },
+            { id: "S18", dayId: "2026-12-24", classId: "semi", time: "11:00", focus: "Duo Mobility & Core", instructor: "Coach Tara M.", cert: "Spine Rehab", maxCap: 2, booked: 1, active: true },
+            // Jumat 25 Des
+            { id: "S19", dayId: "2026-12-25", classId: "group", time: "09:00", focus: "Holiday Gentle Reformer", instructor: "Coach Clara W.", cert: "Pre/Postnatal", maxCap: 6, booked: 3, active: true },
+            { id: "S20", dayId: "2026-12-25", classId: "private", time: "11:00", focus: "Private Stretch & Reset", instructor: "Coach Nadia R.", cert: "STOTT Certified", maxCap: 1, booked: 0, active: true }
+          ],
+          members: [
+            { id: "M01", name: "Alya Prameswari", wa: "0812-8841-2201", packSize: 10, remaining: 6, validUntil: "18 Mar 2027", defaultInjury: "Nyeri punggung bawah (lower back)", lastActivity: "Group Reformer · 17 Des (-1 sesi)" },
+            { id: "M02", name: "Rania Kusuma", wa: "0813-2290-5418", packSize: 5, remaining: 2, validUntil: "28 Jan 2027", defaultInjury: "Pemulihan cedera lutut kanan", lastActivity: "Semi-Private · 16 Des (-1 sesi)" },
+            { id: "M03", name: "Dinda Larasati", wa: "0811-9402-7731", packSize: 10, remaining: 9, validUntil: "25 Mar 2027", defaultInjury: "", lastActivity: "Aktivasi Paket 10x · 14 Des" },
+            { id: "M04", name: "Karina Wijaya", wa: "0857-4410-8932", packSize: 5, remaining: 1, validUntil: "12 Jan 2027", defaultInjury: "Bahu kanan sering tegang (kerja laptop)", lastActivity: "Group Reformer · 15 Des (-1 sesi)" }
+          ],
+          bookings: [
+            {
+              code: "KV-1912-104",
+              dayId: "2026-12-19",
+              sessionId: "S01",
+              classId: "group",
+              className: "Group Reformer",
+              time: "07:30",
+              instructor: "Coach Nadia R.",
+              slotNo: "Reformer #4",
+              customerName: "Alya Prameswari",
+              wa: "0812-8841-2201",
+              injury: "Nyeri punggung bawah (lower back) — hindari fleksi berlebihan",
+              payLabel: "Potong Paket 10x",
+              payType: "package",
+              memberId: "M01",
+              amount: 0,
+              remainingAfter: 6,
+              attendance: "Hadir",
+              createdAt: "07:18 WIB"
+            },
+            {
+              code: "KV-1912-108",
+              dayId: "2026-12-19",
+              sessionId: "S02",
+              classId: "group",
+              className: "Group Reformer",
+              time: "09:00",
+              instructor: "Coach Clara W.",
+              slotNo: "Reformer #5",
+              customerName: "Clarissa Tan",
+              wa: "0818-7731-9045",
+              injury: "Prenatal trimester 2 (20 minggu)",
+              payLabel: "Lunas · QRIS",
+              payType: "single",
+              memberId: null,
+              amount: 265000,
+              remainingAfter: null,
+              attendance: "Belum Hadir",
+              createdAt: "Kemarin 19:40"
+            },
+            {
+              code: "KV-1912-112",
+              dayId: "2026-12-19",
+              sessionId: "S03",
+              classId: "semi",
+              className: "Semi-Private (Duo)",
+              time: "10:30",
+              instructor: "Coach Tara M.",
+              slotNo: "Reformer Duo #1",
+              customerName: "Rania Kusuma",
+              wa: "0813-2290-5418",
+              injury: "Pemulihan cedera lutut kanan",
+              payLabel: "Potong Paket 5x",
+              payType: "package",
+              memberId: "M02",
+              amount: 0,
+              remainingAfter: 2,
+              attendance: "Belum Hadir",
+              createdAt: "Kemarin 21:05"
+            },
+            {
+              code: "KV-1912-115",
+              dayId: "2026-12-19",
+              sessionId: "S05",
+              classId: "group",
+              className: "Group Reformer",
+              time: "16:30",
+              instructor: "Coach Bima A.",
+              slotNo: "Reformer #6",
+              customerName: "Nabila Hapsari",
+              wa: "0821-6509-3310",
+              injury: "",
+              payLabel: "Transfer Bank · Lunas",
+              payType: "single",
+              memberId: null,
+              amount: 265000,
+              remainingAfter: null,
+              attendance: "Belum Hadir",
+              createdAt: "Hari ini 08:12"
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return buildInitialState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.sessions) || !Array.isArray(parsed.members)) {
+            return buildInitialState();
+          }
+          return parsed;
+        } catch (e) {
+          return buildInitialState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+
+      // UI State
+      const ui = {
+        mode: "customer", // customer | admin
+        step: 1,
+        selectedClassId: "group",
+        selectedDayId: WEEK_DAYS[0].id,
+        showAllClassesInStep2: false,
+        selectedSessionId: null,
+        payMode: "single", // single | package
+        singleMethod: "QRIS", // QRIS | Transfer Bank
+        selectedMemberId: state.members[0] ? state.members[0].id : null,
+        latestBooking: null,
+        adminTab: "schedule", // schedule | attendance | members
+        adminDayId: WEEK_DAYS[0].id,
+        attDayId: WEEK_DAYS[0].id,
+        attFilter: "all",
+        memFilter: "all",
+        editingSessionId: null
+      };
+
+      // Helpers
+      function fmtRp(num) {
+        return "Rp " + Number(num || 0).toLocaleString("id-ID");
+      }
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      function getClassById(id) {
+        return CLASS_TYPES.find((c) => c.id === id) || CLASS_TYPES[0];
+      }
+      function getDayById(id) {
+        return WEEK_DAYS.find((d) => d.id === id) || WEEK_DAYS[0];
+      }
+      function getSessionById(id) {
+        return state.sessions.find((s) => s.id === id) || null;
+      }
+      function getMemberById(id) {
+        return state.members.find((m) => m.id === id) || null;
+      }
+      function getInitials(name) {
+        const clean = String(name || "").replace(/^Coach\s+/i, "").trim();
+        return clean.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase() || "SP";
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+      }
+
+      // Compute H-12 deadline text
+      function computeRescheduleDeadline(dayId, timeStr) {
+        const idx = WEEK_DAYS.findIndex((d) => d.id === dayId);
+        const parts = String(timeStr || "09:00").split(":");
+        const hr = parseInt(parts[0], 10) || 9;
+        const mn = parts[1] || "00";
+        if (hr >= 12) {
+          const deadHr = String(hr - 12).padStart(2, "0");
+          const d = getDayById(dayId);
+          return d.dow + ", " + d.dateNum + " Des · " + deadHr + ":" + mn + " WIB";
+        } else {
+          const deadHr = String(hr + 12).padStart(2, "0");
+          const prevLabel = idx > 0 ? (WEEK_DAYS[idx - 1].dow + ", " + WEEK_DAYS[idx - 1].dateNum + " Des") : "Jum, 18 Des";
+          return prevLabel + " · " + deadHr + ":" + mn + " WIB";
+        }
+      }
+
+      // ================= MODE & STEP NAVIGATION =================
+      function setMode(mode) {
+        ui.mode = mode;
+        const isCust = mode === "customer";
+        document.getElementById("view-customer").hidden = !isCust;
+        document.getElementById("view-admin").hidden = isCust;
+        document.getElementById("btn-mode-customer").classList.toggle("is-active", isCust);
+        document.getElementById("btn-mode-customer").setAttribute("aria-pressed", String(isCust));
+        document.getElementById("btn-mode-admin").classList.toggle("is-active", !isCust);
+        document.getElementById("btn-mode-admin").setAttribute("aria-pressed", String(!isCust));
+        if (isCust) {
+          renderCustomer();
+        } else {
+          renderAdmin();
+        }
+        updateMobileDock();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function goToStep(stepNum) {
+        ui.step = stepNum;
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById("step-" + i).hidden = i !== stepNum;
+          const pill = document.getElementById("stepper-" + i);
+          pill.classList.toggle("is-active", i === stepNum);
+          pill.classList.toggle("is-done", i < stepNum);
+          if (i === 1) pill.disabled = false;
+          if (i === 2) pill.disabled = !ui.selectedClassId;
+          if (i === 3) pill.disabled = !ui.selectedSessionId;
+          if (i === 4) pill.disabled = !ui.latestBooking;
+        }
+        document.getElementById("customer-hero").hidden = stepNum === 4;
+        renderCustomer();
+        updateMobileDock();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ================= RENDER CUSTOMER STEPS =================
+      function renderCustomer() {
+        renderStep1();
+        if (ui.step === 2) renderStep2();
+        if (ui.step === 3) renderStep3();
+        if (ui.step === 4) renderStep4();
+      }
+
+      function renderStep1() {
+        const grid = document.getElementById("class-grid");
+        grid.innerHTML = CLASS_TYPES.map((cls) => {
+          const isSel = ui.selectedClassId === cls.id;
+          const openCount = state.sessions.filter((s) => s.classId === cls.id && s.active && s.booked < s.maxCap).length;
+          return (
+            '<article class="class-card' + (isSel ? " is-selected" : "") + '" data-pick-class="' + cls.id + '">' +
+            '  <div class="class-arch-wrap">' +
+            '    <img src="' + cls.image + '" alt="' + esc(cls.alt) + '" width="800" height="600" loading="lazy">' +
+            '    <span class="class-cap-badge">' + esc(cls.subtitle) + '</span>' +
+            '  </div>' +
+            '  <div class="class-top-row">' +
+            '    <h3 class="class-name">' + esc(cls.name) + '</h3>' +
+            '    <span class="class-dur">' + esc(cls.duration) + '</span>' +
+            '  </div>' +
+            '  <p class="class-desc">' + esc(cls.desc) + '</p>' +
+            '  <div class="class-tags">' +
+            cls.tags.map((t) => '<span class="soft-tag">' + esc(t) + '</span>').join("") +
+            '    <span class="soft-tag" style="background:var(--sage-tint);color:var(--sage);">' + openCount + ' jadwal buka minggu ini</span>' +
+            '  </div>' +
+            '  <div class="class-pricing">' +
+            '    <div>' +
+            '      <span class="price-main">' + fmtRp(cls.price) + '</span>' +
+            '      <span class="price-sub">' + esc(cls.packNote) + '</span>' +
+            '    </div>' +
+            '    <button type="button" class="btn ' + (isSel ? "btn-clay" : "btn-primary") + ' btn-sm" data-choose-class="' + cls.id + '">Pilih Kelas &rarr;</button>' +
+            '  </div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function renderStep2() {
+        const cls = getClassById(ui.selectedClassId);
+        document.getElementById("step2-context").innerHTML =
+          '<div class="context-chip-info">' +
+          '  <img class="context-thumb" src="' + cls.image + '" alt="' + esc(cls.name) + '">' +
+          '  <div>' +
+          '    <span class="context-name">' + esc(cls.name) + ' · ' + esc(cls.duration) + '</span>' +
+          '    <span class="context-meta">' + esc(cls.subtitle) + ' · Single visit ' + fmtRp(cls.price) + ' atau 1 sesi paket</span>' +
+          '  </div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="btn-inline-change-class">Ganti Kelas</button>';
+
+        document.getElementById("btn-inline-change-class").addEventListener("click", () => goToStep(1));
+
+        // Render 7-day strip
+        const strip = document.getElementById("week-strip");
+        strip.innerHTML = WEEK_DAYS.map((d) => {
+          const daySessions = state.sessions.filter((s) =>
+            s.dayId === d.id && s.active && (ui.showAllClassesInStep2 || s.classId === ui.selectedClassId)
+          );
+          const avail = daySessions.filter((s) => s.booked < s.maxCap).length;
+          const isAct = ui.selectedDayId === d.id;
+          return (
+            '<button type="button" class="day-pill' + (isAct ? " is-active" : "") + '" data-pick-day="' + d.id + '" role="tab" aria-selected="' + isAct + '">' +
+            '  <span class="day-pill-dow">' + d.dow + '</span>' +
+            '  <span class="day-pill-date">' + d.dateNum + '</span>' +
+            '  <span class="day-pill-count">' + (avail > 0 ? avail + ' sesi' : 'Penuh') + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        const toggleBtn = document.getElementById("btn-toggle-all-classes");
+        toggleBtn.classList.toggle("is-on", ui.showAllClassesInStep2);
+        toggleBtn.textContent = ui.showAllClassesInStep2 ? "Filter hanya " + cls.name : "Tampilkan semua tipe kelas";
+
+        const activeDay = getDayById(ui.selectedDayId);
+        const list = state.sessions
+          .filter((s) => s.dayId === ui.selectedDayId && s.active && (ui.showAllClassesInStep2 || s.classId === ui.selectedClassId))
+          .sort((a, b) => a.time.localeCompare(b.time));
+
+        document.getElementById("schedule-day-caption").textContent =
+          activeDay.label + " · " + list.length + " sesi terdaftar";
+
+        const listEl = document.getElementById("session-list");
+        if (!list.length) {
+          listEl.innerHTML =
+            '<div class="panel" style="text-align:center;padding:1.8rem 1rem;">' +
+            '  <strong style="display:block;margin-bottom:0.35rem;">Belum ada sesi ' + esc(cls.name) + ' di hari ' + esc(activeDay.dow) + '.</strong>' +
+            '  <p style="margin:0 0 0.85rem;font-size:0.84rem;color:var(--muted);">Pilih hari lain di kalender mingguan atau tampilkan semua tipe kelas hari ini.</p>' +
+            '  <button type="button" class="btn btn-outline btn-sm" id="btn-show-all-empty">Tampilkan Semua Kelas Hari Ini</button>' +
+            '</div>';
+          document.getElementById("btn-show-all-empty").addEventListener("click", () => {
+            ui.showAllClassesInStep2 = true;
+            renderStep2();
+          });
+          return;
+        }
+
+        listEl.innerHTML = list.map((s) => {
+          const sCls = getClassById(s.classId);
+          const left = Math.max(0, s.maxCap - s.booked);
+          const isFull = left === 0;
+          const isLow = left > 0 && left <= 2;
+          const isSel = ui.selectedSessionId === s.id;
+
+          let dotsHtml = "";
+          for (let i = 0; i < s.maxCap; i++) {
+            const taken = i < s.booked;
+            dotsHtml += '<span class="slot-box' + (taken ? " is-taken" : isLow ? " is-low" : "") + '" title="' + (taken ? "Alat terisi" : "Alat tersedia") + '"></span>';
+          }
+
+          const statusCls = isFull ? "is-full" : isLow ? "is-low" : "is-open";
+          const statusTxt = isFull ? "Penuh (0/" + s.maxCap + ")" : "Sisa " + left + "/" + s.maxCap + " alat";
+
+          return (
+            '<div class="session-card' + (isFull ? " is-full" : "") + (isSel ? " is-selected" : "") + '">' +
+            '  <div>' +
+            '    <div class="session-time-col">' +
+            '      <span class="session-time">' + esc(s.time) + ' WIB</span>' +
+            '      <span class="session-class-pill">' + esc(sCls.name) + ' · ' + esc(sCls.duration) + '</span>' +
+            '    </div>' +
+            '    <div class="session-title">' + esc(s.focus) + '</div>' +
+            '    <div class="session-instructor">' +
+            '      <span class="inst-dot" aria-hidden="true">' + getInitials(s.instructor) + '</span>' +
+            '      <span>' + esc(s.instructor) + ' · ' + esc(s.cert) + '</span>' +
+            '    </div>' +
+            '  </div>' +
+            '  <div class="slot-meter-wrap">' +
+            '    <div style="display:flex;flex-direction:column;gap:0.3rem;align-items:flex-start;">' +
+            '      <div class="slot-dots" aria-hidden="true">' + dotsHtml + '</div>' +
+            '      <span class="slot-status ' + statusCls + '">' + statusTxt + '</span>' +
+            '    </div>' +
+            '    <button type="button" class="btn ' + (isSel ? "btn-clay" : "btn-primary") + ' btn-sm" data-pick-session="' + s.id + '"' + (isFull ? " disabled" : "") + '>' +
+            (isFull ? "Penuh" : isSel ? "Dipilih · Checkout &rarr;" : "Pilih Slot &rarr;") +
+            '    </button>' +
+            '  </div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderStep3() {
+        const s = getSessionById(ui.selectedSessionId);
+        if (!s) {
+          goToStep(2);
+          return;
+        }
+        const cls = getClassById(s.classId);
+        const day = getDayById(s.dayId);
+        const slotNumber = Math.min(s.maxCap, s.booked + 1);
+        const alatLabel = s.classId === "private" ? "Cadillac & Reformer Suite" : s.classId === "semi" ? "Reformer Duo #" + slotNumber : "Reformer #" + slotNumber;
+
+        // Payment tabs visual
+        const isSingle = ui.payMode === "single";
+        document.getElementById("pay-tab-single").classList.toggle("is-active", isSingle);
+        document.getElementById("pay-tab-package").classList.toggle("is-active", !isSingle);
+        document.getElementById("pay-panel-single").hidden = !isSingle;
+        document.getElementById("pay-panel-package").hidden = isSingle;
+
+        // Single visit sub-methods
+        document.getElementById("sub-qris").classList.toggle("is-active", ui.singleMethod === "QRIS");
+        document.getElementById("sub-transfer").classList.toggle("is-active", ui.singleMethod === "Transfer Bank");
+        document.getElementById("box-qris").hidden = ui.singleMethod !== "QRIS";
+        document.getElementById("box-transfer").hidden = ui.singleMethod !== "Transfer Bank";
+
+        // Member list for Package Quota
+        const memListEl = document.getElementById("checkout-member-list");
+        const activeMem = getMemberById(ui.selectedMemberId) || state.members.find((m) => m.remaining > 0) || state.members[0];
+        if (activeMem) ui.selectedMemberId = activeMem.id;
+
+        memListEl.innerHTML = state.members.map((m) => {
+          const isAct = m.id === ui.selectedMemberId;
+          const empty = m.remaining <= 0;
+          return (
+            '<button type="button" class="member-opt' + (isAct ? " is-active" : "") + '" data-pick-member="' + m.id + '"' + (empty ? " disabled" : "") + '>' +
+            '  <div>' +
+            '    <strong style="display:block;font-size:0.86rem;">' + esc(m.name) + '</strong>' +
+            '    <span style="font-size:0.74rem;color:var(--muted);">Paket ' + m.packSize + 'x Sesi · Berlaku s.d. ' + esc(m.validUntil) + '</span>' +
+            '  </div>' +
+            '  <span class="badge ' + (empty ? "badge-danger" : m.remaining <= 2 ? "badge-amber" : "badge-sage") + ' mono">' +
+            (empty ? "Habis (0/" + m.packSize + ")" : "Sisa " + m.remaining + "/" + m.packSize) +
+            '  </span>' +
+            '</button>'
+          );
+        }).join("");
+
+        const previewEl = document.getElementById("checkout-quota-preview");
+        if (activeMem && activeMem.remaining > 0) {
+          previewEl.innerHTML =
+            '<span>Saldo paket ' + esc(activeMem.name) + '</span>' +
+            '<span class="mono">' + activeMem.remaining + ' sesi &rarr; ' + (activeMem.remaining - 1) + ' sesi</span>';
+        } else {
+          previewEl.innerHTML = '<span style="color:var(--danger);">Semua kuota member kosong. Top-up dulu di Admin Studio atau pilih Single Visit.</span>';
+        }
+
+        // Summary Aside
+        const totalDisplay = isSingle ? fmtRp(cls.price) : "1 Kuota Sesi";
+        const payMeta = isSingle
+          ? "Single Visit (" + ui.singleMethod + ")"
+          : activeMem ? ("Potong Paket " + activeMem.packSize + "x (" + activeMem.name + ")") : "Potong Kuota Paket";
+
+        document.getElementById("checkout-summary").innerHTML =
+          '<h3 class="panel-title">Ringkasan Booking</h3>' +
+          '<div class="summary-row"><span>Tipe Kelas</span><strong>' + esc(cls.name) + '</strong></div>' +
+          '<div class="summary-row"><span>Fokus Sesi</span><strong>' + esc(s.focus) + '</strong></div>' +
+          '<div class="summary-row"><span>Hari &amp; Tanggal</span><strong>' + esc(day.label) + '</strong></div>' +
+          '<div class="summary-row"><span>Jam &amp; Durasi</span><strong class="mono">' + esc(s.time) + ' WIB · ' + esc(cls.duration) + '</strong></div>' +
+          '<div class="summary-row"><span>Instruktur</span><strong>' + esc(s.instructor) + '</strong></div>' +
+          '<div class="summary-row"><span>Alat Terkunci</span><strong class="mono">' + esc(alatLabel) + '</strong></div>' +
+          '<div class="summary-row"><span>Pembayaran</span><strong>' + esc(payMeta) + '</strong></div>' +
+          '<div class="summary-row"><span>Batas Reschedule</span><strong style="color:var(--amber);">' + esc(computeRescheduleDeadline(s.dayId, s.time)) + '</strong></div>' +
+          '<div class="summary-total"><span>Total Bayar</span><span class="mono">' + totalDisplay + '</span></div>';
+
+        syncPolicySubmitButton();
+      }
+
+      function syncPolicySubmitButton() {
+        const checked = document.getElementById("chk-policy").checked;
+        const btn = document.getElementById("btn-submit-booking");
+        const hint = document.getElementById("policy-hint");
+        const pkgBlocked = ui.payMode === "package" && (!getMemberById(ui.selectedMemberId) || getMemberById(ui.selectedMemberId).remaining <= 0);
+        btn.disabled = !checked || pkgBlocked;
+        hint.hidden = checked && !pkgBlocked;
+        if (pkgBlocked) {
+          hint.textContent = "Kuota paket member habis. Pilih member lain atau gunakan Single Visit.";
+        } else if (!checked) {
+          hint.textContent = "Centang persetujuan aturan pembatalan H-12 jam di atas untuk mengaktifkan tombol konfirmasi.";
+        }
+        updateMobileDock();
+      }
+
+      function handleSubmitBooking() {
+        const errEl = document.getElementById("checkout-error");
+        errEl.hidden = true;
+
+        const s = getSessionById(ui.selectedSessionId);
+        if (!s || s.booked >= s.maxCap) {
+          errEl.textContent = "Maaf, slot alat di sesi ini baru saja penuh. Silakan pilih jadwal lain.";
+          errEl.hidden = false;
+          return;
+        }
+
+        const nameInput = document.getElementById("inp-name").value.trim();
+        const waInput = document.getElementById("inp-wa").value.trim();
+        const injuryInput = document.getElementById("inp-injury").value.trim();
+        const policyOk = document.getElementById("chk-policy").checked;
+
+        if (!policyOk) {
+          errEl.textContent = "Wajib mencentang persetujuan aturan pembatalan H-12 jam sebelum melanjutkan.";
+          errEl.hidden = false;
+          return;
+        }
+        if (nameInput.length < 2) {
+          errEl.textContent = "Isi nama lengkap peserta terlebih dahulu.";
+          errEl.hidden = false;
+          document.getElementById("inp-name").focus();
+          return;
+        }
+        if (waInput.replace(/\D/g, "").length < 9) {
+          errEl.textContent = "Isi nomor WhatsApp aktif yang valid (minimal 9 digit).";
+          errEl.hidden = false;
+          document.getElementById("inp-wa").focus();
+          return;
+        }
+
+        const cls = getClassById(s.classId);
+        const day = getDayById(s.dayId);
+        let payLabel = "";
+        let memberId = null;
+        let remainingAfter = null;
+        let amount = cls.price;
+
+        if (ui.payMode === "package") {
+          const mem = getMemberById(ui.selectedMemberId);
+          if (!mem || mem.remaining <= 0) {
+            errEl.textContent = "Kuota paket member sudah habis. Silakan pilih Single Visit.";
+            errEl.hidden = false;
+            return;
+          }
+          mem.remaining = Math.max(0, mem.remaining - 1);
+          mem.lastActivity = cls.name + " · " + day.dow + " " + day.dateNum + " Des " + s.time + " (-1 sesi)";
+          if (injuryInput) mem.defaultInjury = injuryInput;
+          payLabel = "Potong Paket " + mem.packSize + "x";
+          memberId = mem.id;
+          remainingAfter = mem.remaining;
+          amount = 0;
+        } else {
+          payLabel = ui.singleMethod === "QRIS" ? "Lunas · QRIS" : "Transfer Bank · Menunggu Cek";
+        }
+
+        // Lock slot
+        s.booked = Math.min(s.maxCap, s.booked + 1);
+        const slotNo = s.classId === "private"
+          ? "Cadillac & Reformer Suite"
+          : s.classId === "semi"
+            ? "Reformer Duo #" + s.booked
+            : "Reformer #" + s.booked;
+
+        const rand = Math.floor(200 + Math.random() * 790);
+        const booking = {
+          code: "KV-" + day.dateNum + "12-" + rand,
+          dayId: s.dayId,
+          dayLabel: day.label,
+          sessionId: s.id,
+          classId: s.classId,
+          className: cls.name,
+          focus: s.focus,
+          duration: cls.duration,
+          time: s.time,
+          instructor: s.instructor,
+          slotNo: slotNo,
+          customerName: nameInput,
+          wa: waInput,
+          injury: injuryInput,
+          payLabel: payLabel,
+          payType: ui.payMode,
+          memberId: memberId,
+          amount: amount,
+          remainingAfter: remainingAfter,
+          attendance: "Belum Hadir",
+          rescheduleDeadline: computeRescheduleDeadline(s.dayId, s.time),
+          createdAt: "Baru saja"
+        };
+
+        state.bookings.unshift(booking);
+        saveState();
+
+        ui.latestBooking = booking;
+        ui.attDayId = s.dayId;
+        showToast("Booking terkonfirmasi! E-Ticket terbit & sinkron ke Admin.");
+        goToStep(4);
+      }
+
+      function renderStep4() {
+        const b = ui.latestBooking;
+        if (!b) {
+          goToStep(1);
+          return;
+        }
+        const day = getDayById(b.dayId);
+        const quotaBadge = b.payType === "package"
+          ? '<span class="badge badge-sage mono">Kuota Paket Terpotong · Sisa ' + b.remainingAfter + ' sesi</span>'
+          : '<span class="badge badge-sage">' + esc(b.payLabel) + ' · ' + fmtRp(b.amount) + '</span>';
+
+        document.getElementById("eticket-card").innerHTML =
+          '<div class="eticket-head">' +
+          '  <div>' +
+          '    <span class="eticket-kicker">E-Ticket Resmi · Kovara Pilates</span>' +
+          '    <h3 class="eticket-class">' + esc(b.className) + '</h3>' +
+          '    <span style="font-size:0.8rem;color:#D8C4AE;">' + esc(b.focus || "") + '</span>' +
+          '  </div>' +
+          '  <span class="eticket-code-badge">' + esc(b.code) + '</span>' +
+          '</div>' +
+          '<div class="eticket-body">' +
+          '  <div style="margin-bottom:0.9rem;">' + quotaBadge + '</div>' +
+          '  <div class="eticket-grid">' +
+          '    <div class="eticket-cell"><span>Peserta</span><strong>' + esc(b.customerName) + '</strong></div>' +
+          '    <div class="eticket-cell"><span>Nomor WhatsApp</span><strong class="mono">' + esc(b.wa) + '</strong></div>' +
+          '    <div class="eticket-cell"><span>Hari &amp; Tanggal</span><strong>' + esc(day.label) + '</strong></div>' +
+          '    <div class="eticket-cell"><span>Jam Kelas</span><strong class="mono">' + esc(b.time) + ' WIB (' + esc(b.duration || "50 menit") + ')</strong></div>' +
+          '    <div class="eticket-cell"><span>Instruktur</span><strong>' + esc(b.instructor) + '</strong></div>' +
+          '    <div class="eticket-cell"><span>Nomor Alat</span><strong class="mono">' + esc(b.slotNo) + '</strong></div>' +
+          '  </div>' +
+          (b.injury
+            ? '<div class="injury-alert-strip" style="margin-top:0.9rem;"><strong>Catatan Fisik untuk Instruktur:</strong> ' + esc(b.injury) + '</div>'
+            : '') +
+          '</div>' +
+          '<div class="eticket-perf"><div class="eticket-perf-line"></div></div>' +
+          '<div class="eticket-foot">' +
+          '  <div class="reschedule-alert">' +
+          '    <strong>Pengingat Aturan Reschedule (Maks. H-12 Jam):</strong> Perubahan jadwal atau pembatalan gratis berlaku paling lambat <strong>' + esc(b.rescheduleDeadline) + '</strong>. Lewat batas ini, sesi dianggap hangus untuk mencegah no-show.' +
+          '  </div>' +
+          '  <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">' +
+          '    <button type="button" class="btn btn-primary btn-sm" id="btn-jump-admin-att">Lihat di Absensi Admin &rarr;</button>' +
+          (b.payType === "package" ? '<button type="button" class="btn btn-outline btn-sm" id="btn-jump-admin-mem">Cek Sisa Paket Member &rarr;</button>' : '') +
+          '    <button type="button" class="btn btn-outline btn-sm" id="btn-book-another">Booking Kelas Lain</button>' +
+          '  </div>' +
+          '</div>';
+
+        const waMsg =
+          "*KOVARA PILATES · E-TICKET TERKONFIRMASI*\n" +
+          "Kode: " + b.code + "\n\n" +
+          "Halo Kak " + b.customerName + ", slot alat kamu sudah aman:\n" +
+          "• Kelas: " + b.className + "\n" +
+          "• Jadwal: " + day.label + " pukul " + b.time + " WIB\n" +
+          "• Instruktur: " + b.instructor + "\n" +
+          "• Alat: " + b.slotNo + "\n" +
+          "• Pembayaran: " + b.payLabel + (b.payType === "package" ? " (Sisa " + b.remainingAfter + " sesi)" : " (" + fmtRp(b.amount) + ")") + "\n" +
+          (b.injury ? "• Catatan fisik: " + b.injury + "\n" : "") +
+          "\n*Pengingat Penting:*\n" +
+          "• Batas reschedule gratis maks. H-12 jam (" + b.rescheduleDeadline + ").\n" +
+          "• Datang 10 menit sebelum kelas & bawa kaos kaki anti-slip (grip socks).\n\n" +
+          "Sampai ketemu di studio!";
+
+        const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
+
+        document.getElementById("wa-sim-card").innerHTML =
+          '<div class="wa-sim-bar">' +
+          '  <strong>Simulasi Notifikasi WhatsApp Otomatis</strong>' +
+          '  <span class="mono" style="font-size:0.7rem;opacity:0.85;">Terkirim ke ' + esc(b.wa) + '</span>' +
+          '</div>' +
+          '<div class="wa-sim-canvas">' +
+          '  <div class="wa-bubble">' + esc(waMsg) +
+          '    <div class="wa-bubble-meta">Terkirim otomatis · Baru saja ✓✓</div>' +
+          '  </div>' +
+          '</div>' +
+          '<div class="wa-sim-actions">' +
+          '  <a class="btn btn-clay btn-block" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Buka &amp; Uji Kirim di WhatsApp</a>' +
+          '  <span style="font-size:0.74rem;color:var(--muted);text-align:center;">Pada versi produksi klien, notifikasi WA otomatis dikirim ke HP peserta sekaligus pengingat H-12 jam.</span>' +
+          '</div>';
+
+        document.getElementById("btn-jump-admin-att").addEventListener("click", () => {
+          ui.adminTab = "attendance";
+          ui.attDayId = b.dayId;
+          setMode("admin");
+        });
+        const memJump = document.getElementById("btn-jump-admin-mem");
+        if (memJump) {
+          memJump.addEventListener("click", () => {
+            ui.adminTab = "members";
+            setMode("admin");
+          });
+        }
+        document.getElementById("btn-book-another").addEventListener("click", () => {
+          ui.selectedSessionId = null;
+          document.getElementById("chk-policy").checked = false;
+          goToStep(1);
+        });
+      }
+
+      // ================= STICKY MOBILE DOCK =================
+      function updateMobileDock() {
+        const dock = document.getElementById("mobile-dock");
+        if (ui.mode !== "customer" || ui.step === 4) {
+          dock.hidden = true;
+          return;
+        }
+        dock.hidden = false;
+        const lbl = document.getElementById("dock-label");
+        const val = document.getElementById("dock-val");
+        const cta = document.getElementById("dock-cta");
+        cta.disabled = false;
+
+        if (ui.step === 1) {
+          const cls = getClassById(ui.selectedClassId);
+          lbl.textContent = "Langkah 1/4 · Kelas dipilih";
+          val.textContent = cls.name + " · " + fmtRp(cls.price);
+          cta.textContent = "Cek Jadwal →";
+        } else if (ui.step === 2) {
+          const s = getSessionById(ui.selectedSessionId);
+          lbl.textContent = "Langkah 2/4 · Pilih jam";
+          if (s) {
+            val.textContent = s.time + " WIB · " + s.instructor;
+            cta.textContent = "Ke Checkout →";
+          } else {
+            val.textContent = "Ketuk salah satu jadwal tersedia";
+            cta.textContent = "Pilih Slot";
+            cta.disabled = true;
+          }
+        } else if (ui.step === 3) {
+          const s = getSessionById(ui.selectedSessionId);
+          const cls = s ? getClassById(s.classId) : CLASS_TYPES[0];
+          const ok = !document.getElementById("btn-submit-booking").disabled;
+          lbl.textContent = ui.payMode === "package" ? "Potong Kuota Paket" : "Single Visit (" + ui.singleMethod + ")";
+          val.textContent = ui.payMode === "package" ? "1 Sesi Paket" : fmtRp(cls.price);
+          cta.textContent = "Terbitkan E-Ticket";
+          cta.disabled = !ok;
+        }
+      }
+
+      // ================= ADMIN DASHBOARD RENDER =================
+      function renderAdmin() {
+        // KPIs
+        const todayBookings = state.bookings.filter((b) => b.dayId === ui.attDayId);
+        const injuryCount = todayBookings.filter((b) => b.injury && b.injury.trim().length > 0).length;
+        const hadirCount = todayBookings.filter((b) => b.attendance === "Hadir").length;
+        const openSlots = state.sessions.reduce((acc, s) => acc + (s.active ? Math.max(0, s.maxCap - s.booked) : 0), 0);
+
+        document.getElementById("admin-kpis").innerHTML =
+          '<div class="kpi-box"><span class="kpi-label">Sisa Slot Minggu Ini</span><span class="kpi-val">' + openSlots + ' alat</span></div>' +
+          '<div class="kpi-box"><span class="kpi-label">Peserta Hari Terpilih</span><span class="kpi-val">' + todayBookings.length + ' org</span></div>' +
+          '<div class="kpi-box"><span class="kpi-label">Sudah Hadir</span><span class="kpi-val">' + hadirCount + '/' + todayBookings.length + '</span></div>' +
+          '<div class="kpi-box"><span class="kpi-label">Catatan Cedera Aktif</span><span class="kpi-val" style="color:#F5CFA0;">' + injuryCount + ' peserta</span></div>';
+
+        // Tabs
+        ["schedule", "attendance", "members"].forEach((t) => {
+          document.getElementById("atab-" + t).classList.toggle("is-active", ui.adminTab === t);
+          document.getElementById("admin-panel-" + t).hidden = ui.adminTab !== t;
+        });
+
+        if (ui.adminTab === "schedule") renderAdminSchedule();
+        if (ui.adminTab === "attendance") renderAdminAttendance();
+        if (ui.adminTab === "members") renderAdminMembers();
+      }
+
+      function renderAdminSchedule() {
+        // Day filter pills
+        document.getElementById("admin-day-filters").innerHTML = WEEK_DAYS.map((d) =>
+          '<button type="button" class="f-pill' + (ui.adminDayId === d.id ? " is-active" : "") + '" data-admin-day="' + d.id + '">' + d.dow + ' ' + d.dateNum + '</button>'
+        ).join("");
+
+        // Populate select day inside add-session drawer
+        const selDay = document.getElementById("new-sess-day");
+        selDay.innerHTML = WEEK_DAYS.map((d) =>
+          '<option value="' + d.id + '"' + (d.id === ui.adminDayId ? " selected" : "") + '>' + d.label + '</option>'
+        ).join("");
+
+        const list = state.sessions
+          .filter((s) => s.dayId === ui.adminDayId)
+          .sort((a, b) => a.time.localeCompare(b.time));
+
+        const el = document.getElementById("admin-schedule-list");
+        if (!list.length) {
+          el.innerHTML = '<div class="panel" style="text-align:center;color:var(--muted);">Belum ada jadwal di hari ini. Klik "+ Tambah Sesi Kelas".</div>';
+          return;
+        }
+
+        el.innerHTML = list.map((s) => {
+          const cls = getClassById(s.classId);
+          const left = Math.max(0, s.maxCap - s.booked);
+          const isEditing = ui.editingSessionId === s.id;
+          return (
+            '<div class="admin-row-card" style="' + (s.active ? "" : "opacity:0.65;background:var(--sand);") + '">' +
+            '  <div class="admin-row-top">' +
+            '    <div>' +
+            '      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
+            '        <strong class="mono" style="font-size:1.05rem;">' + esc(s.time) + ' WIB</strong>' +
+            '        <span class="badge badge-sand">' + esc(cls.name) + '</span>' +
+            '        <span class="badge ' + (!s.active ? "badge-danger" : left === 0 ? "badge-amber" : "badge-sage") + '">' +
+            (!s.active ? "Ditutup" : left === 0 ? "Penuh" : "Sisa " + left + "/" + s.maxCap + " alat") +
+            '        </span>' +
+            '      </div>' +
+            '      <div style="font-weight:700;margin-top:0.25rem;">' + esc(s.focus) + '</div>' +
+            '      <div style="font-size:0.82rem;color:var(--muted);">' + esc(s.instructor) + ' · Terisi <strong class="mono">' + s.booked + '</strong> dari maks. <strong class="mono">' + s.maxCap + '</strong> alat</div>' +
+            '    </div>' +
+            '    <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">' +
+            '      <div class="cap-stepper" aria-label="Atur batas maksimal alat">' +
+            '        <button type="button" class="cap-btn" data-cap-delta="-1" data-sess-id="' + s.id + '"' + (s.maxCap <= Math.max(1, s.booked) ? " disabled" : "") + ' aria-label="Kurangi batas alat">&minus;</button>' +
+            '        <span class="mono" style="font-size:0.78rem;font-weight:600;padding:0 0.25rem;">Maks ' + s.maxCap + '</span>' +
+            '        <button type="button" class="cap-btn" data-cap-delta="1" data-sess-id="' + s.id + '"' + (s.maxCap >= 10 ? " disabled" : "") + ' aria-label="Tambah batas alat">+</button>' +
+            '      </div>' +
+            '      <button type="button" class="btn btn-outline btn-sm" data-edit-sess="' + s.id + '">' + (isEditing ? "Tutup Edit" : "Edit Jam/Coach") + '</button>' +
+            '      <button type="button" class="btn btn-outline btn-sm" data-toggle-sess="' + s.id + '">' + (s.active ? "Tutup Sesi" : "Buka Lagi") + '</button>' +
+            '    </div>' +
+            '  </div>' +
+            (isEditing
+              ? '<div style="border-top:1px solid var(--line);padding-top:0.75rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.6rem;align-items:end;">' +
+                '  <div class="field" style="margin:0;"><label>Jam (WIB)</label><input class="input" id="edit-time-' + s.id + '" type="time" value="' + esc(s.time) + '"></div>' +
+                '  <div class="field" style="margin:0;"><label>Instruktur</label><input class="input" id="edit-inst-' + s.id + '" type="text" value="' + esc(s.instructor) + '"></div>' +
+                '  <div class="field" style="margin:0;"><label>Fokus Kelas</label><input class="input" id="edit-focus-' + s.id + '" type="text" value="' + esc(s.focus) + '"></div>' +
+                '  <button type="button" class="btn btn-primary btn-sm" data-save-edit="' + s.id + '">Simpan Perubahan</button>' +
+                '</div>'
+              : '') +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderAdminAttendance() {
+        document.getElementById("admin-att-day-filters").innerHTML = WEEK_DAYS.slice(0, 4).map((d) =>
+          '<button type="button" class="f-pill' + (ui.attDayId === d.id ? " is-active" : "") + '" data-att-day="' + d.id + '">' + d.dow + ' ' + d.dateNum + '</button>'
+        ).join("");
+
+        document.querySelectorAll("[data-att-filter]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-att-filter") === ui.attFilter);
+        });
+
+        let rows = state.bookings.filter((b) => b.dayId === ui.attDayId);
+        if (ui.attFilter === "injury") {
+          rows = rows.filter((b) => b.injury && b.injury.trim().length > 0);
+        } else if (ui.attFilter !== "all") {
+          rows = rows.filter((b) => b.attendance === ui.attFilter);
+        }
+
+        const el = document.getElementById("admin-attendance-list");
+        if (!rows.length) {
+          el.innerHTML = '<div class="panel" style="text-align:center;color:var(--muted);">Belum ada peserta pada filter/hari ini. Coba lakukan booking di tab Pelanggan!</div>';
+          return;
+        }
+
+        el.innerHTML = rows.map((b) => {
+          const waRem = "Halo Kak " + b.customerName + ", pengingat dari Kovara Pilates untuk kelas " + b.className + " pukul " + b.time + " WIB (" + b.slotNo + "). Jangan lupa kaos kaki anti-slip ya!";
+          return (
+            '<div class="admin-row-card">' +
+            '  <div class="admin-row-top">' +
+            '    <div>' +
+            '      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
+            '        <strong style="font-size:0.98rem;">' + esc(b.customerName) + '</strong>' +
+            '        <span class="mono" style="font-size:0.74rem;color:var(--muted);">' + esc(b.code) + '</span>' +
+            '        <span class="badge badge-sage">' + esc(b.payLabel) + '</span>' +
+            '      </div>' +
+            '      <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">' +
+            '        <strong class="mono" style="color:var(--espresso);">' + esc(b.time) + ' WIB</strong> · ' + esc(b.className) + ' (' + esc(b.slotNo) + ') · ' + esc(b.instructor) + ' · WA: <span class="mono">' + esc(b.wa) + '</span>' +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="status-btn-group" role="group" aria-label="Status kehadiran">' +
+            '      <button type="button" class="st-chip' + (b.attendance === "Hadir" ? " is-hadir" : "") + '" data-set-att="Hadir" data-code="' + esc(b.code) + '">Hadir</button>' +
+            '      <button type="button" class="st-chip' + (b.attendance === "Belum Hadir" ? " is-belum" : "") + '" data-set-att="Belum Hadir" data-code="' + esc(b.code) + '">Belum Hadir</button>' +
+            '      <button type="button" class="st-chip' + (b.attendance === "No-Show" ? " is-noshow" : "") + '" data-set-att="No-Show" data-code="' + esc(b.code) + '">No-Show</button>' +
+            '      <a class="st-chip" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waRem) + '" target="_blank" rel="noopener noreferrer">WA Pengingat</a>' +
+            '    </div>' +
+            '  </div>' +
+            (b.injury
+              ? '<div class="injury-alert-strip"><strong>Perhatian Instruktur (Kondisi Fisik / Cedera):</strong> ' + esc(b.injury) + '</div>'
+              : '<div style="font-size:0.76rem;color:var(--muted);">Catatan fisik: Tidak ada keluhan cedera dilaporkan.</div>') +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderAdminMembers() {
+        document.querySelectorAll("[data-mem-filter]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-mem-filter") === ui.memFilter);
+        });
+
+        let list = state.members.slice();
+        if (ui.memFilter === "10") list = list.filter((m) => m.packSize === 10);
+        if (ui.memFilter === "5") list = list.filter((m) => m.packSize === 5);
+        if (ui.memFilter === "low") list = list.filter((m) => m.remaining <= 2);
+
+        const el = document.getElementById("admin-members-list");
+        if (!list.length) {
+          el.innerHTML = '<div class="panel" style="text-align:center;color:var(--muted);">Tidak ada member pada filter ini.</div>';
+          return;
+        }
+
+        el.innerHTML = list.map((m) => {
+          const pct = Math.min(100, Math.round((m.remaining / m.packSize) * 100));
+          const barCls = m.remaining === 0 ? "is-empty" : m.remaining <= 2 ? "is-low" : "";
+          const badgeCls = m.remaining === 0 ? "badge-danger" : m.remaining <= 2 ? "badge-amber" : "badge-sage";
+          return (
+            '<div class="admin-row-card">' +
+            '  <div class="admin-row-top">' +
+            '    <div>' +
+            '      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
+            '        <strong style="font-size:1rem;">' + esc(m.name) + '</strong>' +
+            '        <span class="badge badge-sand">Paket ' + m.packSize + 'x Sesi</span>' +
+            '        <span class="badge ' + badgeCls + ' mono">Sisa ' + m.remaining + ' / ' + m.packSize + ' sesi</span>' +
+            '      </div>' +
+            '      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem;">' +
+            '        WA: <span class="mono">' + esc(m.wa) + '</span> · Aktif s.d. ' + esc(m.validUntil) +
+            '      </div>' +
+            '      <div style="font-size:0.78rem;color:var(--espresso-soft);margin-top:0.25rem;">Aktivitas terakhir: <strong>' + esc(m.lastActivity) + '</strong></div>' +
+            '    </div>' +
+            '    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">' +
+            '      <button type="button" class="btn btn-outline btn-sm" data-topup-mem="' + m.id + '" data-topup-qty="1">+1 Sesi</button>' +
+            '      <button type="button" class="btn btn-primary btn-sm" data-topup-mem="' + m.id + '" data-topup-qty="5">Top-Up +5 Sesi</button>' +
+            '    </div>' +
+            '  </div>' +
+            '  <div class="quota-bar-track"><div class="quota-bar-fill ' + barCls + '" style="width:' + pct + '%;"></div></div>' +
+            (m.defaultInjury ? '<div class="injury-alert-strip"><strong>Catatan Fisik Tersimpan:</strong> ' + esc(m.defaultInjury) + '</div>' : '') +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      // ================= EVENT LISTENERS =================
+      document.getElementById("btn-mode-customer").addEventListener("click", () => setMode("customer"));
+      document.getElementById("btn-mode-admin").addEventListener("click", () => setMode("admin"));
+      document.getElementById("btn-admin-to-customer").addEventListener("click", () => setMode("customer"));
+
+      document.querySelectorAll("[data-step-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.getAttribute("data-step-nav"));
+          if (!btn.disabled) goToStep(target);
+        });
+      });
+
+      // Step 1 delegation
+      document.getElementById("class-grid").addEventListener("click", (e) => {
+        const chooseBtn = e.target.closest("[data-choose-class]");
+        const card = e.target.closest("[data-pick-class]");
+        if (chooseBtn) {
+          ui.selectedClassId = chooseBtn.getAttribute("data-choose-class");
+          ui.selectedSessionId = null;
+          ui.showAllClassesInStep2 = false;
+          goToStep(2);
+          return;
+        }
+        if (card) {
+          ui.selectedClassId = card.getAttribute("data-pick-class");
+          renderStep1();
+          updateMobileDock();
+        }
+      });
+
+      // Step 2 delegation
+      document.getElementById("week-strip").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-pick-day]");
+        if (!pill) return;
+        ui.selectedDayId = pill.getAttribute("data-pick-day");
+        renderStep2();
+        updateMobileDock();
+      });
+
+      document.getElementById("btn-toggle-all-classes").addEventListener("click", () => {
+        ui.showAllClassesInStep2 = !ui.showAllClassesInStep2;
+        renderStep2();
+      });
+
+      document.getElementById("session-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-session]");
+        if (!btn || btn.disabled) return;
+        ui.selectedSessionId = btn.getAttribute("data-pick-session");
+        const s = getSessionById(ui.selectedSessionId);
+        if (s) ui.selectedClassId = s.classId;
+        goToStep(3);
+      });
+
+      document.getElementById("btn-back-to-1").addEventListener("click", () => goToStep(1));
+      document.getElementById("btn-back-to-2").addEventListener("click", () => goToStep(2));
+
+      // Step 3 interactions
+      document.getElementById("injury-chips").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-injury]");
+        if (!chip) return;
+        const txt = chip.getAttribute("data-injury");
+        const area = document.getElementById("inp-injury");
+        chip.classList.toggle("is-picked");
+        const current = area.value.trim();
+        if (chip.classList.contains("is-picked")) {
+          area.value = current ? current + "; " + txt : txt;
+        } else {
+          area.value = current
+            .split(/;\s*/)
+            .filter((item) => item && item !== txt)
+            .join("; ");
+        }
+      });
+
+      document.querySelectorAll("[data-pay-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ui.payMode = btn.getAttribute("data-pay-mode");
+          if (ui.payMode === "package") {
+            const mem = getMemberById(ui.selectedMemberId);
+            if (mem) {
+              const nameEl = document.getElementById("inp-name");
+              const waEl = document.getElementById("inp-wa");
+              const injEl = document.getElementById("inp-injury");
+              if (!nameEl.value.trim()) nameEl.value = mem.name;
+              if (!waEl.value.trim()) waEl.value = mem.wa;
+              if (!injEl.value.trim() && mem.defaultInjury) injEl.value = mem.defaultInjury;
+            }
+          }
+          renderStep3();
+        });
+      });
+
+      document.querySelectorAll("[data-single-method]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ui.singleMethod = btn.getAttribute("data-single-method");
+          renderStep3();
+        });
+      });
+
+      document.getElementById("checkout-member-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-member]");
+        if (!btn || btn.disabled) return;
+        ui.selectedMemberId = btn.getAttribute("data-pick-member");
+        const mem = getMemberById(ui.selectedMemberId);
+        if (mem) {
+          document.getElementById("inp-name").value = mem.name;
+          document.getElementById("inp-wa").value = mem.wa;
+          document.getElementById("inp-injury").value = mem.defaultInjury || "";
+        }
+        renderStep3();
+      });
+
+      document.getElementById("btn-copy-rek").addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText("5410829114").catch(() => {});
+        }
+        showToast("Nomor rekening BCA 541-0829-114 disalin.");
+      });
+
+      document.getElementById("chk-policy").addEventListener("change", syncPolicySubmitButton);
+      document.getElementById("btn-submit-booking").addEventListener("click", handleSubmitBooking);
+
+      // Mobile Dock CTA
+      document.getElementById("dock-cta").addEventListener("click", () => {
+        if (ui.step === 1) goToStep(2);
+        else if (ui.step === 2 && ui.selectedSessionId) goToStep(3);
+        else if (ui.step === 3) handleSubmitBooking();
+      });
+
+      // Admin Tab Switch
+      document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ui.adminTab = btn.getAttribute("data-admin-tab");
+          renderAdmin();
+        });
+      });
+
+      // Admin Schedule Listeners
+      document.getElementById("admin-day-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-admin-day]");
+        if (!btn) return;
+        ui.adminDayId = btn.getAttribute("data-admin-day");
+        renderAdminSchedule();
+      });
+
+      document.getElementById("btn-open-add-session").addEventListener("click", () => {
+        const d = document.getElementById("drawer-add-session");
+        d.hidden = !d.hidden;
+      });
+      document.getElementById("btn-cancel-add-session").addEventListener("click", () => {
+        document.getElementById("drawer-add-session").hidden = true;
+      });
+      document.getElementById("btn-save-add-session").addEventListener("click", () => {
+        const classId = document.getElementById("new-sess-class").value;
+        const dayId = document.getElementById("new-sess-day").value;
+        const time = document.getElementById("new-sess-time").value || "18:30";
+        const instructor = document.getElementById("new-sess-inst").value.trim() || "Coach Nadia R.";
+        const focus = document.getElementById("new-sess-focus").value.trim() || "Reformer Flow";
+        const maxCap = Math.max(1, Math.min(10, parseInt(document.getElementById("new-sess-cap").value, 10) || 6));
+
+        state.sessions.push({
+          id: "S" + Date.now().toString().slice(-4),
+          dayId: dayId,
+          classId: classId,
+          time: time,
+          focus: focus,
+          instructor: instructor,
+          cert: "Certified Instructor",
+          maxCap: maxCap,
+          booked: 0,
+          active: true
+        });
+        saveState();
+        ui.adminDayId = dayId;
+        document.getElementById("drawer-add-session").hidden = true;
+        showToast("Sesi kelas baru ditambahkan & langsung tampil di halaman pelanggan.");
+        renderAdmin();
+      });
+
+      document.getElementById("admin-schedule-list").addEventListener("click", (e) => {
+        const capBtn = e.target.closest("[data-cap-delta]");
+        if (capBtn && !capBtn.disabled) {
+          const s = getSessionById(capBtn.getAttribute("data-sess-id"));
+          const delta = parseInt(capBtn.getAttribute("data-cap-delta"), 10);
+          if (s) {
+            s.maxCap = Math.max(Math.max(1, s.booked), Math.min(10, s.maxCap + delta));
+            saveState();
+            renderAdmin();
+            showToast("Batas alat " + s.time + " WIB diperbarui jadi " + s.maxCap + " alat.");
+          }
+          return;
+        }
+        const editBtn = e.target.closest("[data-edit-sess]");
+        if (editBtn) {
+          const sid = editBtn.getAttribute("data-edit-sess");
+          ui.editingSessionId = ui.editingSessionId === sid ? null : sid;
+          renderAdminSchedule();
+          return;
+        }
+        const saveEdit = e.target.closest("[data-save-edit]");
+        if (saveEdit) {
+          const sid = saveEdit.getAttribute("data-save-edit");
+          const s = getSessionById(sid);
+          if (s) {
+            s.time = document.getElementById("edit-time-" + sid).value || s.time;
+            s.instructor = document.getElementById("edit-inst-" + sid).value.trim() || s.instructor;
+            s.focus = document.getElementById("edit-focus-" + sid).value.trim() || s.focus;
+            ui.editingSessionId = null;
+            saveState();
+            renderAdminSchedule();
+            showToast("Perubahan jam & instruktur disimpan.");
+          }
+          return;
+        }
+        const toggleBtn = e.target.closest("[data-toggle-sess]");
+        if (toggleBtn) {
+          const s = getSessionById(toggleBtn.getAttribute("data-toggle-sess"));
+          if (s) {
+            s.active = !s.active;
+            saveState();
+            renderAdmin();
+            showToast(s.active ? "Sesi dibuka kembali." : "Sesi ditutup sementara dari halaman booking.");
+          }
+        }
+      });
+
+      // Admin Attendance Listeners
+      document.getElementById("admin-att-day-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-att-day]");
+        if (!btn) return;
+        ui.attDayId = btn.getAttribute("data-att-day");
+        renderAdmin();
+      });
+
+      document.getElementById("admin-att-status-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-att-filter]");
+        if (!btn) return;
+        ui.attFilter = btn.getAttribute("data-att-filter");
+        renderAdminAttendance();
+      });
+
+      document.getElementById("admin-attendance-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-set-att]");
+        if (!btn) return;
+        const code = btn.getAttribute("data-code");
+        const nextStatus = btn.getAttribute("data-set-att");
+        const target = state.bookings.find((b) => b.code === code);
+        if (target) {
+          target.attendance = nextStatus;
+          saveState();
+          renderAdmin();
+          showToast(target.customerName + " ditandai: " + nextStatus);
+        }
+      });
+
+      // Admin Members Listeners
+      document.getElementById("admin-member-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mem-filter]");
+        if (!btn) return;
+        ui.memFilter = btn.getAttribute("data-mem-filter");
+        renderAdminMembers();
+      });
+
+      document.getElementById("btn-open-add-member").addEventListener("click", () => {
+        const d = document.getElementById("drawer-add-member");
+        d.hidden = !d.hidden;
+      });
+      document.getElementById("btn-cancel-add-member").addEventListener("click", () => {
+        document.getElementById("drawer-add-member").hidden = true;
+      });
+      document.getElementById("btn-save-add-member").addEventListener("click", () => {
+        const name = document.getElementById("new-mem-name").value.trim();
+        const wa = document.getElementById("new-mem-wa").value.trim() || "0812-0000-0000";
+        const pack = parseInt(document.getElementById("new-mem-pack").value, 10) || 5;
+        const note = document.getElementById("new-mem-note").value.trim();
+        if (name.length < 2) {
+          showToast("Isi nama member terlebih dahulu.");
+          return;
+        }
+        state.members.unshift({
+          id: "M" + Date.now().toString().slice(-4),
+          name: name,
+          wa: wa,
+          packSize: pack,
+          remaining: pack,
+          validUntil: pack === 10 ? "19 Mar 2027" : "02 Feb 2027",
+          defaultInjury: note,
+          lastActivity: "Aktivasi Paket " + pack + "x · Baru saja"
+        });
+        saveState();
+        document.getElementById("new-mem-name").value = "";
+        document.getElementById("new-mem-wa").value = "";
+        document.getElementById("new-mem-note").value = "";
+        document.getElementById("drawer-add-member").hidden = true;
+        showToast("Member " + name + " aktif dengan kuota " + pack + " sesi.");
+        renderAdminMembers();
+      });
+
+      document.getElementById("admin-members-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-topup-mem]");
+        if (!btn) return;
+        const m = getMemberById(btn.getAttribute("data-topup-mem"));
+        const qty = parseInt(btn.getAttribute("data-topup-qty"), 10) || 1;
+        if (m) {
+          m.remaining += qty;
+          if (m.remaining > m.packSize) m.packSize = m.remaining;
+          m.lastActivity = "Top-up admin +" + qty + " sesi · Baru saja";
+          saveState();
+          renderAdminMembers();
+          showToast("Kuota " + m.name + " bertambah +" + qty + " sesi (Sisa " + m.remaining + ").");
+        }
+      });
+
+      // Reset Demo
+      document.getElementById("btn-reset-demo").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = buildInitialState();
+        ui.selectedMemberId = state.members[0].id;
+        ui.latestBooking = null;
+        ui.editingSessionId = null;
+        renderAdmin();
+        showToast("Data demo studio berhasil dikembalikan ke awal.");
+      });
+
+      // Boot
+      renderCustomer();
+      updateMobileDock();
+    })();
+  </script>
+</body>
+</html>

@@ -3158,7 +3158,7 @@
 
   const CLEAN_DEMO_MAP = {
     "demos/selaras-booking": "/demo/soraia-villa/",
-    "demos/korta-padel": "/demo/korta-padel/",
+    "demos/kovara-pilates": "/demo/kovara-pilates/",
     "demos/ruang-lensa": "/demo/ruang-lensa/",
     "demos/kopi-sanna-pos": "/demo/kedai-morva/",
     "demos/ruang-karya-interior": "/demo/teras-vora/",
