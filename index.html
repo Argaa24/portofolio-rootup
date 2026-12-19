@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="preload" as="image" href="assets/images/hero/hero-selaras-booking.webp?v=20261213v" fetchpriority="high" type="image/webp">
+  <link rel="preload" as="image" href="assets/images/hero/hero-top1-clinic.webp?v=20261219e" fetchpriority="high" type="image/webp">
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
@@ -36,7 +36,7 @@
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261212c">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261217a">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261219l">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -205,42 +205,42 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <!-- 01. Full-Screen Cinematic Hero with Asymmetric Editorial Layout & Media Switcher -->
-    <section class="hero-cinema" id="hero-cinema" aria-labelledby="hero-heading">
-      <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
-        <div class="hero-slide is-active" data-hero-slide="custom-system">
-          <img src="assets/images/hero/hero-selaras-booking.webp?v=20261213v" alt="" width="1376" height="768" decoding="async" fetchpriority="high" style="object-position:center center;">
-        </div>
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
+    <!-- 01. Architectural Editorial Hero with Interactive Top-3 Photo Stage -->
+    <section class="hero-editorial" id="hero-cinema" aria-labelledby="hero-heading">
+      <div class="wrap hero-ed-wrap">
+        <div class="hero-ed-head">
+          <h1 class="hero-ed-title" id="hero-heading" data-split-reveal data-i18n="hero.title">Website &amp; sistem custom untuk usaha lokal.</h1>
 
-      <div class="wrap hero-canvas">
-        <div class="hero-top-bar">
-          <div class="hero-active-meta">
-            <span class="hero-scene-label" id="hero-scene-label">Sistem Booking Villa &amp; Hotel</span>
-            <a class="hero-demo-link" id="hero-open-demo" href="demos/selaras-booking/index.html">
-              <span data-i18n="hero.previewHint">Buka Demo Live</span>
-              <span aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
-
-          <div class="hero-switcher" id="hero-preview-tabs" role="tablist" aria-label="Pilih demo sistem"></div>
-        </div>
-
-        <div class="hero-bottom-bar">
-          <h1 class="hero-title" id="hero-heading" data-split-reveal data-i18n="hero.title">Website &amp; sistem custom untuk usaha lokal.</h1>
-
-          <div class="hero-right-col">
-            <div class="hero-reveal-mask">
-              <p class="hero-desc" data-i18n="hero.desc">Website company profile, kasir POS, toko online, dan sistem booking yang meringankan kerja admin harian. Berbasis di Purwokerto.</p>
+          <div class="hero-ed-aside">
+            <p class="hero-ed-desc" data-i18n="hero.desc">Company profile, sistem booking, katering/PO, dan live tracker yang merapikan operasional usaha harian. Berbasis di Purwokerto.</p>
+            <div class="hero-ed-actions">
+              <a class="hero-ed-btn" href="#projects" data-i18n="hero.ctaPrimary">Lihat Demo Sistem</a>
+              <a class="hero-ed-link" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="hero.ctaSecondary">Konsultasi via WA</a>
             </div>
-            <div class="hero-reveal-mask">
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaPrimary">Lihat Demo Sistem</a>
-                <a class="hero-secondary-link" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="hero.ctaSecondary">Konsultasi via WA</a>
+          </div>
+        </div>
+
+        <div class="hero-ed-stage">
+          <div class="hero-ed-frame">
+            <div class="hero-ed-media">
+              <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
+                <div class="hero-slide is-active" data-hero-slide="company-profile">
+                  <img src="assets/images/hero/hero-top1-clinic.webp?v=20261219e" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" style="object-position:center center;">
+                </div>
               </div>
             </div>
+
+            <div class="hero-ed-caption">
+              <div class="hero-ed-caption-meta">
+                <span class="hero-ed-caption-cat" id="hero-scene-label">01 · Company Profile</span>
+                <strong class="hero-ed-caption-name" id="hero-card-title">Naya Aesthetic Clinic</strong>
+                <span class="hero-ed-caption-note" id="hero-card-badge">Siap Iklan &amp; Google · Booking WA</span>
+              </div>
+              <a class="hero-ed-caption-btn" id="hero-open-demo" href="demos/naya-clinic/index.html" data-i18n="hero.previewHint">Buka Demo Live</a>
+            </div>
           </div>
+
+          <div class="hero-ed-thumbs" id="hero-preview-tabs" role="tablist" aria-label="Pilih demo sistem unggulan"></div>
         </div>
       </div>
     </section>
@@ -381,7 +381,7 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="assets/js/data.js?v=20261219a" defer></script>
-  <script src="assets/js/app.js?v=20261219a" defer></script>
+  <script src="assets/js/data.js?v=20261219h" defer></script>
+  <script src="assets/js/app.js?v=20261219h" defer></script>
 </body>
 </html>

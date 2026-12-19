@@ -66,9 +66,9 @@ window.ROOTUP_DATA = {
         menuClose: "Tutup menu navigasi"
       },
       hero: {
-        kicker: "Partner Digital Khusus UMKM & Toko",
+        kicker: "Partner Digital UMKM · Bayar Sekali di Awal",
         title: "Website & sistem custom untuk usaha lokal.",
-        desc: "Website company profile, kasir POS, toko online, dan sistem booking yang meringankan kerja admin harian. Berbasis di Purwokerto.",
+        desc: "Company profile, sistem booking, katering/PO, dan live tracker yang merapikan operasional usaha harian. Berbasis di Purwokerto.",
         ctaPrimary: "Lihat Demo Sistem",
         ctaSecondary: "Konsultasi via WA",
         fact1Label: "Fokus Utama",
@@ -81,31 +81,43 @@ window.ROOTUP_DATA = {
         previewHint: "Buka Demo Live",
         tabs: [
           {
-            id: "custom-system",
+            id: "company-profile",
             num: "01",
-            label: "Sistem Booking",
-            caption: "Sistem Booking Villa & Hotel",
-            image: "assets/images/hero/hero-selaras-booking.webp?v=20261213v",
+            label: "Company Profile",
+            caption: "01 · Company Profile",
+            demoName: "Naya Aesthetic Clinic",
+            badge: "Siap Iklan & Google · Booking WA",
+            displayUrl: "rootup.click/demo/naya-clinic",
+            image: "assets/images/hero/hero-top1-clinic.webp?v=20261219e",
+            poster: "assets/videos/poster-naya-clinic.webp",
             pos: "center center",
-            liveUrl: "demos/selaras-booking/index.html"
+            liveUrl: "demos/naya-clinic/index.html"
           },
           {
-            id: "pos",
+            id: "booking",
             num: "02",
-            label: "Sistem Kasir",
-            caption: "Sistem Kasir (POS) & Stok",
-            image: "assets/images/hero/hero-kopi-sanna.webp?v=2",
+            label: "Sistem Booking",
+            caption: "02 · Sistem Booking",
+            demoName: "Kovara Pilates Studio",
+            badge: "Slot Alat Real-Time · Potong Paket 5x/10x",
+            displayUrl: "rootup.click/demo/kovara-pilates",
+            image: "assets/images/hero/hero-top2-pilates.webp?v=20261219e",
+            poster: "assets/videos/poster-kovara-pilates.webp?v=20261219b",
             pos: "center center",
-            liveUrl: "demos/kopi-sanna-pos/index.html"
+            liveUrl: "demos/kovara-pilates/index.html"
           },
           {
-            id: "ecommerce",
+            id: "katering-po",
             num: "03",
-            label: "E-Commerce",
-            caption: "Toko Online / E-Commerce",
-            image: "assets/images/hero/hero-karsa-goods.webp",
+            label: "Katering / PO",
+            caption: "03 · Sistem Katering / Pre-Order (PO)",
+            demoName: "Dapur Nusa Catering",
+            badge: "Kalkulator Porsi · Proposal PDF & QRIS",
+            displayUrl: "rootup.click/demo/dapur-nusa",
+            image: "assets/images/hero/hero-top3-catering.webp?v=20261219e",
+            poster: "assets/videos/poster-dapur-nusa.webp",
             pos: "center center",
-            liveUrl: "demos/karsa-goods/index.html"
+            liveUrl: "demos/dapur-nusa-catering/index.html"
           }
         ]
       },
@@ -440,9 +452,9 @@ window.ROOTUP_DATA = {
         menuClose: "Close navigation menu"
       },
       hero: {
-        kicker: "Custom Digital Partner for SMEs & Local Shops",
+        kicker: "Digital Partner for SMEs · One-Time Build",
         title: "Custom websites & systems for local businesses.",
-        desc: "Company profiles, web POS cashiers, online stores, and booking systems that cut daily admin work. Based in Purwokerto.",
+        desc: "Company profiles, booking systems, catering/pre-order flows, and live trackers that streamline daily operations. Based in Purwokerto.",
         ctaPrimary: "Explore System Demos",
         ctaSecondary: "Chat on WhatsApp",
         fact1Label: "Primary Focus",
@@ -455,31 +467,43 @@ window.ROOTUP_DATA = {
         previewHint: "Open Live Demo",
         tabs: [
           {
-            id: "custom-system",
+            id: "company-profile",
             num: "01",
-            label: "Booking System",
-            caption: "Villa & Hotel Booking System",
-            image: "assets/images/hero/hero-selaras-booking.webp?v=20261213v",
+            label: "Company Profile",
+            caption: "01 · Company Profile",
+            demoName: "Naya Aesthetic Clinic",
+            badge: "Ad-Ready & Google SEO · WhatsApp Booking",
+            displayUrl: "rootup.click/demo/naya-clinic",
+            image: "assets/images/hero/hero-top1-clinic.webp?v=20261219e",
+            poster: "assets/videos/poster-naya-clinic.webp",
             pos: "center center",
-            liveUrl: "demos/selaras-booking/index.html"
+            liveUrl: "demos/naya-clinic/index.html"
           },
           {
-            id: "pos",
+            id: "booking",
             num: "02",
-            label: "POS Cashier",
-            caption: "POS Cashier & Inventory",
-            image: "assets/images/hero/hero-kopi-sanna.webp?v=2",
+            label: "Booking System",
+            caption: "02 · Booking System",
+            demoName: "Kovara Pilates Studio",
+            badge: "Real-Time Equipment Slots · 5x/10x Packs",
+            displayUrl: "rootup.click/demo/kovara-pilates",
+            image: "assets/images/hero/hero-top2-pilates.webp?v=20261219e",
+            poster: "assets/videos/poster-kovara-pilates.webp?v=20261219b",
             pos: "center center",
-            liveUrl: "demos/kopi-sanna-pos/index.html"
+            liveUrl: "demos/kovara-pilates/index.html"
           },
           {
-            id: "ecommerce",
+            id: "katering-po",
             num: "03",
-            label: "E-Commerce",
-            caption: "Online Store / E-Commerce",
-            image: "assets/images/hero/hero-karsa-goods.webp",
+            label: "Catering / PO",
+            caption: "03 · Catering & Pre-Order (PO)",
+            demoName: "Dapur Nusa Catering",
+            badge: "Portion Calculator · PDF Quote & QRIS",
+            displayUrl: "rootup.click/demo/dapur-nusa",
+            image: "assets/images/hero/hero-top3-catering.webp?v=20261219e",
+            poster: "assets/videos/poster-dapur-nusa.webp",
             pos: "center center",
-            liveUrl: "demos/karsa-goods/index.html"
+            liveUrl: "demos/dapur-nusa-catering/index.html"
           }
         ]
       },
