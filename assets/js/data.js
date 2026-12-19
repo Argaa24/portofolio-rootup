@@ -88,7 +88,7 @@ window.ROOTUP_DATA = {
             demoName: "Naya Aesthetic Clinic",
             badge: "Siap Iklan & Google · Booking WA",
             displayUrl: "rootup.click/demo/naya-clinic",
-            image: "demos/naya-clinic/images/clinic-hero.webp",
+            image: "assets/images/hero/hero-top1-clinic.webp?v=20261219e",
             poster: "assets/videos/poster-naya-clinic.webp",
             pos: "center center",
             liveUrl: "demos/naya-clinic/index.html"
@@ -101,7 +101,7 @@ window.ROOTUP_DATA = {
             demoName: "Kovara Pilates Studio",
             badge: "Slot Alat Real-Time · Potong Paket 5x/10x",
             displayUrl: "rootup.click/demo/kovara-pilates",
-            image: "demos/kovara-pilates/images/group-reformer.webp",
+            image: "assets/images/hero/hero-top2-pilates.webp?v=20261219e",
             poster: "assets/videos/poster-kovara-pilates.webp?v=20261219b",
             pos: "center center",
             liveUrl: "demos/kovara-pilates/index.html"
@@ -114,7 +114,7 @@ window.ROOTUP_DATA = {
             demoName: "Dapur Nusa Catering",
             badge: "Kalkulator Porsi · Proposal PDF & QRIS",
             displayUrl: "rootup.click/demo/dapur-nusa",
-            image: "demos/dapur-nusa-catering/images/prasmanan.webp",
+            image: "assets/images/hero/hero-top3-catering.webp?v=20261219e",
             poster: "assets/videos/poster-dapur-nusa.webp",
             pos: "center center",
             liveUrl: "demos/dapur-nusa-catering/index.html"
@@ -474,7 +474,7 @@ window.ROOTUP_DATA = {
             demoName: "Naya Aesthetic Clinic",
             badge: "Ad-Ready & Google SEO · WhatsApp Booking",
             displayUrl: "rootup.click/demo/naya-clinic",
-            image: "demos/naya-clinic/images/clinic-hero.webp",
+            image: "assets/images/hero/hero-top1-clinic.webp?v=20261219e",
             poster: "assets/videos/poster-naya-clinic.webp",
             pos: "center center",
             liveUrl: "demos/naya-clinic/index.html"
@@ -487,7 +487,7 @@ window.ROOTUP_DATA = {
             demoName: "Kovara Pilates Studio",
             badge: "Real-Time Equipment Slots · 5x/10x Packs",
             displayUrl: "rootup.click/demo/kovara-pilates",
-            image: "demos/kovara-pilates/images/group-reformer.webp",
+            image: "assets/images/hero/hero-top2-pilates.webp?v=20261219e",
             poster: "assets/videos/poster-kovara-pilates.webp?v=20261219b",
             pos: "center center",
             liveUrl: "demos/kovara-pilates/index.html"
@@ -500,7 +500,7 @@ window.ROOTUP_DATA = {
             demoName: "Dapur Nusa Catering",
             badge: "Portion Calculator · PDF Quote & QRIS",
             displayUrl: "rootup.click/demo/dapur-nusa",
-            image: "demos/dapur-nusa-catering/images/prasmanan.webp",
+            image: "assets/images/hero/hero-top3-catering.webp?v=20261219e",
             poster: "assets/videos/poster-dapur-nusa.webp",
             pos: "center center",
             liveUrl: "demos/dapur-nusa-catering/index.html"

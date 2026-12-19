@@ -568,7 +568,7 @@
       );
       document.querySelectorAll("[data-split-reveal]:not(.is-inview)").forEach(function (el) {
         // Hero headline reveal is synchronized with the preloader curtain exit via .hero-ready
-        if (el.closest(".hero-cinema")) return;
+        if (el.closest(".hero-cinema, .hero-editorial")) return;
         headingObs.observe(el);
       });
     } else {
@@ -1183,8 +1183,8 @@
         const img = document.createElement("img");
         img.src = tab.image;
         img.alt = "";
-        img.width = 1376;
-        img.height = 768;
+        img.width = 1920;
+        img.height = 1080;
         img.decoding = "async";
         if (idx === 0 || isActive) {
           img.setAttribute("fetchpriority", "high");
@@ -1224,41 +1224,18 @@
       heroDemoLink.setAttribute("href", cleanUrl);
     }
 
-    // Update Floating Live UI Card
     if (activeScene) {
-      const cardUrlEl = document.getElementById("hero-card-url");
-      const cardImgEl = document.getElementById("hero-card-img");
       const cardTitleEl = document.getElementById("hero-card-title");
       const cardBadgeEl = document.getElementById("hero-card-badge");
-      const cardScreenLink = document.getElementById("hero-card-screen-link");
-      const cardCtaLink = document.getElementById("hero-card-cta");
-      const liveCard = document.getElementById("hero-live-card");
-
-      if (cardUrlEl) cardUrlEl.textContent = activeScene.displayUrl || "rootup.click";
       if (cardTitleEl) cardTitleEl.textContent = activeScene.demoName || activeScene.label;
       if (cardBadgeEl) cardBadgeEl.textContent = activeScene.badge || "";
-      if (cardScreenLink && cleanUrl) cardScreenLink.setAttribute("href", cleanUrl);
-      if (cardCtaLink && cleanUrl) cardCtaLink.setAttribute("href", cleanUrl);
-      if (cardImgEl && activeScene.poster) {
-        if (animateStage && liveCard && !prefersReducedMotion) {
-          liveCard.classList.add("is-swapping");
-          window.setTimeout(function () {
-            cardImgEl.src = activeScene.poster;
-            cardImgEl.alt = "Pratinjau demo " + (activeScene.demoName || activeScene.label);
-            liveCard.classList.remove("is-swapping");
-          }, 130);
-        } else {
-          cardImgEl.src = activeScene.poster;
-          cardImgEl.alt = "Pratinjau demo " + (activeScene.demoName || activeScene.label);
-        }
-      }
     }
 
     tabsEl.innerHTML = tabs
       .map(function (tab) {
         const isSelected = activeHeroTab === tab.id;
         return (
-          '<button type="button" class="hero-switch-btn' +
+          '<button type="button" class="hero-thumb-btn' +
           (isSelected ? " is-active" : "") +
           (!heroUserInteracted && !prefersReducedMotion && isSelected ? " is-auto" : "") +
           '" role="tab" data-hero-tab="' +
@@ -1266,12 +1243,18 @@
           '" aria-selected="' +
           (isSelected ? "true" : "false") +
           '">' +
-          '<span class="hero-switch-num">' +
+          '<span class="hero-thumb-pic" aria-hidden="true"><img src="' +
+          escapeHtml(tab.image) +
+          '" alt="" width="80" height="52" loading="lazy"></span>' +
+          '<span class="hero-thumb-copy">' +
+          '<span class="hero-thumb-num">' +
           escapeHtml(tab.num || "") +
           "</span>" +
-          '<span class="hero-switch-name">' +
+          '<span class="hero-thumb-label">' +
           escapeHtml(tab.label) +
           "</span>" +
+          "</span>" +
+          '<span class="hero-thumb-bar" aria-hidden="true"></span>' +
           "</button>"
         );
       })
@@ -3120,7 +3103,7 @@
      Minimalist Espresso Preloader (~0.9s) + Synchronized Hero Reveal
      ======================================================================== */
   function runPreloaderAndHeroReveal() {
-    const hero = document.querySelector(".hero-cinema, .hero-dark");
+    const hero = document.querySelector(".hero-editorial, .hero-cinema, .hero-dark");
     const preloader = document.getElementById("site-preloader");
     const revealHero = function () {
       if (hero) hero.classList.add("hero-ready");
@@ -3464,7 +3447,7 @@
           initContactForm();
           enhanceMotionPrimitives();
 
-          const hero = document.querySelector(".hero-cinema, .hero-dark");
+          const hero = document.querySelector(".hero-editorial, .hero-cinema, .hero-dark");
           if (hero) hero.classList.add("hero-ready");
 
           if (!prefersReducedMotion) {
