@@ -796,7 +796,7 @@
         '  <div class="ui-bar">' +
         '    <span class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
         '    <span class="ui-url">booking.veralis.demo</span>' +
-        '    <span class="ui-pill">' + (isId ? "Sistem Custom" : "Custom System") + "</span>" +
+        '    <span class="ui-pill">' + (isId ? "Sesuai Alur Usaha" : "Tailored System") + "</span>" +
         "  </div>" +
         '  <div class="ui-canvas">' +
         '    <div class="cs-head">' +
@@ -907,7 +907,7 @@
       '<div class="custom-blueprint" aria-hidden="true">' +
       '  <div class="custom-blueprint-head">' +
       '    <span class="custom-bp-brand">RootUp<span class="custom-bp-suffix">.dev</span></span>' +
-      '    <span class="custom-bp-tag">' + (isId ? "Arsitektur Custom" : "Custom Architecture") + "</span>" +
+      '    <span class="custom-bp-tag">' + (isId ? "Dibuat Sesuai Cara Kerja Usaha" : "Built Around Your Workflow") + "</span>" +
       "  </div>" +
       '  <div class="custom-bp-grid">' +
       modules
@@ -1006,12 +1006,14 @@
         : detailLink;
 
     const metricsHtml = project.metrics
-      ? '<div class="project-metrics" aria-label="Google Lighthouse metrics">' +
-        '  <span class="project-metric-item">PageSpeed <strong>' + escapeHtml(String(project.metrics.performance)) + "</strong></span>" +
+      ? '<div class="project-metrics" aria-label="Kecepatan dan kemudahan ditemukan">' +
+        '  <span class="project-metric-item">' +
+        escapeHtml(currentLang === "id" ? "Cepat dibuka di HP" : "Fast on mobile") +
+        "</span>" +
         '  <span class="project-metric-sep" aria-hidden="true">&middot;</span>' +
-        '  <span class="project-metric-item">SEO <strong>' + escapeHtml(String(project.metrics.seo)) + "</strong></span>" +
-        '  <span class="project-metric-sep" aria-hidden="true">&middot;</span>' +
-        '  <span class="project-metric-item">LCP <strong>' + escapeHtml(project.metrics.loadTime) + "</strong></span>" +
+        '  <span class="project-metric-item">' +
+        escapeHtml(currentLang === "id" ? "Mudah dicari di Google" : "Easy to find on Google") +
+        "</span>" +
         "</div>"
       : "";
 
@@ -1072,7 +1074,7 @@
           '    <img src="' +
           escapeHtml(person.photo) +
           '" alt="' +
-          escapeHtml(person.name + " — " + person.role[currentLang] + " RootUp") +
+          escapeHtml(person.name + ", " + person.role[currentLang] + " RootUp") +
           '" width="' +
           person.width +
           '" height="' +
@@ -1633,8 +1635,8 @@
             ? std.tag[currentLang]
             : idx === 0
             ? currentLang === "id"
-              ? "Standar"
-              : "Standard"
+              ? "Untuk Mulai"
+              : "Starter"
             : isFeatured
             ? copy.featuredBadge
             : currentLang === "id"
@@ -1722,6 +1724,9 @@
           '    <h3 class="pricing-tier-name">' +
           escapeHtml(tier.name) +
           "</h3>" +
+          '    <p class="pricing-tier-stage">' +
+          escapeHtml(tier.name + " · " + colTag) +
+          "</p>" +
           '    <p class="pricing-tier-level">' +
           escapeHtml(tier.level[currentLang]) +
           "</p>" +
@@ -1990,8 +1995,8 @@
           const colTag =
             idx === 0
               ? currentLang === "id"
-                ? "Standar"
-                : "Standard"
+                ? "Untuk Mulai"
+                : "Starter"
               : isFeatured
               ? copy.featuredBadge
               : currentLang === "id"
@@ -2004,14 +2009,14 @@
             : "pricing-btn--ridge";
           const waMsg =
             currentLang === "id"
-              ? "Halo tim RootUp, saya tertarik menambahkan Topping AI paket " +
+              ? "Halo tim RootUp, saya tertarik menambahkan AI Boost paket " +
                 ai.name +
                 " (" +
                 (promoOn ? "Promo " + ai.promoPrice : ai.normalPrice) +
-                ") ke sistem website usaha saya. Boleh diskusi?"
+                ") ke website usaha saya. Boleh diskusi?"
               : "Hi RootUp team, I'm interested in adding the " +
                 ai.name +
-                " AI Topping (" +
+                " AI Boost (" +
                 (promoOn ? "Promo " + ai.promoPrice : ai.normalPrice) +
                 ") to our system. Can we discuss?";
 
@@ -2125,7 +2130,7 @@
       aiMount.innerHTML =
         '<div class="pricing-head">' +
         '  <div class="pricing-head-copy">' +
-        '    <h2 class="section-title" id="ai-topping-heading">' +
+        '    <h2 class="section-title" id="ai-boost-heading">' +
         escapeHtml(copy.aiTitle) +
         "</h2>" +
         '    <p class="lead-text" style="margin-top:0.85rem;">' +
@@ -2297,7 +2302,7 @@
             '" style="--stagger:' +
             idx +
             '" aria-label="' +
-            escapeHtml(group.title[currentLang] + " — " + t("demoHub.viewGroupCta")) +
+            escapeHtml(group.title[currentLang] + ", " + t("demoHub.viewGroupCta")) +
             '">' +
             '  <div class="demo-cat-preview">' +
             '    <img src="' +
@@ -2365,7 +2370,7 @@
         "    <strong>" +
         escapeHtml(
           currentLang === "id"
-            ? "Butuh sistem custom di luar 6 kategori di atas?"
+            ? "Butuh sistem khusus di luar 6 kategori di atas?"
             : "Need a custom system beyond these 6 categories?"
         ) +
         "</strong>" +
@@ -2649,7 +2654,7 @@
     const siteUrl = (DATA.config.siteUrl || "https://www.rootup.click").replace(/\/$/, "");
     const rawDetailTitle =
       pName +
-      (currentLang === "id" ? " — Studi Kasus Sistem | RootUp" : " — System Case Study | RootUp");
+      (currentLang === "id" ? " | Rincian Demo Sistem | RootUp" : " | System Demo Details | RootUp");
     const detailTitle = rawDetailTitle.length > 62 ? pName + " | RootUp" : rawDetailTitle;
     const rawDesc =
       (project.summary && project.summary[currentLang]) ||
@@ -2791,7 +2796,7 @@
             '    <div class="case-metric-cell"><span class="case-metric-value">' + escapeHtml(String(project.metrics.seo)) + '<span class="case-metric-unit">/100</span></span><span class="case-metric-label">' + escapeHtml(t("detailPage.metricsSeo")) + "</span></div>" +
             "  </div>" +
             '  <div class="case-metrics-foot">' +
-            '    <span>LCP: <strong>' + escapeHtml(project.metrics.loadTime) + '</strong> &middot; CLS: <strong>' + escapeHtml(project.metrics.cls) + "</strong></span>" +
+            '    <span>' + escapeHtml(currentLang === "id" ? "Cepat dibuka di HP · Mudah dicari di Google" : "Fast on mobile · Easy to find on Google") + "</span>" +
             '    <a class="case-metrics-verify" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(siteUrl + "/" + project.liveUrl.replace(/^\/+/, "")) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("detailPage.metricsVerify")) + " &nearr;</a>" +
             "  </div>" +
             "</div>"

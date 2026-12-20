@@ -957,12 +957,12 @@ body.drawer-open .site-header {
 
 .hero-ed-title {
   font-family: var(--font-display);
-  font-size: clamp(2.45rem, 5.1vw, 4.65rem);
+  font-size: clamp(1.95rem, 3.6vw, 3.25rem);
   font-weight: 600;
-  line-height: 1.02;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   color: #F6F4EF;
-  max-width: 14.5ch;
+  max-width: 21ch;
   margin: 0;
 }
 
@@ -4858,10 +4858,30 @@ body.drawer-open .site-header {
   color: inherit;
 }
 
+.pricing-tier-stage {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pricing-col--ridge .pricing-tier-stage {
+  color: #1C1B19;
+}
+
+.pricing-col--summit .pricing-tier-stage {
+  color: #F8F7F4;
+}
+
+.pricing-col--zenith .pricing-tier-stage {
+  color: #E2C693;
+}
+
 .pricing-tier-level {
-  margin: 0;
+  margin: 0.15rem 0 0;
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: 500;
+  opacity: 0.9;
 }
 
 .pricing-col--ridge .pricing-tier-level {
