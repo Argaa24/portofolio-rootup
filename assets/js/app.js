@@ -251,26 +251,29 @@
         })
         .join("");
 
-      const mobileBottomTabs = navItems
+      const mobileDrawerLinks = navItems
         .map(function (item) {
           const isCurrent =
             pageKey === item.key || (pageKey === "detail" && item.key === "projects");
           return (
-            '<li><a class="mobile-bottom-item" href="' +
+            '<li><a class="mobile-nav-link" href="' +
             item.href +
             '"' +
             (isCurrent ? ' aria-current="page"' : "") +
-            '>' +
-            '<span class="mobile-bottom-icon">' +
-            bottomIcons[item.key] +
-            "</span>" +
-            '<span class="mobile-bottom-label" data-i18n="nav.' +
-            item.mobileKey +
-            '"></span>' +
-            "</a></li>"
+            '><span data-i18n="nav.' +
+            item.key +
+            '"></span><span class="mobile-nav-arrow" aria-hidden="true">&#8599;</span></a></li>'
           );
         })
         .join("");
+
+      const hamburgerSvg =
+        '<svg class="nav-toggle-icon nav-toggle-icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+        '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>' +
+        "</svg>" +
+        '<svg class="nav-toggle-icon nav-toggle-icon--close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+        '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>' +
+        "</svg>";
 
       headerMount.innerHTML =
         '<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>' +
@@ -299,15 +302,23 @@
         '          <span class="nav-cta-desktop" data-i18n="nav.cta"></span>' +
         '          <span class="nav-cta-mobile" data-i18n="nav.ctaShort"></span>' +
         "        </a>" +
+        '        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">' +
+        hamburgerSvg +
+        "        </button>" +
         "      </div>" +
         "    </div>" +
         "  </div>" +
         "</header>" +
-        '<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navigasi utama mobile">' +
-        '  <ul class="mobile-bottom-list">' +
-        mobileBottomTabs +
-        "  </ul>" +
-        "</nav>";
+        '<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">' +
+        '  <nav aria-label="Navigasi mobile">' +
+        '    <ul class="mobile-nav-list">' +
+        mobileDrawerLinks +
+        "    </ul>" +
+        "  </nav>" +
+        '  <div class="mobile-drawer-footer">' +
+        '    <a class="btn btn-primary" style="width:100%;" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn"></a>' +
+        "  </div>" +
+        "</div>";
     }
 
     if (footerMount) {
@@ -706,11 +717,31 @@
     }
   }
 
+  function initSmoothImages() {
+    document.querySelectorAll("img.smooth-img").forEach(function (img) {
+      const markDone = function () {
+        img.classList.add("is-loaded");
+        const frame = img.closest(".smooth-media-frame, .team-member-frame, .home-demo-media, .project-media");
+        if (frame) frame.classList.add("is-img-ready");
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        markDone();
+        return;
+      }
+      if (!img.hasAttribute("data-smooth-bound")) {
+        img.setAttribute("data-smooth-bound", "true");
+        img.addEventListener("load", markDone, { once: true });
+        img.addEventListener("error", markDone, { once: true });
+      }
+    });
+  }
+
   function enhanceMotionPrimitives() {
     enhanceSplitHeadings();
     enhanceKineticButtons();
     bindShowcaseCursorPills();
     initShowcaseVideos();
+    initSmoothImages();
     initRevealObserver();
   }
 
@@ -931,11 +962,11 @@
     const thumbEl = project.isCustomOffer
       ? renderCustomOfferBlueprint()
       : project.poster
-        ? '<img class="project-video" src="' +
+        ? '<img class="project-video smooth-img" src="' +
           escapeHtml(project.poster) +
           '" alt="Pratinjau ' +
           escapeHtml(pName) +
-          '" width="1040" height="650" loading="lazy">'
+          '" width="960" height="600" loading="lazy" decoding="async">'
         : renderPreviewUi(project.previewType);
 
     if (!isLinkWrapped) {
@@ -1070,8 +1101,8 @@
           '<figure class="team-member-card stagger-item" style="--stagger:' +
           idx +
           ';margin:0;">' +
-          '  <div class="team-member-frame">' +
-          '    <img src="' +
+          '  <div class="team-member-frame smooth-media-frame">' +
+          '    <img class="smooth-img" src="' +
           escapeHtml(person.photo) +
           '" alt="' +
           escapeHtml(person.name + ", " + person.role[currentLang] + " RootUp") +
@@ -1339,98 +1370,36 @@
     const solutionsEl = document.getElementById("home-solutions-list");
     if (!solutionsEl) return;
 
-    const estimateLabel = t("solutionsSection.estimateLabel");
-    const consultCta = t("servicesPage.consultCta");
-
-    solutionsEl.innerHTML = DATA.services
-      .map(function (srv, idx) {
-        const isOpen = idx === activeSolutionIdx;
-        const panelId = "sol-panel-" + idx;
-        const pointsHtml = srv.highlights[currentLang]
-          .map(function (pt) {
-            return "<li>" + escapeHtml(pt) + "</li>";
-          })
-          .join("");
-
+    const cards = t("solutionsSection.cards") || [];
+    solutionsEl.innerHTML = cards
+      .map(function (card, idx) {
         return (
-          '<article class="sol-row stagger-item' +
-          (isOpen ? " is-open" : "") +
-          '" style="--stagger:' +
+          '<article class="home-service-card stagger-item" style="--stagger:' +
           idx +
           '">' +
-          '  <button type="button" class="sol-trigger" data-sol-idx="' +
-          idx +
-          '" aria-expanded="' +
-          (isOpen ? "true" : "false") +
-          '" aria-controls="' +
-          panelId +
-          '">' +
-          '    <span class="sol-num">' +
-          escapeHtml(srv.num) +
+          '  <div class="home-service-top">' +
+          '    <span class="home-service-num">' +
+          escapeHtml(card.num) +
           "</span>" +
-          '    <span class="sol-title-wrap">' +
-          '      <span class="sol-title">' +
-          escapeHtml(srv.title[currentLang]) +
+          '    <div class="home-service-price">' +
+          '      <strong>' +
+          escapeHtml(card.price) +
+          "</strong>" +
+          '      <span>' +
+          escapeHtml(card.priceNote) +
           "</span>" +
-          '      <span class="sol-stage-inline">' +
-          escapeHtml(srv.stage[currentLang]) +
-          "</span>" +
-          "    </span>" +
-          '    <span class="sol-tag-col">' +
-          escapeHtml(srv.tag[currentLang]) +
-          "</span>" +
-          '    <span class="sol-plus" aria-hidden="true">+</span>' +
-          "  </button>" +
-          '  <div class="sol-body-wrap" id="' +
-          panelId +
-          '">' +
-          '    <div class="sol-body-clip">' +
-          '      <div class="sol-body-inner">' +
-          "        <div>" +
-          '          <p class="sol-desc">' +
-          escapeHtml(srv.desc[currentLang]) +
-          "</p>" +
-          '          <div class="sol-meta-foot">' +
-          "            <span>" +
-          escapeHtml(estimateLabel) +
-          " <strong>" +
-          escapeHtml(srv.estimate[currentLang]) +
-          "</strong></span>" +
-          '            <a class="text-link" href="contact.html?service=' +
-          encodeURIComponent(srv.id) +
-          '">' +
-          escapeHtml(consultCta) +
-          "</a>" +
-          "          </div>" +
-          "        </div>" +
-          '        <ul class="solution-points">' +
-          pointsHtml +
-          "        </ul>" +
-          "      </div>" +
           "    </div>" +
           "  </div>" +
+          '  <h3 class="home-service-title">' +
+          escapeHtml(card.title) +
+          "</h3>" +
+          '  <p class="home-service-desc">' +
+          escapeHtml(card.desc) +
+          "</p>" +
           "</article>"
         );
       })
       .join("");
-
-    solutionsEl.querySelectorAll("[data-sol-idx]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const clicked = parseInt(btn.getAttribute("data-sol-idx"), 10);
-        const rows = solutionsEl.querySelectorAll(".sol-row");
-        if (activeSolutionIdx === clicked) {
-          activeSolutionIdx = -1;
-        } else {
-          activeSolutionIdx = clicked;
-        }
-        rows.forEach(function (row, i) {
-          const open = i === activeSolutionIdx;
-          row.classList.toggle("is-open", open);
-          const trigger = row.querySelector(".sol-trigger");
-          if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-      });
-    });
   }
 
   function renderHomeSections() {
@@ -2304,8 +2273,8 @@
             '" aria-label="' +
             escapeHtml(group.title[currentLang] + ", " + t("demoHub.viewGroupCta")) +
             '">' +
-            '  <div class="demo-cat-preview">' +
-            '    <img src="' +
+            '  <div class="demo-cat-preview smooth-media-frame">' +
+            '    <img class="smooth-img" src="' +
             escapeHtml(group.previewImage) +
             '" alt="" width="640" height="320" loading="lazy" decoding="async">' +
             '    <span class="demo-cat-preview-scrim" aria-hidden="true"></span>' +
@@ -2547,27 +2516,75 @@
     enhanceMotionPrimitives();
   }
 
-  function renderHomeDemoHub(shouldScroll) {
+  function renderHomeDemoHub() {
     const projectsEl = document.getElementById("home-projects-grid");
     if (!projectsEl) return;
 
-    renderDemoCategoryExplorer(projectsEl, {
-      activeGroupId: homeDemoCategory,
-      isDark: true,
-      allowFlatToggle: false,
-      onSelectGroup: function (nextId) {
-        homeDemoCategory = nextId;
-        renderHomeDemoHub(true);
-      }
-    });
+    const featuredList = t("projectsSection.featuredDemos") || [];
+    const tryLabel = t("projectsSection.tryDemo") || "Coba Demo";
+    const allDemosLabel = t("projectsSection.cta") || "Lihat Semua Contoh (11 Demo)";
+    const allDemosHref = "projects.html";
 
-    if (shouldScroll) {
-      const sec = document.getElementById("projects");
-      if (sec) {
-        const top = sec.getBoundingClientRect().top + window.scrollY - 76;
-        window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? "auto" : "smooth" });
-      }
-    }
+    const cardsHtml = featuredList
+      .map(function (entry, idx) {
+        const project = DATA.projects.find(function (p) {
+          return p.slug === entry.slug;
+        });
+        if (!project) return "";
+        const pName = getProjectName(project);
+        const href = project.liveUrl || ("project-detail.html?slug=" + encodeURIComponent(project.slug));
+        return (
+          '<article class="home-demo-card stagger-item" style="--stagger:' +
+          idx +
+          '">' +
+          '  <a class="home-demo-media smooth-media-frame" href="' +
+          escapeHtml(href) +
+          '" aria-label="' +
+          escapeHtml(pName) +
+          '">' +
+          '    <img class="smooth-img" src="' +
+          escapeHtml(project.poster) +
+          '" alt="Pratinjau ' +
+          escapeHtml(pName) +
+          '" width="960" height="600" loading="eager" decoding="async">' +
+          "  </a>" +
+          '  <div class="home-demo-body">' +
+          '    <span class="home-demo-cat">' +
+          escapeHtml(entry.categoryLabel) +
+          "</span>" +
+          '    <h3 class="home-demo-title">' +
+          escapeHtml(pName) +
+          "</h3>" +
+          '    <p class="home-demo-desc">' +
+          escapeHtml(entry.shortDesc) +
+          "</p>" +
+          '    <div class="home-demo-actions">' +
+          '      <a class="home-demo-btn" href="' +
+          escapeHtml(href) +
+          '">' +
+          escapeHtml(tryLabel) +
+          "</a>" +
+          "    </div>" +
+          "  </div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    projectsEl.innerHTML =
+      '<div class="home-demos-grid">' +
+      cardsHtml +
+      "</div>" +
+      '<div class="home-demos-more">' +
+      '  <a class="btn btn-outline-light" href="' +
+      escapeHtml(allDemosHref) +
+      '">' +
+      escapeHtml(allDemosLabel) +
+      "</a>" +
+      "</div>";
+
+    normalizeTopLevelLinks();
+    initSmoothImages();
   }
 
   function renderProjectsPage() {
@@ -3331,7 +3348,7 @@
           else el.removeAttribute("aria-current");
         } catch (_) {}
       };
-      document.querySelectorAll(".nav-link, .mobile-bottom-item").forEach(matchLink);
+      document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(matchLink);
     };
 
     // Cache pristine raw initial page HTML in memory immediately

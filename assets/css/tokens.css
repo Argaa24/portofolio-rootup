@@ -62,8 +62,8 @@
   /* Layout & Spacing */
   --container-max: 1280px;
   --gutter: clamp(1.25rem, 3.5vw, 3rem);
-  --section-py: clamp(4.75rem, 8.5vw, 7.75rem);
-  --section-py-tight: clamp(3.25rem, 5.5vw, 5rem);
+  --section-py: clamp(5.5rem, 9.5vw, 8.75rem);
+  --section-py-tight: clamp(4rem, 6.5vw, 5.75rem);
   --nav-height: 64px;
 
   /* Controlled Radii */

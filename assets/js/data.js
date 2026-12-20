@@ -134,25 +134,69 @@ window.ROOTUP_DATA = {
         ]
       },
       solutionsSection: {
-        kicker: "01 / Solusi Sesuai Tahap Usaha",
-        title: "Mulai dari sistem yang paling dibutuhkan usaha Anda hari ini.",
-        lead: "Anda bisa mulai dari satu kebutuhan paling mendesak dulu, lalu bisa ditambah fitur kapan saja saat usaha bertambah besar.",
-        cta: "Lihat layanan & pricelist",
-        calloutTitle: "Harga mengikuti fitur yang Anda pilih.",
-        calloutDesc: "Mulai dari satu kebutuhan inti seperti Website Profil atau Booking, lalu bisa ditambah fitur lain kapan saja sesuai cara kerja usaha Anda.",
+        kicker: "01 / Solusi Sesuai Kebutuhan",
+        title: "Tiga solusi utama sesuai kebutuhan usaha Anda.",
+        lead: "Pilih sistem yang paling membantu pekerjaan harian toko atau jasa Anda dulu. Semua dibayar sekali di awal, dan bisa ditambah fitur atau AI Boost kapan saja.",
+        cta: "Lihat daftar harga lengkap",
+        calloutTitle: "Butuh penyesuaian fitur atau tambahan AI Boost?",
+        calloutDesc: "Semua paket bisa disesuaikan dengan cara kerja usaha Anda, termasuk tambahan AI Boost untuk membantu balas chat dan rekap data otomatis.",
         calloutBtn: "Tanya Estimasi via WA",
         estimateLabel: "Estimasi:",
-        benefitLabel: "Manfaat untuk Usaha"
+        benefitLabel: "Manfaat untuk Usaha",
+        cards: [
+          {
+            num: "01",
+            title: "Website Profil Usaha",
+            price: "Mulai Rp 899.000",
+            priceNote: "sekali bayar",
+            desc: "Membantu usaha tampil rapi dan lebih mudah dicari pelanggan lewat Google.",
+            href: "services.html#pricelist"
+          },
+          {
+            num: "02",
+            title: "Sistem Booking & Jadwal",
+            price: "Mulai Rp 1.850.000",
+            priceNote: "sekali bayar",
+            desc: "Pelanggan bisa pilih jadwal sendiri dari HP. Slot otomatis tertutup saat penuh dan langsung masuk ke WhatsApp.",
+            href: "services.html#pricelist"
+          },
+          {
+            num: "03",
+            title: "Sistem Pesanan, Katering & Kasir",
+            price: "Mulai Rp 1.850.000",
+            priceNote: "sekali bayar",
+            desc: "Mencatat pesanan harian, pre-order, sampai transaksi kasir supaya tidak tercecer di chat.",
+            href: "services.html#pricelist"
+          }
+        ]
       },
       projectsSection: {
         kicker: "02 / Contoh & Demo Sistem",
         title: "Coba dulu contoh sistemnya sebelum Anda memutuskan.",
-        lead: "Pilih kategori sistem dulu untuk melihat contoh jenis usahanya, lalu klik demo yang ingin dicoba langsung.",
-        cta: "Buka halaman demo",
+        lead: "Klik salah satu contoh di bawah untuk langsung mencoba alurnya dari HP atau komputer.",
+        cta: "Lihat Semua Contoh (11 Demo)",
+        tryDemo: "Coba Demo",
         readCase: "Lihat Detail Fitur",
         openDemo: "Buka Demo Live",
         discussCustom: "Diskusikan via WA",
-        photoDisclaimer: "*Catatan: Seluruh nama brand demo, foto menu, ruangan, dan produk di halaman ini adalah contoh ilustrasi untuk uji coba sistem."
+        photoDisclaimer: "*Catatan: Seluruh nama brand demo, foto menu, ruangan, dan produk di halaman ini adalah contoh ilustrasi untuk uji coba sistem.",
+        featuredDemos: [
+          {
+            slug: "naya-clinic",
+            categoryLabel: "Company Profile",
+            shortDesc: "Website profil klinik kecantikan lengkap dengan daftar layanan, galeri hasil, dan tombol booking langsung ke WhatsApp."
+          },
+          {
+            slug: "kovara-pilates",
+            categoryLabel: "Sistem Booking Pilates",
+            shortDesc: "Booking kelas pilates langsung dari HP. Pelanggan pilih jadwal, cek sisa alat, dan konfirmasi tanpa antre chat."
+          },
+          {
+            slug: "dapur-nusa-catering",
+            categoryLabel: "Katering & Pre-Order",
+            shortDesc: "Katalog paket katering dengan hitung total porsi otomatis, pilih tanggal kirim, dan rincian pesanan siap kirim ke WhatsApp."
+          }
+        ]
       },
       demoHub: {
         backBtn: "Semua Kategori",
@@ -521,24 +565,68 @@ window.ROOTUP_DATA = {
       },
       solutionsSection: {
         kicker: "01 / Solutions by Business Stage",
-        title: "Start with the system your business needs most today.",
-        lead: "You can start with one system that fixes a daily bottleneck, then add other modules when your business grows.",
-        cta: "View solutions & pricelist",
-        calloutTitle: "Pricing matches the features you choose.",
-        calloutDesc: "Start with one core build like a Company Profile or POS Cashier, then expand later as needed.",
+        title: "Three core solutions tailored to your business needs.",
+        lead: "Start with the system that helps your daily operations most. Pay once upfront, and add more features or AI Boost anytime.",
+        cta: "View full pricelist",
+        calloutTitle: "Need custom features or AI Boost?",
+        calloutDesc: "Every package can be tailored to how your business works, including optional AI Boost to help answer chats and summarize daily data.",
         calloutBtn: "Ask for an Estimate",
         estimateLabel: "Timeline:",
-        benefitLabel: "Business Outcome"
+        benefitLabel: "Business Outcome",
+        cards: [
+          {
+            num: "01",
+            title: "Business Profile Website",
+            price: "From IDR 899,000",
+            priceNote: "one-time",
+            desc: "Helps your business look organized and easy for customers to find on Google.",
+            href: "services.html#pricelist"
+          },
+          {
+            num: "02",
+            title: "Booking & Schedule System",
+            price: "From IDR 1,850,000",
+            priceNote: "one-time",
+            desc: "Customers pick their own slots from their phone. Full slots lock automatically and details go straight to WhatsApp.",
+            href: "services.html#pricelist"
+          },
+          {
+            num: "03",
+            title: "Orders, Catering & Cashier",
+            price: "From IDR 1,850,000",
+            priceNote: "one-time",
+            desc: "Tracks daily orders, pre-orders, and counter checkout so nothing gets lost in chat threads.",
+            href: "services.html#pricelist"
+          }
+        ]
       },
       projectsSection: {
         kicker: "02 / System Demos",
         title: "Try how the systems work before you commit.",
-        lead: "Pick a system category first to browse business types, then open the interactive demo you want to test.",
-        cta: "Open demo directory",
+        lead: "Click any example below to test the workflow straight from your phone or laptop.",
+        cta: "View All Examples (11 Demos)",
+        tryDemo: "Try Demo",
         readCase: "Inspect Features",
         openDemo: "Open Live Demo",
         discussCustom: "Discuss on WA",
-        photoDisclaimer: "*Note: All demo brand names, menu items, interiors, and product photos shown here are fictional examples for testing."
+        photoDisclaimer: "*Note: All demo brand names, menu items, interiors, and product photos shown here are fictional examples for testing.",
+        featuredDemos: [
+          {
+            slug: "naya-clinic",
+            categoryLabel: "Company Profile",
+            shortDesc: "Beauty clinic profile site with clear service menus, real result galleries, and direct WhatsApp booking."
+          },
+          {
+            slug: "kovara-pilates",
+            categoryLabel: "Pilates Booking System",
+            shortDesc: "Book pilates classes from any phone. Pick a class, view live equipment availability, and confirm without waiting on chat."
+          },
+          {
+            slug: "dapur-nusa-catering",
+            categoryLabel: "Catering & Pre-Order",
+            shortDesc: "Catering package catalog with automatic portion pricing, delivery date selection, and WhatsApp order summaries."
+          }
+        ]
       },
       demoHub: {
         backBtn: "All Categories",
