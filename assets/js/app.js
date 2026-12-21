@@ -251,29 +251,26 @@
         })
         .join("");
 
-      const mobileDrawerLinks = navItems
+      const mobileBottomTabs = navItems
         .map(function (item) {
           const isCurrent =
             pageKey === item.key || (pageKey === "detail" && item.key === "projects");
           return (
-            '<li><a class="mobile-nav-link" href="' +
+            '<li><a class="mobile-bottom-item" href="' +
             item.href +
             '"' +
             (isCurrent ? ' aria-current="page"' : "") +
-            '><span data-i18n="nav.' +
-            item.key +
-            '"></span><span class="mobile-nav-arrow" aria-hidden="true">&#8599;</span></a></li>'
+            '>' +
+            '<span class="mobile-bottom-icon">' +
+            bottomIcons[item.key] +
+            "</span>" +
+            '<span class="mobile-bottom-label" data-i18n="nav.' +
+            item.mobileKey +
+            '"></span>' +
+            "</a></li>"
           );
         })
         .join("");
-
-      const hamburgerSvg =
-        '<svg class="nav-toggle-icon nav-toggle-icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
-        '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>' +
-        "</svg>" +
-        '<svg class="nav-toggle-icon nav-toggle-icon--close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
-        '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>' +
-        "</svg>";
 
       headerMount.innerHTML =
         '<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>' +
@@ -302,23 +299,15 @@
         '          <span class="nav-cta-desktop" data-i18n="nav.cta"></span>' +
         '          <span class="nav-cta-mobile" data-i18n="nav.ctaShort"></span>' +
         "        </a>" +
-        '        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">' +
-        hamburgerSvg +
-        "        </button>" +
         "      </div>" +
         "    </div>" +
         "  </div>" +
         "</header>" +
-        '<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">' +
-        '  <nav aria-label="Navigasi mobile">' +
-        '    <ul class="mobile-nav-list">' +
-        mobileDrawerLinks +
-        "    </ul>" +
-        "  </nav>" +
-        '  <div class="mobile-drawer-footer">' +
-        '    <a class="btn btn-primary" style="width:100%;" href="#" target="_blank" rel="noopener noreferrer" data-wa-link data-i18n="ctaBand.whatsappBtn"></a>' +
-        "  </div>" +
-        "</div>";
+        '<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navigasi utama mobile">' +
+        '  <ul class="mobile-bottom-list">' +
+        mobileBottomTabs +
+        "  </ul>" +
+        "</nav>";
     }
 
     if (footerMount) {
@@ -3348,7 +3337,7 @@
           else el.removeAttribute("aria-current");
         } catch (_) {}
       };
-      document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(matchLink);
+      document.querySelectorAll(".nav-link, .mobile-bottom-item").forEach(matchLink);
     };
 
     // Cache pristine raw initial page HTML in memory immediately
