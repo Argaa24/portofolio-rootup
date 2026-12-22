@@ -1549,6 +1549,39 @@
         justify-content: flex-end;
       }
     }
+
+    /* Subtle Studio Footer */
+    .studio-footer {
+      margin-top: 2.25rem;
+      padding: 1.25rem 0 0.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .studio-footer strong {
+      color: var(--espresso);
+      font-weight: 600;
+    }
+    .studio-footer-links {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.1rem;
+    }
+    .studio-footer a {
+      color: var(--clay-deep);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .studio-footer a:hover {
+      color: var(--espresso);
+    }
   </style>
 </head>
 <body>
@@ -1558,14 +1591,14 @@
     <span>Live Demo · Sistem Booking Studio Pilates oleh <strong>RootUp.dev</strong></span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html">&larr; Kembali ke Demo RootUp</a>
-      <a href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Sistem%20Booking%20Studio%20Pilates%20(Kovara%20Pilates)%20dan%20ingin%20tanya%20pembuatan%20untuk%20studio%20saya." target="_blank" rel="noopener noreferrer">Ingin Sistem Pilates Seperti Ini?</a>
+      <a id="ribbon-wa-cta" href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20sistem%20booking%20Kovara%20Pilates%20Studio%20(Purwokerto)%20dan%20ingin%20tanya%20pembuatan%20untuk%20studio%20saya." target="_blank" rel="noopener noreferrer">Tanya Sistem untuk Kovara Pilates Studio</a>
     </div>
   </div>
 
   <!-- Studio Masthead -->
   <header class="studio-header">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="Kovara Pilates Studio">
+      <a href="#top" class="brand" id="brand-link" aria-label="Kovara Pilates Studio">
         <div class="brand-mark" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
             <path d="M16 48V28C16 19.163 23.163 12 32 12C40.837 12 48 19.163 48 28V48" stroke="#E0CED3" stroke-width="3.5" stroke-linecap="round"/>
@@ -1574,8 +1607,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-name">Kovara Pilates</span>
-          <span class="brand-sub">Reformer Studio · Kemang</span>
+          <span class="brand-name" id="brand-studio-name">Kovara Pilates Studio</span>
+          <span class="brand-sub" id="brand-studio-city">Reformer Studio · Purwokerto</span>
         </div>
       </a>
 
@@ -1594,8 +1627,8 @@
       <!-- Warm Editorial Intro (Hidden on Step 4 to keep E-Ticket focused) -->
       <section class="hero-card" id="customer-hero" aria-label="Ringkasan Studio">
         <div class="hero-media">
-          <img src="images/group-reformer.webp" alt="Ruang studio Reformer Pilates Kovara dengan enam alat reformer kayu oak dan cahaya alami" width="1200" height="675">
-          <span class="hero-media-tag">Buka 06.30 – 20.30 WIB · Live Slot Alat</span>
+          <img id="hero-studio-img" src="images/group-reformer.webp" alt="Ruang studio Kovara Pilates Studio di Purwokerto dengan enam alat reformer kayu oak dan cahaya alami" width="1200" height="675">
+          <span class="hero-media-tag" id="hero-studio-badge">Kovara Pilates Studio · Purwokerto · Buka 06.30 - 20.30 WIB</span>
         </div>
         <div class="hero-copy">
           <h1 class="hero-title">Gerak tenang, slot alat langsung terkunci.</h1>
@@ -1724,7 +1757,7 @@
               </div>
 
               <div id="box-qris" class="qris-box">
-                <svg class="qris-svg" viewBox="0 0 100 100" aria-label="Simulasi QRIS Kovara Pilates">
+                <svg class="qris-svg" id="qris-svg" viewBox="0 0 100 100" aria-label="Simulasi QRIS Kovara Pilates Studio">
                   <rect width="100" height="100" fill="#FFFFFF"/>
                   <rect x="6" y="6" width="26" height="26" fill="none" stroke="#2A1F24" stroke-width="5"/>
                   <rect x="13" y="13" width="12" height="12" fill="#2A1F24"/>
@@ -1744,13 +1777,13 @@
                   <rect x="58" y="84" width="14" height="8" fill="#2A1F24"/>
                 </svg>
                 <div>
-                  <strong style="font-size:0.86rem;display:block;">QRIS · Kovara Pilates Studio</strong>
+                  <strong id="qris-studio-name" style="font-size:0.86rem;display:block;">QRIS · Kovara Pilates Studio</strong>
                   <p style="margin:0.2rem 0 0;font-size:0.78rem;color:var(--muted);">Scan lewat BCA, Mandiri, GoPay, OVO, atau ShopeePay. Di mode demo ini, klik tombol konfirmasi di bawah untuk simulasi bayar lunas otomatis.</p>
                 </div>
               </div>
 
               <div id="box-transfer" class="transfer-box" hidden>
-                <strong style="font-size:0.84rem;">Transfer Bank BCA · a.n. PT Kovara Gerak Studio</strong>
+                <strong id="transfer-studio-name" style="font-size:0.84rem;">Transfer Bank BCA · a.n. Kovara Pilates Studio</strong>
                 <div class="rek-row">
                   <span class="mono" style="font-weight:600;font-size:0.92rem;">541-0829-114</span>
                   <button type="button" class="btn btn-outline btn-sm" id="btn-copy-rek">Salin</button>
@@ -1773,7 +1806,7 @@
             <div class="policy-box">
               <label class="policy-check-label" for="chk-policy">
                 <input type="checkbox" id="chk-policy">
-                <span><strong>Saya menyetujui aturan pembatalan &amp; reschedule Kovara Pilates</strong> sebelum menyelesaikan booking ini.</span>
+                <span><strong id="policy-studio-name">Saya menyetujui aturan pembatalan &amp; reschedule Kovara Pilates Studio</strong> sebelum menyelesaikan booking ini.</span>
               </label>
               <ul class="policy-list">
                 <li>Reschedule atau pembatalan gratis maksimal <strong>H-12 jam</strong> sebelum jadwal kelas dimulai.</li>
@@ -1820,7 +1853,7 @@
       <section class="admin-head-card" aria-label="Ringkasan Operasional Studio">
         <div class="admin-head-top">
           <div>
-            <h1 class="admin-title">Dashboard Admin Kovara Pilates</h1>
+            <h1 class="admin-title" id="admin-studio-title">Dashboard Admin Kovara Pilates Studio</h1>
             <p class="admin-sub">Semua perubahan jadwal, kapasitas alat, absensi, dan kuota paket langsung sinkron ke halaman booking pelanggan.</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
@@ -1945,6 +1978,16 @@
       </section>
     </div>
 
+    <footer class="studio-footer" aria-label="Informasi Studio">
+      <div>
+        <strong id="footer-studio-name">Kovara Pilates Studio</strong> · <span id="footer-studio-city">Purwokerto</span>
+      </div>
+      <div class="studio-footer-links">
+        <span>Demo sistem booking oleh RootUp.dev</span>
+        <a id="footer-wa-cta" href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20sistem%20booking%20Kovara%20Pilates%20Studio%20(Purwokerto)%20dan%20ingin%20tanya%20pembuatan%20untuk%20studio%20saya." target="_blank" rel="noopener noreferrer">Hubungi WA Kovara Pilates Studio</a>
+      </div>
+    </footer>
+
   </main>
 
   <!-- Sticky Mobile Bottom Action Bar -->
@@ -1964,6 +2007,72 @@
       const WA_NUMBER = "6285135926283";
       const STORAGE_KEY = "rootup_kovara_pilates_v1";
 
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawNama = (urlParams.get("nama") || "").trim();
+      const rawKota = (urlParams.get("kota") || "").trim();
+      const STUDIO_NAME = rawNama ? rawNama.slice(0, 80) : "Kovara Pilates Studio";
+      const STUDIO_CITY = rawKota ? rawKota.slice(0, 60) : "Purwokerto";
+
+      function applyStudioIdentity() {
+        document.title = STUDIO_NAME + " (" + STUDIO_CITY + ") | Demo Sistem Booking Kelas Pilates";
+
+        const brandLink = document.getElementById("brand-link");
+        if (brandLink) brandLink.setAttribute("aria-label", STUDIO_NAME);
+
+        const brandNameEl = document.getElementById("brand-studio-name");
+        if (brandNameEl) brandNameEl.textContent = STUDIO_NAME;
+
+        const brandCityEl = document.getElementById("brand-studio-city");
+        if (brandCityEl) brandCityEl.textContent = "Reformer Studio · " + STUDIO_CITY;
+
+        const heroBadgeEl = document.getElementById("hero-studio-badge");
+        if (heroBadgeEl) heroBadgeEl.textContent = STUDIO_NAME + " · " + STUDIO_CITY + " · Buka 06.30 - 20.30 WIB";
+
+        const heroImgEl = document.getElementById("hero-studio-img");
+        if (heroImgEl) heroImgEl.setAttribute("alt", "Ruang studio " + STUDIO_NAME + " di " + STUDIO_CITY + " dengan enam alat reformer kayu oak dan cahaya alami");
+
+        const qrisSvg = document.getElementById("qris-svg");
+        if (qrisSvg) qrisSvg.setAttribute("aria-label", "Simulasi QRIS " + STUDIO_NAME);
+
+        const qrisNameEl = document.getElementById("qris-studio-name");
+        if (qrisNameEl) qrisNameEl.textContent = "QRIS · " + STUDIO_NAME;
+
+        const transferNameEl = document.getElementById("transfer-studio-name");
+        if (transferNameEl) transferNameEl.textContent = "Transfer Bank BCA · a.n. " + STUDIO_NAME;
+
+        const policyNameEl = document.getElementById("policy-studio-name");
+        if (policyNameEl) policyNameEl.textContent = "Saya menyetujui aturan pembatalan & reschedule " + STUDIO_NAME;
+
+        const adminTitleEl = document.getElementById("admin-studio-title");
+        if (adminTitleEl) adminTitleEl.textContent = "Dashboard Admin " + STUDIO_NAME;
+
+        const footerNameEl = document.getElementById("footer-studio-name");
+        if (footerNameEl) footerNameEl.textContent = STUDIO_NAME;
+
+        const footerCityEl = document.getElementById("footer-studio-city");
+        if (footerCityEl) footerCityEl.textContent = STUDIO_CITY;
+
+        const inquiryMsg =
+          "Halo tim RootUp, saya melihat demo sistem booking " +
+          STUDIO_NAME +
+          " (" +
+          STUDIO_CITY +
+          ") dan ingin tanya pembuatan untuk studio saya.";
+        const inquiryUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(inquiryMsg);
+
+        const ribbonWa = document.getElementById("ribbon-wa-cta");
+        if (ribbonWa) {
+          ribbonWa.setAttribute("href", inquiryUrl);
+          ribbonWa.textContent = "Tanya Sistem untuk " + STUDIO_NAME;
+        }
+
+        const footerWa = document.getElementById("footer-wa-cta");
+        if (footerWa) {
+          footerWa.setAttribute("href", inquiryUrl);
+          footerWa.textContent = "Hubungi WA " + STUDIO_NAME;
+        }
+      }
+
       const CLASS_TYPES = [
         {
           id: "group",
@@ -1974,7 +2083,7 @@
           price: 265000,
           packNote: "Atau potong 1 kuota paket 5x / 10x",
           image: "images/group-reformer.webp",
-          alt: "Enam mesin Reformer Pilates kayu oak di ruang utama Kovara Pilates Studio",
+          alt: "Enam mesin Reformer Pilates kayu oak di ruang utama " + STUDIO_NAME,
           desc: "Latihan full-body terarah dalam kelompok kecil untuk kekuatan core, postur tegak, dan fleksibilitas sendi.",
           tags: ["All Levels", "6 Reformer Oak", "Core & Posture"]
         },
@@ -2618,7 +2727,7 @@
         document.getElementById("eticket-card").innerHTML =
           '<div class="eticket-head">' +
           '  <div>' +
-          '    <span class="eticket-kicker">E-Ticket Resmi · Kovara Pilates</span>' +
+          '    <span class="eticket-kicker">E-Ticket Resmi · ' + esc(STUDIO_NAME) + ' · ' + esc(STUDIO_CITY) + '</span>' +
           '    <h3 class="eticket-class">' + esc(b.className) + '</h3>' +
           '    <span style="font-size:0.8rem;color:#D8C4AE;">' + esc(b.focus || "") + '</span>' +
           '  </div>' +
@@ -2651,8 +2760,9 @@
           '</div>';
 
         const waMsg =
-          "*KOVARA PILATES · E-TICKET TERKONFIRMASI*\n" +
-          "Kode: " + b.code + "\n\n" +
+          "*" + STUDIO_NAME.toUpperCase() + " · E-TICKET TERKONFIRMASI*\n" +
+          "Kode: " + b.code + "\n" +
+          "Studio: " + STUDIO_NAME + " (" + STUDIO_CITY + ")\n\n" +
           "Halo Kak " + b.customerName + ", slot alat kamu sudah aman:\n" +
           "• Kelas: " + b.className + "\n" +
           "• Jadwal: " + day.label + " pukul " + b.time + " WIB\n" +
@@ -2663,7 +2773,7 @@
           "\n*Pengingat Penting:*\n" +
           "• Batas reschedule gratis maks. H-12 jam (" + b.rescheduleDeadline + ").\n" +
           "• Datang 10 menit sebelum kelas & bawa kaos kaki anti-slip (grip socks).\n\n" +
-          "Sampai ketemu di studio!";
+          "Sampai ketemu di " + STUDIO_NAME + ", " + STUDIO_CITY + "!";
 
         const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
 
@@ -2678,7 +2788,7 @@
           '  </div>' +
           '</div>' +
           '<div class="wa-sim-actions">' +
-          '  <a class="btn btn-clay btn-block" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Buka &amp; Uji Kirim di WhatsApp</a>' +
+          '  <a class="btn btn-clay btn-block" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Kirim E-Ticket via WA ' + esc(STUDIO_NAME) + '</a>' +
           '  <span style="font-size:0.74rem;color:var(--muted);text-align:center;">Pada versi produksi klien, notifikasi WA otomatis dikirim ke HP peserta sekaligus pengingat H-12 jam.</span>' +
           '</div>';
 
@@ -2852,7 +2962,7 @@
         }
 
         el.innerHTML = rows.map((b) => {
-          const waRem = "Halo Kak " + b.customerName + ", pengingat dari Kovara Pilates untuk kelas " + b.className + " pukul " + b.time + " WIB (" + b.slotNo + "). Jangan lupa kaos kaki anti-slip ya!";
+          const waRem = "Halo Kak " + b.customerName + ", pengingat dari " + STUDIO_NAME + " (" + STUDIO_CITY + ") untuk kelas " + b.className + " pukul " + b.time + " WIB (" + b.slotNo + "). Jangan lupa kaos kaki anti-slip ya!";
           return (
             '<div class="admin-row-card">' +
             '  <div class="admin-row-top">' +
@@ -3252,6 +3362,7 @@
       });
 
       // Boot
+      applyStudioIdentity();
       renderCustomer();
       updateMobileDock();
     })();
