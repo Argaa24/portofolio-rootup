@@ -556,7 +556,7 @@
     <span><strong>Live Demo · Edisi Zenith</strong> · Company Profile CMS Mandiri, Bilingual ID/EN &amp; Survei QRIS oleh RootUp.dev</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html">← Kembali ke Portofolio</a>
-      <a href="../../contact.html?service=company-profile">Ingin Website Seperti Ini?</a>
+      <a id="ribbon-cta-link" href="../../contact.html?service=company-profile">Ingin Website Seperti Ini?</a>
     </div>
   </div>
   <div class="disclaimer-bar">
@@ -566,7 +566,7 @@
   <header class="site-nav">
     <div class="wrap nav-row">
       <a href="#" class="logo" id="brand-logo-btn">TERAS<span>VORA</span></a>
-      <nav class="nav-links" aria-label="Navigasi Teras Vora">
+      <nav class="nav-links" id="brand-nav" aria-label="Navigasi Teras Vora">
         <a href="#galeri" id="nav-galeri">Hasil Proyek</a>
         <a href="#proses" id="nav-proses">Alur Kerja</a>
         <a href="#booking" id="nav-booking">Estimasi &amp; Survei</a>
@@ -598,13 +598,13 @@
           <dl class="facts">
             <div><dt>Garansi Finishing</dt><dd>12 Bulan Engsel &amp; HPL</dd></div>
             <div><dt>Rata-rata Produksi</dt><dd>14-21 Hari Kerja</dd></div>
-            <div><dt>Area Survei</dt><dd>Jabodetabek &amp; DIY</dd></div>
+            <div><dt>Area Survei</dt><dd id="hero-area-val">Jabodetabek &amp; DIY</dd></div>
           </dl>
         </div>
 
         <div class="arch-card" aria-label="Ilustrasi hasil pengerjaan interior">
           <div class="arch-photo">
-            <img src="images/kitchen-lshape.webp" alt="Ilustrasi kitchen set minimalis L-shape kayu oak dan kabinet putih doff" width="1200" height="900" fetchpriority="high">
+            <img id="hero-main-img" src="images/kitchen-lshape.webp" alt="Ilustrasi kitchen set minimalis L-shape kayu oak dan kabinet putih doff" width="1200" height="900" fetchpriority="high">
           </div>
           <div class="arch-specs">
             <div>Finishing<span><strong>HPL Matte Anti-Gores</strong></span></div>
@@ -672,8 +672,8 @@
           <div class="est-price tabular" id="est-range">Rp 11.200.000 - Rp 13.600.000</div>
           <p class="est-note" id="est-detail">Untuk Kitchen Set sepanjang 4 meter (finishing Standar HPL Taco, termasuk survei &amp; pemasangan).</p>
           <div class="info-box">
-            <strong>Workshop &amp; Showroom Teras Vora</strong>
-            <span>Jl. Industri Kreatif No. 24 · Senin - Sabtu, 08.30 - 17.00 WIB</span>
+            <strong id="workshop-brand-title">Workshop &amp; Showroom Teras Vora</strong>
+            <span id="workshop-address-line">Jl. Industri Kreatif No. 24 · Senin - Sabtu, 08.30 - 17.00 WIB</span>
             <span>Biaya survei ukur lokasi Rp 150.000 (dipotong 100% dari DP saat lanjut produksi).</span>
             <div class="admin-survey-list" id="admin-survey-box" hidden>
               <strong style="color:#A6C4A3;font-size:0.78rem;letter-spacing:0.04em;text-transform:uppercase;">Dashboard Admin · Survei QRIS Masuk</strong>
@@ -846,7 +846,7 @@
 
   <footer>
     <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
-      <span><strong>Teras Vora Interior</strong> · Demo Company Profile oleh RootUp.dev · <em>Foto hanya ilustrasi</em></span>
+      <span><strong id="footer-brand-name">Teras Vora Interior</strong><span id="footer-brand-city"></span> · Demo Company Profile oleh RootUp.dev · <em>Foto hanya ilustrasi</em></span>
       <a href="../../index.html" style="color:#A6C4A3;font-weight:600;">Kembali ke Beranda RootUp.dev</a>
     </div>
   </footer>
@@ -904,8 +904,86 @@
       "use strict";
       const rp = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
 
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawNama = (urlParams.get("nama") || "").trim();
+      const rawKota = (urlParams.get("kota") || "").trim();
+      const HAS_CUSTOM_NAME = Boolean(rawNama);
+      const HAS_CUSTOM_CITY = Boolean(rawKota);
+      const BRAND_NAME = HAS_CUSTOM_NAME ? rawNama.slice(0, 80) : "Teras Vora Interior";
+      const BRAND_CITY = HAS_CUSTOM_CITY ? rawKota.slice(0, 60) : "Jabodetabek & DIY";
+      const BRAND_SLUG = BRAND_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "teras-vora";
+
+      function applyBrandIdentity() {
+        if (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY) {
+          document.title = BRAND_NAME + (HAS_CUSTOM_CITY ? " (" + BRAND_CITY + ")" : "") + " | Demo Company Profile & Booking Jasa";
+        }
+
+        const logoBtn = document.getElementById("brand-logo-btn");
+        if (logoBtn && HAS_CUSTOM_NAME) {
+          const words = BRAND_NAME.split(/\s+/).filter(Boolean);
+          logoBtn.textContent = "";
+          if (words.length >= 2) {
+            logoBtn.appendChild(document.createTextNode(words[0].toUpperCase() + " "));
+            const span = document.createElement("span");
+            span.textContent = words.slice(1).join(" ").toUpperCase();
+            logoBtn.appendChild(span);
+          } else {
+            logoBtn.textContent = BRAND_NAME.toUpperCase();
+          }
+        }
+
+        const navEl = document.getElementById("brand-nav");
+        if (navEl) navEl.setAttribute("aria-label", "Navigasi " + BRAND_NAME);
+
+        const cmsView = document.getElementById("cms-view");
+        if (cmsView) cmsView.setAttribute("aria-label", "Panel Admin CMS " + BRAND_NAME);
+
+        const heroAreaEl = document.getElementById("hero-area-val");
+        if (heroAreaEl && HAS_CUSTOM_CITY) heroAreaEl.textContent = BRAND_CITY;
+
+        const heroImgEl = document.getElementById("hero-main-img");
+        if (heroImgEl && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          heroImgEl.setAttribute("alt", "Ilustrasi kitchen set minimalis L-shape " + BRAND_NAME + (HAS_CUSTOM_CITY ? " di " + BRAND_CITY : ""));
+        }
+
+        const workshopTitleEl = document.getElementById("workshop-brand-title");
+        if (workshopTitleEl && HAS_CUSTOM_NAME) workshopTitleEl.textContent = "Workshop & Showroom " + BRAND_NAME;
+
+        const workshopAddrEl = document.getElementById("workshop-address-line");
+        if (workshopAddrEl && HAS_CUSTOM_CITY) {
+          workshopAddrEl.textContent = "Jl. Industri Kreatif No. 24, " + BRAND_CITY + " · Senin - Sabtu, 08.30 - 17.00 WIB";
+        }
+
+        const cityInput = document.getElementById("b-city");
+        if (cityInput && HAS_CUSTOM_CITY) cityInput.setAttribute("placeholder", "Contoh: " + BRAND_CITY + " & Sekitarnya");
+
+        const cmsTitleInput = document.getElementById("cms-w-title");
+        if (cmsTitleInput && HAS_CUSTOM_CITY) cmsTitleInput.setAttribute("placeholder", "Contoh: Pantry Kantor " + BRAND_CITY);
+
+        const qrisTitle = document.getElementById("survey-qris-title");
+        if (qrisTitle && HAS_CUSTOM_NAME) qrisTitle.textContent = "Scan QRIS " + BRAND_NAME;
+
+        const bookingWaLink = document.getElementById("booking-wa-link");
+        if (bookingWaLink && HAS_CUSTOM_NAME) bookingWaLink.textContent = "Kirim Konfirmasi ke WA " + BRAND_NAME;
+
+        const footerName = document.getElementById("footer-brand-name");
+        if (footerName) footerName.textContent = BRAND_NAME;
+
+        const footerCity = document.getElementById("footer-brand-city");
+        if (footerCity && HAS_CUSTOM_CITY) footerCity.textContent = " · " + BRAND_CITY;
+
+        const ribbonCta = document.getElementById("ribbon-cta-link");
+        if (ribbonCta && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          const ribbonMsg = "Halo tim RootUp, saya melihat demo Company Profile untuk " + BRAND_NAME + (HAS_CUSTOM_CITY ? " (" + BRAND_CITY + ")" : "") + " dan ingin tanya pembuatan website seperti ini.";
+          ribbonCta.setAttribute("href", "https://wa.me/6285135926283?text=" + encodeURIComponent(ribbonMsg));
+          ribbonCta.setAttribute("target", "_blank");
+          ribbonCta.setAttribute("rel", "noopener noreferrer");
+          ribbonCta.textContent = "Tanya Website untuk " + BRAND_NAME;
+        }
+      }
+
       const works = [
-        { id: 1, title: "Kitchen Set L-Shape Rumah BSD", cat: "Kitchen Set", img: "images/kitchen-lshape.webp", area: "4.5 meter lari", material: "Plywood 18mm + HPL Taco Oak", duration: "14 hari kerja", budget: "Rp 14,5 juta", meter: 5, desc: "Penataan ulang dapur agar memiliki ruang simpan maksimal, kabinet bawah motif kayu hangat, dan pencahayaan LED bawah kabinet." },
+        { id: 1, title: HAS_CUSTOM_CITY ? "Kitchen Set L-Shape Rumah " + BRAND_CITY : "Kitchen Set L-Shape Rumah BSD", cat: "Kitchen Set", img: "images/kitchen-lshape.webp", area: "4.5 meter lari", material: "Plywood 18mm + HPL Taco Oak", duration: "14 hari kerja", budget: "Rp 14,5 juta", meter: 5, desc: "Penataan ulang dapur agar memiliki ruang simpan maksimal, kabinet bawah motif kayu hangat, dan pencahayaan LED bawah kabinet." },
         { id: 2, title: "Bar & Seating Kedai Kopi Senja", cat: "Kafe & Toko", img: "images/cafe-bar.webp", area: "38 m²", material: "Panel Oak Fluted + Top Granit", duration: "21 hari kerja", budget: "Rp 36 juta", meter: 10, desc: "Meja bar kasir terintegrasi dengan jalur mesin espresso, rak display pastry kaca, serta bangku sudut hemat ruang." },
         { id: 3, title: "Backdrop TV & Kabinet Ruang Keluarga", cat: "Ruang Keluarga", img: "images/living-backdrop.webp", area: "3.6 meter lari", material: "Plywood + Wall Panel Fluted", duration: "10 hari kerja", budget: "Rp 11 juta", meter: 4, desc: "Menyembunyikan seluruh kabel TV dan Wi-Fi di balik panel kayu hangat dengan kabinet gantung rapi." },
         { id: 4, title: "Kitchen Set Island Apartemen", cat: "Kitchen Set", img: "images/kitchen-island.webp", area: "5.2 meter lari", material: "HPL Matte Sage + Quartz Top", duration: "16 hari kerja", budget: "Rp 19,5 juta", meter: 5, desc: "Dapur bersih bergaya minimalis hangat dengan meja island multifungsi untuk meja makan keluarga kecil." }
@@ -939,7 +1017,7 @@
             (w) => `
             <article class="work-card">
               <div class="work-visual">
-                <img src="${w.img}" alt="Ilustrasi ${w.title}" width="800" height="600" loading="lazy">
+                <img src="${w.img}" alt="Ilustrasi ${w.title} oleh ${BRAND_NAME}" width="800" height="600" loading="lazy">
                 <span class="work-badge">${w.cat}</span>
                 <div class="work-spec-mini">${w.area} · ${w.duration}</div>
               </div>
@@ -961,7 +1039,7 @@
             const w = works.find((x) => String(x.id) === btn.getAttribute("data-open"));
             if (!w) return;
             modalWork = w;
-            document.getElementById("modal-photo").innerHTML = `<img src="${w.img}" alt="Ilustrasi ${w.title}" width="800" height="500">`;
+            document.getElementById("modal-photo").innerHTML = `<img src="${w.img}" alt="Ilustrasi ${w.title} oleh ${BRAND_NAME}" width="800" height="500">`;
             document.getElementById("modal-cat").textContent = w.cat;
             document.getElementById("modal-title").textContent = w.title;
             document.getElementById("modal-desc").textContent = w.desc;
@@ -1020,8 +1098,8 @@
       let pendingSurvey = null;
       let demoLang = "id";
       const confirmedSurveys = [
-        { name: "Ibu Ratna Wijaya", city: "Purwokerto Utara", type: "Kitchen Set", meter: "4.5", est: "Rp 12.600.000 - Rp 14.868.000", status: "Desain 3D" },
-        { name: "Kopi Senja Roastery", city: "Banyumas", type: "Interior Kafe & Toko", meter: "8", est: "Rp 22.400.000 - Rp 26.432.000", status: "Produksi Workshop" }
+        { name: "Ibu Ratna Wijaya", city: HAS_CUSTOM_CITY ? BRAND_CITY + " Utara" : "Purwokerto Utara", type: "Kitchen Set", meter: "4.5", est: "Rp 12.600.000 - Rp 14.868.000", status: "Desain 3D" },
+        { name: "Kopi Senja Roastery", city: HAS_CUSTOM_CITY ? BRAND_CITY + " Selatan" : "Banyumas", type: "Interior Kafe & Toko", meter: "8", est: "Rp 22.400.000 - Rp 26.432.000", status: "Produksi Workshop" }
       ];
       const surveyQrisModal = document.getElementById("survey-qris-modal");
       const bookingSubmitBtn = document.getElementById("booking-submit-btn");
@@ -1054,7 +1132,10 @@
         document.getElementById("nav-galeri").textContent = d.navGaleri;
         document.getElementById("nav-proses").textContent = d.navProses;
         document.getElementById("nav-booking").textContent = d.navBooking;
-        document.getElementById("txt-hero-kicker").textContent = d.kicker;
+        document.getElementById("txt-hero-kicker").textContent =
+          (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)
+            ? BRAND_NAME + (HAS_CUSTOM_CITY ? " · " + BRAND_CITY : " · " + d.kicker)
+            : d.kicker;
         if (!document.getElementById("txt-hero-title").hasAttribute("data-custom-edited")) {
           document.getElementById("txt-hero-title").textContent = d.title;
           document.getElementById("txt-hero-lead").textContent = d.lead;
@@ -1122,7 +1203,7 @@
           duration: "14 hari kerja",
           budget: budget || "Rp 14 juta",
           meter: 4,
-          desc: "Proyek ditambahkan langsung melalui Panel Admin CMS mandiri Teras Vora."
+          desc: "Proyek ditambahkan langsung melalui Panel Admin CMS mandiri " + BRAND_NAME + "."
         });
         e.target.reset();
         renderWorks();
@@ -1179,7 +1260,7 @@
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "teras-vora-survei-zenith.csv";
+        a.download = (HAS_CUSTOM_NAME ? BRAND_SLUG : "teras-vora") + "-survei-zenith.csv";
         a.click();
       });
 
@@ -1259,7 +1340,7 @@
 
         if (surveyPayMethod === "Tunai") {
           const msg =
-            `Halo Teras Vora Interior, saya ingin konfirmasi booking survei *TUNAI*:\n` +
+            `Halo ${BRAND_NAME}${HAS_CUSTOM_CITY ? " (" + BRAND_CITY + ")" : ""}, saya ingin konfirmasi booking survei *TUNAI*:\n` +
             `Nama: ${name}\nLokasi: ${city}\nKebutuhan: ${bType.value} (${bMeter.value} meter, ${bTier.options[bTier.selectedIndex].text})\n` +
             `Estimasi Awal: ${estRange.textContent}\nBiaya Survei: Rp 150.000 (Tunai di Lokasi)\nCatatan: ${notes}`;
           const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}`;
@@ -1290,6 +1371,8 @@
         document.getElementById("survey-qris-confirm").focus();
       });
 
+      applyBrandIdentity();
+      applyDemoLang();
       renderFilters();
       renderWorks();
       updateEstimator();
