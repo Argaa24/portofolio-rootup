@@ -577,15 +577,15 @@
     <span><strong>Live Demo Company Profile · Wedding Organizer</strong> oleh <strong>RootUp.dev</strong> (Data &amp; estimasi simulasi)</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html?kategori=company-profile" id="back-portfolio-link">&larr; Kembali ke Portfolio</a>
-      <a href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Company%20Profile%20Wedding%20Organizer%20(Loka%20Wedding)%20dan%20ingin%20tanya%20pembuatan%20untuk%20WO%20saya." target="_blank" rel="noopener noreferrer">Ingin Website WO Seperti Ini?</a>
+      <a id="ribbon-wa-cta" href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Company%20Profile%20Wedding%20Organizer%20(Loka%20Wedding)%20dan%20ingin%20tanya%20pembuatan%20untuk%20WO%20saya." target="_blank" rel="noopener noreferrer">Ingin Website WO Seperti Ini?</a>
     </div>
   </div>
 
   <header class="masthead">
     <div class="wrap">
       <div class="masthead-top">
-        <a class="masthead-brand" href="#top">Loka Wedding</a>
-        <span class="masthead-sub">Bespoke Wedding Organizer &amp; Event Styling · Purwokerto &amp; Yogyakarta</span>
+        <a class="masthead-brand" id="masthead-brand" href="#top">Loka Wedding</a>
+        <span class="masthead-sub" id="masthead-sub">Bespoke Wedding Organizer &amp; Event Styling · Purwokerto &amp; Yogyakarta</span>
       </div>
       <div class="masthead-bar">
         <nav class="masthead-nav" id="public-nav-links" aria-label="Navigasi Loka Wedding">
@@ -610,7 +610,7 @@
         <div class="hero-headline-row">
           <h1 class="hero-title">Merangkai hari pernikahan yang <em>tenang, hangat,</em> dan terencana rapi.</h1>
           <div class="hero-intro">
-            <p>Dari akad intim 80 tamu hingga resepsi ballroom 800 tamu, tim Loka menyusun rundown, koordinasi vendor, dan anggaran agar kedua keluarga cukup menikmati momennya.</p>
+            <p id="hero-intro-text">Dari akad intim 80 tamu hingga resepsi ballroom 800 tamu, tim Loka menyusun rundown, koordinasi vendor, dan anggaran agar kedua keluarga cukup menikmati momennya.</p>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
               <a class="btn btn-burgundy" href="#planner">Susun Estimasi Paket</a>
               <a class="btn btn-outline" href="#galeri">Lihat Galeri</a>
@@ -620,10 +620,10 @@
 
         <figure class="hero-frame" style="margin:0;">
           <div class="hero-frame-img">
-            <img src="images/wedding-hero.webp" alt="Resepsi pernikahan garden outdoor sore hari yang ditata oleh Loka Wedding Organizer" width="1280" height="680" decoding="async">
+            <img id="hero-wo-img" src="images/wedding-hero.webp" alt="Resepsi pernikahan garden outdoor sore hari yang ditata oleh Loka Wedding Organizer" width="1280" height="680" decoding="async">
           </div>
           <figcaption class="hero-caption-strip">
-            <span><strong>Intimate Garden Reception · 220 Tamu</strong> — Baturraden Forest Pavilion</span>
+            <span><strong>Intimate Garden Reception · 220 Tamu</strong> — <span id="hero-caption-loc">Baturraden Forest Pavilion</span></span>
             <span class="mono">Full Planning · 14 Kru Hari-H</span>
           </figcaption>
         </figure>
@@ -749,7 +749,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="sec-kicker">03 / Alur Persiapan Bersama Loka</span>
+            <span class="sec-kicker" id="alur-kicker">03 / Alur Persiapan Bersama Loka</span>
             <h2 class="sec-title">Terstruktur dari 6 bulan sebelum acara hingga selesai resepsi.</h2>
           </div>
         </div>
@@ -821,7 +821,7 @@
 
   <footer>
     <div class="wrap foot-row">
-      <span><strong>Loka Wedding Organizer</strong> · Demo Company Profile Wedding Organizer</span>
+      <span><strong id="footer-brand-name">Loka Wedding Organizer</strong> · <span id="footer-brand-meta">Demo Company Profile Wedding Organizer</span></span>
       <span>Dibuat oleh <a href="https://www.rootup.click/" style="color:var(--burgundy);font-weight:600;">RootUp.dev</a></span>
     </div>
   </footer>
@@ -831,8 +831,79 @@
       "use strict";
       const WA_NUMBER = "6285135926283";
 
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawNama = (urlParams.get("nama") || "").trim();
+      const rawKota = (urlParams.get("kota") || "").trim();
+      const HAS_CUSTOM_NAME = Boolean(rawNama);
+      const HAS_CUSTOM_CITY = Boolean(rawKota);
+      const WO_NAME = HAS_CUSTOM_NAME ? rawNama.slice(0, 80) : "Loka Wedding Organizer";
+      const WO_CITY = HAS_CUSTOM_CITY ? rawKota.slice(0, 60) : "Purwokerto & Yogyakarta";
+      const WO_SLUG = WO_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "loka-wedding";
+
+      function applyWoIdentity() {
+        if (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY) {
+          document.title = WO_NAME + (HAS_CUSTOM_CITY ? " (" + WO_CITY + ")" : "") + " | Demo Company Profile Wedding Organizer";
+        }
+
+        const brandEl = document.getElementById("masthead-brand");
+        if (brandEl && HAS_CUSTOM_NAME) brandEl.textContent = WO_NAME;
+
+        const subEl = document.getElementById("masthead-sub");
+        if (subEl && HAS_CUSTOM_CITY) {
+          subEl.textContent = "Bespoke Wedding Organizer & Event Styling · " + WO_CITY;
+        }
+
+        const navEl = document.getElementById("public-nav-links");
+        if (navEl) navEl.setAttribute("aria-label", "Navigasi " + WO_NAME);
+
+        const introEl = document.getElementById("hero-intro-text");
+        if (introEl && HAS_CUSTOM_NAME) {
+          introEl.textContent = "Dari akad intim 80 tamu hingga resepsi ballroom 800 tamu, tim " + WO_NAME + " menyusun rundown, koordinasi vendor, dan anggaran agar kedua keluarga cukup menikmati momennya.";
+        }
+
+        const heroImg = document.getElementById("hero-wo-img");
+        if (heroImg && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          heroImg.setAttribute("alt", "Resepsi pernikahan garden outdoor sore hari yang ditata oleh " + WO_NAME + (HAS_CUSTOM_CITY ? " di " + WO_CITY : ""));
+        }
+
+        const heroLoc = document.getElementById("hero-caption-loc");
+        if (heroLoc && HAS_CUSTOM_CITY) {
+          heroLoc.textContent = WO_CITY + " Forest Pavilion";
+        }
+
+        const venueInput = document.getElementById("c-venue");
+        if (venueInput && HAS_CUSTOM_CITY) {
+          venueInput.setAttribute("placeholder", "Contoh: " + WO_CITY + " / Garden");
+        }
+
+        const sendWaBtn = document.getElementById("send-wa-btn");
+        if (sendWaBtn && HAS_CUSTOM_NAME) {
+          sendWaBtn.textContent = "Kirim Draft ke WA " + WO_NAME;
+        }
+
+        const alurKicker = document.getElementById("alur-kicker");
+        if (alurKicker && HAS_CUSTOM_NAME) {
+          alurKicker.textContent = "03 / Alur Persiapan Bersama " + WO_NAME;
+        }
+
+        const ribbonWa = document.getElementById("ribbon-wa-cta");
+        if (ribbonWa && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          const ribMsg = "Halo tim RootUp, saya melihat demo Company Profile Wedding Organizer untuk " + WO_NAME + (HAS_CUSTOM_CITY ? " (" + WO_CITY + ")" : "") + " dan ingin tanya pembuatan untuk WO saya.";
+          ribbonWa.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(ribMsg));
+          if (HAS_CUSTOM_NAME) ribbonWa.textContent = "Tanya Website untuk " + WO_NAME;
+        }
+
+        const footName = document.getElementById("footer-brand-name");
+        if (footName) footName.textContent = WO_NAME;
+
+        const footMeta = document.getElementById("footer-brand-meta");
+        if (footMeta && HAS_CUSTOM_CITY) {
+          footMeta.textContent = WO_CITY + " · Demo Company Profile Wedding Organizer";
+        }
+      }
+
       const LOOKBOOK = [
-        { id: "garden", cat: "garden", span: "is-wide", tag: "Intimate Garden", guests: "220 Tamu", title: "Alya & Bagas — Twilight Forest Table", desc: "Meja panjang kayu, lilin taper ivory, dan aksen mawar burgundy di taman terbuka Baturraden.", img: "images/wedding-hero.webp" },
+        { id: "garden", cat: "garden", span: "is-wide", tag: "Intimate Garden", guests: "220 Tamu", title: "Alya & Bagas — Twilight Forest Table", desc: "Meja panjang kayu, lilin taper ivory, dan aksen mawar burgundy di taman terbuka " + (HAS_CUSTOM_CITY ? WO_CITY : "Baturraden") + ".", img: "images/wedding-hero.webp" },
         { id: "detail", cat: "detail", span: "is-tall", tag: "Styling & Detail", guests: "Editorial Suite", title: "Kain Linen, Undangan Katun & Buket Burgundy", desc: "Detail warna serasi dari buket pengantin, segel lilin undangan, hingga pita kursi keluarga.", img: "images/wedding-detail.webp" },
         { id: "akad", cat: "akad", span: "is-tall", tag: "Akad Jawa Modern", guests: "150 Tamu", title: "Sekar & Dimas — Pendopo Anggrek Putih", desc: "Prosesi panggih dan akad nikah yang khidmat dengan drapery gading, melati segar, dan anggrek putih.", img: "images/wedding-akad.webp" },
         { id: "ballroom", cat: "ballroom", span: "is-wide", tag: "Grand Ballroom", guests: "650 Tamu", title: "Clara & Reza — Champagne Rose Aisle", desc: "Lorong resepsi penuh mawar putih, pencahayaan hangat, dan alur salaman tertib untuk 650 tamu.", img: "images/wedding-ballroom.webp" }
@@ -846,10 +917,10 @@
       ];
 
       let couples = [
-        { id: "LK-101", names: "Nadia & Fajar", date: "2027-02-14", venue: "Pendopo Purwokerto", guests: 300, pkg: "Full Planning", total: 36500000, stage: "dp" },
-        { id: "LK-102", names: "Putri & Aldi", date: "2027-04-10", venue: "Garden Resort Baturraden", guests: 200, pkg: "WO Hari-H", total: 19500000, stage: "survey" },
+        { id: "LK-101", names: "Nadia & Fajar", date: "2027-02-14", venue: HAS_CUSTOM_CITY ? "Pendopo " + WO_CITY : "Pendopo Purwokerto", guests: 300, pkg: "Full Planning", total: 36500000, stage: "dp" },
+        { id: "LK-102", names: "Putri & Aldi", date: "2027-04-10", venue: HAS_CUSTOM_CITY ? "Garden Resort " + WO_CITY : "Garden Resort Baturraden", guests: 200, pkg: "WO Hari-H", total: 19500000, stage: "survey" },
         { id: "LK-103", names: "Siti & Kevin", date: "2027-01-18", venue: "Grand Ballroom Hotel", guests: 600, pkg: "Full Planning", total: 54000000, stage: "h30" },
-        { id: "LK-104", names: "Hana & Rizky", date: "2027-06-20", venue: "Villa Jogja Utara", guests: 150, pkg: "WO Hari-H", total: 11000000, stage: "prospek" }
+        { id: "LK-104", names: "Hana & Rizky", date: "2027-06-20", venue: HAS_CUSTOM_CITY ? "Villa " + WO_CITY + " Utara" : "Villa Jogja Utara", guests: 150, pkg: "WO Hari-H", total: 11000000, stage: "prospek" }
       ];
 
       let activeLookCat = "all";
@@ -895,7 +966,7 @@
         document.getElementById("lookbook-grid").innerHTML = items.map(function (item) {
           return (
             '<article class="look-card ' + (activeLookCat === "all" ? item.span : "") + '">' +
-            '  <div class="look-img"><img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" width="800" height="600" loading="lazy" decoding="async"></div>' +
+            '  <div class="look-img"><img src="' + esc(item.img) + '" alt="' + esc(item.title + " oleh " + WO_NAME) + '" width="800" height="600" loading="lazy" decoding="async"></div>' +
             '  <div class="look-meta">' +
             '    <div class="look-tag-row"><span>' + esc(item.tag) + "</span><span>" + esc(item.guests) + "</span></div>" +
             "    <h3>" + esc(item.title) + "</h3>" +
@@ -973,8 +1044,8 @@
         const plan = computePlan();
         const addonTxt = plan.addons.length ? plan.addons.map(function (a) { return a.label; }).join(", ") : "Hanya layanan WO";
         const msg =
-          "[DEMO LOKA WEDDING ORGANIZER · RootUp.dev]\n" +
-          "Halo tim Loka Wedding, kami ingin konsultasi tanggal:\n" +
+          "[DEMO " + WO_NAME.toUpperCase() + (HAS_CUSTOM_CITY ? " · " + WO_CITY : "") + "]\n" +
+          "Halo tim " + WO_NAME + ", kami ingin konsultasi tanggal:\n" +
           "- Pasangan: " + info.names + "\n" +
           "- Rencana Tanggal: " + info.date + "\n" +
           "- Kota / Venue: " + info.venue + "\n" +
@@ -1083,10 +1154,11 @@
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "pipeline-loka-wedding.csv";
+        a.download = "pipeline-" + (HAS_CUSTOM_NAME ? WO_SLUG : "loka-wedding") + ".csv";
         a.click();
       });
 
+      applyWoIdentity();
       renderLookbook();
       renderPlannerSummary();
     })();

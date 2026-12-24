@@ -780,17 +780,17 @@
     <span><strong>Live Demo Company Profile · Klinik Kecantikan</strong> oleh <strong>RootUp.dev</strong> (Data &amp; jadwal simulasi)</span>
     <div class="demo-ribbon-links">
       <a href="../../projects.html?kategori=company-profile" id="back-portfolio-link">&larr; Kembali ke Portfolio</a>
-      <a href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Company%20Profile%20Klinik%20Kecantikan%20(Naya%20Aesthetic%20Clinic)%20dan%20ingin%20tanya%20pembuatan%20untuk%20klinik%20saya." target="_blank" rel="noopener noreferrer">Ingin Website Klinik Seperti Ini?</a>
+      <a id="ribbon-wa-cta" href="https://wa.me/6285135926283?text=Halo%20tim%20RootUp%2C%20saya%20melihat%20demo%20Company%20Profile%20Klinik%20Kecantikan%20(Naya%20Aesthetic%20Clinic)%20dan%20ingin%20tanya%20pembuatan%20untuk%20klinik%20saya." target="_blank" rel="noopener noreferrer">Ingin Website Klinik Seperti Ini?</a>
     </div>
   </div>
 
   <header class="nav-shell">
-    <nav class="nav-pill" aria-label="Navigasi Naya Aesthetic Clinic">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">N</span>
+    <nav class="nav-pill" id="clinic-nav" aria-label="Navigasi Naya Aesthetic Clinic">
+      <a class="brand" href="#top" id="clinic-brand-link">
+        <span class="brand-mark" id="brand-monogram" aria-hidden="true">N</span>
         <span>
-          Naya Clinic
-          <span class="brand-sub" style="display:block;line-height:1.1;">Aesthetic &amp; Dermatology</span>
+          <span id="brand-clinic-name">Naya Clinic</span>
+          <span class="brand-sub" id="brand-clinic-sub" style="display:block;line-height:1.1;">Aesthetic &amp; Dermatology</span>
         </span>
       </a>
       <div class="nav-links" id="public-nav-links">
@@ -813,9 +813,9 @@
     <section class="split-hero" id="top">
       <div class="split-hero-grid">
         <div class="hero-copy">
-          <span class="hero-kicker">Klinik Dermatologi &amp; Estetika Medis</span>
+          <span class="hero-kicker" id="hero-kicker">Klinik Dermatologi &amp; Estetika Medis</span>
           <h1 class="hero-title">Perawatan kulit berbasis diagnosis dokter, tenang dan terukur.</h1>
-          <p class="hero-desc">Setiap sesi di Naya Aesthetic Clinic dimulai dengan pemindaian kulit 3D dan konsultasi dokter Sp.D.V.E. agar tindakan tepat sasaran tanpa prosedur berlebihan.</p>
+          <p class="hero-desc" id="hero-desc">Setiap sesi di Naya Aesthetic Clinic dimulai dengan pemindaian kulit 3D dan konsultasi dokter Sp.D.V.E. agar tindakan tepat sasaran tanpa prosedur berlebihan.</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" id="open-drawer-hero">Jadwalkan Konsultasi</button>
             <a class="btn btn-outline" href="#perawatan">Lihat Menu Perawatan</a>
@@ -836,11 +836,11 @@
           </div>
         </div>
         <div class="hero-media">
-          <img src="images/clinic-hero.webp" alt="Ruang resepsionis dan lounge Naya Aesthetic Clinic bernuansa hangat dan bersih" width="1200" height="750" decoding="async">
+          <img id="hero-clinic-img" src="images/clinic-hero.webp" alt="Ruang resepsionis dan lounge Naya Aesthetic Clinic bernuansa hangat dan bersih" width="1200" height="750" decoding="async">
           <div class="hero-media-caption">
             <div>
               <strong>Ruang Privat &amp; Steril</strong>
-              <span>Jl. Jenderal Sudirman No. 88 · Purwokerto</span>
+              <span id="hero-caption-addr">Jl. Jenderal Sudirman No. 88 · Purwokerto</span>
             </div>
             <span class="mono" style="color:#FAFBF9;font-weight:600;">4.9 Google</span>
           </div>
@@ -876,17 +876,17 @@
         <div class="arch-grid">
           <article class="arch-card">
             <div class="arch-frame">
-              <img src="images/clinic-consult.webp" alt="dr. Naya Prameswari sedang menjelaskan hasil analisis kulit kepada pasien" width="600" height="700" loading="lazy" decoding="async">
+              <img id="doc1-img" src="images/clinic-consult.webp" alt="dr. Naya Prameswari sedang menjelaskan hasil analisis kulit kepada pasien" width="600" height="700" loading="lazy" decoding="async">
             </div>
             <div class="arch-meta">
-              <h3>dr. Naya Prameswari, Sp.D.V.E.</h3>
+              <h3 id="doc1-name">dr. Naya Prameswari, Sp.D.V.E.</h3>
               <span class="arch-role">Lead Dermatologist · Acne &amp; Pigmentasi</span>
               <p>Berpengalaman 9 tahun menangani kasus jerawat membandel, melasma, dan pemulihan skin barrier sensitif.</p>
             </div>
           </article>
           <article class="arch-card">
             <div class="arch-frame">
-              <img src="images/clinic-glow.webp" alt="Hasil perawatan kulit sehat bercahaya alami di Naya Aesthetic Clinic" width="600" height="700" loading="lazy" decoding="async">
+              <img id="doc2-img" src="images/clinic-glow.webp" alt="Hasil perawatan kulit sehat bercahaya alami di Naya Aesthetic Clinic" width="600" height="700" loading="lazy" decoding="async">
             </div>
             <div class="arch-meta">
               <h3>dr. Alya Kusuma, Dipl.AAAM</h3>
@@ -896,7 +896,7 @@
           </article>
           <article class="arch-card">
             <div class="arch-frame">
-              <img src="images/clinic-treatment.webp" alt="Ruang tindakan laser dan facial medis privat di Naya Aesthetic Clinic" width="600" height="700" loading="lazy" decoding="async">
+              <img id="doc3-img" src="images/clinic-treatment.webp" alt="Ruang tindakan laser dan facial medis privat di Naya Aesthetic Clinic" width="600" height="700" loading="lazy" decoding="async">
             </div>
             <div class="arch-meta">
               <h3>dr. Raka Wijaya, M.Biomed (AAM)</h3>
@@ -912,7 +912,7 @@
       <div class="wrap">
         <div class="protocol-grid">
           <div class="protocol-photo">
-            <img src="images/clinic-treatment.webp" alt="Ruang perawatan steril dan alat medis modern di Naya Aesthetic Clinic" width="800" height="600" loading="lazy" decoding="async">
+            <img id="standar-img" src="images/clinic-treatment.webp" alt="Ruang perawatan steril dan alat medis modern di Naya Aesthetic Clinic" width="800" height="600" loading="lazy" decoding="async">
           </div>
           <div>
             <span class="sec-eyebrow">03 / Alur Kunjungan Klinik</span>
@@ -960,11 +960,11 @@
             <p>Mulai dari sesi Konsultasi Dokter + 3D Skin Analyzer dulu. Biaya konsultasi bisa dipotong langsung jika lanjut tindakan di hari yang sama.</p>
             <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
               <button type="button" class="btn btn-primary" id="open-drawer-bottom">Jadwalkan Sekarang</button>
-              <a class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:#FAFBF9;" href="https://wa.me/6285135926283?text=Halo%20Naya%20Clinic%20(Demo%20RootUp)%2C%20saya%20ingin%20konsultasi%20masalah%20kulit." target="_blank" rel="noopener noreferrer">Tanya Admin via WA</a>
+              <a id="lokasi-wa-cta" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:#FAFBF9;" href="https://wa.me/6285135926283?text=Halo%20Naya%20Clinic%20(Demo%20RootUp)%2C%20saya%20ingin%20konsultasi%20masalah%20kulit." target="_blank" rel="noopener noreferrer">Tanya Admin via WA</a>
             </div>
           </div>
           <div class="clinic-cta-info">
-            <div><strong>Alamat Klinik (Contoh)</strong>Jl. Jenderal Sudirman No. 88, Purwokerto Timur</div>
+            <div><strong>Alamat Klinik (Contoh)</strong><span id="lokasi-address-text">Jl. Jenderal Sudirman No. 88, Purwokerto Timur</span></div>
             <div><strong>Jam Operasional</strong>Selasa - Minggu · 09.00 - 20.00 WIB (Senin Tutup)</div>
             <div><strong>Kontak Demo</strong>WhatsApp Simulasi via RootUp.dev (0851-3592-6283)</div>
           </div>
@@ -1023,7 +1023,7 @@
           <div class="field">
             <label for="f-doctor">Pilih Dokter</label>
             <select id="f-doctor">
-              <option value="dr. Naya Prameswari, Sp.D.V.E.">dr. Naya Prameswari, Sp.D.V.E. (Acne &amp; Pigmentasi)</option>
+              <option id="doc1-option" value="dr. Naya Prameswari, Sp.D.V.E.">dr. Naya Prameswari, Sp.D.V.E. (Acne &amp; Pigmentasi)</option>
               <option value="dr. Alya Kusuma, Dipl.AAAM">dr. Alya Kusuma, Dipl.AAAM (Skin Booster &amp; Glow)</option>
               <option value="dr. Raka Wijaya, M.Biomed (AAM)">dr. Raka Wijaya, M.Biomed (Laser &amp; Contouring)</option>
             </select>
@@ -1114,7 +1114,7 @@
 
   <footer>
     <div class="wrap foot-row">
-      <span><strong>Naya Aesthetic Clinic</strong> · Demo Company Profile Klinik Kecantikan</span>
+      <span><strong id="footer-brand-name">Naya Aesthetic Clinic</strong> · <span id="footer-brand-meta">Demo Company Profile Klinik Kecantikan</span></span>
       <span>Dibuat oleh <a href="https://www.rootup.click/" style="color:var(--sage-ink);font-weight:600;">RootUp.dev</a></span>
     </div>
   </footer>
@@ -1123,6 +1123,114 @@
     (function () {
       "use strict";
       const WA_NUMBER = "6285135926283";
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawNama = (urlParams.get("nama") || "").trim();
+      const rawKota = (urlParams.get("kota") || "").trim();
+      const HAS_CUSTOM_NAME = Boolean(rawNama);
+      const HAS_CUSTOM_CITY = Boolean(rawKota);
+      const CLINIC_NAME = HAS_CUSTOM_NAME ? rawNama.slice(0, 80) : "Naya Aesthetic Clinic";
+      const CLINIC_CITY = HAS_CUSTOM_CITY ? rawKota.slice(0, 60) : "Purwokerto";
+      const CLINIC_SLUG = CLINIC_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "naya-clinic";
+      const LEAD_DOC_SHORT = HAS_CUSTOM_NAME ? "dr. Nadira Prameswari" : "dr. Naya Prameswari";
+      const LEAD_DOC_FULL = LEAD_DOC_SHORT + ", Sp.D.V.E.";
+
+      function applyClinicIdentity() {
+        if (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY) {
+          document.title = CLINIC_NAME + (HAS_CUSTOM_CITY ? " (" + CLINIC_CITY + ")" : "") + " | Demo Company Profile Klinik Kecantikan";
+        }
+
+        const navEl = document.getElementById("clinic-nav");
+        if (navEl) navEl.setAttribute("aria-label", "Navigasi " + CLINIC_NAME);
+
+        const monoEl = document.getElementById("brand-monogram");
+        if (monoEl && HAS_CUSTOM_NAME) {
+          const firstLetter = (CLINIC_NAME.match(/[A-Za-z0-9]/) || ["C"])[0].toUpperCase();
+          monoEl.textContent = firstLetter;
+        }
+
+        const brandNameEl = document.getElementById("brand-clinic-name");
+        if (brandNameEl && HAS_CUSTOM_NAME) brandNameEl.textContent = CLINIC_NAME;
+
+        const brandSubEl = document.getElementById("brand-clinic-sub");
+        if (brandSubEl && HAS_CUSTOM_CITY) brandSubEl.textContent = "Aesthetic & Dermatology · " + CLINIC_CITY;
+
+        const heroKicker = document.getElementById("hero-kicker");
+        if (heroKicker && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          heroKicker.textContent = CLINIC_NAME + " · " + CLINIC_CITY;
+        }
+
+        const heroDesc = document.getElementById("hero-desc");
+        if (heroDesc && HAS_CUSTOM_NAME) {
+          heroDesc.textContent = "Setiap sesi di " + CLINIC_NAME + " dimulai dengan pemindaian kulit 3D dan konsultasi dokter Sp.D.V.E. agar tindakan tepat sasaran tanpa prosedur berlebihan.";
+        }
+
+        const heroImg = document.getElementById("hero-clinic-img");
+        if (heroImg && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          heroImg.setAttribute("alt", "Ruang resepsionis dan lounge " + CLINIC_NAME + " di " + CLINIC_CITY + " bernuansa hangat dan bersih");
+        }
+
+        const heroAddr = document.getElementById("hero-caption-addr");
+        if (heroAddr && HAS_CUSTOM_CITY) {
+          heroAddr.textContent = "Jl. Jenderal Sudirman No. 88 · " + CLINIC_CITY;
+        }
+
+        const doc1Name = document.getElementById("doc1-name");
+        if (doc1Name && HAS_CUSTOM_NAME) doc1Name.textContent = LEAD_DOC_FULL;
+
+        const doc1Opt = document.getElementById("doc1-option");
+        if (doc1Opt && HAS_CUSTOM_NAME) {
+          doc1Opt.value = LEAD_DOC_FULL;
+          doc1Opt.textContent = LEAD_DOC_FULL + " (Acne & Pigmentasi)";
+        }
+
+        const doc1Img = document.getElementById("doc1-img");
+        if (doc1Img && HAS_CUSTOM_NAME) {
+          doc1Img.setAttribute("alt", LEAD_DOC_SHORT + " sedang menjelaskan hasil analisis kulit kepada pasien di " + CLINIC_NAME);
+        }
+
+        const doc2Img = document.getElementById("doc2-img");
+        if (doc2Img && HAS_CUSTOM_NAME) {
+          doc2Img.setAttribute("alt", "Hasil perawatan kulit sehat bercahaya alami di " + CLINIC_NAME);
+        }
+
+        const doc3Img = document.getElementById("doc3-img");
+        if (doc3Img && HAS_CUSTOM_NAME) {
+          doc3Img.setAttribute("alt", "Ruang tindakan laser dan facial medis privat di " + CLINIC_NAME);
+        }
+
+        const standarImg = document.getElementById("standar-img");
+        if (standarImg && HAS_CUSTOM_NAME) {
+          standarImg.setAttribute("alt", "Ruang perawatan steril dan alat medis modern di " + CLINIC_NAME);
+        }
+
+        const lokasiAddr = document.getElementById("lokasi-address-text");
+        if (lokasiAddr && HAS_CUSTOM_CITY) {
+          lokasiAddr.textContent = "Jl. Jenderal Sudirman No. 88, " + CLINIC_CITY;
+        }
+
+        const lokasiWa = document.getElementById("lokasi-wa-cta");
+        if (lokasiWa && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          const consultMsg = "Halo " + CLINIC_NAME + " (" + CLINIC_CITY + "), saya ingin konsultasi masalah kulit.";
+          lokasiWa.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(consultMsg));
+          if (HAS_CUSTOM_NAME) lokasiWa.textContent = "Tanya Admin " + CLINIC_NAME + " via WA";
+        }
+
+        const ribbonWa = document.getElementById("ribbon-wa-cta");
+        if (ribbonWa && (HAS_CUSTOM_NAME || HAS_CUSTOM_CITY)) {
+          const ribMsg = "Halo tim RootUp, saya melihat demo Company Profile Klinik Kecantikan untuk " + CLINIC_NAME + " (" + CLINIC_CITY + ") dan ingin tanya pembuatan untuk klinik saya.";
+          ribbonWa.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(ribMsg));
+          if (HAS_CUSTOM_NAME) ribbonWa.textContent = "Tanya Website untuk " + CLINIC_NAME;
+        }
+
+        const footName = document.getElementById("footer-brand-name");
+        if (footName) footName.textContent = CLINIC_NAME;
+
+        const footMeta = document.getElementById("footer-brand-meta");
+        if (footMeta && HAS_CUSTOM_CITY) {
+          footMeta.textContent = CLINIC_CITY + " · Demo Company Profile Klinik Kecantikan";
+        }
+      }
 
       const CONCERNS = [
         { id: "all", label: "Semua Perawatan" },
@@ -1133,8 +1241,8 @@
       ];
 
       let treatments = [
-        { id: "tr-consult", concern: "acne", name: "Konsultasi Dokter + 3D Skin Analyzer", badge: "Paling Populer", desc: "Pemetaan pori, kelembapan, dan pigmentasi mendalam bersama dokter Sp.D.V.E.", duration: "30 mnt", downtime: "Tanpa downtime", doctor: "dr. Naya Prameswari", price: 150000 },
-        { id: "tr-acne", concern: "acne", name: "Medical Acne Peel & Blue LED", badge: "Bestseller", desc: "Eksfoliasi medis lembut untuk meredakan jerawat aktif dan mengontrol sebum berlebih.", duration: "45 mnt", downtime: "Ringan 1-2 hari", doctor: "dr. Naya Prameswari", price: 385000 },
+        { id: "tr-consult", concern: "acne", name: "Konsultasi Dokter + 3D Skin Analyzer", badge: "Paling Populer", desc: "Pemetaan pori, kelembapan, dan pigmentasi mendalam bersama dokter Sp.D.V.E.", duration: "30 mnt", downtime: "Tanpa downtime", doctor: LEAD_DOC_SHORT, price: 150000 },
+        { id: "tr-acne", concern: "acne", name: "Medical Acne Peel & Blue LED", badge: "Bestseller", desc: "Eksfoliasi medis lembut untuk meredakan jerawat aktif dan mengontrol sebum berlebih.", duration: "45 mnt", downtime: "Ringan 1-2 hari", doctor: LEAD_DOC_SHORT, price: 385000 },
         { id: "tr-pico", concern: "pigment", name: "Pico Toning Brightening Laser", badge: "Laser Medis", desc: "Menyamarkan flek hitam, bekas jerawat kecokelatan (PIH), dan meratakan warna kulit.", duration: "40 mnt", downtime: "Minimal 2-4 jam", doctor: "dr. Raka Wijaya", price: 950000 },
         { id: "tr-booster", concern: "glow", name: "Salmon DNA Skin Booster", badge: "Favorit Pasien", desc: "Hidrasi mendalam untuk memperkuat skin barrier, mengecilkan pori, dan efek glass skin.", duration: "60 mnt", downtime: "Bintik halus 1-2 hari", doctor: "dr. Alya Kusuma", price: 1450000 },
         { id: "tr-hydra", concern: "glow", name: "Hydra Dermabration Silk Facial", badge: "No Downtime", desc: "Pembersihan komedo vakum lembut dipadu infusi serum antioksidan untuk kulit langsung segar.", duration: "60 mnt", downtime: "Tanpa downtime", doctor: "dr. Alya Kusuma", price: 420000 },
@@ -1144,7 +1252,7 @@
       let bookings = [
         { code: "#NY-401", name: "Salsa Rahmawati", wa: "0812-2771-4401", treatment: "Pico Toning Brightening Laser", doctor: "dr. Raka Wijaya, M.Biomed", date: "2026-12-18", time: "10:00", total: 950000, dp: 100000, method: "QRIS", status: "Konsultasi" },
         { code: "#NY-402", name: "Dinda Pratiwi", wa: "0813-9021-8812", treatment: "Salmon DNA Skin Booster", doctor: "dr. Alya Kusuma, Dipl.AAAM", date: "2026-12-18", time: "13:30", total: 1450000, dp: 100000, method: "QRIS", status: "Menunggu" },
-        { code: "#NY-403", name: "Fina Kusumawati", wa: "0857-4410-1290", treatment: "Medical Acne Peel & Blue LED", doctor: "dr. Naya Prameswari, Sp.D.V.E.", date: "2026-12-18", time: "15:00", total: 385000, dp: 100000, method: "QRIS", status: "Selesai" }
+        { code: "#NY-403", name: "Fina Kusumawati", wa: "0857-4410-1290", treatment: "Medical Acne Peel & Blue LED", doctor: LEAD_DOC_FULL, date: "2026-12-18", time: "15:00", total: 385000, dp: 100000, method: "QRIS", status: "Selesai" }
       ];
 
       let activeConcern = "all";
@@ -1227,7 +1335,11 @@
           '<div class="summary-row"><span>Estimasi Total</span><span class="mono">' + rupiah(tr.price) + "</span></div>" +
           '<div class="summary-row summary-total"><span>' + (payMethod === "qris" ? "DP Kunci Jadwal (QRIS)" : "Bayar di Klinik") + '</span><span class="mono">' + (payMethod === "qris" ? rupiah(dpVal) : rupiah(tr.price)) + "</span></div>";
         document.getElementById("submit-booking-btn").textContent =
-          payMethod === "qris" ? "Lanjut Bayar DP via QRIS" : "Konfirmasi Jadwal via WhatsApp";
+          payMethod === "qris"
+            ? "Lanjut Bayar DP via QRIS"
+            : HAS_CUSTOM_NAME
+              ? "Konfirmasi Jadwal ke WA " + CLINIC_NAME
+              : "Konfirmasi Jadwal via WhatsApp";
       }
 
       const drawer = document.getElementById("booking-drawer");
@@ -1281,8 +1393,8 @@
 
         if (payMethod === "cash") {
           const msg =
-            "[DEMO NAYA AESTHETIC CLINIC · RootUp.dev]\n" +
-            "Halo Admin Naya Clinic, saya ingin reservasi:\n" +
+            "[DEMO " + CLINIC_NAME.toUpperCase() + " · " + CLINIC_CITY + "]\n" +
+            "Halo Admin " + CLINIC_NAME + ", saya ingin reservasi:\n" +
             "- Nama: " + name + "\n" +
             "- WA: " + wa + "\n" +
             "- Perawatan: " + tr.name + " (" + rupiah(tr.price) + ")\n" +
@@ -1416,10 +1528,11 @@
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "jadwal-naya-clinic.csv";
+        a.download = "jadwal-" + (HAS_CUSTOM_NAME ? CLINIC_SLUG : "naya-clinic") + ".csv";
         a.click();
       });
 
+      applyClinicIdentity();
       renderConcernTabs();
       renderTreatments();
     })();
