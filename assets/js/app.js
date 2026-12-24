@@ -22,6 +22,7 @@
   let activeHeroTab = "company-profile";
   let activeSolutionIdx = 0;
   let marqueePaused = prefersReducedMotion;
+  let marqueeUserForcedPlay = false;
   let heroAutoTimer = null;
   let heroUserInteracted = false;
 
@@ -1340,6 +1341,8 @@
 
     const syncToggle = function () {
       bandEl.classList.toggle("is-paused", marqueePaused);
+      bandEl.classList.toggle("is-force-playing", !marqueePaused && marqueeUserForcedPlay);
+      trackEl.style.animationPlayState = marqueePaused ? "paused" : "running";
       toggleEl.setAttribute("aria-pressed", marqueePaused ? "true" : "false");
       toggleEl.textContent = marqueePaused ? t("marquee.playLabel") : t("marquee.pauseLabel");
     };
@@ -1350,6 +1353,7 @@
       toggleEl.setAttribute("data-marquee-bound", "true");
       toggleEl.addEventListener("click", function () {
         marqueePaused = !marqueePaused;
+        marqueeUserForcedPlay = !marqueePaused;
         syncToggle();
       });
     }
@@ -1366,25 +1370,18 @@
           '<article class="home-service-card stagger-item" style="--stagger:' +
           idx +
           '">' +
-          '  <div class="home-service-top">' +
-          '    <span class="home-service-num">' +
+          '  <span class="home-service-num">' +
           escapeHtml(card.num) +
           "</span>" +
-          '    <div class="home-service-price">' +
-          '      <strong>' +
-          escapeHtml(card.price) +
-          "</strong>" +
-          '      <span>' +
-          escapeHtml(card.priceNote) +
-          "</span>" +
-          "    </div>" +
-          "  </div>" +
           '  <h3 class="home-service-title">' +
           escapeHtml(card.title) +
           "</h3>" +
           '  <p class="home-service-desc">' +
           escapeHtml(card.desc) +
           "</p>" +
+          (card.fit
+            ? '  <p class="home-service-fit">' + escapeHtml(card.fit) + "</p>"
+            : "") +
           "</article>"
         );
       })
@@ -1396,67 +1393,53 @@
     renderMarquee();
     renderEditorialSolutions();
 
-    // Selected Projects / Showcases (2-Level Category Hub → Sub-Demos)
+    // 3 Direct Featured Demos on Home (Full 11 Demos & 6 Filters stay on /demo)
     renderHomeDemoHub(false);
 
-    // Why Custom Pillars
-    const whyEl = document.getElementById("home-why-pillars");
-    if (whyEl) {
-      const items = t("whySection.items") || [];
-      whyEl.innerHTML = items
-        .map(function (item, idx) {
+    // Combined Intro Highlights + 4 Simple Steps (Team Grid lives on /tim)
+    const highlightsEl = document.getElementById("home-highlights-list");
+    if (highlightsEl) {
+      const highlights = t("homeIntro.highlights") || [];
+      highlightsEl.innerHTML = highlights
+        .map(function (item) {
           return (
-            '<article class="pillar-item stagger-item" style="--stagger:' +
+            '<li class="home-highlight-item">' +
+            "  <strong>" +
+            escapeHtml(item.title) +
+            "</strong>" +
+            "  <span>" +
+            escapeHtml(item.desc) +
+            "</span>" +
+            "</li>"
+          );
+        })
+        .join("");
+    }
+
+    const stepsEl = document.getElementById("home-steps-list");
+    if (stepsEl) {
+      const steps = t("homeIntro.steps") || [];
+      stepsEl.innerHTML = steps
+        .map(function (st, idx) {
+          return (
+            '<article class="home-step-card stagger-item" style="--stagger:' +
             idx +
             '">' +
-            '  <span class="pillar-num">' +
-            escapeHtml(item.num) +
+            '  <span class="home-step-num">' +
+            escapeHtml(st.num) +
             "</span>" +
             "  <div>" +
             "    <h3>" +
-            escapeHtml(item.title) +
+            escapeHtml(st.title) +
             "</h3>" +
             "    <p>" +
-            escapeHtml(item.desc) +
+            escapeHtml(st.desc) +
             "</p>" +
             "  </div>" +
             "</article>"
           );
         })
         .join("");
-    }
-
-    // Safe Workflow Steps
-    const wfEl = document.getElementById("home-workflow-track");
-    if (wfEl) {
-      const steps = t("workflowSection.steps") || [];
-      wfEl.innerHTML = steps
-        .map(function (st, idx) {
-          return (
-            '<article class="workflow-step stagger-item" style="--stagger:' +
-            idx +
-            '">' +
-            '  <div class="workflow-num">' +
-            escapeHtml(st.num) +
-            "</div>" +
-            "  <h3>" +
-            escapeHtml(st.title) +
-            "</h3>" +
-            "  <p>" +
-            escapeHtml(st.desc) +
-            "</p>" +
-            "</article>"
-          );
-        })
-        .join("");
-    }
-
-    // Team
-    renderTeamCards(document.getElementById("home-team-grid"));
-    const teamLocEl = document.getElementById("team-location-text");
-    if (teamLocEl) {
-      teamLocEl.textContent =
-        DATA.config.location + " · " + DATA.config.serviceArea[currentLang];
     }
 
     // Smooth Grid-Animated FAQ Accordion

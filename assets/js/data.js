@@ -36,7 +36,7 @@ window.ROOTUP_DATA = {
     id: {
       meta: {
         homeTitle: "RootUp | Jasa Website Profil, Booking Jadwal & Kasir Usaha Lokal",
-        homeDesc: "Dibuat mengikuti alur kerja toko atau jasa Anda, mulai dari website profil sampai sistem booking, pre-order, dan kasir. Bayar sekali di awal, tanpa biaya langganan tiap bulan.",
+        homeDesc: "RootUp membantu pemilik usaha punya website yang rapi dan mudah dipakai di desktop dan mobile, mulai dari profil usaha, booking jadwal, sampai pesanan dan kasir.",
         aboutTitle: "Tentang Tim RootUp Purwokerto | Pengembang Web Usaha Lokal",
         aboutDesc: "Kenali 5 siswa SMK Telkom Purwokerto di balik RootUp yang membuat website profil, booking jadwal, dan kasir yang dibuat sesuai cara kerja usaha Anda.",
         servicesTitle: "Layanan & Pricelist Website, Booking & Kasir Usaha | RootUp",
@@ -67,9 +67,9 @@ window.ROOTUP_DATA = {
       },
       hero: {
         kicker: "Partner Digital UMKM · Bayar Sekali di Awal",
-        title: "Urusan profil usaha, jadwal, pesanan, sampai kasir jadi rapi dalam satu sistem.",
-        desc: "Dibuat mengikuti alur kerja toko atau jasa Anda, mulai dari website profil sampai sistem booking, pre-order, dan kasir. Bayar sekali di awal, tanpa biaya langganan tiap bulan.",
-        ctaPrimary: "Coba Demo",
+        title: "Kami bantu usaha Anda punya website yang rapi dan mudah dipakai setiap hari.",
+        desc: "RootUp membuat website profil usaha, sistem booking jadwal, hingga pencatatan pesanan dan kasir yang mengikuti cara kerja usaha Anda. Bayar sekali di awal, tanpa biaya langganan tiap bulan.",
+        ctaPrimary: "Lihat Contoh Website",
         ctaSecondary: "Konsultasi via WA",
         fact1Label: "Fokus Utama",
         fact1Value: "UMKM & Toko Fisik",
@@ -134,10 +134,10 @@ window.ROOTUP_DATA = {
         ]
       },
       solutionsSection: {
-        kicker: "01 / Solusi Sesuai Kebutuhan",
-        title: "Tiga solusi utama sesuai kebutuhan usaha Anda.",
-        lead: "Pilih sistem yang paling membantu pekerjaan harian toko atau jasa Anda dulu. Semua dibayar sekali di awal, dan bisa ditambah fitur atau AI Boost kapan saja.",
-        cta: "Lihat daftar harga lengkap",
+        kicker: "01 / Pengenalan RootUp",
+        title: "Apa yang kami buat di RootUp?",
+        lead: "Fokus kami membantu pemilik usaha, klinik, studio, sampai toko lokal punya website sendiri yang rapi dan mudah dipakai di desktop dan mobile.",
+        cta: "Lihat paket & pricelist",
         calloutTitle: "Butuh penyesuaian fitur atau tambahan AI Boost?",
         calloutDesc: "Semua paket bisa disesuaikan dengan cara kerja usaha Anda, termasuk tambahan AI Boost untuk membantu balas chat dan rekap data otomatis.",
         calloutBtn: "Tanya Estimasi via WA",
@@ -147,33 +147,27 @@ window.ROOTUP_DATA = {
           {
             num: "01",
             title: "Website Profil Usaha",
-            price: "Mulai Rp 899.000",
-            priceNote: "sekali bayar",
-            desc: "Membantu usaha tampil rapi dan lebih mudah dicari pelanggan lewat Google.",
-            href: "services.html#pricelist"
+            desc: "Membantu usaha tampil rapi, meyakinkan, dan lebih mudah ditemukan calon pelanggan lewat Google.",
+            fit: "Cocok untuk klinik, interior, wedding organizer, dan jasa lokal."
           },
           {
             num: "02",
             title: "Sistem Booking & Jadwal",
-            price: "Mulai Rp 1.850.000",
-            priceNote: "sekali bayar",
-            desc: "Pelanggan bisa pilih jadwal sendiri dari HP. Slot otomatis tertutup saat penuh dan langsung masuk ke WhatsApp.",
-            href: "services.html#pricelist"
+            desc: "Pelanggan bisa pilih jadwal sendiri di desktop dan mobile. Slot otomatis tertutup saat penuh dan langsung masuk ke WhatsApp.",
+            fit: "Cocok untuk studio pilates, salon, klinik, dan penginapan."
           },
           {
             num: "03",
             title: "Sistem Pesanan, Katering & Kasir",
-            price: "Mulai Rp 1.850.000",
-            priceNote: "sekali bayar",
-            desc: "Mencatat pesanan harian, pre-order, sampai transaksi kasir supaya tidak tercecer di chat.",
-            href: "services.html#pricelist"
+            desc: "Merapikan pesanan harian, pre-order, cek status pengerjaan, sampai kasir toko supaya tidak tercecer di chat.",
+            fit: "Cocok untuk katering, bakery, laundry sepatu, kafe, dan toko ritel."
           }
         ]
       },
       projectsSection: {
         kicker: "02 / Contoh & Demo Sistem",
-        title: "Coba dulu contoh sistemnya sebelum Anda memutuskan.",
-        lead: "Klik salah satu contoh di bawah untuk langsung mencoba alurnya dari HP atau komputer.",
+        title: "Contoh website yang bisa langsung Anda coba.",
+        lead: "Klik salah satu contoh di bawah untuk mencoba tampilannya secara langsung di desktop dan mobile.",
         cta: "Lihat Semua Contoh (11 Demo)",
         tryDemo: "Coba Demo",
         readCase: "Lihat Detail Fitur",
@@ -189,12 +183,55 @@ window.ROOTUP_DATA = {
           {
             slug: "kovara-pilates",
             categoryLabel: "Sistem Booking Pilates",
-            shortDesc: "Booking kelas pilates langsung dari HP. Pelanggan pilih jadwal, cek sisa alat, dan konfirmasi tanpa antre chat."
+            shortDesc: "Booking kelas pilates langsung di desktop dan mobile. Pelanggan pilih jadwal, cek sisa alat, dan konfirmasi tanpa antre chat."
           },
           {
             slug: "dapur-nusa-catering",
             categoryLabel: "Katering & Pre-Order",
             shortDesc: "Katalog paket katering dengan hitung total porsi otomatis, pilih tanggal kirim, dan rincian pesanan siap kirim ke WhatsApp."
+          }
+        ]
+      },
+      homeIntro: {
+        title: "Dibuat sesuai cara kerja usaha Anda, didampingi sampai lancar.",
+        body: "Dikerjakan langsung oleh tim pengembang kami di Purwokerto. Anda cukup ceritakan kebutuhan harian usaha lewat chat, kami rancang dan dampingi sampai Anda serta karyawan lancar memakainya.",
+        teamLink: "Kenali tim RootUp",
+        priceLink: "Lihat daftar harga",
+        stepsLabel: "Alur Pengerjaan Singkat",
+        highlights: [
+          {
+            title: "Ikut Alur Usaha Anda",
+            desc: "Menu dan tampilan disusun mengikuti cara kerja toko, sehingga tim Anda langsung paham saat memakainya."
+          },
+          {
+            title: "Bayar Sekali di Awal",
+            desc: "Tanpa biaya langganan aplikasi bulanan. Tahun berikutnya cukup perpanjang domain dan server ringan atas nama usaha Anda."
+          },
+          {
+            title: "Bisa Ditambah AI Boost",
+            desc: "Saat usaha makin ramai, Anda bisa menambah fitur AI Boost untuk membantu balas chat pelanggan dan rekap data otomatis."
+          }
+        ],
+        steps: [
+          {
+            num: "01",
+            title: "Obrolan Singkat",
+            desc: "Ceritakan usaha dan kebutuhan utama Anda lewat WhatsApp tanpa perlu memakai istilah teknis."
+          },
+          {
+            num: "02",
+            title: "Rancangan & Harga Jelas",
+            desc: "Kami kirim gambaran tampilan, lama pengerjaan, dan rincian biayanya sebelum pengerjaan dimulai."
+          },
+          {
+            num: "03",
+            title: "Pengerjaan Bertahap",
+            desc: "Progres kami kirim berkala supaya Anda bisa mengecek dan memberi masukan lebih awal."
+          },
+          {
+            num: "04",
+            title: "Pelatihan & Siap Tayang",
+            desc: "Website tayang di domain usaha Anda lengkap dengan sesi pelatihan singkat dan garansi perbaikan."
           }
         ]
       },
@@ -316,10 +353,11 @@ window.ROOTUP_DATA = {
       },
       ctaBand: {
         kicker: "Konsultasi Gratis",
-        title: "Bingung mulai dari Company Profile, Kasir, atau Toko Online?",
-        desc: "Ceritakan kondisi toko Anda 10 menit lewat WhatsApp. Kami bantu pilihkan fitur yang paling mendesak secara gratis.",
+        title: "Belum yakin usaha Anda butuh website yang mana?",
+        desc: "Ceritakan kondisi usaha Anda 10 menit lewat WhatsApp. Kami bantu pilihkan langkah yang paling pas secara gratis.",
         whatsappBtn: "Diskusi Gratis via WhatsApp",
-        contactBtn: "Isi Formulir Singkat"
+        contactBtn: "Isi Formulir Singkat",
+        priceBtn: "Lihat Pricelist"
       },
       aboutPage: {
         kicker: "Tentang Tim Kami",
@@ -564,10 +602,10 @@ window.ROOTUP_DATA = {
         ]
       },
       solutionsSection: {
-        kicker: "01 / Solutions by Business Stage",
-        title: "Three core solutions tailored to your business needs.",
-        lead: "Start with the system that helps your daily operations most. Pay once upfront, and add more features or AI Boost anytime.",
-        cta: "View full pricelist",
+        kicker: "01 / What RootUp Builds",
+        title: "What do we build at RootUp?",
+        lead: "We help business owners, clinics, studios, and local shops run smoother with websites built to work cleanly on both desktop and mobile.",
+        cta: "View packages & pricelist",
         calloutTitle: "Need custom features or AI Boost?",
         calloutDesc: "Every package can be tailored to how your business works, including optional AI Boost to help answer chats and summarize daily data.",
         calloutBtn: "Ask for an Estimate",
@@ -577,33 +615,27 @@ window.ROOTUP_DATA = {
           {
             num: "01",
             title: "Business Profile Website",
-            price: "From IDR 899,000",
-            priceNote: "one-time",
-            desc: "Helps your business look organized and easy for customers to find on Google.",
-            href: "services.html#pricelist"
+            desc: "Helps your business look organized, trustworthy, and easy for customers to find on Google.",
+            fit: "Great for clinics, interior studios, wedding organizers, and local services."
           },
           {
             num: "02",
             title: "Booking & Schedule System",
-            price: "From IDR 1,850,000",
-            priceNote: "one-time",
-            desc: "Customers pick their own slots from their phone. Full slots lock automatically and details go straight to WhatsApp.",
-            href: "services.html#pricelist"
+            desc: "Customers pick their own slots on desktop and mobile. Full slots lock automatically and details go straight to WhatsApp.",
+            fit: "Great for pilates studios, salons, clinics, and boutique stays."
           },
           {
             num: "03",
             title: "Orders, Catering & Cashier",
-            price: "From IDR 1,850,000",
-            priceNote: "one-time",
-            desc: "Tracks daily orders, pre-orders, and counter checkout so nothing gets lost in chat threads.",
-            href: "services.html#pricelist"
+            desc: "Keeps daily orders, pre-orders, job tracking, and counter sales neat instead of buried in chat threads.",
+            fit: "Great for catering, bakeries, shoe care, cafes, and retail shops."
           }
         ]
       },
       projectsSection: {
         kicker: "02 / System Demos",
-        title: "Try how the systems work before you commit.",
-        lead: "Click any example below to test the workflow straight from your phone or laptop.",
+        title: "Websites you can try right away.",
+        lead: "Click any example below to test how it works directly on desktop and mobile.",
         cta: "View All Examples (11 Demos)",
         tryDemo: "Try Demo",
         readCase: "Inspect Features",
@@ -619,12 +651,55 @@ window.ROOTUP_DATA = {
           {
             slug: "kovara-pilates",
             categoryLabel: "Pilates Booking System",
-            shortDesc: "Book pilates classes from any phone. Pick a class, view live equipment availability, and confirm without waiting on chat."
+            shortDesc: "Book pilates classes on desktop and mobile. Pick a class, view live equipment availability, and confirm without waiting on chat."
           },
           {
             slug: "dapur-nusa-catering",
             categoryLabel: "Catering & Pre-Order",
             shortDesc: "Catering package catalog with automatic portion pricing, delivery date selection, and WhatsApp order summaries."
+          }
+        ]
+      },
+      homeIntro: {
+        title: "Built around how your business works, supported until it runs smoothly.",
+        body: "Built directly by our team in Purwokerto. Share your daily needs in plain language, and we design, build, and guide you and your staff until everything feels natural.",
+        teamLink: "Meet the RootUp team",
+        priceLink: "View pricelist",
+        stepsLabel: "Simple Build Process",
+        highlights: [
+          {
+            title: "Matches Your Daily Flow",
+            desc: "Menus and screens follow how your shop works so your team picks it up quickly."
+          },
+          {
+            title: "Pay Once Upfront",
+            desc: "No monthly software fees. The following year only covers your own domain and light hosting."
+          },
+          {
+            title: "Optional AI Boost",
+            desc: "Add AI Boost anytime to help answer customer chats and summarize daily business data."
+          }
+        ],
+        steps: [
+          {
+            num: "01",
+            title: "Quick Chat",
+            desc: "Tell us about your business and main goals over WhatsApp with zero technical jargon."
+          },
+          {
+            num: "02",
+            title: "Clear Scope & Quote",
+            desc: "We send a clear layout preview, timeline, and exact cost before building begins."
+          },
+          {
+            num: "03",
+            title: "Iterative Progress",
+            desc: "We share regular progress previews so you can review and adjust early."
+          },
+          {
+            num: "04",
+            title: "Training & Launch",
+            desc: "Your website goes live on your own domain with hands-on staff training and fix warranty."
           }
         ]
       },
@@ -746,10 +821,11 @@ window.ROOTUP_DATA = {
       },
       ctaBand: {
         kicker: "Free Consultation",
-        title: "Not sure whether to start with a Profile, POS, or Online Store?",
+        title: "Not sure which website fits your business best?",
         desc: "Tell us about your shop in a quick 10-minute WhatsApp chat. We will suggest a practical starting point for free.",
         whatsappBtn: "Free WhatsApp Consultation",
-        contactBtn: "Fill Short Form"
+        contactBtn: "Fill Short Form",
+        priceBtn: "View Pricelist"
       },
       aboutPage: {
         kicker: "About Our Team",
