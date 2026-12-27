@@ -920,27 +920,32 @@ body.drawer-open .site-header {
   overflow: hidden;
   background-color: var(--ink-primary);
   background-image:
-    radial-gradient(ellipse 62% 54% at 92% 10%, rgba(255, 255, 255, 0.045), transparent 68%),
-    radial-gradient(ellipse 56% 50% at 6% 92%, rgba(201, 181, 140, 0.045), transparent 70%);
+    radial-gradient(ellipse 72% 46% at 50% 0%, rgba(46, 74, 62, 0.24), transparent 66%),
+    radial-gradient(ellipse 52% 44% at 8% 92%, rgba(142, 184, 164, 0.06), transparent 70%);
   color: #F6F4EF;
   border-bottom: 1px solid var(--border-dark);
   padding-block: clamp(1.5rem, 3vw, 2.4rem) clamp(1.75rem, 3.2vw, 2.5rem);
 }
 
-/* Tilted architectural grid (-14deg) in warm matte espresso tone */
+/* Masked micro-dot texture along edges; center text reading zone stays completely calm */
 .hero-editorial::after {
   content: "";
   position: absolute;
-  inset: -22%;
-  background-image:
-    linear-gradient(to right, rgba(246, 244, 239, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(246, 244, 239, 0.085) 1px, transparent 1px);
-  background-size: 52px 52px;
-  transform: rotate(-14deg);
-  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 62% 44%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 65%, rgba(0, 0, 0, 0.36) 100%);
-  mask-image: radial-gradient(ellipse 92% 88% at 62% 44%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 65%, rgba(0, 0, 0, 0.36) 100%);
+  inset: 0;
+  background-image: radial-gradient(rgba(248, 247, 244, 0.2) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 64% 38% at 50% 24%, transparent 30%, rgba(0, 0, 0, 0.42) 68%, rgba(0, 0, 0, 0.92) 100%);
+  mask-image: radial-gradient(ellipse 64% 38% at 50% 24%, transparent 30%, rgba(0, 0, 0, 0.42) 68%, rgba(0, 0, 0, 0.92) 100%);
   pointer-events: none;
   z-index: 0;
+}
+
+@media (max-width: 767px) {
+  .hero-editorial::after {
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 68% 44% at 46% 30%, transparent 32%, rgba(0, 0, 0, 0.45) 70%, rgba(0, 0, 0, 0.95) 100%);
+    mask-image: radial-gradient(ellipse 68% 44% at 46% 30%, transparent 32%, rgba(0, 0, 0, 0.45) 70%, rgba(0, 0, 0, 0.95) 100%);
+  }
 }
 
 .hero-editorial::before {

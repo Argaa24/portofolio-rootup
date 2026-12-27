@@ -313,7 +313,7 @@ window.ROOTUP_DATA = {
       teamSection: {
         kicker: "05 / Tim Kami",
         title: "Dikerjakan langsung oleh tim pengembang di Purwokerto.",
-        lead: "Anda berbicara langsung dengan 5 siswa SMK Telkom Purwokerto (Juara Harapan 3 CREATHON Bank Indonesia 2026) yang merancang, membangun, dan mendampingi sistem Anda setelah tayang.",
+        lead: "Anda berbicara langsung dengan 5 siswa SMK Telkom Purwokerto yang merancang, membangun, dan mendampingi sistem Anda setelah tayang.",
         trustLocationLabel: "Domisili & Pertemuan:",
         trustCta: "Hubungi via WhatsApp",
         photoPlaceholder: "[Foto Asli Tim]"
@@ -781,7 +781,7 @@ window.ROOTUP_DATA = {
       teamSection: {
         kicker: "05 / Our Team",
         title: "Built directly by our 5-person team in Purwokerto.",
-        lead: "You work directly with 5 students from SMK Telkom Purwokerto (3rd Runner-Up, Bank Indonesia CREATHON 2026) who handle discovery, design, development, and support after launch.",
+        lead: "You work directly with 5 students from SMK Telkom Purwokerto who handle discovery, design, development, and support after launch.",
         trustLocationLabel: "Base & Meetings:",
         trustCta: "Say Hello on WhatsApp",
         photoPlaceholder: "[Real Team Photo]"
@@ -2552,12 +2552,12 @@ window.ROOTUP_DATA = {
       en: "5-Person Core Team · CREATHON 2026 (Bank Indonesia)"
     },
     alt: {
-      id: "Foto bersama 5 anggota tim RootUp di Festival Karya CREATHON CBP Rupiah 2026 Bank Indonesia saat meraih Juara Harapan 3",
-      en: "Group photo of the 5-person RootUp team winning 3rd Runner-Up at Festival Karya CREATHON CBP Rupiah 2026 by Bank Indonesia"
+      id: "Foto bersama 5 anggota tim RootUp di Festival Karya CREATHON CBP Rupiah 2026 Bank Indonesia",
+      en: "Group photo of the 5-person RootUp team at Festival Karya CREATHON CBP Rupiah 2026 by Bank Indonesia"
     },
     captionTitle: {
-      id: "Juara Harapan 3 · Festival Karya CREATHON CBP Rupiah 2026 (Bank Indonesia)",
-      en: "3rd Runner-Up · Festival Karya CREATHON CBP Rupiah 2026 (Bank Indonesia)"
+      id: "Festival Karya CREATHON CBP Rupiah 2026 (Bank Indonesia)",
+      en: "Festival Karya CREATHON CBP Rupiah 2026 (Bank Indonesia)"
     },
     captionBody: {
       id: "Tim 5 orang yang aktif membangun aplikasi dan website praktis untuk membantu UMKM merapikan keuangan, operasional toko, hingga penjualan online.",
